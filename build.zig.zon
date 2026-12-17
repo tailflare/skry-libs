@@ -32,5 +32,6 @@
         "slang",
         "README.md",
         "LICENSE",
+        "THIRD_PARTY_LICENSES.md",
     },
 }

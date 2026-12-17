@@ -91,8 +91,5 @@ To add a Win32 namespace, put it in `roots` in `gen/main.zig`. What it uses from
 
 ## Licenses
 
-This repo is MIT, see [LICENSE](LICENSE).
-
-win32metadata has the Windows SDK's license, which `zig build gen` accepts for you when it downloads it. `gl.xml`
-is Apache 2.0, `vk.xml` and `video.xml` are Apache 2.0 or MIT, the WebView2 SDK is BSD 3-clause, Slang is Apache 2.0
-with the LLVM exception, and dotnet/runtime's headers are MIT.
+This repo is MIT, see [LICENSE](LICENSE). The files its libraries are made from have their own licenses, in
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
