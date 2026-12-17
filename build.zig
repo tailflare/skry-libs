@@ -63,14 +63,16 @@ pub fn build(b: *std.Build) void {
     const skry_rs = skry_build.skryCrate(b, tool);
     const skry_cs = skry_build.skryCs(b, tool);
 
-    for ([_][]const u8{ "x86_64-windows-gnu", "x86-windows-gnu" }) |triple| {
-        const target = b.resolveTargetQuery(std.Target.Query.parse(.{ .arch_os_abi = triple }) catch unreachable);
+    const abi = b.option(enum { gnu, msvc }, "abi", "The ABI to test with") orelse .gnu;
+    for ([_]std.Target.Cpu.Arch{ .x86_64, .x86 }) |arch| {
+        const target = b.resolveTargetQuery(.{ .cpu_arch = arch, .os_tag = .windows, .abi = if (abi == .msvc) .msvc else .gnu });
         const obj = b.addObject(.{ .name = "compiles_c", .root_module = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true }) });
         obj.root_module.addCSourceFile(.{ .file = b.path("test/compiles.c"), .flags = &.{"-std=c11"} });
         for (headers) |h| obj.root_module.addIncludePath(h.dirname());
         tests.dependOn(&obj.step);
 
-        const cpp = b.addObject(.{ .name = "compiles_cpp", .root_module = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true, .link_libcpp = true }) });
+        // MSVC's C++ library comes with its C one
+        const cpp = b.addObject(.{ .name = "compiles_cpp", .root_module = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true, .link_libcpp = abi != .msvc }) });
         cpp.root_module.addCSourceFile(.{ .file = b.path("test/compiles.cpp"), .flags = &.{"-std=c++17"} });
         cpp.root_module.addIncludePath(skry_hpp.dirname());
         for (hpps) |h| cpp.root_module.addIncludePath(h.dirname());
