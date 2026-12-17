@@ -1,0 +1,69 @@
+name: ci
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.head_ref || github.run_id }}-${{ github.actor }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: check format
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+
+      - name: install zig
+        uses: mlugg/setup-zig@v2
+        with:
+          mirror: https://zig.pkg.tailflare.com
+
+      - name: check format
+        run: zig fmt --check .
+
+  # Each run tests both x64 and x86
+  test:
+    name: test | windows-${{ matrix.optimize }}
+    strategy:
+      fail-fast: false
+      matrix:
+        optimize: [debug, fast]
+
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+
+      - name: install zig
+        uses: mlugg/setup-zig@v2
+        with:
+          mirror: https://zig.pkg.tailflare.com
+          cache-key: ${{ matrix.optimize }}-${{ hashFiles('build.zig.zon') }}
+          cache-size-limit: 1024
+
+      - name: install rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc, i686-pc-windows-msvc
+
+      - name: install .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      # For the 32-bit C# tests
+      - name: install 32-bit .NET
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://dot.net/v1/dotnet-install.ps1 -OutFile dotnet-install.ps1
+          ./dotnet-install.ps1 -Channel 10.0 -Runtime dotnet -Architecture x86 -InstallDir "${env:ProgramFiles(x86)}/dotnet"
+
+      - name: run tests
+        run: zig build test -Doptimize=${{ matrix.optimize }} --test-timeout 10m --summary all

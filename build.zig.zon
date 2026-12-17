@@ -4,8 +4,10 @@
     .fingerprint = 0xe70e03f5a7d7be5d,
     .minimum_zig_version = "0.18.0-dev.1829+2d368e17e",
     .dependencies = .{
-        .skry = .{ .path = "../skry" },
-        // Slang's DLLs, and the one it makes DXIL with, which `slangDlls` gives
+        .skry = .{
+            .url = "git+https://github.com/tailflare/skry#87b95ab944f0721ad8f40dcca1571b261b3762c5",
+            .hash = "skry-0.0.0-wA-IBThFFAD57mZ0SDUPPes9fSFaEzh7622d_BB4hzNb",
+        },
         .slang = .{
             .url = "https://github.com/shader-slang/slang/releases/download/v2026.24/slang-2026.24-windows-x86_64.zip",
             .hash = "N-V-__8AAD9Lngo5aF66Hao5k6KbHUHycdbs6jWz1v6ElA4P",
