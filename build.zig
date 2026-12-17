@@ -71,9 +71,9 @@ pub fn build(b: *std.Build) void {
         for (headers) |h| obj.root_module.addIncludePath(h.dirname());
         tests.dependOn(&obj.step);
 
-        // MSVC's C++ library comes with its C one
+        // MSVC's C++ library comes with its C one, and Zig passes a flag for it that Clang then says is unused
         const cpp = b.addObject(.{ .name = "compiles_cpp", .root_module = b.createModule(.{ .target = target, .optimize = optimize, .link_libc = true, .link_libcpp = abi != .msvc }) });
-        cpp.root_module.addCSourceFile(.{ .file = b.path("test/compiles.cpp"), .flags = &.{"-std=c++17"} });
+        cpp.root_module.addCSourceFile(.{ .file = b.path("test/compiles.cpp"), .flags = &.{ "-std=c++17", "-Wno-unused-command-line-argument" } });
         cpp.root_module.addIncludePath(skry_hpp.dirname());
         for (hpps) |h| cpp.root_module.addIncludePath(h.dirname());
         tests.dependOn(&cpp.step);

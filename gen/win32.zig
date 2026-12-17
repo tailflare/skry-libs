@@ -821,6 +821,8 @@ const Gen = struct {
         var f = td.fields.start;
         while (f < td.fields.end) : (f += 1) {
             const fname = g.m.str(g.m.get(.field, f, 1));
+            // Every x86 compiler has these as macros, with its own values
+            if (std.mem.startsWith(u8, fname, "_MM_HINT_")) continue;
             const fas = try g.attributes(.{ .table = .field, .index = f });
             const t = try g.m.fieldType(g.a, g.m.get(.field, f, 2));
             if (g.constants.get(Md.encode(.has_constant, .{ .table = .field, .index = f }))) |c| {
