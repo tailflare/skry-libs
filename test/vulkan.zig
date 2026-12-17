@@ -22,7 +22,6 @@ test "instance, physical devices and a device" {
     const surface = for (extensions[0..count]) |e| {
         if (std.mem.eql(u8, std.mem.sliceTo(&e.extensionName, 0), std.mem.span(Vk.VK_KHR_SURFACE_EXTENSION_NAME))) break true;
     } else false;
-    try expect(surface);
 
     var app: Vk.VkApplicationInfo = .{ .pApplicationName = "skry-libs", .apiVersion = Vk.VK_API_VERSION_1_1 };
     var info: Vk.VkInstanceCreateInfo = .{ .pApplicationInfo = &app };
@@ -32,6 +31,7 @@ test "instance, physical devices and a device" {
     // No driver for this architecture
     if (made == .VK_ERROR_INCOMPATIBLE_DRIVER) return error.SkipZigTest;
     try expectEqual(.VK_SUCCESS, made);
+    try expect(surface);
     const fns = Vk.Instance.load(instance);
     defer fns.vkDestroyInstance(instance, null);
 
