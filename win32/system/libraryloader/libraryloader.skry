@@ -1,0 +1,175 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.LibraryLoader;
+
+bitfield LOAD_LIBRARY_FLAGS: u32 {
+    [Bit(0)] DONT_RESOLVE_DLL_REFERENCES: bool,
+    [Bit(1)] LOAD_LIBRARY_AS_DATAFILE: bool,
+    [Bit(3)] LOAD_WITH_ALTERED_SEARCH_PATH: bool,
+    [Bit(4)] LOAD_IGNORE_CODE_AUTHZ_LEVEL: bool,
+    [Bit(5)] LOAD_LIBRARY_AS_IMAGE_RESOURCE: bool,
+    [Bit(6)] LOAD_LIBRARY_AS_DATAFILE_EXCLUSIVE: bool,
+    [Bit(7)] LOAD_LIBRARY_REQUIRE_SIGNED_TARGET: bool,
+    [Bit(8)] LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR: bool,
+    [Bit(9)] LOAD_LIBRARY_SEARCH_APPLICATION_DIR: bool,
+    [Bit(10)] LOAD_LIBRARY_SEARCH_USER_DIRS: bool,
+    [Bit(11)] LOAD_LIBRARY_SEARCH_SYSTEM32: bool,
+    [Bit(12)] LOAD_LIBRARY_SEARCH_DEFAULT_DIRS: bool,
+    [Bit(13)] LOAD_LIBRARY_SAFE_CURRENT_DIRS: bool,
+    [Bit(14)] LOAD_LIBRARY_SEARCH_SYSTEM32_NO_FORWARDER: bool,
+}
+
+const FIND_RESOURCE_DIRECTORY_TYPES: u32 = 256;
+const FIND_RESOURCE_DIRECTORY_NAMES: u32 = 512;
+const FIND_RESOURCE_DIRECTORY_LANGUAGES: u32 = 1024;
+const RESOURCE_ENUM_LN: u32 = 1;
+const RESOURCE_ENUM_MUI: u32 = 2;
+const RESOURCE_ENUM_MUI_SYSTEM: u32 = 4;
+const RESOURCE_ENUM_VALIDATE: u32 = 8;
+const RESOURCE_ENUM_MODULE_EXACT: u32 = 16;
+const SUPPORT_LANG_NUMBER: u32 = 32;
+const GET_MODULE_HANDLE_EX_FLAG_PIN: u32 = 1;
+const GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT: u32 = 2;
+const GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS: u32 = 4;
+const CURRENT_IMPORT_REDIRECTION_VERSION: u32 = 1;
+const LOAD_LIBRARY_OS_INTEGRITY_CONTINUITY: u32 = 32768;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-disablethreadlibrarycalls
+[Export("KERNEL32.dll"), System] fn DisableThreadLibraryCalls(hLibModule: Win32.Foundation.HMODULE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-findresourceexw
+[Export("KERNEL32.dll"), System] fn FindResourceExW(hModule: Win32.Foundation.HMODULE, lpType: osstring, lpName: osstring, wLanguage: u16) Win32.Foundation.HRSRC;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-freelibraryandexitthread
+[Export("KERNEL32.dll"), System] fn FreeLibraryAndExitThread(hLibModule: Win32.Foundation.HMODULE, dwExitCode: u32) void;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-freeresource
+[Export("KERNEL32.dll"), System] fn FreeResource(hResData: Win32.Foundation.HGLOBAL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamea
+[Export("KERNEL32.dll"), System] fn GetModuleFileNameA(hModule: Win32.Foundation.HMODULE, lpFilename: *utf8, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulefilenamew
+[Export("KERNEL32.dll"), System] fn GetModuleFileNameW(hModule: Win32.Foundation.HMODULE, lpFilename: *utf16, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlea
+[Export("KERNEL32.dll"), System] fn GetModuleHandleA(lpModuleName: ?cstring) Win32.Foundation.HMODULE;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandlew
+[Export("KERNEL32.dll"), System] fn GetModuleHandleW(lpModuleName: ?osstring) Win32.Foundation.HMODULE;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexa
+[Export("KERNEL32.dll"), System] fn GetModuleHandleExA(dwFlags: u32, lpModuleName: ?cstring, phModule: *Win32.Foundation.HMODULE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getmodulehandleexw
+[Export("KERNEL32.dll"), System] fn GetModuleHandleExW(dwFlags: u32, lpModuleName: ?osstring, phModule: *Win32.Foundation.HMODULE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-getprocaddress
+[Export("KERNEL32.dll"), System] fn GetProcAddress(hModule: Win32.Foundation.HMODULE, lpProcName: cstring) ?Win32.Foundation.FARPROC;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexa
+[Export("KERNEL32.dll"), System] fn LoadLibraryExA(lpLibFileName: cstring, hFile: Win32.Foundation.HANDLE, dwFlags: LOAD_LIBRARY_FLAGS) Win32.Foundation.HMODULE;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryexw
+[Export("KERNEL32.dll"), System] fn LoadLibraryExW(lpLibFileName: osstring, hFile: Win32.Foundation.HANDLE, dwFlags: LOAD_LIBRARY_FLAGS) Win32.Foundation.HMODULE;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadresource
+[Export("KERNEL32.dll"), System] fn LoadResource(hModule: Win32.Foundation.HMODULE, hResInfo: Win32.Foundation.HRSRC) Win32.Foundation.HGLOBAL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-lockresource
+[Export("KERNEL32.dll"), System] fn LockResource(hResData: Win32.Foundation.HGLOBAL) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-sizeofresource
+[Export("KERNEL32.dll"), System] fn SizeofResource(hModule: Win32.Foundation.HMODULE, hResInfo: Win32.Foundation.HRSRC) u32;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-adddlldirectory
+[Export("KERNEL32.dll"), System] fn AddDllDirectory(NewDirectory: osstring) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-removedlldirectory
+[Export("KERNEL32.dll"), System] fn RemoveDllDirectory(Cookie: *void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-setdefaultdlldirectories
+[Export("KERNEL32.dll"), System] fn SetDefaultDllDirectories(DirectoryFlags: LOAD_LIBRARY_FLAGS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcelanguagesexa
+[Export("KERNEL32.dll"), System] fn EnumResourceLanguagesExA(hModule: Win32.Foundation.HMODULE, lpType: cstring, lpName: cstring, lpEnumFunc: ?ENUMRESLANGPROCA, lParam: isize, dwFlags: u32, LangId: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcelanguagesexw
+[Export("KERNEL32.dll"), System] fn EnumResourceLanguagesExW(hModule: Win32.Foundation.HMODULE, lpType: osstring, lpName: osstring, lpEnumFunc: ?ENUMRESLANGPROCW, lParam: isize, dwFlags: u32, LangId: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcenamesexa
+[Export("KERNEL32.dll"), System] fn EnumResourceNamesExA(hModule: Win32.Foundation.HMODULE, lpType: cstring, lpEnumFunc: ?ENUMRESNAMEPROCA, lParam: isize, dwFlags: u32, LangId: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcenamesexw
+[Export("KERNEL32.dll"), System] fn EnumResourceNamesExW(hModule: Win32.Foundation.HMODULE, lpType: osstring, lpEnumFunc: ?ENUMRESNAMEPROCW, lParam: isize, dwFlags: u32, LangId: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcetypesexa
+[Export("KERNEL32.dll"), System] fn EnumResourceTypesExA(hModule: Win32.Foundation.HMODULE, lpEnumFunc: ?ENUMRESTYPEPROCA, lParam: isize, dwFlags: u32, LangId: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcetypesexw
+[Export("KERNEL32.dll"), System] fn EnumResourceTypesExW(hModule: Win32.Foundation.HMODULE, lpEnumFunc: ?ENUMRESTYPEPROCW, lParam: isize, dwFlags: u32, LangId: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-findresourcew
+[Export("KERNEL32.dll"), System] fn FindResourceW(hModule: Win32.Foundation.HMODULE, lpName: osstring, lpType: osstring) Win32.Foundation.HRSRC;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibrarya
+[Export("KERNEL32.dll"), System] fn LoadLibraryA(lpLibFileName: cstring) Win32.Foundation.HMODULE;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-loadlibraryw
+[Export("KERNEL32.dll"), System] fn LoadLibraryW(lpLibFileName: osstring) Win32.Foundation.HMODULE;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcenamesw
+[Export("KERNEL32.dll"), System] fn EnumResourceNamesW(hModule: Win32.Foundation.HMODULE, lpType: osstring, lpEnumFunc: ?ENUMRESNAMEPROCW, lParam: isize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi/nf-libloaderapi-enumresourcenamesa
+[Export("KERNEL32.dll"), System] fn EnumResourceNamesA(hModule: Win32.Foundation.HMODULE, lpType: cstring, lpEnumFunc: ?ENUMRESNAMEPROCA, lParam: isize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-loadpackagedlibrary
+[Export("KERNEL32.dll"), System] fn LoadPackagedLibrary(lpwLibFileName: osstring, Reserved: u32) Win32.Foundation.HMODULE;
+/// https://learn.microsoft.com/windows/win32/api/libloaderapi2/nf-libloaderapi2-queryoptionaldelayloadedapi
+[Export("api-ms-win-core-libraryloader-l2-1-0.dll"), System] fn QueryOptionalDelayLoadedAPI(hParentModule: Win32.Foundation.HMODULE, lpDllName: cstring, lpProcName: cstring, Reserved: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-loadmodule
+[Export("KERNEL32.dll"), System] fn LoadModule(lpModuleName: cstring, lpParameterBlock: *void) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findresourcea
+[Export("KERNEL32.dll"), System] fn FindResourceA(hModule: Win32.Foundation.HMODULE, lpName: cstring, lpType: cstring) Win32.Foundation.HRSRC;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findresourceexa
+[Export("KERNEL32.dll"), System] fn FindResourceExA(hModule: Win32.Foundation.HMODULE, lpType: cstring, lpName: cstring, wLanguage: u16) Win32.Foundation.HRSRC;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enumresourcetypesa
+[Export("KERNEL32.dll"), System] fn EnumResourceTypesA(hModule: Win32.Foundation.HMODULE, lpEnumFunc: ?ENUMRESTYPEPROCA, lParam: isize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enumresourcetypesw
+[Export("KERNEL32.dll"), System] fn EnumResourceTypesW(hModule: Win32.Foundation.HMODULE, lpEnumFunc: ?ENUMRESTYPEPROCW, lParam: isize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enumresourcelanguagesa
+[Export("KERNEL32.dll"), System] fn EnumResourceLanguagesA(hModule: Win32.Foundation.HMODULE, lpType: cstring, lpName: cstring, lpEnumFunc: ?ENUMRESLANGPROCA, lParam: isize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-enumresourcelanguagesw
+[Export("KERNEL32.dll"), System] fn EnumResourceLanguagesW(hModule: Win32.Foundation.HMODULE, lpType: osstring, lpName: osstring, lpEnumFunc: ?ENUMRESLANGPROCW, lParam: isize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-beginupdateresourcea
+[Export("KERNEL32.dll"), System] fn BeginUpdateResourceA(pFileName: cstring, bDeleteExistingResources: Win32.Foundation.BOOL) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-beginupdateresourcew
+[Export("KERNEL32.dll"), System] fn BeginUpdateResourceW(pFileName: osstring, bDeleteExistingResources: Win32.Foundation.BOOL) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-updateresourcea
+[Export("KERNEL32.dll"), System] fn UpdateResourceA(hUpdate: Win32.Foundation.HANDLE, lpType: cstring, lpName: cstring, wLanguage: u16, lpData: ?*void, cb: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-updateresourcew
+[Export("KERNEL32.dll"), System] fn UpdateResourceW(hUpdate: Win32.Foundation.HANDLE, lpType: osstring, lpName: osstring, wLanguage: u16, lpData: ?*void, cb: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-endupdateresourcea
+[Export("KERNEL32.dll"), System] fn EndUpdateResourceA(hUpdate: Win32.Foundation.HANDLE, fDiscard: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-endupdateresourcew
+[Export("KERNEL32.dll"), System] fn EndUpdateResourceW(hUpdate: Win32.Foundation.HANDLE, fDiscard: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setdlldirectorya
+[Export("KERNEL32.dll"), System] fn SetDllDirectoryA(lpPathName: ?cstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setdlldirectoryw
+[Export("KERNEL32.dll"), System] fn SetDllDirectoryW(lpPathName: ?osstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getdlldirectorya
+[Export("KERNEL32.dll"), System] fn GetDllDirectoryA(nBufferLength: u32, lpBuffer: ?*utf8) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getdlldirectoryw
+[Export("KERNEL32.dll"), System] fn GetDllDirectoryW(nBufferLength: u32, lpBuffer: ?*utf16) u32;
+
+struct ENUMUILANG {
+    NumOfEnumUILang: u32,
+    SizeOfEnumUIBuffer: u32,
+    pEnumUIBuffer: ?*u16,
+}
+
+[System]
+type ENUMRESLANGPROCA = *fn(hModule: Win32.Foundation.HMODULE, lpType: cstring, lpName: cstring, wLanguage: u16, lParam: isize) Win32.Foundation.BOOL;
+
+[System]
+type ENUMRESLANGPROCW = *fn(hModule: Win32.Foundation.HMODULE, lpType: osstring, lpName: osstring, wLanguage: u16, lParam: isize) Win32.Foundation.BOOL;
+
+[System]
+type ENUMRESNAMEPROCA = *fn(hModule: Win32.Foundation.HMODULE, lpType: cstring, lpName: *utf8, lParam: isize) Win32.Foundation.BOOL;
+
+[System]
+type ENUMRESNAMEPROCW = *fn(hModule: Win32.Foundation.HMODULE, lpType: osstring, lpName: *utf16, lParam: isize) Win32.Foundation.BOOL;
+
+[System]
+type ENUMRESTYPEPROCA = *fn(hModule: Win32.Foundation.HMODULE, lpType: *utf8, lParam: isize) Win32.Foundation.BOOL;
+
+[System]
+type ENUMRESTYPEPROCW = *fn(hModule: Win32.Foundation.HMODULE, lpType: *utf16, lParam: isize) Win32.Foundation.BOOL;
+
+[System]
+type PGET_MODULE_HANDLE_EXA = *fn(dwFlags: u32, lpModuleName: ?cstring, phModule: *Win32.Foundation.HMODULE) Win32.Foundation.BOOL;
+
+[System]
+type PGET_MODULE_HANDLE_EXW = *fn(dwFlags: u32, lpModuleName: ?osstring, phModule: *Win32.Foundation.HMODULE) Win32.Foundation.BOOL;
+
+struct REDIRECTION_FUNCTION_DESCRIPTOR {
+    DllName: ?cstring,
+    FunctionName: ?cstring,
+    RedirectionTarget: ?*void,
+}
+
+struct REDIRECTION_DESCRIPTOR {
+    Version: u32,
+    FunctionCount: u32,
+    Redirections: ?*REDIRECTION_FUNCTION_DESCRIPTOR,
+}

@@ -1,0 +1,1950 @@
+//! Generated from slang.h 2026.24. Don't edit.
+
+[Only(!x86)] namespace Slang;
+
+type SlangResult = i32;
+
+const SLANG_OK: SlangResult = 0;
+const SLANG_FAIL: SlangResult = -2147467259;
+const SLANG_E_NOT_IMPLEMENTED: SlangResult = -2147467263;
+const SLANG_E_NO_INTERFACE: SlangResult = -2147467262;
+const SLANG_E_ABORT: SlangResult = -2147467260;
+const SLANG_E_INVALID_HANDLE: SlangResult = -2147024890;
+const SLANG_E_INVALID_ARG: SlangResult = -2147024809;
+const SLANG_E_OUT_OF_MEMORY: SlangResult = -2147024882;
+const SLANG_E_BUFFER_TOO_SMALL: SlangResult = -2113929215;
+const SLANG_E_UNINITIALIZED: SlangResult = -2113929214;
+const SLANG_E_PENDING: SlangResult = -2113929213;
+const SLANG_E_CANNOT_OPEN: SlangResult = -2113929212;
+const SLANG_E_NOT_FOUND: SlangResult = -2113929211;
+const SLANG_E_INTERNAL_FAIL: SlangResult = -2113929210;
+const SLANG_E_NOT_AVAILABLE: SlangResult = -2113929209;
+const SLANG_E_TIME_OUT: SlangResult = -2113929208;
+
+const SLANG_UNBOUNDED_SIZE: usize = 18446744073709551615;
+const SLANG_UNKNOWN_SIZE: usize = 18446744073709551614;
+
+const SLANG_API_VERSION: u32 = 0;
+
+enum SlangSeverity: i32 {
+    SLANG_SEVERITY_DISABLED = 0,
+    SLANG_SEVERITY_NOTE = 1,
+    SLANG_SEVERITY_WARNING = 2,
+    SLANG_SEVERITY_ERROR = 3,
+    SLANG_SEVERITY_FATAL = 4,
+    SLANG_SEVERITY_INTERNAL = 5,
+}
+
+enum SlangWarningLevel: i32 {
+    SLANG_WARNING_LEVEL_DEFAULT = 0,
+    SLANG_WARNING_LEVEL_ALL = 1,
+    SLANG_WARNING_LEVEL_EXTRA = 2,
+    SLANG_WARNING_LEVEL_PEDANTIC = 3,
+}
+
+bitfield SlangDiagnosticFlags: u32 {
+    [Bit(0)] SLANG_DIAGNOSTIC_FLAG_VERBOSE_PATHS: bool,
+    [Bit(1)] SLANG_DIAGNOSTIC_FLAG_TREAT_WARNINGS_AS_ERRORS: bool,
+}
+
+enum SlangBindableResourceType: i32 {
+    SLANG_NON_BINDABLE = 0,
+    SLANG_TEXTURE = 1,
+    SLANG_SAMPLER = 2,
+    SLANG_UNIFORM_BUFFER = 3,
+    SLANG_STORAGE_BUFFER = 4,
+}
+
+enum SlangCompileTarget: i32 {
+    SLANG_TARGET_UNKNOWN = 0,
+    SLANG_TARGET_NONE = 1,
+    SLANG_GLSL = 2,
+    SLANG_GLSL_VULKAN_DEPRECATED = 3,
+    SLANG_GLSL_VULKAN_ONE_DESC_DEPRECATED = 4,
+    SLANG_HLSL = 5,
+    SLANG_SPIRV = 6,
+    SLANG_SPIRV_ASM = 7,
+    SLANG_DXBC = 8,
+    SLANG_DXBC_ASM = 9,
+    SLANG_DXIL = 10,
+    SLANG_DXIL_ASM = 11,
+    SLANG_C_SOURCE = 12,
+    SLANG_CPP_SOURCE = 13,
+    SLANG_HOST_EXECUTABLE = 14,
+    SLANG_SHADER_SHARED_LIBRARY = 15,
+    SLANG_SHADER_HOST_CALLABLE = 16,
+    SLANG_CUDA_SOURCE = 17,
+    SLANG_PTX = 18,
+    SLANG_CUDA_OBJECT_CODE = 19,
+    SLANG_OBJECT_CODE = 20,
+    SLANG_HOST_CPP_SOURCE = 21,
+    SLANG_HOST_HOST_CALLABLE = 22,
+    SLANG_CPP_PYTORCH_BINDING = 23,
+    SLANG_METAL = 24,
+    SLANG_METAL_LIB = 25,
+    SLANG_METAL_LIB_ASM = 26,
+    SLANG_HOST_SHARED_LIBRARY = 27,
+    SLANG_WGSL = 28,
+    SLANG_WGSL_SPIRV_ASM = 29,
+    SLANG_WGSL_SPIRV = 30,
+    SLANG_HOST_VM = 31,
+    SLANG_CPP_HEADER = 32,
+    SLANG_CUDA_HEADER = 33,
+    SLANG_HOST_OBJECT_CODE = 34,
+    SLANG_HOST_LLVM_IR = 35,
+    SLANG_SHADER_LLVM_IR = 36,
+    SLANG_TARGET_COUNT_OF = 37,
+}
+
+enum SlangContainerFormat: i32 {
+    SLANG_CONTAINER_FORMAT_NONE = 0,
+    SLANG_CONTAINER_FORMAT_SLANG_MODULE = 1,
+}
+
+enum SlangPassThrough: i32 {
+    SLANG_PASS_THROUGH_NONE = 0,
+    SLANG_PASS_THROUGH_FXC = 1,
+    SLANG_PASS_THROUGH_DXC = 2,
+    SLANG_PASS_THROUGH_GLSLANG = 3,
+    SLANG_PASS_THROUGH_SPIRV_DIS = 4,
+    SLANG_PASS_THROUGH_CLANG = 5,
+    SLANG_PASS_THROUGH_VISUAL_STUDIO = 6,
+    SLANG_PASS_THROUGH_GCC = 7,
+    SLANG_PASS_THROUGH_GENERIC_C_CPP = 8,
+    SLANG_PASS_THROUGH_NVRTC = 9,
+    SLANG_PASS_THROUGH_LLVM = 10,
+    SLANG_PASS_THROUGH_SPIRV_OPT = 11,
+    SLANG_PASS_THROUGH_METAL = 12,
+    SLANG_PASS_THROUGH_TINT = 13,
+    SLANG_PASS_THROUGH_SPIRV_LINK = 14,
+    SLANG_PASS_THROUGH_COUNT_OF = 15,
+}
+
+enum SlangArchiveType: i32 {
+    SLANG_ARCHIVE_TYPE_UNDEFINED = 0,
+    SLANG_ARCHIVE_TYPE_ZIP = 1,
+    SLANG_ARCHIVE_TYPE_RIFF = 2,
+    SLANG_ARCHIVE_TYPE_RIFF_DEFLATE = 3,
+    SLANG_ARCHIVE_TYPE_RIFF_LZ4 = 4,
+    SLANG_ARCHIVE_TYPE_COUNT_OF = 5,
+}
+
+bitfield SlangCompileFlags: u32 {
+    [Bit(3)] SLANG_COMPILE_FLAG_NO_MANGLING: bool,
+    [Bit(4)] SLANG_COMPILE_FLAG_NO_CODEGEN: bool,
+    [Bit(5)] SLANG_COMPILE_FLAG_OBFUSCATE: bool,
+    const SLANG_COMPILE_FLAG_NO_CHECKING: SlangCompileFlags = 0,
+    const SLANG_COMPILE_FLAG_SPLIT_MIXED_TYPES: SlangCompileFlags = 0,
+}
+
+bitfield SlangTargetFlags: u32 {
+    [Bit(4)] SLANG_TARGET_FLAG_PARAMETER_BLOCKS_USE_REGISTER_SPACES: bool,
+    [Bit(8)] SLANG_TARGET_FLAG_GENERATE_WHOLE_PROGRAM: bool,
+    [Bit(9)] SLANG_TARGET_FLAG_DUMP_IR: bool,
+    [Bit(10)] SLANG_TARGET_FLAG_GENERATE_SPIRV_DIRECTLY: bool,
+}
+
+enum SlangFloatingPointMode: u32 {
+    SLANG_FLOATING_POINT_MODE_DEFAULT = 0,
+    SLANG_FLOATING_POINT_MODE_FAST = 1,
+    SLANG_FLOATING_POINT_MODE_PRECISE = 2,
+}
+
+enum SlangFpDenormalMode: u32 {
+    SLANG_FP_DENORM_MODE_ANY = 0,
+    SLANG_FP_DENORM_MODE_PRESERVE = 1,
+    SLANG_FP_DENORM_MODE_FTZ = 2,
+}
+
+enum SlangLineDirectiveMode: u32 {
+    SLANG_LINE_DIRECTIVE_MODE_DEFAULT = 0,
+    SLANG_LINE_DIRECTIVE_MODE_NONE = 1,
+    SLANG_LINE_DIRECTIVE_MODE_STANDARD = 2,
+    SLANG_LINE_DIRECTIVE_MODE_GLSL = 3,
+    SLANG_LINE_DIRECTIVE_MODE_SOURCE_MAP = 4,
+}
+
+enum SlangSourceLanguage: i32 {
+    SLANG_SOURCE_LANGUAGE_UNKNOWN = 0,
+    SLANG_SOURCE_LANGUAGE_SLANG = 1,
+    SLANG_SOURCE_LANGUAGE_HLSL = 2,
+    SLANG_SOURCE_LANGUAGE_GLSL = 3,
+    SLANG_SOURCE_LANGUAGE_C = 4,
+    SLANG_SOURCE_LANGUAGE_CPP = 5,
+    SLANG_SOURCE_LANGUAGE_CUDA = 6,
+    SLANG_SOURCE_LANGUAGE_SPIRV = 7,
+    SLANG_SOURCE_LANGUAGE_METAL = 8,
+    SLANG_SOURCE_LANGUAGE_WGSL = 9,
+    SLANG_SOURCE_LANGUAGE_LLVM = 10,
+    SLANG_SOURCE_LANGUAGE_COUNT_OF = 11,
+}
+
+enum SlangProfileID: u32 {
+    SLANG_PROFILE_UNKNOWN = 0,
+}
+
+enum SlangCapabilityID: i32 {
+    SLANG_CAPABILITY_UNKNOWN = 0,
+}
+
+enum SlangMatrixLayoutMode: u32 {
+    SLANG_MATRIX_LAYOUT_MODE_UNKNOWN = 0,
+    SLANG_MATRIX_LAYOUT_ROW_MAJOR = 1,
+    SLANG_MATRIX_LAYOUT_COLUMN_MAJOR = 2,
+}
+
+enum SlangStage: u32 {
+    SLANG_STAGE_NONE = 0,
+    SLANG_STAGE_VERTEX = 1,
+    SLANG_STAGE_HULL = 2,
+    SLANG_STAGE_DOMAIN = 3,
+    SLANG_STAGE_GEOMETRY = 4,
+    SLANG_STAGE_FRAGMENT = 5,
+    SLANG_STAGE_COMPUTE = 6,
+    SLANG_STAGE_RAY_GENERATION = 7,
+    SLANG_STAGE_INTERSECTION = 8,
+    SLANG_STAGE_ANY_HIT = 9,
+    SLANG_STAGE_CLOSEST_HIT = 10,
+    SLANG_STAGE_MISS = 11,
+    SLANG_STAGE_CALLABLE = 12,
+    SLANG_STAGE_MESH = 13,
+    SLANG_STAGE_AMPLIFICATION = 14,
+    SLANG_STAGE_DISPATCH = 15,
+    SLANG_STAGE_NODE = 16,
+    SLANG_STAGE_COUNT = 17,
+    SLANG_STAGE_PIXEL = 5,
+}
+
+enum SlangScope: u32 {
+    SLANG_SCOPE_NONE = 0,
+    SLANG_SCOPE_THREAD = 1,
+    SLANG_SCOPE_WAVE = 2,
+    SLANG_SCOPE_THREAD_GROUP = 3,
+}
+
+enum SlangCooperativeMatrixUse: u32 {
+    SLANG_COOPERATIVE_MATRIX_USE_A = 0,
+    SLANG_COOPERATIVE_MATRIX_USE_B = 1,
+    SLANG_COOPERATIVE_MATRIX_USE_ACCUMULATOR = 2,
+}
+
+enum SlangCooperativeVectorMatrixLayout: u32 {
+    SLANG_COOPERATIVE_VECTOR_MATRIX_LAYOUT_ROW_MAJOR = 0,
+    SLANG_COOPERATIVE_VECTOR_MATRIX_LAYOUT_COLUMN_MAJOR = 1,
+    SLANG_COOPERATIVE_VECTOR_MATRIX_LAYOUT_INFERENCING_OPTIMAL = 2,
+    SLANG_COOPERATIVE_VECTOR_MATRIX_LAYOUT_TRAINING_OPTIMAL = 3,
+}
+
+enum SlangDebugInfoLevel: u32 {
+    SLANG_DEBUG_INFO_LEVEL_NONE = 0,
+    SLANG_DEBUG_INFO_LEVEL_MINIMAL = 1,
+    SLANG_DEBUG_INFO_LEVEL_STANDARD = 2,
+    SLANG_DEBUG_INFO_LEVEL_MAXIMAL = 3,
+}
+
+enum SlangDebugInfoFormat: u32 {
+    SLANG_DEBUG_INFO_FORMAT_DEFAULT = 0,
+    SLANG_DEBUG_INFO_FORMAT_C7 = 1,
+    SLANG_DEBUG_INFO_FORMAT_PDB = 2,
+    SLANG_DEBUG_INFO_FORMAT_STABS = 3,
+    SLANG_DEBUG_INFO_FORMAT_COFF = 4,
+    SLANG_DEBUG_INFO_FORMAT_DWARF = 5,
+    SLANG_DEBUG_INFO_FORMAT_COUNT_OF = 6,
+}
+
+enum SlangOptimizationLevel: u32 {
+    SLANG_OPTIMIZATION_LEVEL_NONE = 0,
+    SLANG_OPTIMIZATION_LEVEL_DEFAULT = 1,
+    SLANG_OPTIMIZATION_LEVEL_HIGH = 2,
+    SLANG_OPTIMIZATION_LEVEL_MAXIMAL = 3,
+}
+
+enum SlangEmitSpirvMethod: i32 {
+    SLANG_EMIT_SPIRV_DEFAULT = 0,
+    SLANG_EMIT_SPIRV_VIA_GLSL = 1,
+    SLANG_EMIT_SPIRV_DIRECTLY = 2,
+}
+
+enum SlangEmitCPUMethod: i32 {
+    SLANG_EMIT_CPU_DEFAULT = 0,
+    SLANG_EMIT_CPU_VIA_CPP = 1,
+    SLANG_EMIT_CPU_VIA_LLVM = 2,
+}
+
+enum SlangDiagnosticColor: i32 {
+    SLANG_DIAGNOSTIC_COLOR_AUTO = 0,
+    SLANG_DIAGNOSTIC_COLOR_ALWAYS = 1,
+    SLANG_DIAGNOSTIC_COLOR_NEVER = 2,
+}
+
+enum SlangDiagnosticFormat: i32 {
+    SLANG_DIAGNOSTIC_FORMAT_DEFAULT = 0,
+    SLANG_DIAGNOSTIC_FORMAT_VISUAL_STUDIO = 1,
+}
+
+enum BitfieldPackingRules: i32 {
+    Default = 0,
+    MSVC = 1,
+    LegacyMSBFirstMSVC = 2,
+}
+
+enum CompilerOptionName: i32 {
+    MacroDefine = 0,
+    DepFile = 1,
+    EntryPointName = 2,
+    Specialize = 3,
+    Help = 4,
+    HelpStyle = 5,
+    Include = 6,
+    Language = 7,
+    MatrixLayoutColumn = 8,
+    MatrixLayoutRow = 9,
+    ZeroInitialize = 10,
+    IgnoreCapabilities = 11,
+    RestrictiveCapabilityCheck = 12,
+    ModuleName = 13,
+    Output = 14,
+    Profile = 15,
+    Stage = 16,
+    Target = 17,
+    Version = 18,
+    WarningsAsErrors = 19,
+    DisableWarnings = 20,
+    EnableWarning = 21,
+    DisableWarning = 22,
+    DumpWarningDiagnostics = 23,
+    InputFilesRemain = 24,
+    EmitIr = 25,
+    ReportDownstreamTime = 26,
+    ReportPerfBenchmark = 27,
+    ReportCheckpointIntermediates = 28,
+    SkipSPIRVValidation = 29,
+    SourceEmbedStyle = 30,
+    SourceEmbedName = 31,
+    SourceEmbedLanguage = 32,
+    DisableShortCircuit = 33,
+    MinimumSlangOptimization = 34,
+    DisableNonEssentialValidations = 35,
+    DisableSourceMap = 36,
+    UnscopedEnum = 37,
+    PreserveParameters = 38,
+    Capability = 39,
+    DefaultImageFormatUnknown = 40,
+    DisableDynamicDispatch = 41,
+    DisableSpecialization = 42,
+    FloatingPointMode = 43,
+    DebugInformation = 44,
+    LineDirectiveMode = 45,
+    Optimization = 46,
+    Obfuscate = 47,
+    VulkanBindShift = 48,
+    VulkanBindGlobals = 49,
+    VulkanInvertY = 50,
+    VulkanUseDxPositionW = 51,
+    VulkanUseEntryPointName = 52,
+    VulkanUseGLLayout = 53,
+    VulkanEmitReflection = 54,
+    GLSLForceScalarLayout = 55,
+    EnableEffectAnnotations = 56,
+    EmitSpirvViaGLSL = 57,
+    EmitSpirvDirectly = 58,
+    SPIRVCoreGrammarJSON = 59,
+    IncompleteLibrary = 60,
+    CompilerPath = 61,
+    DefaultDownstreamCompiler = 62,
+    DownstreamArgs = 63,
+    PassThrough = 64,
+    DumpRepro = 65,
+    DumpReproOnError = 66,
+    ExtractRepro = 67,
+    LoadRepro = 68,
+    LoadReproDirectory = 69,
+    ReproFallbackDirectory = 70,
+    DumpAst = 71,
+    DumpIntermediatePrefix = 72,
+    DumpIntermediates = 73,
+    DumpIr = 74,
+    DumpIrIds = 75,
+    PreprocessorOutput = 76,
+    OutputIncludes = 77,
+    ReproFileSystem = 78,
+    REMOVED_SerialIR = 79,
+    SkipCodeGen = 80,
+    ValidateIr = 81,
+    VerbosePaths = 82,
+    VerifyDebugSerialIr = 83,
+    NoCodeGen = 84,
+    FileSystem = 85,
+    Heterogeneous = 86,
+    NoMangle = 87,
+    NoHLSLBinding = 88,
+    NoHLSLPackConstantBufferElements = 89,
+    ValidateUniformity = 90,
+    AllowGLSL = 91,
+    EnableExperimentalPasses = 92,
+    BindlessSpaceIndex = 93,
+    SPIRVResourceHeapStride = 94,
+    SPIRVSamplerHeapStride = 95,
+    ArchiveType = 96,
+    CompileCoreModule = 97,
+    Doc = 98,
+    IrCompression = 99,
+    LoadCoreModule = 100,
+    ReferenceModule = 101,
+    SaveCoreModule = 102,
+    SaveCoreModuleBinSource = 103,
+    TrackLiveness = 104,
+    LoopInversion = 105,
+    ParameterBlocksUseRegisterSpaces = 106,
+    LanguageVersion = 107,
+    TypeConformance = 108,
+    EnableExperimentalDynamicDispatch = 109,
+    EmitReflectionJSON = 110,
+    CountOfParsableOptions = 111,
+    DebugInformationFormat = 112,
+    VulkanBindShiftAll = 113,
+    GenerateWholeProgram = 114,
+    UseUpToDateBinaryModule = 115,
+    EmbedDownstreamIR = 116,
+    ForceDXLayout = 117,
+    EmitSpirvMethod = 118,
+    SaveGLSLModuleBinSource = 119,
+    SkipDownstreamLinking = 120,
+    DumpModule = 121,
+    GetModuleInfo = 122,
+    GetSupportedModuleVersions = 123,
+    EmitSeparateDebug = 124,
+    DenormalModeFp16 = 125,
+    DenormalModeFp32 = 126,
+    DenormalModeFp64 = 127,
+    UseMSVCStyleBitfieldPacking = 128,
+    ForceCLayout = 129,
+    ExperimentalFeature = 130,
+    ReportDetailedPerfBenchmark = 131,
+    ValidateIRDetailed = 132,
+    DumpIRBefore = 133,
+    DumpIRAfter = 134,
+    EmitCPUMethod = 135,
+    EmitCPUViaCPP = 136,
+    EmitCPUViaLLVM = 137,
+    LLVMTargetTriple = 138,
+    LLVMCPU = 139,
+    LLVMFeatures = 140,
+    EnableRichDiagnostics = 141,
+    ReportDynamicDispatchSites = 142,
+    EnableMachineReadableDiagnostics = 143,
+    DiagnosticColor = 144,
+    TraceCoverage = 145,
+    TraceCoverageBinding = 146,
+    TraceCoverageReservedSpace = 147,
+    TraceFunctionCoverage = 148,
+    TraceBranchCoverage = 149,
+    CoverageManifestOutput = 150,
+    TraceCoverageCounterByteWidth = 151,
+    TraceCoverageBoolean = 152,
+    SPIRVUnifiedDescriptorHeapStride = 154,
+    WarningLevel = 155,
+    SeparateDebugInfoOutput = 156,
+    DebugInfoIncludeSource = 157,
+    TraceCoverageBindlessIndex = 158,
+    GetCompilerPath = 159,
+    BitfieldPackingRules = 160,
+    DisableNotes = 161,
+    DiagnosticFormat = 162,
+    EnableExtendedHLSLBackwardsCompatibility = 163,
+    HLSLMethodsMutatingByDefault = 164,
+    ValidateWithDownstreamCompiler = 165,
+    CountOf = 166,
+}
+
+enum CompilerOptionValueKind: i32 {
+    Int = 0,
+    String = 1,
+}
+
+struct CompilerOptionValue {
+    kind: CompilerOptionValueKind = Int,
+    intValue0: i32 = 0,
+    intValue1: i32 = 0,
+    stringValue0: ?cstring = null,
+    stringValue1: ?cstring = null,
+}
+
+struct CompilerOptionEntry {
+    name: CompilerOptionName,
+    value: CompilerOptionValue,
+}
+
+[Iid("00000000-0000-0000-c000-000000000046")]
+trait ISlangUnknown {
+    fn queryInterface(uuid: *const Guid, outObject: ?*?*void) SlangResult;
+    fn addRef() u32;
+    fn release() u32;
+}
+
+[Iid("87ede0e1-4852-44b0-8bf2-cb31874de239")]
+trait ISlangCastable: ISlangUnknown {
+    fn castAs(guid: *const Guid) ?*void;
+}
+
+[Iid("1ec36168-e9f4-430d-bb17-048a8046b31f")]
+trait ISlangClonable: ISlangCastable {
+    fn clone(guid: *const Guid) ?*void;
+}
+
+[Iid("8ba5fb08-5195-40e2-ac58-0d989c3a0102")]
+trait ISlangBlob: ISlangUnknown {
+    fn getBufferPointer() ?*const void;
+    fn getBufferSize() usize;
+}
+
+struct SlangTerminatedChars {
+    chars: [1]utf8,
+}
+
+[Iid("003a09fc-3a4d-4ba0-ad60-1fd863a915ab")]
+trait ISlangFileSystem: ISlangCastable {
+    fn loadFile(path: ?cstring, outBlob: ?*?*ISlangBlob) SlangResult;
+}
+
+type SlangFuncPtr = *fn() void;
+
+[Iid("9c9d5bc5-eb61-496f-80d7-d147c4a23730")]
+trait ISlangSharedLibrary_Dep1: ISlangUnknown {
+    fn findSymbolAddressByName(name: ?cstring) ?*void;
+}
+
+[Iid("70dbc7c4-dc3b-4a07-ae7e-752af6a81555")]
+trait ISlangSharedLibrary: ISlangCastable {
+    fn findSymbolAddressByName(name: ?cstring) ?*void;
+}
+
+[Iid("6264ab2b-a3e8-4a06-97f1-49bc2d2ab14d")]
+trait ISlangSharedLibraryLoader: ISlangUnknown {
+    fn loadSharedLibrary(path: ?cstring, sharedLibraryOut: ?*?*ISlangSharedLibrary) SlangResult;
+}
+
+enum SlangPathType: u32 {
+    SLANG_PATH_TYPE_DIRECTORY = 0,
+    SLANG_PATH_TYPE_FILE = 1,
+}
+
+type FileSystemContentsCallBack = *fn(a0: SlangPathType, a1: ?cstring, a2: ?*void) void;
+
+enum OSPathKind: u8 {
+    None = 0,
+    Direct = 1,
+    OperatingSystem = 2,
+}
+
+enum PathKind: i32 {
+    Simplified = 0,
+    Canonical = 1,
+    Display = 2,
+    OperatingSystem = 3,
+    CountOf = 4,
+}
+
+[Iid("5fb632d2-979d-4481-9fee-663c3f1449e1")]
+trait ISlangFileSystemExt: ISlangFileSystem {
+    fn getFileUniqueIdentity(path: ?cstring, outUniqueIdentity: ?*?*ISlangBlob) SlangResult;
+    fn calcCombinedPath(fromPathType: SlangPathType, fromPath: ?cstring, path: ?cstring, pathOut: ?*?*ISlangBlob) SlangResult;
+    fn getPathType(path: ?cstring, pathTypeOut: ?*SlangPathType) SlangResult;
+    fn getPath(kind: PathKind, path: ?cstring, outPath: ?*?*ISlangBlob) SlangResult;
+    fn clearCache() void;
+    fn enumeratePathContents(path: ?cstring, callback: ?FileSystemContentsCallBack, userData: ?*void) SlangResult;
+    fn getOSPathKind() OSPathKind;
+}
+
+[Iid("a058675c-1d65-452a-8458-ccded1427105")]
+trait ISlangMutableFileSystem: ISlangFileSystemExt {
+    fn saveFile(path: ?cstring, data: ?*const void, size: usize) SlangResult;
+    fn saveFileBlob(path: ?cstring, dataBlob: ?*ISlangBlob) SlangResult;
+    fn remove(path: ?cstring) SlangResult;
+    fn createDirectory(path: ?cstring) SlangResult;
+}
+
+enum SlangWriterChannel: u32 {
+    SLANG_WRITER_CHANNEL_DIAGNOSTIC = 0,
+    SLANG_WRITER_CHANNEL_STD_OUTPUT = 1,
+    SLANG_WRITER_CHANNEL_STD_ERROR = 2,
+    SLANG_WRITER_CHANNEL_COUNT_OF = 3,
+}
+
+enum SlangWriterMode: u32 {
+    SLANG_WRITER_MODE_TEXT = 0,
+    SLANG_WRITER_MODE_BINARY = 1,
+}
+
+[Iid("ec457f0e-9add-4e6b-851c-d7fa716d15fd")]
+trait ISlangWriter: ISlangUnknown {
+    fn beginAppendBuffer(maxNumChars: usize) ?*utf8;
+    fn endAppendBuffer(buffer: ?*utf8, numChars: usize) SlangResult;
+    fn write(chars: ?cstring, numChars: usize) SlangResult;
+    fn flush() void;
+    fn isConsole() bool;
+    fn setMode(mode: SlangWriterMode) SlangResult;
+}
+
+[Iid("197772c7-0155-4b91-84e8-6668baff0619")]
+trait ISlangProfiler: ISlangUnknown {
+    fn getEntryCount() usize;
+    fn getEntryName(index: u32) ?cstring;
+    fn getEntryTimeMS(index: u32) i32;
+    fn getEntryInvocationTimes(index: u32) u32;
+}
+
+opaque SlangProgramLayout;
+
+type SlangDiagnosticCallback = *fn(a0: ?cstring, a1: ?*void) void;
+
+opaque SlangEntryPoint;
+
+opaque SlangEntryPointLayout;
+
+opaque SlangReflectionDecl;
+
+opaque SlangReflectionModifier;
+
+opaque SlangReflectionType;
+
+opaque SlangReflectionTypeLayout;
+
+opaque SlangReflectionVariable;
+
+opaque SlangReflectionVariableLayout;
+
+opaque SlangReflectionTypeParameter;
+
+opaque SlangReflectionUserAttribute;
+
+type SlangReflectionAttribute = SlangReflectionUserAttribute;
+
+opaque SlangReflectionFunction;
+
+opaque SlangReflectionGeneric;
+
+union SlangReflectionGenericArg {
+    typeVal: ?*SlangReflectionType,
+    intVal: i64,
+    boolVal: bool,
+}
+
+enum SlangReflectionGenericArgType: i32 {
+    SLANG_GENERIC_ARG_TYPE = 0,
+    SLANG_GENERIC_ARG_INT = 1,
+    SLANG_GENERIC_ARG_BOOL = 2,
+}
+
+type SlangReflection = SlangProgramLayout;
+
+type SlangReflectionEntryPoint = SlangEntryPointLayout;
+
+enum SlangTypeKind: u32 {
+    SLANG_TYPE_KIND_NONE = 0,
+    SLANG_TYPE_KIND_STRUCT = 1,
+    SLANG_TYPE_KIND_ARRAY = 2,
+    SLANG_TYPE_KIND_MATRIX = 3,
+    SLANG_TYPE_KIND_VECTOR = 4,
+    SLANG_TYPE_KIND_SCALAR = 5,
+    SLANG_TYPE_KIND_CONSTANT_BUFFER = 6,
+    SLANG_TYPE_KIND_RESOURCE = 7,
+    SLANG_TYPE_KIND_SAMPLER_STATE = 8,
+    SLANG_TYPE_KIND_TEXTURE_BUFFER = 9,
+    SLANG_TYPE_KIND_SHADER_STORAGE_BUFFER = 10,
+    SLANG_TYPE_KIND_PARAMETER_BLOCK = 11,
+    SLANG_TYPE_KIND_GENERIC_TYPE_PARAMETER = 12,
+    SLANG_TYPE_KIND_INTERFACE = 13,
+    SLANG_TYPE_KIND_OUTPUT_STREAM = 14,
+    SLANG_TYPE_KIND_MESH_OUTPUT = 15,
+    SLANG_TYPE_KIND_SPECIALIZED = 16,
+    SLANG_TYPE_KIND_FEEDBACK = 17,
+    SLANG_TYPE_KIND_POINTER = 18,
+    SLANG_TYPE_KIND_DYNAMIC_RESOURCE = 19,
+    SLANG_TYPE_KIND_ENUM = 20,
+    SLANG_TYPE_KIND_COUNT = 21,
+}
+
+enum SlangScalarType: u32 {
+    SLANG_SCALAR_TYPE_NONE = 0,
+    SLANG_SCALAR_TYPE_VOID = 1,
+    SLANG_SCALAR_TYPE_BOOL = 2,
+    SLANG_SCALAR_TYPE_INT32 = 3,
+    SLANG_SCALAR_TYPE_UINT32 = 4,
+    SLANG_SCALAR_TYPE_INT64 = 5,
+    SLANG_SCALAR_TYPE_UINT64 = 6,
+    SLANG_SCALAR_TYPE_FLOAT16 = 7,
+    SLANG_SCALAR_TYPE_FLOAT32 = 8,
+    SLANG_SCALAR_TYPE_FLOAT64 = 9,
+    SLANG_SCALAR_TYPE_INT8 = 10,
+    SLANG_SCALAR_TYPE_UINT8 = 11,
+    SLANG_SCALAR_TYPE_INT16 = 12,
+    SLANG_SCALAR_TYPE_UINT16 = 13,
+    SLANG_SCALAR_TYPE_INTPTR = 14,
+    SLANG_SCALAR_TYPE_UINTPTR = 15,
+    SLANG_SCALAR_TYPE_BFLOAT16 = 16,
+    SLANG_SCALAR_TYPE_FLOAT_E4M3 = 17,
+    SLANG_SCALAR_TYPE_FLOAT_E5M2 = 18,
+}
+
+enum SlangDeclKind: u32 {
+    SLANG_DECL_KIND_UNSUPPORTED_FOR_REFLECTION = 0,
+    SLANG_DECL_KIND_STRUCT = 1,
+    SLANG_DECL_KIND_FUNC = 2,
+    SLANG_DECL_KIND_MODULE = 3,
+    SLANG_DECL_KIND_GENERIC = 4,
+    SLANG_DECL_KIND_VARIABLE = 5,
+    SLANG_DECL_KIND_NAMESPACE = 6,
+    SLANG_DECL_KIND_ENUM = 7,
+}
+
+enum SlangResourceShape: u32 {
+    SLANG_RESOURCE_BASE_SHAPE_MASK = 15,
+    SLANG_RESOURCE_NONE = 0,
+    SLANG_TEXTURE_1D = 1,
+    SLANG_TEXTURE_2D = 2,
+    SLANG_TEXTURE_3D = 3,
+    SLANG_TEXTURE_CUBE = 4,
+    SLANG_TEXTURE_BUFFER = 5,
+    SLANG_STRUCTURED_BUFFER = 6,
+    SLANG_BYTE_ADDRESS_BUFFER = 7,
+    SLANG_RESOURCE_UNKNOWN = 8,
+    SLANG_ACCELERATION_STRUCTURE = 9,
+    SLANG_TEXTURE_SUBPASS = 10,
+    SLANG_RESOURCE_EXT_SHAPE_MASK = 496,
+    SLANG_TEXTURE_FEEDBACK_FLAG = 16,
+    SLANG_TEXTURE_SHADOW_FLAG = 32,
+    SLANG_TEXTURE_ARRAY_FLAG = 64,
+    SLANG_TEXTURE_MULTISAMPLE_FLAG = 128,
+    SLANG_TEXTURE_COMBINED_FLAG = 256,
+    SLANG_TEXTURE_1D_ARRAY = 65,
+    SLANG_TEXTURE_2D_ARRAY = 66,
+    SLANG_TEXTURE_CUBE_ARRAY = 68,
+    SLANG_TEXTURE_2D_MULTISAMPLE = 130,
+    SLANG_TEXTURE_2D_MULTISAMPLE_ARRAY = 194,
+    SLANG_TEXTURE_SUBPASS_MULTISAMPLE = 138,
+}
+
+enum SlangResourceAccess: u32 {
+    SLANG_RESOURCE_ACCESS_NONE = 0,
+    SLANG_RESOURCE_ACCESS_READ = 1,
+    SLANG_RESOURCE_ACCESS_READ_WRITE = 2,
+    SLANG_RESOURCE_ACCESS_RASTER_ORDERED = 3,
+    SLANG_RESOURCE_ACCESS_APPEND = 4,
+    SLANG_RESOURCE_ACCESS_CONSUME = 5,
+    SLANG_RESOURCE_ACCESS_WRITE = 6,
+    SLANG_RESOURCE_ACCESS_FEEDBACK = 7,
+    SLANG_RESOURCE_ACCESS_UNKNOWN = 2147483647,
+}
+
+enum SlangParameterCategory: u32 {
+    SLANG_PARAMETER_CATEGORY_NONE = 0,
+    SLANG_PARAMETER_CATEGORY_MIXED = 1,
+    SLANG_PARAMETER_CATEGORY_CONSTANT_BUFFER = 2,
+    SLANG_PARAMETER_CATEGORY_SHADER_RESOURCE = 3,
+    SLANG_PARAMETER_CATEGORY_UNORDERED_ACCESS = 4,
+    SLANG_PARAMETER_CATEGORY_VARYING_INPUT = 5,
+    SLANG_PARAMETER_CATEGORY_VARYING_OUTPUT = 6,
+    SLANG_PARAMETER_CATEGORY_SAMPLER_STATE = 7,
+    SLANG_PARAMETER_CATEGORY_UNIFORM = 8,
+    SLANG_PARAMETER_CATEGORY_DESCRIPTOR_TABLE_SLOT = 9,
+    SLANG_PARAMETER_CATEGORY_SPECIALIZATION_CONSTANT = 10,
+    SLANG_PARAMETER_CATEGORY_PUSH_CONSTANT_BUFFER = 11,
+    SLANG_PARAMETER_CATEGORY_REGISTER_SPACE = 12,
+    SLANG_PARAMETER_CATEGORY_GENERIC = 13,
+    SLANG_PARAMETER_CATEGORY_RAY_PAYLOAD = 14,
+    SLANG_PARAMETER_CATEGORY_HIT_ATTRIBUTES = 15,
+    SLANG_PARAMETER_CATEGORY_CALLABLE_PAYLOAD = 16,
+    SLANG_PARAMETER_CATEGORY_SHADER_RECORD = 17,
+    SLANG_PARAMETER_CATEGORY_EXISTENTIAL_TYPE_PARAM = 18,
+    SLANG_PARAMETER_CATEGORY_EXISTENTIAL_OBJECT_PARAM = 19,
+    SLANG_PARAMETER_CATEGORY_SUB_ELEMENT_REGISTER_SPACE = 20,
+    SLANG_PARAMETER_CATEGORY_SUBPASS = 21,
+    SLANG_PARAMETER_CATEGORY_METAL_ARGUMENT_BUFFER_ELEMENT = 22,
+    SLANG_PARAMETER_CATEGORY_METAL_ATTRIBUTE = 23,
+    SLANG_PARAMETER_CATEGORY_METAL_PAYLOAD = 24,
+    SLANG_PARAMETER_CATEGORY_COUNT = 25,
+    SLANG_PARAMETER_CATEGORY_METAL_BUFFER = 2,
+    SLANG_PARAMETER_CATEGORY_METAL_TEXTURE = 3,
+    SLANG_PARAMETER_CATEGORY_METAL_SAMPLER = 7,
+    SLANG_PARAMETER_CATEGORY_VERTEX_INPUT = 5,
+    SLANG_PARAMETER_CATEGORY_FRAGMENT_OUTPUT = 6,
+    SLANG_PARAMETER_CATEGORY_COUNT_V1 = 21,
+}
+
+enum SlangBindingType: u32 {
+    SLANG_BINDING_TYPE_UNKNOWN = 0,
+    SLANG_BINDING_TYPE_SAMPLER = 1,
+    SLANG_BINDING_TYPE_TEXTURE = 2,
+    SLANG_BINDING_TYPE_CONSTANT_BUFFER = 3,
+    SLANG_BINDING_TYPE_PARAMETER_BLOCK = 4,
+    SLANG_BINDING_TYPE_TYPED_BUFFER = 5,
+    SLANG_BINDING_TYPE_RAW_BUFFER = 6,
+    SLANG_BINDING_TYPE_COMBINED_TEXTURE_SAMPLER = 7,
+    SLANG_BINDING_TYPE_INPUT_RENDER_TARGET = 8,
+    SLANG_BINDING_TYPE_INLINE_UNIFORM_DATA = 9,
+    SLANG_BINDING_TYPE_RAY_TRACING_ACCELERATION_STRUCTURE = 10,
+    SLANG_BINDING_TYPE_VARYING_INPUT = 11,
+    SLANG_BINDING_TYPE_VARYING_OUTPUT = 12,
+    SLANG_BINDING_TYPE_EXISTENTIAL_VALUE = 13,
+    SLANG_BINDING_TYPE_PUSH_CONSTANT = 14,
+    SLANG_BINDING_TYPE_MUTABLE_FLAG = 256,
+    SLANG_BINDING_TYPE_MUTABLE_TETURE = 258,
+    SLANG_BINDING_TYPE_MUTABLE_TYPED_BUFFER = 261,
+    SLANG_BINDING_TYPE_MUTABLE_RAW_BUFFER = 262,
+    SLANG_BINDING_TYPE_BASE_MASK = 255,
+    SLANG_BINDING_TYPE_EXT_MASK = 65280,
+}
+
+enum SlangLayoutRules: u32 {
+    SLANG_LAYOUT_RULES_DEFAULT = 0,
+    SLANG_LAYOUT_RULES_METAL_ARGUMENT_BUFFER_TIER_2 = 1,
+    SLANG_LAYOUT_RULES_DEFAULT_STRUCTURED_BUFFER = 2,
+    SLANG_LAYOUT_RULES_DEFAULT_CONSTANT_BUFFER = 3,
+}
+
+enum SlangModifierID: u32 {
+    SLANG_MODIFIER_SHARED = 0,
+    SLANG_MODIFIER_NO_DIFF = 1,
+    SLANG_MODIFIER_STATIC = 2,
+    SLANG_MODIFIER_CONST = 3,
+    SLANG_MODIFIER_EXPORT = 4,
+    SLANG_MODIFIER_EXTERN = 5,
+    SLANG_MODIFIER_DIFFERENTIABLE = 6,
+    SLANG_MODIFIER_MUTATING = 7,
+    SLANG_MODIFIER_IN = 8,
+    SLANG_MODIFIER_OUT = 9,
+    SLANG_MODIFIER_INOUT = 10,
+}
+
+enum SlangImageFormat: u32 {
+    SLANG_IMAGE_FORMAT_unknown = 0,
+    SLANG_IMAGE_FORMAT_rgba32f = 1,
+    SLANG_IMAGE_FORMAT_rgba16f = 2,
+    SLANG_IMAGE_FORMAT_rg32f = 3,
+    SLANG_IMAGE_FORMAT_rg16f = 4,
+    SLANG_IMAGE_FORMAT_r11f_g11f_b10f = 5,
+    SLANG_IMAGE_FORMAT_r32f = 6,
+    SLANG_IMAGE_FORMAT_r16f = 7,
+    SLANG_IMAGE_FORMAT_rgba16 = 8,
+    SLANG_IMAGE_FORMAT_rgb10_a2 = 9,
+    SLANG_IMAGE_FORMAT_rgba8 = 10,
+    SLANG_IMAGE_FORMAT_rg16 = 11,
+    SLANG_IMAGE_FORMAT_rg8 = 12,
+    SLANG_IMAGE_FORMAT_r16 = 13,
+    SLANG_IMAGE_FORMAT_r8 = 14,
+    SLANG_IMAGE_FORMAT_rgba16_snorm = 15,
+    SLANG_IMAGE_FORMAT_rgba8_snorm = 16,
+    SLANG_IMAGE_FORMAT_rg16_snorm = 17,
+    SLANG_IMAGE_FORMAT_rg8_snorm = 18,
+    SLANG_IMAGE_FORMAT_r16_snorm = 19,
+    SLANG_IMAGE_FORMAT_r8_snorm = 20,
+    SLANG_IMAGE_FORMAT_rgba32i = 21,
+    SLANG_IMAGE_FORMAT_rgba16i = 22,
+    SLANG_IMAGE_FORMAT_rgba8i = 23,
+    SLANG_IMAGE_FORMAT_rg32i = 24,
+    SLANG_IMAGE_FORMAT_rg16i = 25,
+    SLANG_IMAGE_FORMAT_rg8i = 26,
+    SLANG_IMAGE_FORMAT_r32i = 27,
+    SLANG_IMAGE_FORMAT_r16i = 28,
+    SLANG_IMAGE_FORMAT_r8i = 29,
+    SLANG_IMAGE_FORMAT_rgba32ui = 30,
+    SLANG_IMAGE_FORMAT_rgba16ui = 31,
+    SLANG_IMAGE_FORMAT_rgb10_a2ui = 32,
+    SLANG_IMAGE_FORMAT_rgba8ui = 33,
+    SLANG_IMAGE_FORMAT_rg32ui = 34,
+    SLANG_IMAGE_FORMAT_rg16ui = 35,
+    SLANG_IMAGE_FORMAT_rg8ui = 36,
+    SLANG_IMAGE_FORMAT_r32ui = 37,
+    SLANG_IMAGE_FORMAT_r16ui = 38,
+    SLANG_IMAGE_FORMAT_r8ui = 39,
+    SLANG_IMAGE_FORMAT_r64ui = 40,
+    SLANG_IMAGE_FORMAT_r64i = 41,
+    SLANG_IMAGE_FORMAT_bgra8 = 42,
+}
+
+type SlangReflectionParameter = SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spGetReflection(request: ?*ICompileRequest) ?*SlangReflection;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionUserAttribute_GetName(attrib: ?*SlangReflectionUserAttribute) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionUserAttribute_GetArgumentCount(attrib: ?*SlangReflectionUserAttribute) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionUserAttribute_GetArgumentType(attrib: ?*SlangReflectionUserAttribute, index: u32) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionUserAttribute_GetArgumentValueInt(attrib: ?*SlangReflectionUserAttribute, index: u32, rs: ?*i32) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionUserAttribute_GetArgumentValueFloat(attrib: ?*SlangReflectionUserAttribute, index: u32, rs: ?*f32) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionUserAttribute_GetArgumentValueString(attrib: ?*SlangReflectionUserAttribute, index: u32, outSize: ?*usize) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetKind(type: ?*SlangReflectionType) SlangTypeKind;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetUserAttributeCount(type: ?*SlangReflectionType) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetUserAttribute(type: ?*SlangReflectionType, index: u32) ?*SlangReflectionUserAttribute;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_FindUserAttributeByName(type: ?*SlangReflectionType, name: ?cstring) ?*SlangReflectionUserAttribute;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_applySpecializations(type: ?*SlangReflectionType, generic: ?*SlangReflectionGeneric) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetFieldCount(type: ?*SlangReflectionType) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetFieldByIndex(type: ?*SlangReflectionType, index: u32) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetElementCount(type: ?*SlangReflectionType) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetSpecializedElementCount(type: ?*SlangReflectionType, reflection: ?*SlangReflection) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetElementType(type: ?*SlangReflectionType) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetRowCount(type: ?*SlangReflectionType) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetColumnCount(type: ?*SlangReflectionType) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetScalarType(type: ?*SlangReflectionType) SlangScalarType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetResourceShape(type: ?*SlangReflectionType) SlangResourceShape;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetResourceAccess(type: ?*SlangReflectionType) SlangResourceAccess;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetResourceResultType(type: ?*SlangReflectionType) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetName(type: ?*SlangReflectionType) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetFullName(type: ?*SlangReflectionType, outNameBlob: ?*?*ISlangBlob) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_GetGenericContainer(type: ?*SlangReflectionType) ?*SlangReflectionGeneric;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetType(type: ?*SlangReflectionTypeLayout) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getKind(type: ?*SlangReflectionTypeLayout) SlangTypeKind;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetSize(type: ?*SlangReflectionTypeLayout, category: SlangParameterCategory) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetStride(type: ?*SlangReflectionTypeLayout, category: SlangParameterCategory) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getAlignment(type: ?*SlangReflectionTypeLayout, category: SlangParameterCategory) i32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetFieldCount(type: ?*SlangReflectionTypeLayout) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetFieldByIndex(type: ?*SlangReflectionTypeLayout, index: u32) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_findFieldIndexByName(typeLayout: ?*SlangReflectionTypeLayout, nameBegin: ?cstring, nameEnd: ?cstring) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetExplicitCounter(typeLayout: ?*SlangReflectionTypeLayout) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetElementStride(type: ?*SlangReflectionTypeLayout, category: SlangParameterCategory) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetElementTypeLayout(type: ?*SlangReflectionTypeLayout) ?*SlangReflectionTypeLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetElementVarLayout(type: ?*SlangReflectionTypeLayout) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getContainerVarLayout(type: ?*SlangReflectionTypeLayout) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetContentVarLayout(type: ?*SlangReflectionTypeLayout) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetParameterCategory(type: ?*SlangReflectionTypeLayout) SlangParameterCategory;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetCategoryCount(type: ?*SlangReflectionTypeLayout) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetCategoryByIndex(type: ?*SlangReflectionTypeLayout, index: u32) SlangParameterCategory;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_GetMatrixLayoutMode(type: ?*SlangReflectionTypeLayout) SlangMatrixLayoutMode;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getGenericParamIndex(type: ?*SlangReflectionTypeLayout) i32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getPendingDataTypeLayout(type: ?*SlangReflectionTypeLayout) ?*SlangReflectionTypeLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getSpecializedTypePendingDataVarLayout(type: ?*SlangReflectionTypeLayout) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_getSpecializedTypeArgCount(type: ?*SlangReflectionType) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionType_getSpecializedTypeArgType(type: ?*SlangReflectionType, index: isize) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeCount(typeLayout: ?*SlangReflectionTypeLayout) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeType(typeLayout: ?*SlangReflectionTypeLayout, index: isize) SlangBindingType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_isBindingRangeSpecializable(typeLayout: ?*SlangReflectionTypeLayout, index: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeBindingCount(typeLayout: ?*SlangReflectionTypeLayout, index: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeLeafTypeLayout(typeLayout: ?*SlangReflectionTypeLayout, index: isize) ?*SlangReflectionTypeLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeLeafVariable(typeLayout: ?*SlangReflectionTypeLayout, index: isize) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeImageFormat(typeLayout: ?*SlangReflectionTypeLayout, index: isize) SlangImageFormat;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getFieldBindingRangeOffset(typeLayout: ?*SlangReflectionTypeLayout, fieldIndex: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getExplicitCounterBindingRangeOffset(inTypeLayout: ?*SlangReflectionTypeLayout) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeDescriptorSetIndex(typeLayout: ?*SlangReflectionTypeLayout, index: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeFirstDescriptorRangeIndex(typeLayout: ?*SlangReflectionTypeLayout, index: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getBindingRangeDescriptorRangeCount(typeLayout: ?*SlangReflectionTypeLayout, index: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getDescriptorSetCount(typeLayout: ?*SlangReflectionTypeLayout) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getDescriptorSetSpaceOffset(typeLayout: ?*SlangReflectionTypeLayout, setIndex: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getDescriptorSetDescriptorRangeCount(typeLayout: ?*SlangReflectionTypeLayout, setIndex: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getDescriptorSetDescriptorRangeIndexOffset(typeLayout: ?*SlangReflectionTypeLayout, setIndex: isize, rangeIndex: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getDescriptorSetDescriptorRangeDescriptorCount(typeLayout: ?*SlangReflectionTypeLayout, setIndex: isize, rangeIndex: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getDescriptorSetDescriptorRangeType(typeLayout: ?*SlangReflectionTypeLayout, setIndex: isize, rangeIndex: isize) SlangBindingType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getDescriptorSetDescriptorRangeCategory(typeLayout: ?*SlangReflectionTypeLayout, setIndex: isize, rangeIndex: isize) SlangParameterCategory;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getSubObjectRangeCount(typeLayout: ?*SlangReflectionTypeLayout) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getSubObjectRangeBindingRangeIndex(typeLayout: ?*SlangReflectionTypeLayout, subObjectRangeIndex: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getSubObjectRangeSpaceOffset(typeLayout: ?*SlangReflectionTypeLayout, subObjectRangeIndex: isize) isize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeLayout_getSubObjectRangeOffset(typeLayout: ?*SlangReflectionTypeLayout, subObjectRangeIndex: isize) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_GetName(var: ?*SlangReflectionVariable) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_GetType(var: ?*SlangReflectionVariable) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_FindModifier(var: ?*SlangReflectionVariable, modifierID: SlangModifierID) ?*SlangReflectionModifier;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_GetUserAttributeCount(var: ?*SlangReflectionVariable) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_GetUserAttribute(var: ?*SlangReflectionVariable, index: u32) ?*SlangReflectionUserAttribute;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_FindUserAttributeByName(var: ?*SlangReflectionVariable, globalSession: ?*IGlobalSession, name: ?cstring) ?*SlangReflectionUserAttribute;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_HasDefaultValue(inVar: ?*SlangReflectionVariable) bool;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_GetDefaultValueInt(inVar: ?*SlangReflectionVariable, rs: ?*i64) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_GetDefaultValueFloat(inVar: ?*SlangReflectionVariable, rs: ?*f32) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_GetGenericContainer(var: ?*SlangReflectionVariable) ?*SlangReflectionGeneric;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariable_applySpecializations(var: ?*SlangReflectionVariable, generic: ?*SlangReflectionGeneric) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_GetVariable(var: ?*SlangReflectionVariableLayout) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_GetTypeLayout(var: ?*SlangReflectionVariableLayout) ?*SlangReflectionTypeLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_GetOffset(var: ?*SlangReflectionVariableLayout, category: SlangParameterCategory) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_GetSpace(var: ?*SlangReflectionVariableLayout, category: SlangParameterCategory) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_GetImageFormat(var: ?*SlangReflectionVariableLayout) SlangImageFormat;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_GetSemanticName(var: ?*SlangReflectionVariableLayout) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_GetSemanticIndex(var: ?*SlangReflectionVariableLayout) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_asDecl(func: ?*SlangReflectionFunction) ?*SlangReflectionDecl;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_GetName(func: ?*SlangReflectionFunction) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_FindModifier(var: ?*SlangReflectionFunction, modifierID: SlangModifierID) ?*SlangReflectionModifier;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_GetUserAttributeCount(func: ?*SlangReflectionFunction) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_GetUserAttribute(func: ?*SlangReflectionFunction, index: u32) ?*SlangReflectionUserAttribute;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_FindUserAttributeByName(func: ?*SlangReflectionFunction, globalSession: ?*IGlobalSession, name: ?cstring) ?*SlangReflectionUserAttribute;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_GetParameterCount(func: ?*SlangReflectionFunction) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_GetParameter(func: ?*SlangReflectionFunction, index: u32) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_GetResultType(func: ?*SlangReflectionFunction) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_GetGenericContainer(func: ?*SlangReflectionFunction) ?*SlangReflectionGeneric;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_applySpecializations(func: ?*SlangReflectionFunction, generic: ?*SlangReflectionGeneric) ?*SlangReflectionFunction;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_specializeWithArgTypes(func: ?*SlangReflectionFunction, argTypeCount: isize, argTypes: ?[*]const ?*SlangReflectionType) ?*SlangReflectionFunction;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_isOverloaded(func: ?*SlangReflectionFunction) bool;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_getOverloadCount(func: ?*SlangReflectionFunction) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionFunction_getOverload(func: ?*SlangReflectionFunction, index: u32) ?*SlangReflectionFunction;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_getChildrenCount(parentDecl: ?*SlangReflectionDecl) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_getChild(parentDecl: ?*SlangReflectionDecl, index: u32) ?*SlangReflectionDecl;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_getName(decl: ?*SlangReflectionDecl) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_getKind(decl: ?*SlangReflectionDecl) SlangDeclKind;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_castToFunction(decl: ?*SlangReflectionDecl) ?*SlangReflectionFunction;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_castToVariable(decl: ?*SlangReflectionDecl) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_castToGeneric(decl: ?*SlangReflectionDecl) ?*SlangReflectionGeneric;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getTypeFromDecl(decl: ?*SlangReflectionDecl) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_getParent(decl: ?*SlangReflectionDecl) ?*SlangReflectionDecl;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionDecl_findModifier(decl: ?*SlangReflectionDecl, modifierID: SlangModifierID) ?*SlangReflectionModifier;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_asDecl(generic: ?*SlangReflectionGeneric) ?*SlangReflectionDecl;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetName(generic: ?*SlangReflectionGeneric) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetTypeParameterCount(generic: ?*SlangReflectionGeneric) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetTypeParameter(generic: ?*SlangReflectionGeneric, index: u32) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetValueParameterCount(generic: ?*SlangReflectionGeneric) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetValueParameter(generic: ?*SlangReflectionGeneric, index: u32) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetTypeParameterConstraintCount(generic: ?*SlangReflectionGeneric, typeParam: ?*SlangReflectionVariable) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetTypeParameterConstraintType(generic: ?*SlangReflectionGeneric, typeParam: ?*SlangReflectionVariable, index: u32) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetInnerKind(generic: ?*SlangReflectionGeneric) SlangDeclKind;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetInnerDecl(generic: ?*SlangReflectionGeneric) ?*SlangReflectionDecl;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetOuterGenericContainer(generic: ?*SlangReflectionGeneric) ?*SlangReflectionGeneric;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetConcreteType(generic: ?*SlangReflectionGeneric, typeParam: ?*SlangReflectionVariable) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_GetConcreteIntVal(generic: ?*SlangReflectionGeneric, valueParam: ?*SlangReflectionVariable) i64;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionGeneric_applySpecializations(currGeneric: ?*SlangReflectionGeneric, generic: ?*SlangReflectionGeneric) ?*SlangReflectionGeneric;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_getStage(var: ?*SlangReflectionVariableLayout) SlangStage;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionVariableLayout_getPendingDataLayout(var: ?*SlangReflectionVariableLayout) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionParameter_GetBindingIndex(parameter: ?*SlangReflectionParameter) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionParameter_GetBindingSpace(parameter: ?*SlangReflectionParameter) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getName(entryPoint: ?*SlangReflectionEntryPoint) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getNameOverride(entryPoint: ?*SlangReflectionEntryPoint) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getFunction(entryPoint: ?*SlangReflectionEntryPoint) ?*SlangReflectionFunction;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getParameterCount(entryPoint: ?*SlangReflectionEntryPoint) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getParameterByIndex(entryPoint: ?*SlangReflectionEntryPoint, index: u32) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getStage(entryPoint: ?*SlangReflectionEntryPoint) SlangStage;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getComputeThreadGroupSize(entryPoint: ?*SlangReflectionEntryPoint, axisCount: usize, outSizeAlongAxis: ?*usize) void;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getComputeWaveSize(entryPoint: ?*SlangReflectionEntryPoint, outWaveSize: ?*usize) void;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_usesAnySampleRateInput(entryPoint: ?*SlangReflectionEntryPoint) i32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getVarLayout(entryPoint: ?*SlangReflectionEntryPoint) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_getResultVarLayout(entryPoint: ?*SlangReflectionEntryPoint) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionEntryPoint_hasDefaultConstantBuffer(entryPoint: ?*SlangReflectionEntryPoint) i32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeParameter_GetName(typeParam: ?*SlangReflectionTypeParameter) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeParameter_GetIndex(typeParam: ?*SlangReflectionTypeParameter) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeParameter_GetConstraintCount(typeParam: ?*SlangReflectionTypeParameter) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflectionTypeParameter_GetConstraintByIndex(typeParam: ?*SlangReflectionTypeParameter, index: u32) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_ToJson(reflection: ?*SlangReflection, request: ?*ICompileRequest, outBlob: ?*?*ISlangBlob) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_GetParameterCount(reflection: ?*SlangReflection) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_GetParameterByIndex(reflection: ?*SlangReflection, index: u32) ?*SlangReflectionParameter;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_GetTypeParameterCount(reflection: ?*SlangReflection) u32;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_GetTypeParameterByIndex(reflection: ?*SlangReflection, index: u32) ?*SlangReflectionTypeParameter;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_FindTypeParameter(reflection: ?*SlangReflection, name: ?cstring) ?*SlangReflectionTypeParameter;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_FindTypeByName(reflection: ?*SlangReflection, name: ?cstring) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_GetTypeLayout(reflection: ?*SlangReflection, reflectionType: ?*SlangReflectionType, rules: SlangLayoutRules) ?*SlangReflectionTypeLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_FindFunctionByName(reflection: ?*SlangReflection, name: ?cstring) ?*SlangReflectionFunction;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_FindFunctionByNameInType(reflection: ?*SlangReflection, reflType: ?*SlangReflectionType, name: ?cstring) ?*SlangReflectionFunction;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_FindVarByNameInType(reflection: ?*SlangReflection, reflType: ?*SlangReflectionType, name: ?cstring) ?*SlangReflectionVariable;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_TryResolveOverloadedFunction(reflection: ?*SlangReflection, candidateCount: u32, candidates: ?[*]?*SlangReflectionFunction) ?*SlangReflectionFunction;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getEntryPointCount(reflection: ?*SlangReflection) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getEntryPointByIndex(reflection: ?*SlangReflection, index: usize) ?*SlangReflectionEntryPoint;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_findEntryPointByName(reflection: ?*SlangReflection, name: ?cstring) ?*SlangReflectionEntryPoint;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getGlobalConstantBufferBinding(reflection: ?*SlangReflection) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getGlobalConstantBufferSize(reflection: ?*SlangReflection) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_specializeType(reflection: ?*SlangReflection, type: ?*SlangReflectionType, specializationArgCount: isize, specializationArgs: ?[*]const ?*SlangReflectionType, outDiagnostics: ?*?*ISlangBlob) ?*SlangReflectionType;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_specializeGeneric(inProgramLayout: ?*SlangReflection, generic: ?*SlangReflectionGeneric, argCount: isize, argTypes: ?*const SlangReflectionGenericArgType, args: ?[*]const SlangReflectionGenericArg, outDiagnostics: ?*?*ISlangBlob) ?*SlangReflectionGeneric;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_isSubType(reflection: ?*SlangReflection, subType: ?*SlangReflectionType, superType: ?*SlangReflectionType) bool;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getHashedStringCount(reflection: ?*SlangReflection) usize;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getHashedString(reflection: ?*SlangReflection, index: usize, outCount: ?*usize) ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getGlobalParamsTypeLayout(reflection: ?*SlangReflection) ?*SlangReflectionTypeLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getGlobalParamsVarLayout(reflection: ?*SlangReflection) ?*SlangReflectionVariableLayout;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn spReflection_getBindlessSpaceIndex(reflection: ?*SlangReflection) isize;
+
+[Iid("96d33993-317c-4db5-afd8-666ee77248e2")]
+trait ICompileRequest: ISlangUnknown {
+    fn setFileSystem(fileSystem: ?*ISlangFileSystem) void;
+    fn setCompileFlags(flags: SlangCompileFlags) void;
+    fn getCompileFlags() SlangCompileFlags;
+    fn setDumpIntermediates(enable: i32) void;
+    fn setDumpIntermediatePrefix(prefix: ?cstring) void;
+    fn setLineDirectiveMode(mode: SlangLineDirectiveMode) void;
+    fn setCodeGenTarget(target: SlangCompileTarget) void;
+    fn addCodeGenTarget(target: SlangCompileTarget) i32;
+    fn setTargetProfile(targetIndex: i32, profile: SlangProfileID) void;
+    fn setTargetFlags(targetIndex: i32, flags: SlangTargetFlags) void;
+    fn setTargetFloatingPointMode(targetIndex: i32, mode: SlangFloatingPointMode) void;
+    fn setTargetMatrixLayoutMode(targetIndex: i32, mode: SlangMatrixLayoutMode) void;
+    fn setMatrixLayoutMode(mode: SlangMatrixLayoutMode) void;
+    fn setDebugInfoLevel(level: SlangDebugInfoLevel) void;
+    fn setOptimizationLevel(level: SlangOptimizationLevel) void;
+    fn setOutputContainerFormat(format: SlangContainerFormat) void;
+    fn setPassThrough(passThrough: SlangPassThrough) void;
+    fn setDiagnosticCallback(callback: ?SlangDiagnosticCallback, userData: ?*const void) void;
+    fn setWriter(channel: SlangWriterChannel, writer: ?*ISlangWriter) void;
+    fn getWriter(channel: SlangWriterChannel) ?*ISlangWriter;
+    fn addSearchPath(searchDir: ?cstring) void;
+    fn addPreprocessorDefine(key: ?cstring, value: ?cstring) void;
+    fn processCommandLineArguments(args: ?[*]const ?cstring, argCount: i32) SlangResult;
+    fn addTranslationUnit(language: SlangSourceLanguage, name: ?cstring) i32;
+    fn setDefaultModuleName(defaultModuleName: ?cstring) void;
+    fn addTranslationUnitPreprocessorDefine(translationUnitIndex: i32, key: ?cstring, value: ?cstring) void;
+    fn addTranslationUnitSourceFile(translationUnitIndex: i32, path: ?cstring) void;
+    fn addTranslationUnitSourceString(translationUnitIndex: i32, path: ?cstring, source: ?cstring) void;
+    fn addLibraryReference(basePath: ?cstring, libData: ?*const void, libDataSize: usize) SlangResult;
+    fn addTranslationUnitSourceStringSpan(translationUnitIndex: i32, path: ?cstring, sourceBegin: ?cstring, sourceEnd: ?cstring) void;
+    fn addTranslationUnitSourceBlob(translationUnitIndex: i32, path: ?cstring, sourceBlob: ?*ISlangBlob) void;
+    fn addEntryPoint(translationUnitIndex: i32, name: ?cstring, stage: SlangStage) i32;
+    fn addEntryPointEx(translationUnitIndex: i32, name: ?cstring, stage: SlangStage, genericArgCount: i32, genericArgs: ?[*]?cstring) i32;
+    fn setGlobalGenericArgs(genericArgCount: i32, genericArgs: ?[*]?cstring) SlangResult;
+    fn setTypeNameForGlobalExistentialTypeParam(slotIndex: i32, typeName: ?cstring) SlangResult;
+    fn setTypeNameForEntryPointExistentialTypeParam(entryPointIndex: i32, slotIndex: i32, typeName: ?cstring) SlangResult;
+    fn setAllowGLSLInput(value: bool) void;
+    fn compile() SlangResult;
+    fn getDiagnosticOutput() ?cstring;
+    fn getDiagnosticOutputBlob(outBlob: ?*?*ISlangBlob) SlangResult;
+    fn getDependencyFileCount() i32;
+    fn getDependencyFilePath(index: i32) ?cstring;
+    fn getTranslationUnitCount() i32;
+    fn getEntryPointSource(entryPointIndex: i32) ?cstring;
+    fn getEntryPointCode(entryPointIndex: i32, outSize: ?*usize) ?*const void;
+    fn getEntryPointCodeBlob(entryPointIndex: i32, targetIndex: i32, outBlob: ?*?*ISlangBlob) SlangResult;
+    fn getEntryPointHostCallable(entryPointIndex: i32, targetIndex: i32, outSharedLibrary: ?*?*ISlangSharedLibrary) SlangResult;
+    fn getTargetCodeBlob(targetIndex: i32, outBlob: ?*?*ISlangBlob) SlangResult;
+    fn getTargetHostCallable(targetIndex: i32, outSharedLibrary: ?*?*ISlangSharedLibrary) SlangResult;
+    fn getCompileRequestCode(outSize: ?*usize) ?*const void;
+    fn getCompileRequestResultAsFileSystem() ?*ISlangMutableFileSystem;
+    fn getContainerCode(outBlob: ?*?*ISlangBlob) SlangResult;
+    fn loadRepro(fileSystem: ?*ISlangFileSystem, data: ?*const void, size: usize) SlangResult;
+    fn saveRepro(outBlob: ?*?*ISlangBlob) SlangResult;
+    fn enableReproCapture() SlangResult;
+    fn getProgram(outProgram: ?*?*IComponentType) SlangResult;
+    fn getEntryPoint(entryPointIndex: isize, outEntryPoint: ?*?*IComponentType) SlangResult;
+    fn getModule(translationUnitIndex: isize, outModule: ?*?*IModule) SlangResult;
+    fn getSession(outSession: ?*?*ISession) SlangResult;
+    fn getReflection() ?*SlangReflection;
+    fn setCommandLineCompilerMode() void;
+    fn addTargetCapability(targetIndex: isize, capability: SlangCapabilityID) SlangResult;
+    fn getProgramWithEntryPoints(outProgram: ?*?*IComponentType) SlangResult;
+    fn isParameterLocationUsed(entryPointIndex: isize, targetIndex: isize, category: SlangParameterCategory, spaceIndex: usize, registerIndex: usize, outUsed: *bool) SlangResult;
+    fn setTargetLineDirectiveMode(targetIndex: isize, mode: SlangLineDirectiveMode) void;
+    fn setTargetForceGLSLScalarBufferLayout(targetIndex: i32, forceScalarLayout: bool) void;
+    fn overrideDiagnosticSeverity(messageID: isize, overrideSeverity: SlangSeverity) void;
+    fn getDiagnosticFlags() SlangDiagnosticFlags;
+    fn setDiagnosticFlags(flags: SlangDiagnosticFlags) void;
+    fn setDebugInfoFormat(debugFormat: SlangDebugInfoFormat) void;
+    fn setEnableEffectAnnotations(value: bool) void;
+    fn setReportDownstreamTime(value: bool) void;
+    fn setReportPerfBenchmark(value: bool) void;
+    fn setSkipSPIRVValidation(value: bool) void;
+    fn setTargetUseMinimumSlangOptimization(targetIndex: i32, value: bool) void;
+    fn setIgnoreCapabilityCheck(value: bool) void;
+    fn getCompileTimeProfile(compileTimeProfile: ?*?*ISlangProfiler, shouldClear: bool) SlangResult;
+    fn setTargetGenerateWholeProgram(targetIndex: i32, value: bool) void;
+    fn setTargetForceDXLayout(targetIndex: i32, value: bool) void;
+    fn setTargetEmbedDownstreamIR(targetIndex: i32, value: bool) void;
+    fn setTargetForceCLayout(targetIndex: i32, value: bool) void;
+}
+
+bitfield CompileCoreModuleFlags: u32 {
+    [Bit(0)] WriteDocumentation: bool,
+}
+
+enum BuiltinModuleName: i32 {
+    Core = 0,
+    GLSL = 1,
+}
+
+[Iid("c140b5fd-0c78-452e-ba7c-1a1e70c7f71c")]
+trait IGlobalSession: ISlangUnknown {
+    fn createSession(desc: *const SessionDesc, outSession: ?*?*ISession) SlangResult;
+    fn findProfile(name: ?cstring) SlangProfileID;
+    fn setDownstreamCompilerPath(passThrough: SlangPassThrough, path: ?cstring) void;
+    fn setDownstreamCompilerPrelude(passThrough: SlangPassThrough, preludeText: ?cstring) void;
+    fn getDownstreamCompilerPrelude(passThrough: SlangPassThrough, outPrelude: ?*?*ISlangBlob) void;
+    fn getBuildTagString() ?cstring;
+    fn setDefaultDownstreamCompiler(sourceLanguage: SlangSourceLanguage, defaultCompiler: SlangPassThrough) SlangResult;
+    fn getDefaultDownstreamCompiler(sourceLanguage: SlangSourceLanguage) SlangPassThrough;
+    fn setLanguagePrelude(sourceLanguage: SlangSourceLanguage, preludeText: ?cstring) void;
+    fn getLanguagePrelude(sourceLanguage: SlangSourceLanguage, outPrelude: ?*?*ISlangBlob) void;
+    fn createCompileRequest(outCompileRequest: ?*?*ICompileRequest) SlangResult;
+    fn addBuiltins(sourcePath: ?cstring, sourceString: ?cstring) void;
+    fn setSharedLibraryLoader(loader: ?*ISlangSharedLibraryLoader) void;
+    fn getSharedLibraryLoader() ?*ISlangSharedLibraryLoader;
+    fn checkCompileTargetSupport(target: SlangCompileTarget) SlangResult;
+    fn checkPassThroughSupport(passThrough: SlangPassThrough) SlangResult;
+    fn compileCoreModule(flags: CompileCoreModuleFlags) SlangResult;
+    fn loadCoreModule(coreModule: ?*const void, coreModuleSizeInBytes: usize) SlangResult;
+    fn saveCoreModule(archiveType: SlangArchiveType, outBlob: ?*?*ISlangBlob) SlangResult;
+    fn findCapability(name: ?cstring) SlangCapabilityID;
+    fn setDownstreamCompilerForTransition(source: SlangCompileTarget, target: SlangCompileTarget, compiler: SlangPassThrough) void;
+    fn getDownstreamCompilerForTransition(source: SlangCompileTarget, target: SlangCompileTarget) SlangPassThrough;
+    fn getCompilerElapsedTime(outTotalTime: ?*f64, outDownstreamTime: ?*f64) void;
+    fn setSPIRVCoreGrammar(jsonPath: ?cstring) SlangResult;
+    fn parseCommandLineArguments(argc: i32, argv: ?[*]const ?cstring, outSessionDesc: ?*SessionDesc, outAuxAllocation: ?*?*ISlangUnknown) SlangResult;
+    fn getSessionDescDigest(sessionDesc: ?*SessionDesc, outBlob: ?*?*ISlangBlob) SlangResult;
+    fn compileBuiltinModule(module: BuiltinModuleName, flags: CompileCoreModuleFlags) SlangResult;
+    fn loadBuiltinModule(module: BuiltinModuleName, moduleData: ?*const void, sizeInBytes: usize) SlangResult;
+    fn saveBuiltinModule(module: BuiltinModuleName, archiveType: SlangArchiveType, outBlob: ?*?*ISlangBlob) SlangResult;
+    fn getDownstreamCompilerPath(passThrough: SlangPassThrough, outPath: ?*?*ISlangBlob) SlangResult;
+}
+
+struct TargetDesc {
+    structureSize: usize = 48,
+    format: SlangCompileTarget = SLANG_TARGET_UNKNOWN,
+    profile: SlangProfileID = SLANG_PROFILE_UNKNOWN,
+    flags: SlangTargetFlags = { SLANG_TARGET_FLAG_GENERATE_SPIRV_DIRECTLY: true },
+    floatingPointMode: SlangFloatingPointMode = SLANG_FLOATING_POINT_MODE_DEFAULT,
+    lineDirectiveMode: SlangLineDirectiveMode = SLANG_LINE_DIRECTIVE_MODE_DEFAULT,
+    forceGLSLScalarBufferLayout: bool = false,
+    compilerOptionEntries: ?[*]const CompilerOptionEntry = null,
+    compilerOptionEntryCount: u32 = 0,
+}
+
+type SessionFlags = u32;
+const kSessionFlags_None: SessionFlags = 0;
+
+struct PreprocessorMacroDesc {
+    name: ?cstring,
+    value: ?cstring,
+}
+
+struct SessionDesc {
+    structureSize: usize = 96,
+    targets: ?[*]const TargetDesc = null,
+    targetCount: isize = 0,
+    flags: SessionFlags = 0,
+    defaultMatrixLayoutMode: SlangMatrixLayoutMode = SLANG_MATRIX_LAYOUT_ROW_MAJOR,
+    searchPaths: ?[*]const ?cstring = null,
+    searchPathCount: isize = 0,
+    preprocessorMacros: ?[*]const PreprocessorMacroDesc = null,
+    preprocessorMacroCount: isize = 0,
+    fileSystem: ?*ISlangFileSystem = null,
+    enableEffectAnnotations: bool = false,
+    allowGLSLSyntax: bool = false,
+    compilerOptionEntries: ?[*]const CompilerOptionEntry = null,
+    compilerOptionEntryCount: u32 = 0,
+    skipSPIRVValidation: bool = false,
+}
+
+enum ContainerType: i32 {
+    None = 0,
+    UnsizedArray = 1,
+    StructuredBuffer = 2,
+    ConstantBuffer = 3,
+    ParameterBlock = 4,
+}
+
+struct SourceLocation {
+    filePath: ?cstring = null,
+    line: isize = -1,
+    column: isize = -1,
+}
+
+[Iid("67618701-d116-468f-ab3b-474bedce0e3d")]
+trait ISession: ISlangUnknown {
+    fn getGlobalSession() ?*IGlobalSession;
+    fn loadModule(moduleName: ?cstring, outDiagnostics: ?*?*ISlangBlob) ?*IModule;
+    fn loadModuleFromSource(moduleName: ?cstring, path: ?cstring, source: ?*ISlangBlob, outDiagnostics: ?*?*ISlangBlob) ?*IModule;
+    fn createCompositeComponentType(componentTypes: ?[*]const ?*IComponentType, componentTypeCount: isize, outCompositeComponentType: ?*?*IComponentType, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn specializeType(type: ?*SlangReflectionType, specializationArgs: ?[*]const SpecializationArg, specializationArgCount: isize, outDiagnostics: ?*?*ISlangBlob) ?*SlangReflectionType;
+    fn getTypeLayout(type: ?*SlangReflectionType, targetIndex: isize, rules: SlangLayoutRules, outDiagnostics: ?*?*ISlangBlob) ?*SlangReflectionTypeLayout;
+    fn getContainerType(elementType: ?*SlangReflectionType, containerType: ContainerType, outDiagnostics: ?*?*ISlangBlob) ?*SlangReflectionType;
+    fn getDynamicType() ?*SlangReflectionType;
+    fn getTypeRTTIMangledName(type: ?*SlangReflectionType, outNameBlob: ?*?*ISlangBlob) SlangResult;
+    fn getTypeConformanceWitnessMangledName(type: ?*SlangReflectionType, interfaceType: ?*SlangReflectionType, outNameBlob: ?*?*ISlangBlob) SlangResult;
+    fn getTypeConformanceWitnessSequentialID(type: ?*SlangReflectionType, interfaceType: ?*SlangReflectionType, outId: ?*u32) SlangResult;
+    fn createCompileRequest(outCompileRequest: ?*?*ICompileRequest) SlangResult;
+    fn createTypeConformanceComponentType(type: ?*SlangReflectionType, interfaceType: ?*SlangReflectionType, outConformance: ?*?*ITypeConformance, conformanceIdOverride: isize, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn loadModuleFromIRBlob(moduleName: ?cstring, path: ?cstring, source: ?*ISlangBlob, outDiagnostics: ?*?*ISlangBlob) ?*IModule;
+    fn getLoadedModuleCount() isize;
+    fn getLoadedModule(index: isize) ?*IModule;
+    fn isBinaryModuleUpToDate(modulePath: ?cstring, binaryModuleBlob: ?*ISlangBlob) bool;
+    fn loadModuleFromSourceString(moduleName: ?cstring, path: ?cstring, string: ?cstring, outDiagnostics: ?*?*ISlangBlob) ?*IModule;
+    fn getDynamicObjectRTTIBytes(type: ?*SlangReflectionType, interfaceType: ?*SlangReflectionType, outRTTIDataBuffer: ?*u32, bufferSizeInBytes: u32) SlangResult;
+    fn loadModuleInfoFromIRBlob(source: ?*ISlangBlob, outModuleVersion: *isize, outModuleCompilerVersion: *?cstring, outModuleName: *?cstring) SlangResult;
+    fn getDeclSourceLocation(decl: ?*SlangReflectionDecl, outLocation: ?*SourceLocation) SlangResult;
+}
+
+[Iid("8044a8a3-ddc0-4b7f-af8e-026e905d7332")]
+trait IMetadata: ISlangCastable {
+    fn isParameterLocationUsed(category: SlangParameterCategory, spaceIndex: usize, registerIndex: usize, outUsed: *bool) SlangResult;
+    fn getDebugBuildIdentifier() ?cstring;
+}
+
+[Iid("eafa96d3-2352-4bf4-8864-3228a4077a83")]
+trait IBindlessResourceMetadata: ISlangCastable {
+    fn usesBindlessResourceHeap() bool;
+}
+
+enum CoverageEntryKind: u32 {
+    Unknown = 0,
+    Line = 1,
+    Branch = 2,
+    Function = 3,
+    Region = 4,
+}
+
+enum CoverageCounterMode: u32 {
+    Count = 0,
+    Boolean = 1,
+}
+
+enum CoverageBranchArmKind: u32 {
+    Unknown = 0,
+    TrueArm = 1,
+    FalseArm = 2,
+    CaseArm = 3,
+    DefaultArm = 4,
+}
+
+struct CoverageEntryInfo {
+    structSize: usize = 80,
+    file: ?cstring = null,
+    line: u32 = 0,
+    counterIndex: u32 = 4294967295,
+    kind: CoverageEntryKind = Unknown,
+    counterMode: CoverageCounterMode = Count,
+    startColumn: u32 = 0,
+    endLine: u32 = 0,
+    endColumn: u32 = 0,
+    functionName: ?cstring = null,
+    functionMangledName: ?cstring = null,
+    branchSiteID: u32 = 0,
+    branchArmID: u32 = 0,
+    branchArmKind: CoverageBranchArmKind = Unknown,
+}
+
+struct CoverageBufferInfo {
+    structSize: usize = 24,
+    space: i32 = -1,
+    binding: i32 = -1,
+    elementByteWidth: u32 = 4,
+}
+
+[Iid("7c9f1d50-1e4a-4b9c-8e21-3f7b82a3d951")]
+trait ICoverageTracingMetadata: ISlangCastable {
+    fn getCounterCount() u32;
+    fn getEntryInfo(index: u32, outInfo: ?*CoverageEntryInfo) SlangResult;
+    fn getBufferInfo(outInfo: ?*CoverageBufferInfo) SlangResult;
+    fn getEntryCount() u32;
+}
+
+enum SyntheticResourceScope: u32 {
+    Global = 0,
+    EntryPoint = 1,
+}
+
+enum SyntheticResourceAccess: u32 {
+    Read = 0,
+    Write = 1,
+    ReadWrite = 2,
+}
+
+struct SyntheticResourceInfo {
+    structSize: usize = 64,
+    id: u32 = 0,
+    bindingType: SlangBindingType = SLANG_BINDING_TYPE_UNKNOWN,
+    arraySize: u32 = 1,
+    scope: SyntheticResourceScope = Global,
+    access: SyntheticResourceAccess = Read,
+    entryPointIndex: i32 = -1,
+    space: i32 = -1,
+    binding: i32 = -1,
+    uniformOffset: i32 = -1,
+    uniformStride: i32 = 0,
+    debugName: ?cstring = null,
+    bindlessIndex: i32 = -1,
+}
+
+[Iid("47a33723-181b-4d2b-b89e-215495bb388b")]
+trait ISyntheticResourceMetadata: ISlangCastable {
+    fn getResourceCount() u32;
+    fn getResourceInfo(index: u32, outInfo: ?*SyntheticResourceInfo) SlangResult;
+    fn findResourceIndexByID(id: u32, outIndex: ?*u32) SlangResult;
+}
+
+struct CooperativeMatrixType {
+    componentType: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    scope: SlangScope = SLANG_SCOPE_NONE,
+    rowCount: u32 = 0,
+    columnCount: u32 = 0,
+    use: SlangCooperativeMatrixUse = SLANG_COOPERATIVE_MATRIX_USE_A,
+}
+
+struct CooperativeMatrixCombination {
+    m: u32 = 0,
+    n: u32 = 0,
+    k: u32 = 0,
+    componentTypeA: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    componentTypeB: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    componentTypeC: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    componentTypeResult: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    saturate: bool = false,
+    scope: SlangScope = SLANG_SCOPE_NONE,
+}
+
+struct CooperativeVectorTypeUsageInfo {
+    componentType: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    maxSize: u32 = 0,
+    usedForTrainingOp: bool = false,
+}
+
+struct CooperativeVectorCombination {
+    inputType: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    inputInterpretation: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    inputPackingFactor: u32 = 1,
+    matrixInterpretation: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    biasInterpretation: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    resultType: SlangScalarType = SLANG_SCALAR_TYPE_NONE,
+    transpose: bool = false,
+}
+
+[Iid("64c4d536-d949-49c3-9fde-3f0f9c6f0131")]
+trait ICooperativeTypesMetadata: ISlangCastable {
+    fn getCooperativeMatrixTypeCount() usize;
+    fn getCooperativeMatrixTypeByIndex(index: usize, outType: ?*CooperativeMatrixType) SlangResult;
+    fn getCooperativeMatrixCombinationCount() usize;
+    fn getCooperativeMatrixCombinationByIndex(index: usize, outCombination: ?*CooperativeMatrixCombination) SlangResult;
+    fn getCooperativeVectorTypeCount() usize;
+    fn getCooperativeVectorTypeByIndex(index: usize, outType: ?*CooperativeVectorTypeUsageInfo) SlangResult;
+    fn getCooperativeVectorCombinationCount() usize;
+    fn getCooperativeVectorCombinationByIndex(index: usize, outCombination: ?*CooperativeVectorCombination) SlangResult;
+}
+
+[Iid("5fa9380e-b62f-41e5-9f12-4bad4d9eaae4")]
+trait ICompileResult: ISlangCastable {
+    fn getItemCount() u32;
+    fn getItemData(index: u32, outblob: ?*?*ISlangBlob) SlangResult;
+    fn getMetadata(outMetadata: ?*?*IMetadata) SlangResult;
+}
+
+[Iid("5bc42be8-5c50-4929-9e5e-d15e7c24015f")]
+trait IComponentType: ISlangUnknown {
+    fn getSession() ?*ISession;
+    fn getLayout(targetIndex: isize, outDiagnostics: ?*?*ISlangBlob) ?*SlangProgramLayout;
+    fn getSpecializationParamCount() isize;
+    fn getEntryPointCode(entryPointIndex: isize, targetIndex: isize, outCode: ?*?*ISlangBlob, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getResultAsFileSystem(entryPointIndex: isize, targetIndex: isize, outFileSystem: ?*?*ISlangMutableFileSystem) SlangResult;
+    fn getEntryPointHash(entryPointIndex: isize, targetIndex: isize, outHash: ?*?*ISlangBlob) void;
+    fn specialize(specializationArgs: ?[*]const SpecializationArg, specializationArgCount: isize, outSpecializedComponentType: ?*?*IComponentType, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn link(outLinkedComponentType: ?*?*IComponentType, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getEntryPointHostCallable(entryPointIndex: i32, targetIndex: i32, outSharedLibrary: ?*?*ISlangSharedLibrary, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn renameEntryPoint(newName: ?cstring, outEntryPoint: ?*?*IComponentType) SlangResult;
+    fn linkWithOptions(outLinkedComponentType: ?*?*IComponentType, compilerOptionEntryCount: u32, compilerOptionEntries: ?[*]const CompilerOptionEntry, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getTargetCode(targetIndex: isize, outCode: ?*?*ISlangBlob, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getTargetMetadata(targetIndex: isize, outMetadata: ?*?*IMetadata, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getEntryPointMetadata(entryPointIndex: isize, targetIndex: isize, outMetadata: ?*?*IMetadata, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+}
+
+[Iid("8f241361-f5bd-4ca0-a3ac-02f7fa2402b8")]
+trait IEntryPoint: IComponentType {
+    fn getFunctionReflection() ?*SlangReflectionFunction;
+}
+
+[Iid("73eb3147-e544-41b5-b8f0-a244df21940b")]
+trait ITypeConformance: IComponentType {
+}
+
+[Iid("9c2a4b3d-7f68-4e91-a52c-8b193e457a9f")]
+trait IComponentType2: ISlangUnknown {
+    fn getTargetCompileResult(targetIndex: isize, outCompileResult: ?*?*ICompileResult, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getEntryPointCompileResult(entryPointIndex: isize, targetIndex: isize, outCompileResult: ?*?*ICompileResult, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getTargetHostCallable(targetIndex: i32, outSharedLibrary: ?*?*ISlangSharedLibrary, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+}
+
+[Iid("0c720e64-8722-4d31-8990-638a98b1c279")]
+trait IModule: IComponentType {
+    fn findEntryPointByName(name: ?cstring, outEntryPoint: ?*?*IEntryPoint) SlangResult;
+    fn getDefinedEntryPointCount() i32;
+    fn getDefinedEntryPoint(index: i32, outEntryPoint: ?*?*IEntryPoint) SlangResult;
+    fn serialize(outSerializedBlob: ?*?*ISlangBlob) SlangResult;
+    fn writeToFile(fileName: ?cstring) SlangResult;
+    fn getName() ?cstring;
+    fn getFilePath() ?cstring;
+    fn getUniqueIdentity() ?cstring;
+    fn findAndCheckEntryPoint(name: ?cstring, stage: SlangStage, outEntryPoint: ?*?*IEntryPoint, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getDependencyFileCount() i32;
+    fn getDependencyFilePath(index: i32) ?cstring;
+    fn getModuleReflection() ?*SlangReflectionDecl;
+    fn disassemble(outDisassembledBlob: ?*?*ISlangBlob) SlangResult;
+}
+
+[Iid("8e12e8e3-5fcd-433e-afcb-13a088bc5ee5")]
+trait IModulePrecompileService_Experimental: ISlangUnknown {
+    fn precompileForTarget(target: SlangCompileTarget, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getPrecompiledTargetCode(target: SlangCompileTarget, outCode: ?*?*ISlangBlob, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+    fn getModuleDependencyCount() isize;
+    fn getModuleDependency(dependencyIndex: isize, outModule: ?*?*IModule, outDiagnostics: ?*?*ISlangBlob) SlangResult;
+}
+
+enum SpecializationArgKind: i32 {
+    Unknown = 0,
+    Type = 1,
+    Expr = 2,
+}
+
+struct SpecializationArg {
+    kind: SpecializationArgKind,
+    value: union {
+        type: ?*SlangReflectionType,
+        expr: ?cstring,
+    },
+}
+
+enum SlangLanguageVersion: i32 {
+    SLANG_LANGUAGE_VERSION_UNKNOWN = 0,
+    SLANG_LANGUAGE_VERSION_LEGACY = 2018,
+    SLANG_LANGUAGE_VERSION_202A = 2025,
+    SLANG_LANGUAGE_VERSION_2025 = 2025,
+    SLANG_LANGUAGE_VERSION_202B = 2026,
+    SLANG_LANGUAGE_VERSION_2026 = 2026,
+    SLANG_LANGUAGE_VERSION_202C = 2027,
+    SLANG_LANGAUGE_VERSION_DEFAULT = 2018,
+    SLANG_LANGUAGE_VERSION_DEFAULT = 2018,
+    SLANG_LANGUAGE_VERSION_LATEST = 2026,
+    SLANG_LANGUAGE_VERSION_NEXT = 2027,
+}
+
+struct SlangGlobalSessionDesc {
+    structureSize: u32 = 80,
+    apiVersion: u32 = 0,
+    minLanguageVersion: u32 = 2025,
+    enableGLSL: bool = false,
+    reserved: [16]u32 = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+}
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_createBlob(data: ?*const void, size: usize) ?*ISlangBlob;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_writeCoverageManifestJson(metadata: ?*ICoverageTracingMetadata, outBlob: ?*?*ISlangBlob) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_loadModuleFromSource(session: ?*ISession, moduleName: ?cstring, path: ?cstring, source: ?cstring, sourceSize: usize, outDiagnostics: ?*?*ISlangBlob) ?*IModule;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_loadModuleFromIRBlob(session: ?*ISession, moduleName: ?cstring, path: ?cstring, source: ?*const void, sourceSize: usize, outDiagnostics: ?*?*ISlangBlob) ?*IModule;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_loadModuleInfoFromIRBlob(session: ?*ISession, source: ?*const void, sourceSize: usize, outModuleVersion: *isize, outModuleCompilerVersion: *?cstring, outModuleName: *?cstring) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_createGlobalSession(apiVersion: isize, outGlobalSession: ?*?*IGlobalSession) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_createGlobalSession2(desc: ?*const SlangGlobalSessionDesc, outGlobalSession: ?*?*IGlobalSession) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_createGlobalSessionWithoutCoreModule(apiVersion: isize, outGlobalSession: ?*?*IGlobalSession) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_shutdown() void;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_enableRecordLayer(enable: bool) void;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_isRecordLayerEnabled() bool;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_setReplayDirectory(path: ?cstring) void;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_getReplayDirectory() ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_getCurrentReplayPath() ?cstring;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_loadReplay(folderPath: ?cstring) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_loadLatestReplay() SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_replayMarker(label: ?cstring) void;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_getLastInternalErrorMessage() ?cstring;
+
+enum OperandDataType: i32 {
+    General = 0,
+    Int32 = 1,
+    Int64 = 2,
+    Float32 = 3,
+    Float64 = 4,
+    String = 5,
+}
+
+struct VMExecOperand {
+    section: ?*?*u8,
+    bits: bitfield: u32 { type: u32: 8, size: u32: 24 },
+    offset: u32,
+}
+
+type VMExtFunction = *fn(a0: ?*IByteCodeRunner, a1: ?*VMExecInstHeader, a2: ?*void) void;
+
+type VMPrintFunc = *fn(a0: ?cstring, a1: ?*void) void;
+
+struct VMExecInstHeader {
+    functionPtr: ?VMExtFunction,
+    opcodeExtension: u32,
+    operandCount: u32,
+}
+
+struct ByteCodeFuncInfo {
+    parameterCount: u32,
+    returnValueSize: u32,
+}
+
+struct ByteCodeRunnerDesc {
+    structSize: usize = 8,
+}
+
+[Iid("afdab195-361f-42cb-9513-9006261dd8cd")]
+trait IByteCodeRunner: ISlangUnknown {
+    fn loadModule(moduleBlob: ?*ISlangBlob) SlangResult;
+    fn selectFunctionByIndex(functionIndex: u32) SlangResult;
+    fn findFunctionByName(name: ?cstring) i32;
+    fn getFunctionInfo(index: u32, outInfo: ?*ByteCodeFuncInfo) SlangResult;
+    fn getCurrentWorkingSet() ?*void;
+    fn execute(argumentData: ?*void, argumentSize: usize) SlangResult;
+    fn getErrorString(outBlob: ?*?*ISlangBlob) void;
+    fn getReturnValue(outValueSize: ?*usize) ?*void;
+    fn setExtInstHandlerUserData(userData: ?*void) void;
+    fn registerExtCall(name: ?cstring, functionPtr: ?VMExtFunction) SlangResult;
+    fn setPrintCallback(callback: ?VMPrintFunc, userData: ?*void) SlangResult;
+}
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_createByteCodeRunner(desc: ?*const ByteCodeRunnerDesc, outByteCodeRunner: ?*?*IByteCodeRunner) SlangResult;
+
+[Export(windows: "slang.dll", linux: "libslang.so", macos: "libslang.dylib")]
+fn slang_disassembleByteCode(moduleBlob: ?*ISlangBlob, outDisassemblyBlob: ?*?*ISlangBlob) SlangResult;

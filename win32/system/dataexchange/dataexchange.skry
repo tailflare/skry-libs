@@ -1,0 +1,516 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.DataExchange;
+
+enum DDE_ENABLE_CALLBACK_CMD: u32 {
+    EC_ENABLEALL = 0,
+    EC_ENABLEONE = 128,
+    EC_DISABLE = 8,
+    EC_QUERYWAITING = 2,
+}
+
+bitfield DDE_INITIALIZE_COMMAND: u32 {
+    [Bit(0)] APPCLASS_MONITOR: bool,
+    [Bit(4)] APPCMD_CLIENTONLY: bool,
+    [Bit(5)] APPCMD_FILTERINITS: bool,
+    [Bit(14)] CBF_FAIL_ADVISES: bool,
+    [Bit(13)] CBF_FAIL_CONNECTIONS: bool,
+    [Bit(15)] CBF_FAIL_EXECUTES: bool,
+    [Bit(16)] CBF_FAIL_POKES: bool,
+    [Bit(17)] CBF_FAIL_REQUESTS: bool,
+    [Bit(12)] CBF_FAIL_SELFCONNECTIONS: bool,
+    [Bit(18)] CBF_SKIP_CONNECT_CONFIRMS: bool,
+    [Bit(21)] CBF_SKIP_DISCONNECTS: bool,
+    [Bit(19)] CBF_SKIP_REGISTRATIONS: bool,
+    [Bit(20)] CBF_SKIP_UNREGISTRATIONS: bool,
+    [Bit(27)] MF_CALLBACKS: bool,
+    [Bit(30)] MF_CONV: bool,
+    [Bit(28)] MF_ERRORS: bool,
+    [Bit(24)] MF_HSZ_INFO: bool,
+    [Bit(29)] MF_LINKS: bool,
+    [Bit(26)] MF_POSTMSGS: bool,
+    [Bit(25)] MF_SENDMSGS: bool,
+    const APPCLASS_STANDARD: DDE_INITIALIZE_COMMAND = {  },
+    const CBF_FAIL_ALLSVRXACTIONS: DDE_INITIALIZE_COMMAND = { CBF_FAIL_SELFCONNECTIONS: true, CBF_FAIL_CONNECTIONS: true, CBF_FAIL_ADVISES: true, CBF_FAIL_EXECUTES: true, CBF_FAIL_POKES: true, CBF_FAIL_REQUESTS: true },
+    const CBF_SKIP_ALLNOTIFICATIONS: DDE_INITIALIZE_COMMAND = { CBF_SKIP_CONNECT_CONFIRMS: true, CBF_SKIP_REGISTRATIONS: true, CBF_SKIP_UNREGISTRATIONS: true, CBF_SKIP_DISCONNECTS: true },
+}
+
+enum DDE_NAME_SERVICE_CMD: u32 {
+    DNS_REGISTER = 1,
+    DNS_UNREGISTER = 2,
+    DNS_FILTERON = 4,
+    DNS_FILTEROFF = 8,
+}
+
+enum DDE_CLIENT_TRANSACTION_TYPE: u32 {
+    XTYP_ADVSTART = 4144,
+    XTYP_ADVSTOP = 32832,
+    XTYP_EXECUTE = 16464,
+    XTYP_POKE = 16528,
+    XTYP_REQUEST = 8368,
+    XTYP_ADVDATA = 16400,
+    XTYP_ADVREQ = 8226,
+    XTYP_CONNECT = 4194,
+    XTYP_CONNECT_CONFIRM = 32882,
+    XTYP_DISCONNECT = 32962,
+    XTYP_MONITOR = 33010,
+    XTYP_REGISTER = 32930,
+    XTYP_UNREGISTER = 32978,
+    XTYP_WILDCONNECT = 8418,
+    XTYP_XACT_COMPLETE = 32896,
+}
+
+enum CONVINFO_CONVERSATION_STATE: u32 {
+    XST_ADVACKRCVD = 13,
+    XST_ADVDATAACKRCVD = 16,
+    XST_ADVDATASENT = 15,
+    XST_ADVSENT = 11,
+    XST_CONNECTED = 2,
+    XST_DATARCVD = 6,
+    XST_EXECACKRCVD = 10,
+    XST_EXECSENT = 9,
+    XST_INCOMPLETE = 1,
+    XST_INIT1 = 3,
+    XST_INIT2 = 4,
+    XST_NULL = 0,
+    XST_POKEACKRCVD = 8,
+    XST_POKESENT = 7,
+    XST_REQSENT = 5,
+    XST_UNADVACKRCVD = 14,
+    XST_UNADVSENT = 12,
+}
+
+bitfield CONVINFO_STATUS: u32 {
+    [Bit(1)] ST_ADVISE: bool,
+    [Bit(3)] ST_BLOCKED: bool,
+    [Bit(7)] ST_BLOCKNEXT: bool,
+    [Bit(4)] ST_CLIENT: bool,
+    [Bit(0)] ST_CONNECTED: bool,
+    [Bit(6)] ST_INLIST: bool,
+    [Bit(2)] ST_ISLOCAL: bool,
+    [Bit(8)] ST_ISSELF: bool,
+    [Bit(5)] ST_TERMINATED: bool,
+}
+
+const WM_DDE_FIRST: u32 = 992;
+const WM_DDE_INITIATE: u32 = 992;
+const WM_DDE_TERMINATE: u32 = 993;
+const WM_DDE_ADVISE: u32 = 994;
+const WM_DDE_UNADVISE: u32 = 995;
+const WM_DDE_ACK: u32 = 996;
+const WM_DDE_DATA: u32 = 997;
+const WM_DDE_REQUEST: u32 = 998;
+const WM_DDE_POKE: u32 = 999;
+const WM_DDE_EXECUTE: u32 = 1000;
+const WM_DDE_LAST: u32 = 1000;
+const CADV_LATEACK: u32 = 65535;
+const DDE_FACK: u32 = 32768;
+const DDE_FBUSY: u32 = 16384;
+const DDE_FDEFERUPD: u32 = 16384;
+const DDE_FACKREQ: u32 = 32768;
+const DDE_FRELEASE: u32 = 8192;
+const DDE_FREQUESTED: u32 = 4096;
+const DDE_FAPPSTATUS: u32 = 255;
+const DDE_FNOTPROCESSED: u32 = 0;
+const MSGF_DDEMGR: u32 = 32769;
+const CP_WINANSI: i32 = 1004;
+const CP_WINUNICODE: i32 = 1200;
+const CP_WINNEUTRAL: i32 = 1200;
+const XTYPF_NOBLOCK: u32 = 2;
+const XTYPF_NODATA: u32 = 4;
+const XTYPF_ACKREQ: u32 = 8;
+const XCLASS_MASK: u32 = 64512;
+const XCLASS_BOOL: u32 = 4096;
+const XCLASS_DATA: u32 = 8192;
+const XCLASS_FLAGS: u32 = 16384;
+const XCLASS_NOTIFICATION: u32 = 32768;
+const XTYP_MASK: u32 = 240;
+const XTYP_SHIFT: u32 = 4;
+const TIMEOUT_ASYNC: u32 = 4294967295;
+const QID_SYNC: u32 = 4294967295;
+const SZDDESYS_TOPIC: string = "System";
+const SZDDESYS_ITEM_TOPICS: string = "Topics";
+const SZDDESYS_ITEM_SYSITEMS: string = "SysItems";
+const SZDDESYS_ITEM_RTNMSG: string = "ReturnMessage";
+const SZDDESYS_ITEM_STATUS: string = "Status";
+const SZDDESYS_ITEM_FORMATS: string = "Formats";
+const SZDDESYS_ITEM_HELP: string = "Help";
+const SZDDE_ITEM_ITEMLIST: string = "TopicItemList";
+const APPCMD_MASK: i32 = 4080;
+const APPCLASS_MASK: i32 = 15;
+const HDATA_APPOWNED: u32 = 1;
+const DMLERR_NO_ERROR: u32 = 0;
+const DMLERR_FIRST: u32 = 16384;
+const DMLERR_ADVACKTIMEOUT: u32 = 16384;
+const DMLERR_BUSY: u32 = 16385;
+const DMLERR_DATAACKTIMEOUT: u32 = 16386;
+const DMLERR_DLL_NOT_INITIALIZED: u32 = 16387;
+const DMLERR_DLL_USAGE: u32 = 16388;
+const DMLERR_EXECACKTIMEOUT: u32 = 16389;
+const DMLERR_INVALIDPARAMETER: u32 = 16390;
+const DMLERR_LOW_MEMORY: u32 = 16391;
+const DMLERR_MEMORY_ERROR: u32 = 16392;
+const DMLERR_NOTPROCESSED: u32 = 16393;
+const DMLERR_NO_CONV_ESTABLISHED: u32 = 16394;
+const DMLERR_POKEACKTIMEOUT: u32 = 16395;
+const DMLERR_POSTMSG_FAILED: u32 = 16396;
+const DMLERR_REENTRANCY: u32 = 16397;
+const DMLERR_SERVER_DIED: u32 = 16398;
+const DMLERR_SYS_ERROR: u32 = 16399;
+const DMLERR_UNADVACKTIMEOUT: u32 = 16400;
+const DMLERR_UNFOUND_QUEUE_ID: u32 = 16401;
+const DMLERR_LAST: u32 = 16401;
+const MH_CREATE: u32 = 1;
+const MH_KEEP: u32 = 2;
+const MH_DELETE: u32 = 3;
+const MH_CLEANUP: u32 = 4;
+const MAX_MONITORS: u32 = 4;
+const MF_MASK: u32 = 4278190080;
+/// https://learn.microsoft.com/windows/win32/api/dde/nf-dde-ddesetqualityofservice
+[Export("USER32.dll"), System] fn DdeSetQualityOfService(hwndClient: Win32.Foundation.HWND, pqosNew: *Win32.Security.SECURITY_QUALITY_OF_SERVICE, pqosPrev: *Win32.Security.SECURITY_QUALITY_OF_SERVICE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/dde/nf-dde-impersonateddeclientwindow
+[Export("USER32.dll"), System] fn ImpersonateDdeClientWindow(hWndClient: Win32.Foundation.HWND, hWndServer: Win32.Foundation.HWND) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/dde/nf-dde-packddelparam
+[Export("USER32.dll"), System] fn PackDDElParam(msg: u32, uiLo: usize, uiHi: usize) Win32.Foundation.LPARAM;
+/// https://learn.microsoft.com/windows/win32/api/dde/nf-dde-unpackddelparam
+[Export("USER32.dll"), System] fn UnpackDDElParam(msg: u32, lParam: Win32.Foundation.LPARAM, puiLo: *usize, puiHi: *usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/dde/nf-dde-freeddelparam
+[Export("USER32.dll"), System] fn FreeDDElParam(msg: u32, lParam: Win32.Foundation.LPARAM) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/dde/nf-dde-reuseddelparam
+[Export("USER32.dll"), System] fn ReuseDDElParam(lParam: Win32.Foundation.LPARAM, msgIn: u32, msgOut: u32, uiLo: usize, uiHi: usize) Win32.Foundation.LPARAM;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeinitializea
+[Export("USER32.dll"), System] fn DdeInitializeA(pidInst: *u32, pfnCallback: ?PFNCALLBACK, afCmd: DDE_INITIALIZE_COMMAND, ulRes: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeinitializew
+[Export("USER32.dll"), System] fn DdeInitializeW(pidInst: *u32, pfnCallback: ?PFNCALLBACK, afCmd: DDE_INITIALIZE_COMMAND, ulRes: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeuninitialize
+[Export("USER32.dll"), System] fn DdeUninitialize(idInst: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeconnectlist
+[Export("USER32.dll"), System] fn DdeConnectList(idInst: u32, hszService: HSZ, hszTopic: HSZ, hConvList: HCONVLIST, pCC: ?*CONVCONTEXT) HCONVLIST;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequerynextserver
+[Export("USER32.dll"), System] fn DdeQueryNextServer(hConvList: HCONVLIST, hConvPrev: HCONV) HCONV;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddedisconnectlist
+[Export("USER32.dll"), System] fn DdeDisconnectList(hConvList: HCONVLIST) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeconnect
+[Export("USER32.dll"), System] fn DdeConnect(idInst: u32, hszService: HSZ, hszTopic: HSZ, pCC: ?*CONVCONTEXT) HCONV;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddedisconnect
+[Export("USER32.dll"), System] fn DdeDisconnect(hConv: HCONV) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddereconnect
+[Export("USER32.dll"), System] fn DdeReconnect(hConv: HCONV) HCONV;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequeryconvinfo
+[Export("USER32.dll"), System] fn DdeQueryConvInfo(hConv: HCONV, idTransaction: u32, pConvInfo: *CONVINFO) u32;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddesetuserhandle
+[Export("USER32.dll"), System] fn DdeSetUserHandle(hConv: HCONV, id: u32, hUser: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeabandontransaction
+[Export("USER32.dll"), System] fn DdeAbandonTransaction(idInst: u32, hConv: HCONV, idTransaction: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddepostadvise
+[Export("USER32.dll"), System] fn DdePostAdvise(idInst: u32, hszTopic: HSZ, hszItem: HSZ) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeenablecallback
+[Export("USER32.dll"), System] fn DdeEnableCallback(idInst: u32, hConv: HCONV, wCmd: DDE_ENABLE_CALLBACK_CMD) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeimpersonateclient
+[Export("USER32.dll"), System] fn DdeImpersonateClient(hConv: HCONV) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddenameservice
+[Export("USER32.dll"), System] fn DdeNameService(idInst: u32, hsz1: HSZ, hsz2: HSZ, afCmd: DDE_NAME_SERVICE_CMD) HDDEDATA;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeclienttransaction
+[Export("USER32.dll"), System] fn DdeClientTransaction(pData: ?*u8, cbData: u32, hConv: HCONV, hszItem: HSZ, wFmt: u32, wType: DDE_CLIENT_TRANSACTION_TYPE, dwTimeout: u32, pdwResult: ?*u32) HDDEDATA;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecreatedatahandle
+[Export("USER32.dll"), System] fn DdeCreateDataHandle(idInst: u32, pSrc: ?*u8, cb: u32, cbOff: u32, hszItem: HSZ, wFmt: u32, afCmd: u32) HDDEDATA;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeadddata
+[Export("USER32.dll"), System] fn DdeAddData(hData: HDDEDATA, pSrc: *u8, cb: u32, cbOff: u32) HDDEDATA;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddegetdata
+[Export("USER32.dll"), System] fn DdeGetData(hData: HDDEDATA, pDst: ?*u8, cbMax: u32, cbOff: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeaccessdata
+[Export("USER32.dll"), System] fn DdeAccessData(hData: HDDEDATA, pcbDataSize: ?*u32) ?*u8;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddeunaccessdata
+[Export("USER32.dll"), System] fn DdeUnaccessData(hData: HDDEDATA) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddefreedatahandle
+[Export("USER32.dll"), System] fn DdeFreeDataHandle(hData: HDDEDATA) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddegetlasterror
+[Export("USER32.dll"), System] fn DdeGetLastError(idInst: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecreatestringhandlea
+[Export("USER32.dll"), System] fn DdeCreateStringHandleA(idInst: u32, psz: cstring, iCodePage: i32) HSZ;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecreatestringhandlew
+[Export("USER32.dll"), System] fn DdeCreateStringHandleW(idInst: u32, psz: osstring, iCodePage: i32) HSZ;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequerystringa
+[Export("USER32.dll"), System] fn DdeQueryStringA(idInst: u32, hsz: HSZ, psz: ?*utf8, cchMax: u32, iCodePage: i32) u32;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddequerystringw
+[Export("USER32.dll"), System] fn DdeQueryStringW(idInst: u32, hsz: HSZ, psz: ?*utf16, cchMax: u32, iCodePage: i32) u32;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddefreestringhandle
+[Export("USER32.dll"), System] fn DdeFreeStringHandle(idInst: u32, hsz: HSZ) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddekeepstringhandle
+[Export("USER32.dll"), System] fn DdeKeepStringHandle(idInst: u32, hsz: HSZ) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/ddeml/nf-ddeml-ddecmpstringhandles
+[Export("USER32.dll"), System] fn DdeCmpStringHandles(hsz1: HSZ, hsz2: HSZ) i32;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setwinmetafilebits
+[Export("GDI32.dll"), System] fn SetWinMetaFileBits(nSize: u32, lpMeta16Data: *u8, hdcRef: Win32.Graphics.Gdi.HDC, lpMFP: ?*METAFILEPICT) Win32.Graphics.Gdi.HENHMETAFILE;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-openclipboard
+[Export("USER32.dll"), System] fn OpenClipboard(hWndNewOwner: Win32.Foundation.HWND) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-closeclipboard
+[Export("USER32.dll"), System] fn CloseClipboard() Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclipboardsequencenumber
+[Export("USER32.dll"), System] fn GetClipboardSequenceNumber() u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclipboardowner
+[Export("USER32.dll"), System] fn GetClipboardOwner() Win32.Foundation.HWND;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setclipboardviewer
+[Export("USER32.dll"), System] fn SetClipboardViewer(hWndNewViewer: Win32.Foundation.HWND) Win32.Foundation.HWND;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclipboardviewer
+[Export("USER32.dll"), System] fn GetClipboardViewer() Win32.Foundation.HWND;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-changeclipboardchain
+[Export("USER32.dll"), System] fn ChangeClipboardChain(hWndRemove: Win32.Foundation.HWND, hWndNewNext: Win32.Foundation.HWND) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setclipboarddata
+[Export("USER32.dll"), System] fn SetClipboardData(uFormat: u32, hMem: Win32.Foundation.HANDLE) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclipboarddata
+[Export("USER32.dll"), System] fn GetClipboardData(uFormat: u32) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerclipboardformata
+[Export("USER32.dll"), System] fn RegisterClipboardFormatA(lpszFormat: cstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerclipboardformatw
+[Export("USER32.dll"), System] fn RegisterClipboardFormatW(lpszFormat: osstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-countclipboardformats
+[Export("USER32.dll"), System] fn CountClipboardFormats() i32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enumclipboardformats
+[Export("USER32.dll"), System] fn EnumClipboardFormats(format: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclipboardformatnamea
+[Export("USER32.dll"), System] fn GetClipboardFormatNameA(format: u32, lpszFormatName: *utf8, cchMaxCount: i32) i32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getclipboardformatnamew
+[Export("USER32.dll"), System] fn GetClipboardFormatNameW(format: u32, lpszFormatName: *utf16, cchMaxCount: i32) i32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-emptyclipboard
+[Export("USER32.dll"), System] fn EmptyClipboard() Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-isclipboardformatavailable
+[Export("USER32.dll"), System] fn IsClipboardFormatAvailable(format: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getpriorityclipboardformat
+[Export("USER32.dll"), System] fn GetPriorityClipboardFormat(paFormatPriorityList: *u32, cFormats: i32) i32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getopenclipboardwindow
+[Export("USER32.dll"), System] fn GetOpenClipboardWindow() Win32.Foundation.HWND;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-addclipboardformatlistener
+[Export("USER32.dll"), System] fn AddClipboardFormatListener(hwnd: Win32.Foundation.HWND) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-removeclipboardformatlistener
+[Export("USER32.dll"), System] fn RemoveClipboardFormatListener(hwnd: Win32.Foundation.HWND) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getupdatedclipboardformats
+[Export("USER32.dll"), System] fn GetUpdatedClipboardFormats(lpuiFormats: *u32, cFormats: u32, pcFormatsOut: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaldeleteatom
+[Export("KERNEL32.dll"), System] fn GlobalDeleteAtom(nAtom: u16) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-initatomtable
+[Export("KERNEL32.dll"), System] fn InitAtomTable(nSize: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-deleteatom
+[Export("KERNEL32.dll"), System] fn DeleteAtom(nAtom: u16) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaladdatoma
+[Export("KERNEL32.dll"), System] fn GlobalAddAtomA(lpString: ?cstring) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaladdatomw
+[Export("KERNEL32.dll"), System] fn GlobalAddAtomW(lpString: ?osstring) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaladdatomexa
+[Export("KERNEL32.dll"), System] fn GlobalAddAtomExA(lpString: ?cstring, Flags: u32) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globaladdatomexw
+[Export("KERNEL32.dll"), System] fn GlobalAddAtomExW(lpString: ?osstring, Flags: u32) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalfindatoma
+[Export("KERNEL32.dll"), System] fn GlobalFindAtomA(lpString: ?cstring) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalfindatomw
+[Export("KERNEL32.dll"), System] fn GlobalFindAtomW(lpString: ?osstring) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalgetatomnamea
+[Export("KERNEL32.dll"), System] fn GlobalGetAtomNameA(nAtom: u16, lpBuffer: *utf8, nSize: i32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalgetatomnamew
+[Export("KERNEL32.dll"), System] fn GlobalGetAtomNameW(nAtom: u16, lpBuffer: *utf16, nSize: i32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addatoma
+[Export("KERNEL32.dll"), System] fn AddAtomA(lpString: ?cstring) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addatomw
+[Export("KERNEL32.dll"), System] fn AddAtomW(lpString: ?osstring) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findatoma
+[Export("KERNEL32.dll"), System] fn FindAtomA(lpString: ?cstring) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-findatomw
+[Export("KERNEL32.dll"), System] fn FindAtomW(lpString: ?osstring) u16;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getatomnamea
+[Export("KERNEL32.dll"), System] fn GetAtomNameA(nAtom: u16, lpBuffer: *utf8, nSize: i32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getatomnamew
+[Export("KERNEL32.dll"), System] fn GetAtomNameW(nAtom: u16, lpBuffer: *utf16, nSize: i32) u32;
+
+type HSZ: isize;
+
+type HCONV: isize;
+
+type HCONVLIST: isize;
+
+type HDDEDATA: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/dde/ns-dde-ddeack
+struct DDEACK {
+    _bitfield: bitfield: u16 { [Bit(0)] bAppReturnCode: u16: 8, [Bit(8)] reserved: u16: 6, [Bit(14)] fBusy: u16: 1, [Bit(15)] fAck: u16: 1 },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dde/ns-dde-ddeadvise
+struct DDEADVISE {
+    _bitfield: bitfield: u16 { [Bit(0)] reserved: u16: 14, [Bit(14)] fDeferUpd: u16: 1, [Bit(15)] fAckReq: u16: 1 },
+    cfFormat: i16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dde/ns-dde-ddedata
+struct DDEDATA {
+    _bitfield: bitfield: u16 { [Bit(0)] unused: u16: 12, [Bit(12)] fResponse: u16: 1, [Bit(13)] fRelease: u16: 1, [Bit(14)] reserved: u16: 1, [Bit(15)] fAckReq: u16: 1 },
+    cfFormat: i16,
+    Value: [1]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dde/ns-dde-ddepoke
+struct DDEPOKE {
+    _bitfield: bitfield: u16 { [Bit(0)] unused: u16: 13, [Bit(13)] fRelease: u16: 1, [Bit(14)] fReserved: u16: 2 },
+    cfFormat: i16,
+    Value: [1]u8,
+}
+
+struct DDELN {
+    _bitfield: bitfield: u16 { [Bit(0)] unused: u16: 13, [Bit(13)] fRelease: u16: 1, [Bit(14)] fDeferUpd: u16: 1, [Bit(15)] fAckReq: u16: 1 },
+    cfFormat: i16,
+}
+
+struct DDEUP {
+    _bitfield: bitfield: u16 { [Bit(0)] unused: u16: 12, [Bit(12)] fAck: u16: 1, [Bit(13)] fRelease: u16: 1, [Bit(14)] fReserved: u16: 1, [Bit(15)] fAckReq: u16: 1 },
+    cfFormat: i16,
+    rgb: [1]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-hszpair
+struct HSZPAIR {
+    hszSvc: HSZ,
+    hszTopic: HSZ,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-convcontext
+struct CONVCONTEXT {
+    cb: u32,
+    wFlags: u32,
+    wCountryID: u32,
+    iCodePage: i32,
+    dwLangID: u32,
+    dwSecurity: u32,
+    qos: Win32.Security.SECURITY_QUALITY_OF_SERVICE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-convinfo
+struct CONVINFO {
+    cb: u32,
+    hUser: usize,
+    hConvPartner: HCONV,
+    hszSvcPartner: HSZ,
+    hszServiceReq: HSZ,
+    hszTopic: HSZ,
+    hszItem: HSZ,
+    wFmt: u32,
+    wType: DDE_CLIENT_TRANSACTION_TYPE,
+    wStatus: CONVINFO_STATUS,
+    wConvst: CONVINFO_CONVERSATION_STATE,
+    wLastError: u32,
+    hConvList: HCONVLIST,
+    ConvCtxt: CONVCONTEXT,
+    hwnd: Win32.Foundation.HWND,
+    hwndPartner: Win32.Foundation.HWND,
+}
+
+[System]
+type PFNCALLBACK = *fn(wType: u32, wFmt: u32, hConv: HCONV, hsz1: HSZ, hsz2: HSZ, hData: HDDEDATA, dwData1: usize, dwData2: usize) HDDEDATA;
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-ddeml_msg_hook_data
+struct DDEML_MSG_HOOK_DATA {
+    uiLo: usize,
+    uiHi: usize,
+    cbData: u32,
+    Data: [8]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-monmsgstruct
+struct MONMSGSTRUCT {
+    cb: u32,
+    hwndTo: Win32.Foundation.HWND,
+    dwTime: u32,
+    hTask: Win32.Foundation.HANDLE,
+    wMsg: u32,
+    wParam: Win32.Foundation.WPARAM,
+    lParam: Win32.Foundation.LPARAM,
+    dmhd: DDEML_MSG_HOOK_DATA,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-moncbstruct
+struct MONCBSTRUCT {
+    cb: u32,
+    dwTime: u32,
+    hTask: Win32.Foundation.HANDLE,
+    dwRet: u32,
+    wType: u32,
+    wFmt: u32,
+    hConv: HCONV,
+    hsz1: HSZ,
+    hsz2: HSZ,
+    hData: HDDEDATA,
+    dwData1: usize,
+    dwData2: usize,
+    cc: CONVCONTEXT,
+    cbData: u32,
+    Data: [8]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-monhszstructa
+struct MONHSZSTRUCTA {
+    cb: u32,
+    fsAction: Win32.Foundation.BOOL,
+    dwTime: u32,
+    hsz: HSZ,
+    hTask: Win32.Foundation.HANDLE,
+    str: [1]Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-monhszstructw
+struct MONHSZSTRUCTW {
+    cb: u32,
+    fsAction: Win32.Foundation.BOOL,
+    dwTime: u32,
+    hsz: HSZ,
+    hTask: Win32.Foundation.HANDLE,
+    str: [1]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-monerrstruct
+struct MONERRSTRUCT {
+    cb: u32,
+    wLastError: u32,
+    dwTime: u32,
+    hTask: Win32.Foundation.HANDLE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-monlinkstruct
+struct MONLINKSTRUCT {
+    cb: u32,
+    dwTime: u32,
+    hTask: Win32.Foundation.HANDLE,
+    fEstablished: Win32.Foundation.BOOL,
+    fNoData: Win32.Foundation.BOOL,
+    hszSvc: HSZ,
+    hszTopic: HSZ,
+    hszItem: HSZ,
+    wFmt: u32,
+    fServer: Win32.Foundation.BOOL,
+    hConvServer: HCONV,
+    hConvClient: HCONV,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddeml/ns-ddeml-monconvstruct
+struct MONCONVSTRUCT {
+    cb: u32,
+    fConnect: Win32.Foundation.BOOL,
+    dwTime: u32,
+    hTask: Win32.Foundation.HANDLE,
+    hszSvc: HSZ,
+    hszTopic: HSZ,
+    hConvClient: HCONV,
+    hConvServer: HCONV,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-metafilepict
+struct METAFILEPICT {
+    mm: i32,
+    xExt: i32,
+    yExt: i32,
+    hMF: Win32.Graphics.Gdi.HMETAFILE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-copydatastruct
+struct COPYDATASTRUCT {
+    dwData: usize,
+    cbData: u32,
+    lpData: ?*void,
+}

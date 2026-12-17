@@ -1,0 +1,71 @@
+//! Gamepads from Windows.Gaming.Input. Written by hand, as win32metadata has no WinRT classes.
+
+[Only(windows)] namespace Win32.UI.Input.GamingInput;
+
+/// The class name to get `IGamepadStatics` with.
+const Gamepad: osstring = "Windows.Gaming.Input.Gamepad";
+
+bitfield GamepadButtons: u32 {
+    Menu: bool,
+    View: bool,
+    A: bool,
+    B: bool,
+    X: bool,
+    Y: bool,
+    DPadUp: bool,
+    DPadDown: bool,
+    DPadLeft: bool,
+    DPadRight: bool,
+    LeftShoulder: bool,
+    RightShoulder: bool,
+    LeftThumbstick: bool,
+    RightThumbstick: bool,
+    Paddle1: bool,
+    Paddle2: bool,
+    Paddle3: bool,
+    Paddle4: bool,
+}
+
+struct GamepadReading {
+    Timestamp: u64,
+    Buttons: GamepadButtons,
+    LeftTrigger: f64,
+    RightTrigger: f64,
+    LeftThumbstickX: f64,
+    LeftThumbstickY: f64,
+    RightThumbstickX: f64,
+    RightThumbstickY: f64,
+}
+
+struct GamepadVibration {
+    LeftMotor: f64,
+    RightMotor: f64,
+    LeftTrigger: f64,
+    RightTrigger: f64,
+}
+
+[Iid("bc7bb43c-0a69-3903-9e9d-a50f86a45de5")]
+trait IGamepad: Win32.System.WinRT.IInspectable {
+    fn get_Vibration(value: *GamepadVibration) Win32.Foundation.HRESULT;
+    fn put_Vibration(value: GamepadVibration) Win32.Foundation.HRESULT;
+    fn GetCurrentReading(value: *GamepadReading) Win32.Foundation.HRESULT;
+}
+
+/// `IVectorView<Gamepad>`.
+[Iid("eb97bb69-09c9-5a99-86b2-3e36085284d4")]
+trait IVectorView_Gamepad: Win32.System.WinRT.IInspectable {
+    fn GetAt(index: u32, value: **IGamepad) Win32.Foundation.HRESULT;
+    fn get_Size(value: *u32) Win32.Foundation.HRESULT;
+    fn IndexOf(value: *IGamepad, index: *u32, found: *bool) Win32.Foundation.HRESULT;
+    fn GetMany(startIndex: u32, capacity: u32, items: **IGamepad, count: *u32) Win32.Foundation.HRESULT;
+}
+
+/// Handlers are `IEventHandler<Gamepad>`s.
+[Iid("8bbce529-d49c-39e9-9560-e47dde96b7c8")]
+trait IGamepadStatics: Win32.System.WinRT.IInspectable {
+    fn add_GamepadAdded(value: *Win32.System.Com.IUnknown, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_GamepadAdded(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_GamepadRemoved(value: *Win32.System.Com.IUnknown, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_GamepadRemoved(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_Gamepads(value: **IVectorView_Gamepad) Win32.Foundation.HRESULT;
+}

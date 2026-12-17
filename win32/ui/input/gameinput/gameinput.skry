@@ -1,0 +1,1066 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.UI.Input.GameInput;
+
+const FACILITY_GAMEINPUT: u32 = 906;
+const GAMEINPUT_E_DEVICE_DISCONNECTED: Win32.Foundation.HRESULT = -2088108031;
+const GAMEINPUT_E_DEVICE_NOT_FOUND: Win32.Foundation.HRESULT = -2088108030;
+const GAMEINPUT_E_READING_NOT_FOUND: Win32.Foundation.HRESULT = -2088108029;
+const GAMEINPUT_E_REFERENCE_READING_TOO_OLD: Win32.Foundation.HRESULT = -2088108028;
+const GAMEINPUT_E_TIMESTAMP_OUT_OF_RANGE: Win32.Foundation.HRESULT = -2088108027;
+const GAMEINPUT_E_INSUFFICIENT_FORCE_FEEDBACK_RESOURCES: Win32.Foundation.HRESULT = -2088108026;
+[Export("GameInput.dll"), System] fn GameInputCreate(gameInput: **IGameInput) Win32.Foundation.HRESULT;
+
+bitfield GameInputKind: i32 {
+    [Bit(0)] GameInputKindRawDeviceReport: bool,
+    [Bit(1)] GameInputKindControllerAxis: bool,
+    [Bit(2)] GameInputKindControllerButton: bool,
+    [Bit(3)] GameInputKindControllerSwitch: bool,
+    [Bit(4)] GameInputKindKeyboard: bool,
+    [Bit(5)] GameInputKindMouse: bool,
+    [Bit(8)] GameInputKindTouch: bool,
+    [Bit(12)] GameInputKindMotion: bool,
+    [Bit(16)] GameInputKindArcadeStick: bool,
+    [Bit(17)] GameInputKindFlightStick: bool,
+    [Bit(18)] GameInputKindGamepad: bool,
+    [Bit(19)] GameInputKindRacingWheel: bool,
+    [Bit(24)] GameInputKindUiNavigation: bool,
+    const GameInputKindUnknown: GameInputKind = {  },
+    const GameInputKindController: GameInputKind = { GameInputKindControllerAxis: true, GameInputKindControllerButton: true, GameInputKindControllerSwitch: true },
+}
+
+enum GameInputEnumerationKind: i32 {
+    GameInputNoEnumeration = 0,
+    GameInputAsyncEnumeration = 1,
+    GameInputBlockingEnumeration = 2,
+}
+
+bitfield GameInputFocusPolicy: i32 {
+    [Bit(0)] GameInputDisableBackgroundInput: bool,
+    [Bit(1)] GameInputExclusiveForegroundInput: bool,
+    [Bit(2)] GameInputDisableBackgroundGuideButton: bool,
+    [Bit(3)] GameInputExclusiveForegroundGuideButton: bool,
+    [Bit(4)] GameInputDisableBackgroundShareButton: bool,
+    [Bit(5)] GameInputExclusiveForegroundShareButton: bool,
+    const GameInputDefaultFocusPolicy: GameInputFocusPolicy = {  },
+}
+
+enum GameInputSwitchKind: i32 {
+    GameInputUnknownSwitchKind = -1,
+    GameInput2WaySwitch = 0,
+    GameInput4WaySwitch = 1,
+    GameInput8WaySwitch = 2,
+}
+
+enum GameInputSwitchPosition: i32 {
+    GameInputSwitchCenter = 0,
+    GameInputSwitchUp = 1,
+    GameInputSwitchUpRight = 2,
+    GameInputSwitchRight = 3,
+    GameInputSwitchDownRight = 4,
+    GameInputSwitchDown = 5,
+    GameInputSwitchDownLeft = 6,
+    GameInputSwitchLeft = 7,
+    GameInputSwitchUpLeft = 8,
+}
+
+enum GameInputKeyboardKind: i32 {
+    GameInputUnknownKeyboard = -1,
+    GameInputAnsiKeyboard = 0,
+    GameInputIsoKeyboard = 1,
+    GameInputKsKeyboard = 2,
+    GameInputAbntKeyboard = 3,
+    GameInputJisKeyboard = 4,
+}
+
+bitfield GameInputMouseButtons: i32 {
+    [Bit(0)] GameInputMouseLeftButton: bool,
+    [Bit(1)] GameInputMouseRightButton: bool,
+    [Bit(2)] GameInputMouseMiddleButton: bool,
+    [Bit(3)] GameInputMouseButton4: bool,
+    [Bit(4)] GameInputMouseButton5: bool,
+    [Bit(5)] GameInputMouseWheelTiltLeft: bool,
+    [Bit(6)] GameInputMouseWheelTiltRight: bool,
+    const GameInputMouseNone: GameInputMouseButtons = {  },
+}
+
+enum GameInputTouchShape: i32 {
+    GameInputTouchShapeUnknown = -1,
+    GameInputTouchShapePoint = 0,
+    GameInputTouchShape1DLinear = 1,
+    GameInputTouchShape1DRadial = 2,
+    GameInputTouchShape1DIrregular = 3,
+    GameInputTouchShape2DRectangular = 4,
+    GameInputTouchShape2DElliptical = 5,
+    GameInputTouchShape2DIrregular = 6,
+}
+
+enum GameInputMotionAccuracy: i32 {
+    GameInputMotionAccuracyUnknown = -1,
+    GameInputMotionUnavailable = 0,
+    GameInputMotionUnreliable = 1,
+    GameInputMotionApproximate = 2,
+    GameInputMotionAccurate = 3,
+}
+
+bitfield GameInputArcadeStickButtons: i32 {
+    [Bit(0)] GameInputArcadeStickMenu: bool,
+    [Bit(1)] GameInputArcadeStickView: bool,
+    [Bit(2)] GameInputArcadeStickUp: bool,
+    [Bit(3)] GameInputArcadeStickDown: bool,
+    [Bit(4)] GameInputArcadeStickLeft: bool,
+    [Bit(5)] GameInputArcadeStickRight: bool,
+    [Bit(6)] GameInputArcadeStickAction1: bool,
+    [Bit(7)] GameInputArcadeStickAction2: bool,
+    [Bit(8)] GameInputArcadeStickAction3: bool,
+    [Bit(9)] GameInputArcadeStickAction4: bool,
+    [Bit(10)] GameInputArcadeStickAction5: bool,
+    [Bit(11)] GameInputArcadeStickAction6: bool,
+    [Bit(12)] GameInputArcadeStickSpecial1: bool,
+    [Bit(13)] GameInputArcadeStickSpecial2: bool,
+    const GameInputArcadeStickNone: GameInputArcadeStickButtons = {  },
+}
+
+bitfield GameInputFlightStickButtons: i32 {
+    [Bit(0)] GameInputFlightStickMenu: bool,
+    [Bit(1)] GameInputFlightStickView: bool,
+    [Bit(2)] GameInputFlightStickFirePrimary: bool,
+    [Bit(3)] GameInputFlightStickFireSecondary: bool,
+    const GameInputFlightStickNone: GameInputFlightStickButtons = {  },
+}
+
+bitfield GameInputGamepadButtons: i32 {
+    [Bit(0)] GameInputGamepadMenu: bool,
+    [Bit(1)] GameInputGamepadView: bool,
+    [Bit(2)] GameInputGamepadA: bool,
+    [Bit(3)] GameInputGamepadB: bool,
+    [Bit(4)] GameInputGamepadX: bool,
+    [Bit(5)] GameInputGamepadY: bool,
+    [Bit(6)] GameInputGamepadDPadUp: bool,
+    [Bit(7)] GameInputGamepadDPadDown: bool,
+    [Bit(8)] GameInputGamepadDPadLeft: bool,
+    [Bit(9)] GameInputGamepadDPadRight: bool,
+    [Bit(10)] GameInputGamepadLeftShoulder: bool,
+    [Bit(11)] GameInputGamepadRightShoulder: bool,
+    [Bit(12)] GameInputGamepadLeftThumbstick: bool,
+    [Bit(13)] GameInputGamepadRightThumbstick: bool,
+    const GameInputGamepadNone: GameInputGamepadButtons = {  },
+}
+
+bitfield GameInputRacingWheelButtons: i32 {
+    [Bit(0)] GameInputRacingWheelMenu: bool,
+    [Bit(1)] GameInputRacingWheelView: bool,
+    [Bit(2)] GameInputRacingWheelPreviousGear: bool,
+    [Bit(3)] GameInputRacingWheelNextGear: bool,
+    [Bit(4)] GameInputRacingWheelDpadUp: bool,
+    [Bit(5)] GameInputRacingWheelDpadDown: bool,
+    [Bit(6)] GameInputRacingWheelDpadLeft: bool,
+    [Bit(7)] GameInputRacingWheelDpadRight: bool,
+    const GameInputRacingWheelNone: GameInputRacingWheelButtons = {  },
+}
+
+bitfield GameInputUiNavigationButtons: i32 {
+    [Bit(0)] GameInputUiNavigationMenu: bool,
+    [Bit(1)] GameInputUiNavigationView: bool,
+    [Bit(2)] GameInputUiNavigationAccept: bool,
+    [Bit(3)] GameInputUiNavigationCancel: bool,
+    [Bit(4)] GameInputUiNavigationUp: bool,
+    [Bit(5)] GameInputUiNavigationDown: bool,
+    [Bit(6)] GameInputUiNavigationLeft: bool,
+    [Bit(7)] GameInputUiNavigationRight: bool,
+    [Bit(8)] GameInputUiNavigationContext1: bool,
+    [Bit(9)] GameInputUiNavigationContext2: bool,
+    [Bit(10)] GameInputUiNavigationContext3: bool,
+    [Bit(11)] GameInputUiNavigationContext4: bool,
+    [Bit(12)] GameInputUiNavigationPageUp: bool,
+    [Bit(13)] GameInputUiNavigationPageDown: bool,
+    [Bit(14)] GameInputUiNavigationPageLeft: bool,
+    [Bit(15)] GameInputUiNavigationPageRight: bool,
+    [Bit(16)] GameInputUiNavigationScrollUp: bool,
+    [Bit(17)] GameInputUiNavigationScrollDown: bool,
+    [Bit(18)] GameInputUiNavigationScrollLeft: bool,
+    [Bit(19)] GameInputUiNavigationScrollRight: bool,
+    const GameInputUiNavigationNone: GameInputUiNavigationButtons = {  },
+}
+
+bitfield GameInputSystemButtons: i32 {
+    [Bit(0)] GameInputSystemButtonGuide: bool,
+    [Bit(1)] GameInputSystemButtonShare: bool,
+    const GameInputSystemButtonNone: GameInputSystemButtons = {  },
+}
+
+bitfield GameInputDeviceStatus: i32 {
+    [Bit(0)] GameInputDeviceConnected: bool,
+    [Bit(1)] GameInputDeviceInputEnabled: bool,
+    [Bit(2)] GameInputDeviceOutputEnabled: bool,
+    [Bit(3)] GameInputDeviceRawIoEnabled: bool,
+    [Bit(4)] GameInputDeviceAudioCapture: bool,
+    [Bit(5)] GameInputDeviceAudioRender: bool,
+    [Bit(6)] GameInputDeviceSynchronized: bool,
+    [Bit(7)] GameInputDeviceWireless: bool,
+    [Bit(20)] GameInputDeviceUserIdle: bool,
+    const GameInputDeviceNoStatus: GameInputDeviceStatus = {  },
+    const GameInputDeviceAnyStatus: GameInputDeviceStatus = 0xffffff,
+}
+
+enum GameInputBatteryStatus: i32 {
+    GameInputBatteryUnknown = -1,
+    GameInputBatteryNotPresent = 0,
+    GameInputBatteryDischarging = 1,
+    GameInputBatteryIdle = 2,
+    GameInputBatteryCharging = 3,
+}
+
+enum GameInputDeviceFamily: i32 {
+    GameInputFamilyVirtual = -1,
+    GameInputFamilyAggregate = 0,
+    GameInputFamilyXboxOne = 1,
+    GameInputFamilyXbox360 = 2,
+    GameInputFamilyHid = 3,
+    GameInputFamilyI8042 = 4,
+}
+
+bitfield GameInputDeviceCapabilities: i32 {
+    [Bit(0)] GameInputDeviceCapabilityAudio: bool,
+    [Bit(1)] GameInputDeviceCapabilityPluginModule: bool,
+    [Bit(2)] GameInputDeviceCapabilityPowerOff: bool,
+    [Bit(3)] GameInputDeviceCapabilitySynchronization: bool,
+    [Bit(4)] GameInputDeviceCapabilityWireless: bool,
+    const GameInputDeviceCapabilityNone: GameInputDeviceCapabilities = {  },
+}
+
+enum GameInputRawDeviceReportKind: i32 {
+    GameInputRawInputReport = 0,
+    GameInputRawOutputReport = 1,
+    GameInputRawFeatureReport = 2,
+}
+
+bitfield GameInputRawDeviceReportItemFlags: i32 {
+    [Bit(0)] GameInputConstantItem: bool,
+    [Bit(1)] GameInputArrayItem: bool,
+    [Bit(2)] GameInputRelativeItem: bool,
+    [Bit(3)] GameInputWraparoundItem: bool,
+    [Bit(4)] GameInputNonlinearItem: bool,
+    [Bit(5)] GameInputStableItem: bool,
+    [Bit(6)] GameInputNullableItem: bool,
+    [Bit(7)] GameInputVolatileItem: bool,
+    [Bit(8)] GameInputBufferedItem: bool,
+    const GameInputDefaultItem: GameInputRawDeviceReportItemFlags = {  },
+}
+
+enum GameInputRawDeviceItemCollectionKind: i32 {
+    GameInputUnknownItemCollection = -1,
+    GameInputPhysicalItemCollection = 0,
+    GameInputApplicationItemCollection = 1,
+    GameInputLogicalItemCollection = 2,
+    GameInputReportItemCollection = 3,
+    GameInputNamedArrayItemCollection = 4,
+    GameInputUsageSwitchItemCollection = 5,
+    GameInputUsageModifierItemCollection = 6,
+}
+
+enum GameInputRawDevicePhysicalUnitKind: i32 {
+    GameInputPhysicalUnitUnknown = -1,
+    GameInputPhysicalUnitNone = 0,
+    GameInputPhysicalUnitTime = 1,
+    GameInputPhysicalUnitFrequency = 2,
+    GameInputPhysicalUnitLength = 3,
+    GameInputPhysicalUnitVelocity = 4,
+    GameInputPhysicalUnitAcceleration = 5,
+    GameInputPhysicalUnitMass = 6,
+    GameInputPhysicalUnitMomentum = 7,
+    GameInputPhysicalUnitForce = 8,
+    GameInputPhysicalUnitPressure = 9,
+    GameInputPhysicalUnitAngle = 10,
+    GameInputPhysicalUnitAngularVelocity = 11,
+    GameInputPhysicalUnitAngularAcceleration = 12,
+    GameInputPhysicalUnitAngularMass = 13,
+    GameInputPhysicalUnitAngularMomentum = 14,
+    GameInputPhysicalUnitAngularTorque = 15,
+    GameInputPhysicalUnitElectricCurrent = 16,
+    GameInputPhysicalUnitElectricCharge = 17,
+    GameInputPhysicalUnitElectricPotential = 18,
+    GameInputPhysicalUnitEnergy = 19,
+    GameInputPhysicalUnitPower = 20,
+    GameInputPhysicalUnitTemperature = 21,
+    GameInputPhysicalUnitLuminousIntensity = 22,
+    GameInputPhysicalUnitLuminousFlux = 23,
+    GameInputPhysicalUnitIlluminance = 24,
+}
+
+enum GameInputLabel: i32 {
+    GameInputLabelUnknown = -1,
+    GameInputLabelNone = 0,
+    GameInputLabelXboxGuide = 1,
+    GameInputLabelXboxBack = 2,
+    GameInputLabelXboxStart = 3,
+    GameInputLabelXboxMenu = 4,
+    GameInputLabelXboxView = 5,
+    GameInputLabelXboxA = 7,
+    GameInputLabelXboxB = 8,
+    GameInputLabelXboxX = 9,
+    GameInputLabelXboxY = 10,
+    GameInputLabelXboxDPadUp = 11,
+    GameInputLabelXboxDPadDown = 12,
+    GameInputLabelXboxDPadLeft = 13,
+    GameInputLabelXboxDPadRight = 14,
+    GameInputLabelXboxLeftShoulder = 15,
+    GameInputLabelXboxLeftTrigger = 16,
+    GameInputLabelXboxLeftStickButton = 17,
+    GameInputLabelXboxRightShoulder = 18,
+    GameInputLabelXboxRightTrigger = 19,
+    GameInputLabelXboxRightStickButton = 20,
+    GameInputLabelXboxPaddle1 = 21,
+    GameInputLabelXboxPaddle2 = 22,
+    GameInputLabelXboxPaddle3 = 23,
+    GameInputLabelXboxPaddle4 = 24,
+    GameInputLabelLetterA = 25,
+    GameInputLabelLetterB = 26,
+    GameInputLabelLetterC = 27,
+    GameInputLabelLetterD = 28,
+    GameInputLabelLetterE = 29,
+    GameInputLabelLetterF = 30,
+    GameInputLabelLetterG = 31,
+    GameInputLabelLetterH = 32,
+    GameInputLabelLetterI = 33,
+    GameInputLabelLetterJ = 34,
+    GameInputLabelLetterK = 35,
+    GameInputLabelLetterL = 36,
+    GameInputLabelLetterM = 37,
+    GameInputLabelLetterN = 38,
+    GameInputLabelLetterO = 39,
+    GameInputLabelLetterP = 40,
+    GameInputLabelLetterQ = 41,
+    GameInputLabelLetterR = 42,
+    GameInputLabelLetterS = 43,
+    GameInputLabelLetterT = 44,
+    GameInputLabelLetterU = 45,
+    GameInputLabelLetterV = 46,
+    GameInputLabelLetterW = 47,
+    GameInputLabelLetterX = 48,
+    GameInputLabelLetterY = 49,
+    GameInputLabelLetterZ = 50,
+    GameInputLabelNumber0 = 51,
+    GameInputLabelNumber1 = 52,
+    GameInputLabelNumber2 = 53,
+    GameInputLabelNumber3 = 54,
+    GameInputLabelNumber4 = 55,
+    GameInputLabelNumber5 = 56,
+    GameInputLabelNumber6 = 57,
+    GameInputLabelNumber7 = 58,
+    GameInputLabelNumber8 = 59,
+    GameInputLabelNumber9 = 60,
+    GameInputLabelArrowUp = 61,
+    GameInputLabelArrowUpRight = 62,
+    GameInputLabelArrowRight = 63,
+    GameInputLabelArrowDownRight = 64,
+    GameInputLabelArrowDown = 65,
+    GameInputLabelArrowDownLLeft = 66,
+    GameInputLabelArrowLeft = 67,
+    GameInputLabelArrowUpLeft = 68,
+    GameInputLabelArrowUpDown = 69,
+    GameInputLabelArrowLeftRight = 70,
+    GameInputLabelArrowUpDownLeftRight = 71,
+    GameInputLabelArrowClockwise = 72,
+    GameInputLabelArrowCounterClockwise = 73,
+    GameInputLabelArrowReturn = 74,
+    GameInputLabelIconBranding = 75,
+    GameInputLabelIconHome = 76,
+    GameInputLabelIconMenu = 77,
+    GameInputLabelIconCross = 78,
+    GameInputLabelIconCircle = 79,
+    GameInputLabelIconSquare = 80,
+    GameInputLabelIconTriangle = 81,
+    GameInputLabelIconStar = 82,
+    GameInputLabelIconDPadUp = 83,
+    GameInputLabelIconDPadDown = 84,
+    GameInputLabelIconDPadLeft = 85,
+    GameInputLabelIconDPadRight = 86,
+    GameInputLabelIconDialClockwise = 87,
+    GameInputLabelIconDialCounterClockwise = 88,
+    GameInputLabelIconSliderLeftRight = 89,
+    GameInputLabelIconSliderUpDown = 90,
+    GameInputLabelIconWheelUpDown = 91,
+    GameInputLabelIconPlus = 92,
+    GameInputLabelIconMinus = 93,
+    GameInputLabelIconSuspension = 94,
+    GameInputLabelHome = 95,
+    GameInputLabelGuide = 96,
+    GameInputLabelMode = 97,
+    GameInputLabelSelect = 98,
+    GameInputLabelMenu = 99,
+    GameInputLabelView = 100,
+    GameInputLabelBack = 101,
+    GameInputLabelStart = 102,
+    GameInputLabelOptions = 103,
+    GameInputLabelShare = 104,
+    GameInputLabelUp = 105,
+    GameInputLabelDown = 106,
+    GameInputLabelLeft = 107,
+    GameInputLabelRight = 108,
+    GameInputLabelLB = 109,
+    GameInputLabelLT = 110,
+    GameInputLabelLSB = 111,
+    GameInputLabelL1 = 112,
+    GameInputLabelL2 = 113,
+    GameInputLabelL3 = 114,
+    GameInputLabelRB = 115,
+    GameInputLabelRT = 116,
+    GameInputLabelRSB = 117,
+    GameInputLabelR1 = 118,
+    GameInputLabelR2 = 119,
+    GameInputLabelR3 = 120,
+    GameInputLabelP1 = 121,
+    GameInputLabelP2 = 122,
+    GameInputLabelP3 = 123,
+    GameInputLabelP4 = 124,
+}
+
+enum GameInputLocation: i32 {
+    GameInputLocationUnknown = -1,
+    GameInputLocationChassis = 0,
+    GameInputLocationDisplay = 1,
+    GameInputLocationAxis = 2,
+    GameInputLocationButton = 3,
+    GameInputLocationSwitch = 4,
+    GameInputLocationKey = 5,
+    GameInputLocationTouchPad = 6,
+}
+
+bitfield GameInputFeedbackAxes: i32 {
+    [Bit(0)] GameInputFeedbackAxisLinearX: bool,
+    [Bit(1)] GameInputFeedbackAxisLinearY: bool,
+    [Bit(2)] GameInputFeedbackAxisLinearZ: bool,
+    [Bit(3)] GameInputFeedbackAxisAngularX: bool,
+    [Bit(4)] GameInputFeedbackAxisAngularY: bool,
+    [Bit(5)] GameInputFeedbackAxisAngularZ: bool,
+    [Bit(6)] GameInputFeedbackAxisNormal: bool,
+    const GameInputFeedbackAxisNone: GameInputFeedbackAxes = {  },
+}
+
+enum GameInputFeedbackEffectState: i32 {
+    GameInputFeedbackStopped = 0,
+    GameInputFeedbackRunning = 1,
+    GameInputFeedbackPaused = 2,
+}
+
+enum GameInputForceFeedbackEffectKind: i32 {
+    GameInputForceFeedbackConstant = 0,
+    GameInputForceFeedbackRamp = 1,
+    GameInputForceFeedbackSineWave = 2,
+    GameInputForceFeedbackSquareWave = 3,
+    GameInputForceFeedbackTriangleWave = 4,
+    GameInputForceFeedbackSawtoothUpWave = 5,
+    GameInputForceFeedbackSawtoothDownWave = 6,
+    GameInputForceFeedbackSpring = 7,
+    GameInputForceFeedbackFriction = 8,
+    GameInputForceFeedbackDamper = 9,
+    GameInputForceFeedbackInertia = 10,
+}
+
+bitfield GameInputRumbleMotors: i32 {
+    [Bit(0)] GameInputRumbleLowFrequency: bool,
+    [Bit(1)] GameInputRumbleHighFrequency: bool,
+    [Bit(2)] GameInputRumbleLeftTrigger: bool,
+    [Bit(3)] GameInputRumbleRightTrigger: bool,
+    const GameInputRumbleNone: GameInputRumbleMotors = {  },
+}
+
+[System]
+type GameInputReadingCallback = *fn(callbackToken: u64, context: *void, reading: *IGameInputReading, hasOverrunOccurred: bool) void;
+
+[System]
+type GameInputDeviceCallback = *fn(callbackToken: u64, context: *void, device: *IGameInputDevice, timestamp: u64, currentStatus: GameInputDeviceStatus, previousStatus: GameInputDeviceStatus) void;
+
+[System]
+type GameInputSystemButtonCallback = *fn(callbackToken: u64, context: *void, device: *IGameInputDevice, timestamp: u64, currentButtons: GameInputSystemButtons, previousButtons: GameInputSystemButtons) void;
+
+[System]
+type GameInputKeyboardLayoutCallback = *fn(callbackToken: u64, context: *void, device: *IGameInputDevice, timestamp: u64, currentLayout: u32, previousLayout: u32) void;
+
+struct GameInputKeyState {
+    scanCode: u32,
+    codePoint: u32,
+    virtualKey: u8,
+    isDeadKey: u8,
+}
+
+struct GameInputMouseState {
+    buttons: GameInputMouseButtons,
+    positionX: i64,
+    positionY: i64,
+    wheelX: i64,
+    wheelY: i64,
+}
+
+struct GameInputTouchState {
+    touchId: u64,
+    sensorIndex: u32,
+    positionX: f32,
+    positionY: f32,
+    pressure: f32,
+    proximity: f32,
+    contactRectTop: f32,
+    contactRectLeft: f32,
+    contactRectRight: f32,
+    contactRectBottom: f32,
+}
+
+struct GameInputMotionState {
+    accelerationX: f32,
+    accelerationY: f32,
+    accelerationZ: f32,
+    angularVelocityX: f32,
+    angularVelocityY: f32,
+    angularVelocityZ: f32,
+    magneticFieldX: f32,
+    magneticFieldY: f32,
+    magneticFieldZ: f32,
+    orientationW: f32,
+    orientationX: f32,
+    orientationY: f32,
+    orientationZ: f32,
+    accelerometerAccuracy: GameInputMotionAccuracy,
+    gyroscopeAccuracy: GameInputMotionAccuracy,
+    magnetometerAccuracy: GameInputMotionAccuracy,
+    orientationAccuracy: GameInputMotionAccuracy,
+}
+
+struct GameInputArcadeStickState {
+    buttons: GameInputArcadeStickButtons,
+}
+
+struct GameInputFlightStickState {
+    buttons: GameInputFlightStickButtons,
+    hatSwitch: GameInputSwitchPosition,
+    roll: f32,
+    pitch: f32,
+    yaw: f32,
+    throttle: f32,
+}
+
+struct GameInputGamepadState {
+    buttons: GameInputGamepadButtons,
+    leftTrigger: f32,
+    rightTrigger: f32,
+    leftThumbstickX: f32,
+    leftThumbstickY: f32,
+    rightThumbstickX: f32,
+    rightThumbstickY: f32,
+}
+
+struct GameInputRacingWheelState {
+    buttons: GameInputRacingWheelButtons,
+    patternShifterGear: i32,
+    wheel: f32,
+    throttle: f32,
+    brake: f32,
+    clutch: f32,
+    handbrake: f32,
+}
+
+struct GameInputUiNavigationState {
+    buttons: GameInputUiNavigationButtons,
+}
+
+struct GameInputBatteryState {
+    chargeRate: f32,
+    maxChargeRate: f32,
+    remainingCapacity: f32,
+    fullChargeCapacity: f32,
+    status: GameInputBatteryStatus,
+}
+
+struct GameInputString {
+    sizeInBytes: u32,
+    codePointCount: u32,
+    data: ?cstring,
+}
+
+struct GameInputUsage {
+    page: u16,
+    id: u16,
+}
+
+struct GameInputVersion {
+    major: u16,
+    minor: u16,
+    build: u16,
+    revision: u16,
+}
+
+struct GameInputRawDeviceItemCollectionInfo {
+    kind: GameInputRawDeviceItemCollectionKind,
+    childCount: u32,
+    siblingCount: u32,
+    usageCount: u32,
+    usages: ?*GameInputUsage,
+    parent: ?*GameInputRawDeviceItemCollectionInfo,
+    firstSibling: ?*GameInputRawDeviceItemCollectionInfo,
+    previousSibling: ?*GameInputRawDeviceItemCollectionInfo,
+    nextSibling: ?*GameInputRawDeviceItemCollectionInfo,
+    lastSibling: ?*GameInputRawDeviceItemCollectionInfo,
+    firstChild: ?*GameInputRawDeviceItemCollectionInfo,
+    lastChild: ?*GameInputRawDeviceItemCollectionInfo,
+}
+
+struct GameInputRawDeviceReportItemInfo {
+    bitOffset: u32,
+    bitSize: u32,
+    logicalMin: i64,
+    logicalMax: i64,
+    physicalMin: f64,
+    physicalMax: f64,
+    physicalUnits: GameInputRawDevicePhysicalUnitKind,
+    rawPhysicalUnits: u32,
+    rawPhysicalUnitsExponent: i32,
+    flags: GameInputRawDeviceReportItemFlags,
+    usageCount: u32,
+    usages: ?*GameInputUsage,
+    collection: ?*GameInputRawDeviceItemCollectionInfo,
+    itemString: ?*GameInputString,
+}
+
+struct GameInputRawDeviceReportInfo {
+    kind: GameInputRawDeviceReportKind,
+    id: u32,
+    size: u32,
+    itemCount: u32,
+    items: ?*GameInputRawDeviceReportItemInfo,
+}
+
+struct GameInputControllerAxisInfo {
+    mappedInputKinds: GameInputKind,
+    label: GameInputLabel,
+    isContinuous: u8,
+    isNonlinear: u8,
+    isQuantized: u8,
+    hasRestValue: u8,
+    restValue: f32,
+    resolution: u64,
+    legacyDInputIndex: u16,
+    legacyHidIndex: u16,
+    rawReportIndex: u32,
+    inputReport: ?*GameInputRawDeviceReportInfo,
+    inputReportItem: ?*GameInputRawDeviceReportItemInfo,
+}
+
+struct GameInputControllerButtonInfo {
+    mappedInputKinds: GameInputKind,
+    label: GameInputLabel,
+    legacyDInputIndex: u16,
+    legacyHidIndex: u16,
+    rawReportIndex: u32,
+    inputReport: ?*GameInputRawDeviceReportInfo,
+    inputReportItem: ?*GameInputRawDeviceReportItemInfo,
+}
+
+struct GameInputControllerSwitchInfo {
+    mappedInputKinds: GameInputKind,
+    label: GameInputLabel,
+    positionLabels: [9]GameInputLabel,
+    kind: GameInputSwitchKind,
+    legacyDInputIndex: u16,
+    legacyHidIndex: u16,
+    rawReportIndex: u32,
+    inputReport: ?*GameInputRawDeviceReportInfo,
+    inputReportItem: ?*GameInputRawDeviceReportItemInfo,
+}
+
+struct GameInputKeyboardInfo {
+    kind: GameInputKeyboardKind,
+    layout: u32,
+    keyCount: u32,
+    functionKeyCount: u32,
+    maxSimultaneousKeys: u32,
+    platformType: u32,
+    platformSubtype: u32,
+    nativeLanguage: ?*GameInputString,
+}
+
+struct GameInputMouseInfo {
+    supportedButtons: GameInputMouseButtons,
+    sampleRate: u32,
+    sensorDpi: u32,
+    hasWheelX: u8,
+    hasWheelY: u8,
+}
+
+struct GameInputTouchSensorInfo {
+    mappedInputKinds: GameInputKind,
+    label: GameInputLabel,
+    location: GameInputLocation,
+    locationId: u32,
+    resolutionX: u64,
+    resolutionY: u64,
+    shape: GameInputTouchShape,
+    aspectRatio: f32,
+    orientation: f32,
+    physicalWidth: f32,
+    physicalHeight: f32,
+    maxPressure: f32,
+    maxProximity: f32,
+    maxTouchPoints: u32,
+}
+
+struct GameInputMotionInfo {
+    maxAcceleration: f32,
+    maxAngularVelocity: f32,
+    maxMagneticFieldStrength: f32,
+}
+
+struct GameInputArcadeStickInfo {
+    menuButtonLabel: GameInputLabel,
+    viewButtonLabel: GameInputLabel,
+    stickUpLabel: GameInputLabel,
+    stickDownLabel: GameInputLabel,
+    stickLeftLabel: GameInputLabel,
+    stickRightLabel: GameInputLabel,
+    actionButton1Label: GameInputLabel,
+    actionButton2Label: GameInputLabel,
+    actionButton3Label: GameInputLabel,
+    actionButton4Label: GameInputLabel,
+    actionButton5Label: GameInputLabel,
+    actionButton6Label: GameInputLabel,
+    specialButton1Label: GameInputLabel,
+    specialButton2Label: GameInputLabel,
+}
+
+struct GameInputFlightStickInfo {
+    menuButtonLabel: GameInputLabel,
+    viewButtonLabel: GameInputLabel,
+    firePrimaryButtonLabel: GameInputLabel,
+    fireSecondaryButtonLabel: GameInputLabel,
+    hatSwitchKind: GameInputSwitchKind,
+}
+
+struct GameInputGamepadInfo {
+    menuButtonLabel: GameInputLabel,
+    viewButtonLabel: GameInputLabel,
+    aButtonLabel: GameInputLabel,
+    bButtonLabel: GameInputLabel,
+    xButtonLabel: GameInputLabel,
+    yButtonLabel: GameInputLabel,
+    dpadUpLabel: GameInputLabel,
+    dpadDownLabel: GameInputLabel,
+    dpadLeftLabel: GameInputLabel,
+    dpadRightLabel: GameInputLabel,
+    leftShoulderButtonLabel: GameInputLabel,
+    rightShoulderButtonLabel: GameInputLabel,
+    leftThumbstickButtonLabel: GameInputLabel,
+    rightThumbstickButtonLabel: GameInputLabel,
+}
+
+struct GameInputRacingWheelInfo {
+    menuButtonLabel: GameInputLabel,
+    viewButtonLabel: GameInputLabel,
+    previousGearButtonLabel: GameInputLabel,
+    nextGearButtonLabel: GameInputLabel,
+    dpadUpLabel: GameInputLabel,
+    dpadDownLabel: GameInputLabel,
+    dpadLeftLabel: GameInputLabel,
+    dpadRightLabel: GameInputLabel,
+    hasClutch: u8,
+    hasHandbrake: u8,
+    hasPatternShifter: u8,
+    minPatternShifterGear: i32,
+    maxPatternShifterGear: i32,
+    maxWheelAngle: f32,
+}
+
+struct GameInputUiNavigationInfo {
+    menuButtonLabel: GameInputLabel,
+    viewButtonLabel: GameInputLabel,
+    acceptButtonLabel: GameInputLabel,
+    cancelButtonLabel: GameInputLabel,
+    upButtonLabel: GameInputLabel,
+    downButtonLabel: GameInputLabel,
+    leftButtonLabel: GameInputLabel,
+    rightButtonLabel: GameInputLabel,
+    contextButton1Label: GameInputLabel,
+    contextButton2Label: GameInputLabel,
+    contextButton3Label: GameInputLabel,
+    contextButton4Label: GameInputLabel,
+    pageUpButtonLabel: GameInputLabel,
+    pageDownButtonLabel: GameInputLabel,
+    pageLeftButtonLabel: GameInputLabel,
+    pageRightButtonLabel: GameInputLabel,
+    scrollUpButtonLabel: GameInputLabel,
+    scrollDownButtonLabel: GameInputLabel,
+    scrollLeftButtonLabel: GameInputLabel,
+    scrollRightButtonLabel: GameInputLabel,
+    guideButtonLabel: GameInputLabel,
+}
+
+struct GameInputForceFeedbackMotorInfo {
+    supportedAxes: GameInputFeedbackAxes,
+    location: GameInputLocation,
+    locationId: u32,
+    maxSimultaneousEffects: u32,
+    isConstantEffectSupported: u8,
+    isRampEffectSupported: u8,
+    isSineWaveEffectSupported: u8,
+    isSquareWaveEffectSupported: u8,
+    isTriangleWaveEffectSupported: u8,
+    isSawtoothUpWaveEffectSupported: u8,
+    isSawtoothDownWaveEffectSupported: u8,
+    isSpringEffectSupported: u8,
+    isFrictionEffectSupported: u8,
+    isDamperEffectSupported: u8,
+    isInertiaEffectSupported: u8,
+}
+
+struct GameInputHapticWaveformInfo {
+    usage: GameInputUsage,
+    isDurationSupported: u8,
+    isIntensitySupported: u8,
+    isRepeatSupported: u8,
+    isRepeatDelaySupported: u8,
+    defaultDuration: u64,
+}
+
+struct GameInputHapticFeedbackMotorInfo {
+    mappedRumbleMotors: GameInputRumbleMotors,
+    location: GameInputLocation,
+    locationId: u32,
+    waveformCount: u32,
+    waveformInfo: ?*GameInputHapticWaveformInfo,
+}
+
+struct GameInputDeviceInfo {
+    infoSize: u32,
+    vendorId: u16,
+    productId: u16,
+    revisionNumber: u16,
+    interfaceNumber: u8,
+    collectionNumber: u8,
+    usage: GameInputUsage,
+    hardwareVersion: GameInputVersion,
+    firmwareVersion: GameInputVersion,
+    deviceId: Win32.Foundation.APP_LOCAL_DEVICE_ID,
+    deviceRootId: Win32.Foundation.APP_LOCAL_DEVICE_ID,
+    deviceFamily: GameInputDeviceFamily,
+    capabilities: GameInputDeviceCapabilities,
+    supportedInput: GameInputKind,
+    supportedRumbleMotors: GameInputRumbleMotors,
+    inputReportCount: u32,
+    outputReportCount: u32,
+    featureReportCount: u32,
+    controllerAxisCount: u32,
+    controllerButtonCount: u32,
+    controllerSwitchCount: u32,
+    touchPointCount: u32,
+    touchSensorCount: u32,
+    forceFeedbackMotorCount: u32,
+    hapticFeedbackMotorCount: u32,
+    deviceStringCount: u32,
+    deviceDescriptorSize: u32,
+    inputReportInfo: ?*GameInputRawDeviceReportInfo,
+    outputReportInfo: ?*GameInputRawDeviceReportInfo,
+    featureReportInfo: ?*GameInputRawDeviceReportInfo,
+    controllerAxisInfo: ?*GameInputControllerAxisInfo,
+    controllerButtonInfo: ?*GameInputControllerButtonInfo,
+    controllerSwitchInfo: ?*GameInputControllerSwitchInfo,
+    keyboardInfo: ?*GameInputKeyboardInfo,
+    mouseInfo: ?*GameInputMouseInfo,
+    touchSensorInfo: ?*GameInputTouchSensorInfo,
+    motionInfo: ?*GameInputMotionInfo,
+    arcadeStickInfo: ?*GameInputArcadeStickInfo,
+    flightStickInfo: ?*GameInputFlightStickInfo,
+    gamepadInfo: ?*GameInputGamepadInfo,
+    racingWheelInfo: ?*GameInputRacingWheelInfo,
+    uiNavigationInfo: ?*GameInputUiNavigationInfo,
+    forceFeedbackMotorInfo: ?*GameInputForceFeedbackMotorInfo,
+    hapticFeedbackMotorInfo: ?*GameInputHapticFeedbackMotorInfo,
+    displayName: ?*GameInputString,
+    deviceStrings: ?*GameInputString,
+    deviceDescriptorData: ?*void,
+    supportedSystemButtons: GameInputSystemButtons,
+}
+
+struct GameInputForceFeedbackEnvelope {
+    attackDuration: u64,
+    sustainDuration: u64,
+    releaseDuration: u64,
+    attackGain: f32,
+    sustainGain: f32,
+    releaseGain: f32,
+    playCount: u32,
+    repeatDelay: u64,
+}
+
+struct GameInputForceFeedbackMagnitude {
+    linearX: f32,
+    linearY: f32,
+    linearZ: f32,
+    angularX: f32,
+    angularY: f32,
+    angularZ: f32,
+    normal: f32,
+}
+
+struct GameInputForceFeedbackConditionParams {
+    magnitude: GameInputForceFeedbackMagnitude,
+    positiveCoefficient: f32,
+    negativeCoefficient: f32,
+    maxPositiveMagnitude: f32,
+    maxNegativeMagnitude: f32,
+    deadZone: f32,
+    bias: f32,
+}
+
+struct GameInputForceFeedbackConstantParams {
+    envelope: GameInputForceFeedbackEnvelope,
+    magnitude: GameInputForceFeedbackMagnitude,
+}
+
+struct GameInputForceFeedbackPeriodicParams {
+    envelope: GameInputForceFeedbackEnvelope,
+    magnitude: GameInputForceFeedbackMagnitude,
+    frequency: f32,
+    phase: f32,
+    bias: f32,
+}
+
+struct GameInputForceFeedbackRampParams {
+    envelope: GameInputForceFeedbackEnvelope,
+    startMagnitude: GameInputForceFeedbackMagnitude,
+    endMagnitude: GameInputForceFeedbackMagnitude,
+}
+
+struct GameInputForceFeedbackParams {
+    kind: GameInputForceFeedbackEffectKind,
+    data: GameInputForceFeedbackParams_data,
+}
+
+union GameInputForceFeedbackParams_data {
+    constant: GameInputForceFeedbackConstantParams,
+    ramp: GameInputForceFeedbackRampParams,
+    sineWave: GameInputForceFeedbackPeriodicParams,
+    squareWave: GameInputForceFeedbackPeriodicParams,
+    triangleWave: GameInputForceFeedbackPeriodicParams,
+    sawtoothUpWave: GameInputForceFeedbackPeriodicParams,
+    sawtoothDownWave: GameInputForceFeedbackPeriodicParams,
+    spring: GameInputForceFeedbackConditionParams,
+    friction: GameInputForceFeedbackConditionParams,
+    damper: GameInputForceFeedbackConditionParams,
+    inertia: GameInputForceFeedbackConditionParams,
+}
+
+struct GameInputHapticFeedbackParams {
+    waveformIndex: u32,
+    duration: u64,
+    intensity: f32,
+    playCount: u32,
+    repeatDelay: u64,
+}
+
+struct GameInputRumbleParams {
+    lowFrequency: f32,
+    highFrequency: f32,
+    leftTrigger: f32,
+    rightTrigger: f32,
+}
+
+[Iid("11be2a7e-4254-445a-9c09-ffc40f006918")]
+trait IGameInput: Win32.System.Com.IUnknown {
+    fn GetCurrentTimestamp() u64;
+    fn GetCurrentReading(inputKind: GameInputKind, device: ?*IGameInputDevice, reading: **IGameInputReading) Win32.Foundation.HRESULT;
+    fn GetNextReading(referenceReading: *IGameInputReading, inputKind: GameInputKind, device: ?*IGameInputDevice, reading: **IGameInputReading) Win32.Foundation.HRESULT;
+    fn GetPreviousReading(referenceReading: *IGameInputReading, inputKind: GameInputKind, device: ?*IGameInputDevice, reading: **IGameInputReading) Win32.Foundation.HRESULT;
+    fn GetTemporalReading(timestamp: u64, device: *IGameInputDevice, reading: **IGameInputReading) Win32.Foundation.HRESULT;
+    fn RegisterReadingCallback(device: ?*IGameInputDevice, inputKind: GameInputKind, analogThreshold: f32, context: ?*void, callbackFunc: ?GameInputReadingCallback, callbackToken: ?*u64) Win32.Foundation.HRESULT;
+    fn RegisterDeviceCallback(device: ?*IGameInputDevice, inputKind: GameInputKind, statusFilter: GameInputDeviceStatus, enumerationKind: GameInputEnumerationKind, context: ?*void, callbackFunc: ?GameInputDeviceCallback, callbackToken: ?*u64) Win32.Foundation.HRESULT;
+    fn RegisterSystemButtonCallback(device: ?*IGameInputDevice, buttonFilter: GameInputSystemButtons, context: ?*void, callbackFunc: ?GameInputSystemButtonCallback, callbackToken: ?*u64) Win32.Foundation.HRESULT;
+    fn RegisterKeyboardLayoutCallback(device: ?*IGameInputDevice, context: ?*void, callbackFunc: ?GameInputKeyboardLayoutCallback, callbackToken: ?*u64) Win32.Foundation.HRESULT;
+    fn StopCallback(callbackToken: u64) void;
+    fn UnregisterCallback(callbackToken: u64, timeoutInMicroseconds: u64) bool;
+    fn CreateDispatcher(dispatcher: **IGameInputDispatcher) Win32.Foundation.HRESULT;
+    fn CreateAggregateDevice(inputKind: GameInputKind, device: **IGameInputDevice) Win32.Foundation.HRESULT;
+    fn FindDeviceFromId(value: *Win32.Foundation.APP_LOCAL_DEVICE_ID, device: **IGameInputDevice) Win32.Foundation.HRESULT;
+    fn FindDeviceFromObject(value: *Win32.System.Com.IUnknown, device: **IGameInputDevice) Win32.Foundation.HRESULT;
+    fn FindDeviceFromPlatformHandle(value: Win32.Foundation.HANDLE, device: **IGameInputDevice) Win32.Foundation.HRESULT;
+    fn FindDeviceFromPlatformString(value: osstring, device: **IGameInputDevice) Win32.Foundation.HRESULT;
+    fn EnableOemDeviceSupport(vendorId: u16, productId: u16, interfaceNumber: u8, collectionNumber: u8) Win32.Foundation.HRESULT;
+    fn SetFocusPolicy(policy: GameInputFocusPolicy) void;
+}
+
+[Iid("2156947a-e1fa-4de0-a30b-d812931dbd8d")]
+trait IGameInputReading: Win32.System.Com.IUnknown {
+    fn GetInputKind() GameInputKind;
+    fn GetSequenceNumber(inputKind: GameInputKind) u64;
+    fn GetTimestamp() u64;
+    fn GetDevice(device: **IGameInputDevice) void;
+    fn GetRawReport(report: **IGameInputRawDeviceReport) bool;
+    fn GetControllerAxisCount() u32;
+    fn GetControllerAxisState(stateArrayCount: u32, stateArray: *f32) u32;
+    fn GetControllerButtonCount() u32;
+    fn GetControllerButtonState(stateArrayCount: u32, stateArray: *bool) u32;
+    fn GetControllerSwitchCount() u32;
+    fn GetControllerSwitchState(stateArrayCount: u32, stateArray: *GameInputSwitchPosition) u32;
+    fn GetKeyCount() u32;
+    fn GetKeyState(stateArrayCount: u32, stateArray: *GameInputKeyState) u32;
+    fn GetMouseState(state: *GameInputMouseState) bool;
+    fn GetTouchCount() u32;
+    fn GetTouchState(stateArrayCount: u32, stateArray: *GameInputTouchState) u32;
+    fn GetMotionState(state: *GameInputMotionState) bool;
+    fn GetArcadeStickState(state: *GameInputArcadeStickState) bool;
+    fn GetFlightStickState(state: *GameInputFlightStickState) bool;
+    fn GetGamepadState(state: *GameInputGamepadState) bool;
+    fn GetRacingWheelState(state: *GameInputRacingWheelState) bool;
+    fn GetUiNavigationState(state: *GameInputUiNavigationState) bool;
+}
+
+[Iid("31dd86fb-4c1b-408a-868f-439b3cd47125")]
+trait IGameInputDevice: Win32.System.Com.IUnknown {
+    fn GetDeviceInfo() ?*GameInputDeviceInfo;
+    fn GetDeviceStatus() GameInputDeviceStatus;
+    fn GetBatteryState(state: *GameInputBatteryState) void;
+    fn CreateForceFeedbackEffect(motorIndex: u32, params: *GameInputForceFeedbackParams, effect: **IGameInputForceFeedbackEffect) Win32.Foundation.HRESULT;
+    fn IsForceFeedbackMotorPoweredOn(motorIndex: u32) bool;
+    fn SetForceFeedbackMotorGain(motorIndex: u32, masterGain: f32) void;
+    fn SetHapticMotorState(motorIndex: u32, params: ?*GameInputHapticFeedbackParams) Win32.Foundation.HRESULT;
+    fn SetRumbleState(params: ?*GameInputRumbleParams) void;
+    fn SetInputSynchronizationState(enabled: u8) void;
+    fn SendInputSynchronizationHint() void;
+    fn PowerOff() void;
+    fn CreateRawDeviceReport(reportId: u32, reportKind: GameInputRawDeviceReportKind, report: **IGameInputRawDeviceReport) Win32.Foundation.HRESULT;
+    fn GetRawDeviceFeature(reportId: u32, report: **IGameInputRawDeviceReport) Win32.Foundation.HRESULT;
+    fn SetRawDeviceFeature(report: *IGameInputRawDeviceReport) Win32.Foundation.HRESULT;
+    fn SendRawDeviceOutput(report: *IGameInputRawDeviceReport) Win32.Foundation.HRESULT;
+    fn SendRawDeviceOutputWithResponse(requestReport: *IGameInputRawDeviceReport, responseReport: **IGameInputRawDeviceReport) Win32.Foundation.HRESULT;
+    fn ExecuteRawDeviceIoControl(controlCode: u32, inputBufferSize: usize, inputBuffer: ?*void, outputBufferSize: usize, outputBuffer: ?*void, outputSize: ?*usize) Win32.Foundation.HRESULT;
+    fn AcquireExclusiveRawDeviceAccess(timeoutInMicroseconds: u64) bool;
+    fn ReleaseExclusiveRawDeviceAccess() void;
+}
+
+[Iid("415eed2e-98cb-42c2-8f28-b94601074e31")]
+trait IGameInputDispatcher: Win32.System.Com.IUnknown {
+    fn Dispatch(quotaInMicroseconds: u64) bool;
+    fn OpenWaitHandle(waitHandle: *Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+}
+
+[Iid("51bda05e-f742-45d9-b085-9444ae48381d")]
+trait IGameInputForceFeedbackEffect: Win32.System.Com.IUnknown {
+    fn GetDevice(device: **IGameInputDevice) void;
+    fn GetMotorIndex() u32;
+    fn GetGain() f32;
+    fn SetGain(gain: f32) void;
+    fn GetParams(params: *GameInputForceFeedbackParams) void;
+    fn SetParams(params: *GameInputForceFeedbackParams) bool;
+    fn GetState() GameInputFeedbackEffectState;
+    fn SetState(state: GameInputFeedbackEffectState) void;
+}
+
+[Iid("61f08cf1-1ffc-40ca-a2b8-e1ab8bc5b6dc")]
+trait IGameInputRawDeviceReport: Win32.System.Com.IUnknown {
+    fn GetDevice(device: **IGameInputDevice) void;
+    fn GetReportInfo() ?*GameInputRawDeviceReportInfo;
+    fn GetRawDataSize() usize;
+    fn GetRawData(bufferSize: usize, buffer: *void) usize;
+    fn SetRawData(bufferSize: usize, buffer: *void) bool;
+    fn GetItemValue(itemIndex: u32, value: *i64) bool;
+    fn SetItemValue(itemIndex: u32, value: i64) bool;
+    fn ResetItemValue(itemIndex: u32) bool;
+    fn ResetAllItems() bool;
+}

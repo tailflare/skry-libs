@@ -1,0 +1,28 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.NetworkManagement.WNet;
+
+bitfield NET_RESOURCE_TYPE: u32 {
+    [Bit(0)] RESOURCETYPE_DISK: bool,
+    [Bit(1)] RESOURCETYPE_PRINT: bool,
+    const RESOURCETYPE_ANY: NET_RESOURCE_TYPE = {  },
+}
+
+enum NET_RESOURCE_SCOPE: u32 {
+    RESOURCE_CONNECTED = 1,
+    RESOURCE_CONTEXT = 5,
+    RESOURCE_GLOBALNET = 2,
+    RESOURCE_REMEMBERED = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnetwk/ns-winnetwk-netresourcea
+struct NETRESOURCEA {
+    dwScope: NET_RESOURCE_SCOPE,
+    dwType: NET_RESOURCE_TYPE,
+    dwDisplayType: u32,
+    dwUsage: u32,
+    lpLocalName: ?*utf8,
+    lpRemoteName: ?*utf8,
+    lpComment: ?*utf8,
+    lpProvider: ?*utf8,
+}

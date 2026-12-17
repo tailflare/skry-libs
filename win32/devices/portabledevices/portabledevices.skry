@@ -1,0 +1,268 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Devices.PortableDevices;
+
+/// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues
+[Iid("6848f6f2-3155-4f86-b6f5-263eeeab3143")]
+trait IPortableDeviceValues: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getcount
+    fn GetCount(pcelt: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getat
+    fn GetAt(index: u32, pKey: *Win32.Foundation.PROPERTYKEY, pValue: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setvalue
+    fn SetValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getvalue
+    fn GetValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setstringvalue
+    fn SetStringValue(key: *Win32.Foundation.PROPERTYKEY, Value: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getstringvalue
+    fn GetStringValue(key: *Win32.Foundation.PROPERTYKEY, pValue: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setunsignedintegervalue
+    fn SetUnsignedIntegerValue(key: *Win32.Foundation.PROPERTYKEY, Value: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getunsignedintegervalue
+    fn GetUnsignedIntegerValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setsignedintegervalue
+    fn SetSignedIntegerValue(key: *Win32.Foundation.PROPERTYKEY, Value: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getsignedintegervalue
+    fn GetSignedIntegerValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setunsignedlargeintegervalue
+    fn SetUnsignedLargeIntegerValue(key: *Win32.Foundation.PROPERTYKEY, Value: u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getunsignedlargeintegervalue
+    fn GetUnsignedLargeIntegerValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setsignedlargeintegervalue
+    fn SetSignedLargeIntegerValue(key: *Win32.Foundation.PROPERTYKEY, Value: i64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getsignedlargeintegervalue
+    fn GetSignedLargeIntegerValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *i64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setfloatvalue
+    fn SetFloatValue(key: *Win32.Foundation.PROPERTYKEY, Value: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getfloatvalue
+    fn GetFloatValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-seterrorvalue
+    fn SetErrorValue(key: *Win32.Foundation.PROPERTYKEY, Value: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-geterrorvalue
+    fn GetErrorValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setkeyvalue
+    fn SetKeyValue(key: *Win32.Foundation.PROPERTYKEY, Value: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getkeyvalue
+    fn GetKeyValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setboolvalue
+    fn SetBoolValue(key: *Win32.Foundation.PROPERTYKEY, Value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getboolvalue
+    fn GetBoolValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setiunknownvalue
+    fn SetIUnknownValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getiunknownvalue
+    fn GetIUnknownValue(key: *Win32.Foundation.PROPERTYKEY, ppValue: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setguidvalue
+    fn SetGuidValue(key: *Win32.Foundation.PROPERTYKEY, Value: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getguidvalue
+    fn GetGuidValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setbuffervalue
+    fn SetBufferValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *u8, cbValue: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getbuffervalue
+    fn GetBufferValue(key: *Win32.Foundation.PROPERTYKEY, ppValue: **u8, pcbValue: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setiportabledevicevaluesvalue
+    fn SetIPortableDeviceValuesValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getiportabledevicevaluesvalue
+    fn GetIPortableDeviceValuesValue(key: *Win32.Foundation.PROPERTYKEY, ppValue: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setiportabledevicepropvariantcollectionvalue
+    fn SetIPortableDevicePropVariantCollectionValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getiportabledevicepropvariantcollectionvalue
+    fn GetIPortableDevicePropVariantCollectionValue(key: *Win32.Foundation.PROPERTYKEY, ppValue: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setiportabledevicekeycollectionvalue
+    fn SetIPortableDeviceKeyCollectionValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *IPortableDeviceKeyCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getiportabledevicekeycollectionvalue
+    fn GetIPortableDeviceKeyCollectionValue(key: *Win32.Foundation.PROPERTYKEY, ppValue: **IPortableDeviceKeyCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-setiportabledevicevaluescollectionvalue
+    fn SetIPortableDeviceValuesCollectionValue(key: *Win32.Foundation.PROPERTYKEY, pValue: *IPortableDeviceValuesCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-getiportabledevicevaluescollectionvalue
+    fn GetIPortableDeviceValuesCollectionValue(key: *Win32.Foundation.PROPERTYKEY, ppValue: **IPortableDeviceValuesCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-removevalue
+    fn RemoveValue(key: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-copyvaluesfrompropertystore
+    fn CopyValuesFromPropertyStore(pStore: *Win32.UI.Shell.PropertiesSystem.IPropertyStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-copyvaluestopropertystore
+    fn CopyValuesToPropertyStore(pStore: *Win32.UI.Shell.PropertiesSystem.IPropertyStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevalues-clear
+    fn Clear() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicekeycollection
+[Iid("dada2357-e0ad-492e-98db-dd61c53ba353")]
+trait IPortableDeviceKeyCollection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicekeycollection-getcount
+    fn GetCount(pcElems: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicekeycollection-getat
+    fn GetAt(dwIndex: u32, pKey: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicekeycollection-add
+    fn Add(Key: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicekeycollection-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicekeycollection-removeat
+    fn RemoveAt(dwIndex: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicepropvariantcollection
+[Iid("89b2e422-4f1b-4316-bcef-a44afea83eb3")]
+trait IPortableDevicePropVariantCollection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicepropvariantcollection-getcount
+    fn GetCount(pcElems: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicepropvariantcollection-getat
+    fn GetAt(dwIndex: u32, pValue: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicepropvariantcollection-add
+    fn Add(pValue: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicepropvariantcollection-gettype
+    fn GetType(pvt: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicepropvariantcollection-changetype
+    fn ChangeType(vt: u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicepropvariantcollection-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicepropvariantcollection-removeat
+    fn RemoveAt(dwIndex: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevaluescollection
+[Iid("6e3f2d79-4e07-48c4-8208-d8c2e5af4a99")]
+trait IPortableDeviceValuesCollection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevaluescollection-getcount
+    fn GetCount(pcElems: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevaluescollection-getat
+    fn GetAt(dwIndex: u32, ppValues: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevaluescollection-add
+    fn Add(pValues: *IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevaluescollection-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/wpd_sdk/iportabledevicevaluescollection-removeat
+    fn RemoveAt(dwIndex: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nn-portabledeviceapi-iportabledevice
+[Iid("625e2df8-6392-4cf0-9ad1-3cfa5f17775c")]
+trait IPortableDevice: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-open
+    fn Open(pszPnPDeviceID: osstring, pClientInfo: *IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-sendcommand
+    fn SendCommand(dwFlags: u32, pParameters: *IPortableDeviceValues, ppResults: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-content
+    fn Content(ppContent: **IPortableDeviceContent) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-capabilities
+    fn Capabilities(ppCapabilities: **IPortableDeviceCapabilities) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-cancel
+    fn Cancel() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-close
+    fn Close() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-advise
+    fn Advise(dwFlags: u32, pCallback: *IPortableDeviceEventCallback, pParameters: *IPortableDeviceValues, ppszCookie: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-unadvise
+    fn Unadvise(pszCookie: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevice-getpnpdeviceid
+    fn GetPnPDeviceID(ppszPnPDeviceID: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nn-portabledeviceapi-iportabledevicecontent
+[Iid("6a96ed84-7c73-4480-9938-bf5af477d426")]
+trait IPortableDeviceContent: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-enumobjects
+    fn EnumObjects(dwFlags: u32, pszParentObjectID: osstring, pFilter: *IPortableDeviceValues, ppEnum: **IEnumPortableDeviceObjectIDs) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-properties
+    fn Properties(ppProperties: **IPortableDeviceProperties) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-transfer
+    fn Transfer(ppResources: **IPortableDeviceResources) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-createobjectwithpropertiesonly
+    fn CreateObjectWithPropertiesOnly(pValues: *IPortableDeviceValues, ppszObjectID: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-createobjectwithpropertiesanddata
+    fn CreateObjectWithPropertiesAndData(pValues: *IPortableDeviceValues, ppData: **Win32.System.Com.IStream, pdwOptimalWriteBufferSize: *u32, ppszCookie: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-delete
+    fn Delete(dwOptions: u32, pObjectIDs: *IPortableDevicePropVariantCollection, ppResults: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-getobjectidsfrompersistentuniqueids
+    fn GetObjectIDsFromPersistentUniqueIDs(pPersistentUniqueIDs: *IPortableDevicePropVariantCollection, ppObjectIDs: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-cancel
+    fn Cancel() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-move
+    fn Move(pObjectIDs: *IPortableDevicePropVariantCollection, pszDestinationFolderObjectID: osstring, ppResults: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecontent-copy
+    fn Copy(pObjectIDs: *IPortableDevicePropVariantCollection, pszDestinationFolderObjectID: osstring, ppResults: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nn-portabledeviceapi-ienumportabledeviceobjectids
+[Iid("10ece955-cf41-4728-bfa0-41eedf1bbf19")]
+trait IEnumPortableDeviceObjectIDs: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-ienumportabledeviceobjectids-next
+    fn Next(cObjects: u32, pObjIDs: **utf16, pcFetched: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-ienumportabledeviceobjectids-skip
+    fn Skip(cObjects: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-ienumportabledeviceobjectids-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-ienumportabledeviceobjectids-clone
+    fn Clone(ppEnum: **IEnumPortableDeviceObjectIDs) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-ienumportabledeviceobjectids-cancel
+    fn Cancel() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nn-portabledeviceapi-iportabledeviceproperties
+[Iid("7f6d695c-03df-4439-a809-59266beee3a6")]
+trait IPortableDeviceProperties: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceproperties-getsupportedproperties
+    fn GetSupportedProperties(pszObjectID: osstring, ppKeys: **IPortableDeviceKeyCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceproperties-getpropertyattributes
+    fn GetPropertyAttributes(pszObjectID: osstring, Key: *Win32.Foundation.PROPERTYKEY, ppAttributes: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceproperties-getvalues
+    fn GetValues(pszObjectID: osstring, pKeys: *IPortableDeviceKeyCollection, ppValues: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceproperties-setvalues
+    fn SetValues(pszObjectID: osstring, pValues: *IPortableDeviceValues, ppResults: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceproperties-delete
+    fn Delete(pszObjectID: osstring, pKeys: *IPortableDeviceKeyCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceproperties-cancel
+    fn Cancel() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nn-portabledeviceapi-iportabledeviceresources
+[Iid("fd8878ac-d841-4d17-891c-e6829cdb6934")]
+trait IPortableDeviceResources: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceresources-getsupportedresources
+    fn GetSupportedResources(pszObjectID: osstring, ppKeys: **IPortableDeviceKeyCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceresources-getresourceattributes
+    fn GetResourceAttributes(pszObjectID: osstring, Key: *Win32.Foundation.PROPERTYKEY, ppResourceAttributes: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceresources-getstream
+    fn GetStream(pszObjectID: osstring, Key: *Win32.Foundation.PROPERTYKEY, dwMode: u32, pdwOptimalBufferSize: *u32, ppStream: **Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceresources-delete
+    fn Delete(pszObjectID: osstring, pKeys: *IPortableDeviceKeyCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceresources-cancel
+    fn Cancel() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceresources-createresource
+    fn CreateResource(pResourceAttributes: *IPortableDeviceValues, ppData: **Win32.System.Com.IStream, pdwOptimalWriteBufferSize: *u32, ppszCookie: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nn-portabledeviceapi-iportabledevicecapabilities
+[Iid("2c8c6dbf-e3dc-4061-becc-8542e810d126")]
+trait IPortableDeviceCapabilities: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getsupportedcommands
+    fn GetSupportedCommands(ppCommands: **IPortableDeviceKeyCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getcommandoptions
+    fn GetCommandOptions(Command: *Win32.Foundation.PROPERTYKEY, ppOptions: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getfunctionalcategories
+    fn GetFunctionalCategories(ppCategories: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getfunctionalobjects
+    fn GetFunctionalObjects(Category: *Guid, ppObjectIDs: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getsupportedcontenttypes
+    fn GetSupportedContentTypes(Category: *Guid, ppContentTypes: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getsupportedformats
+    fn GetSupportedFormats(ContentType: *Guid, ppFormats: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getsupportedformatproperties
+    fn GetSupportedFormatProperties(Format: *Guid, ppKeys: **IPortableDeviceKeyCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getfixedpropertyattributes
+    fn GetFixedPropertyAttributes(Format: *Guid, Key: *Win32.Foundation.PROPERTYKEY, ppAttributes: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-cancel
+    fn Cancel() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-getsupportedevents
+    fn GetSupportedEvents(ppEvents: **IPortableDevicePropVariantCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledevicecapabilities-geteventoptions
+    fn GetEventOptions(Event: *Guid, ppOptions: **IPortableDeviceValues) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nn-portabledeviceapi-iportabledeviceeventcallback
+[Iid("a8792a31-f385-493c-a893-40f64eb45f6e")]
+trait IPortableDeviceEventCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/portabledeviceapi/nf-portabledeviceapi-iportabledeviceeventcallback-onevent
+    fn OnEvent(pEventParameters: *IPortableDeviceValues) Win32.Foundation.HRESULT;
+}

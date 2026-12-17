@@ -1,0 +1,2798 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Com;
+
+const COLE_DEFAULT_PRINCIPAL: isize = -1;
+const COLE_DEFAULT_AUTHINFO: i32 = -1;
+const CLSID_GlobalOptions: Guid = { data1: 0x0000034b, data2: 0x0000, data3: 0x0000, data4: { 0xc0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x46 } };
+const MARSHALINTERFACE_MIN: u32 = 500;
+const ASYNC_MODE_COMPATIBILITY: i32 = 1;
+const ASYNC_MODE_DEFAULT: i32 = 0;
+const STGTY_REPEAT: i32 = 256;
+const STG_TOEND: i32 = -1;
+const STG_LAYOUT_SEQUENTIAL: i32 = 0;
+const STG_LAYOUT_INTERLEAVED: i32 = 1;
+const COM_RIGHTS_EXECUTE: u32 = 1;
+const COM_RIGHTS_EXECUTE_LOCAL: u32 = 2;
+const COM_RIGHTS_EXECUTE_REMOTE: u32 = 4;
+const COM_RIGHTS_ACTIVATE_LOCAL: u32 = 8;
+const COM_RIGHTS_ACTIVATE_REMOTE: u32 = 16;
+const COM_RIGHTS_RESERVED1: u32 = 32;
+const COM_RIGHTS_RESERVED2: u32 = 64;
+const CWMO_MAX_HANDLES: u32 = 56;
+const ROTREGFLAGS_ALLOWANYCLIENT: u32 = 1;
+const APPIDREGFLAGS_ACTIVATE_IUSERVER_INDESKTOP: u32 = 1;
+const APPIDREGFLAGS_SECURE_SERVER_PROCESS_SD_AND_BIND: u32 = 2;
+const APPIDREGFLAGS_ISSUE_ACTIVATION_RPC_AT_IDENTIFY: u32 = 4;
+const APPIDREGFLAGS_IUSERVER_UNMODIFIED_LOGON_TOKEN: u32 = 8;
+const APPIDREGFLAGS_IUSERVER_SELF_SID_IN_LAUNCH_PERMISSION: u32 = 16;
+const APPIDREGFLAGS_IUSERVER_ACTIVATE_IN_CLIENT_SESSION_ONLY: u32 = 32;
+const APPIDREGFLAGS_RESERVED1: u32 = 64;
+const APPIDREGFLAGS_RESERVED2: u32 = 128;
+const APPIDREGFLAGS_RESERVED3: u32 = 256;
+const APPIDREGFLAGS_RESERVED4: u32 = 512;
+const APPIDREGFLAGS_RESERVED5: u32 = 1024;
+const APPIDREGFLAGS_AAA_NO_IMPLICIT_ACTIVATE_AS_IU: u32 = 2048;
+const APPIDREGFLAGS_RESERVED7: u32 = 4096;
+const APPIDREGFLAGS_RESERVED8: u32 = 8192;
+const APPIDREGFLAGS_RESERVED9: u32 = 16384;
+const APPIDREGFLAGS_RESERVED10: u32 = 32768;
+const DCOMSCM_ACTIVATION_USE_ALL_AUTHNSERVICES: u32 = 1;
+const DCOMSCM_ACTIVATION_DISALLOW_UNSECURE_CALL: u32 = 2;
+const DCOMSCM_RESOLVE_USE_ALL_AUTHNSERVICES: u32 = 4;
+const DCOMSCM_RESOLVE_DISALLOW_UNSECURE_CALL: u32 = 8;
+const DCOMSCM_PING_USE_MID_AUTHNSERVICE: u32 = 16;
+const DCOMSCM_PING_DISALLOW_UNSECURE_CALL: u32 = 32;
+const MAXLSN: u64 = 9223372036854775807;
+const DMUS_ERRBASE: u32 = 4096;
+[Export("ole32.dll"), System] fn CoBuildVersion() u32;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coinitialize
+[Export("OLE32.dll"), System] fn CoInitialize(pvReserved: ?*void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregistermallocspy
+[Export("OLE32.dll"), System] fn CoRegisterMallocSpy(pMallocSpy: *IMallocSpy) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-corevokemallocspy
+[Export("OLE32.dll"), System] fn CoRevokeMallocSpy() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregisterinitializespy
+[Export("OLE32.dll"), System] fn CoRegisterInitializeSpy(pSpy: *IInitializeSpy, puliCookie: *u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-corevokeinitializespy
+[Export("OLE32.dll"), System] fn CoRevokeInitializeSpy(uliCookie: u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetsystemsecuritypermissions
+[Export("OLE32.dll"), System] fn CoGetSystemSecurityPermissions(comSDType: COMSD, ppSD: *Win32.Security.PSECURITY_DESCRIPTOR) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coloadlibrary
+[Export("OLE32.dll"), System] fn CoLoadLibrary(lpszLibName: *utf16, bAutoFree: Win32.Foundation.BOOL) Win32.Foundation.HINSTANCE;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofreelibrary
+[Export("OLE32.dll"), System] fn CoFreeLibrary(hInst: Win32.Foundation.HINSTANCE) void;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofreealllibraries
+[Export("OLE32.dll"), System] fn CoFreeAllLibraries() void;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coallowsetforegroundwindow
+[Export("OLE32.dll"), System] fn CoAllowSetForegroundWindow(pUnk: *IUnknown, lpvReserved: ?*void) Win32.Foundation.HRESULT;
+[Export("ole32.dll"), System] fn DcomChannelSetHResult(pvReserved: ?*void, pulReserved: ?*u32, appsHR: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coisole1class
+[Export("ole32.dll"), System] fn CoIsOle1Class(rclsid: *Guid) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-clsidfromprogidex
+[Export("OLE32.dll"), System] fn CLSIDFromProgIDEx(lpszProgID: osstring, lpclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cofiletimetodosdatetime
+[Export("OLE32.dll"), System] fn CoFileTimeToDosDateTime(lpFileTime: *Win32.Foundation.FILETIME, lpDosDate: *u16, lpDosTime: *u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-codosdatetimetofiletime
+[Export("OLE32.dll"), System] fn CoDosDateTimeToFileTime(nDosDate: u16, nDosTime: u16, lpFileTime: *Win32.Foundation.FILETIME) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cofiletimenow
+[Export("OLE32.dll"), System] fn CoFileTimeNow(lpFileTime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregisterchannelhook
+[Export("ole32.dll"), System] fn CoRegisterChannelHook(ExtensionUuid: *Guid, pChannelHook: *IChannelHook) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cotreatasclass
+[Export("OLE32.dll"), System] fn CoTreatAsClass(clsidOld: *Guid, clsidNew: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-createdataadviseholder
+[Export("OLE32.dll"), System] fn CreateDataAdviseHolder(ppDAHolder: **IDataAdviseHolder) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createdatacache
+[Export("OLE32.dll"), System] fn CreateDataCache(pUnkOuter: ?*IUnknown, rclsid: *Guid, iid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coinstall
+[Export("ole32.dll"), System] fn CoInstall(pbc: *IBindCtx, dwFlags: u32, pClassSpec: *uCLSSPEC, pQuery: *QUERYCONTEXT, pszCodeBase: *utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-bindmoniker
+[Export("OLE32.dll"), System] fn BindMoniker(pmk: *IMoniker, grfOpt: u32, iidResult: *Guid, ppvResult: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetobject
+[Export("OLE32.dll"), System] fn CoGetObject(pszName: osstring, pBindOptions: ?*BIND_OPTS, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-mkparsedisplayname
+[Export("OLE32.dll"), System] fn MkParseDisplayName(pbc: *IBindCtx, szUserName: osstring, pchEaten: *u32, ppmk: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-monikerrelativepathto
+[Export("ole32.dll"), System] fn MonikerRelativePathTo(pmkSrc: *IMoniker, pmkDest: *IMoniker, ppmkRelPath: **IMoniker, dwReserved: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-monikercommonprefixwith
+[Export("ole32.dll"), System] fn MonikerCommonPrefixWith(pmkThis: *IMoniker, pmkOther: *IMoniker, ppmkCommon: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createbindctx
+[Export("OLE32.dll"), System] fn CreateBindCtx(reserved: u32, ppbc: **IBindCtx) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-creategenericcomposite
+[Export("OLE32.dll"), System] fn CreateGenericComposite(pmkFirst: ?*IMoniker, pmkRest: ?*IMoniker, ppmkComposite: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-getclassfile
+[Export("OLE32.dll"), System] fn GetClassFile(szFilename: osstring, pclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createclassmoniker
+[Export("OLE32.dll"), System] fn CreateClassMoniker(rclsid: *Guid, ppmk: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createfilemoniker
+[Export("OLE32.dll"), System] fn CreateFileMoniker(lpszPathName: osstring, ppmk: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createitemmoniker
+[Export("OLE32.dll"), System] fn CreateItemMoniker(lpszDelim: osstring, lpszItem: osstring, ppmk: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createantimoniker
+[Export("OLE32.dll"), System] fn CreateAntiMoniker(ppmk: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createpointermoniker
+[Export("OLE32.dll"), System] fn CreatePointerMoniker(punk: ?*IUnknown, ppmk: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-createobjrefmoniker
+[Export("OLE32.dll"), System] fn CreateObjrefMoniker(punk: ?*IUnknown, ppmk: **IMoniker) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-getrunningobjecttable
+[Export("OLE32.dll"), System] fn GetRunningObjectTable(reserved: u32, pprot: **IRunningObjectTable) Win32.Foundation.HRESULT;
+[Export("ole32.dll"), System] fn CreateStdProgressIndicator(hwndParent: Win32.Foundation.HWND, pszTitle: osstring, pIbscCaller: *IBindStatusCallback, ppIbsc: **IBindStatusCallback) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetmalloc
+[Export("OLE32.dll"), System] fn CoGetMalloc(dwMemContext: u32, ppMalloc: **IMalloc) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-couninitialize
+[Export("OLE32.dll"), System] fn CoUninitialize() void;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetcurrentprocess
+[Export("OLE32.dll"), System] fn CoGetCurrentProcess() u32;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coinitializeex
+[Export("OLE32.dll"), System] fn CoInitializeEx(pvReserved: ?*void, dwCoInit: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetcallertid
+[Export("OLE32.dll"), System] fn CoGetCallerTID(lpdwTID: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetcurrentlogicalthreadid
+[Export("OLE32.dll"), System] fn CoGetCurrentLogicalThreadId(pguid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetcontexttoken
+[Export("OLE32.dll"), System] fn CoGetContextToken(pToken: *usize) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetapartmenttype
+[Export("OLE32.dll"), System] fn CoGetApartmentType(pAptType: *APTTYPE, pAptQualifier: *APTTYPEQUALIFIER) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coincrementmtausage
+[Export("OLE32.dll"), System] fn CoIncrementMTAUsage(pCookie: *CO_MTA_USAGE_COOKIE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-codecrementmtausage
+[Export("OLE32.dll"), System] fn CoDecrementMTAUsage(Cookie: CO_MTA_USAGE_COOKIE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coallowunmarshalerclsid
+[Export("OLE32.dll"), System] fn CoAllowUnmarshalerCLSID(clsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetobjectcontext
+[Export("OLE32.dll"), System] fn CoGetObjectContext(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetclassobject
+[Export("OLE32.dll"), System] fn CoGetClassObject(rclsid: *Guid, dwClsContext: u32, pvReserved: ?*void, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coregisterclassobject
+[Export("OLE32.dll"), System] fn CoRegisterClassObject(rclsid: *Guid, pUnk: *IUnknown, dwClsContext: CLSCTX, flags: u32, lpdwRegister: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-corevokeclassobject
+[Export("OLE32.dll"), System] fn CoRevokeClassObject(dwRegister: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coresumeclassobjects
+[Export("OLE32.dll"), System] fn CoResumeClassObjects() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cosuspendclassobjects
+[Export("OLE32.dll"), System] fn CoSuspendClassObjects() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coaddrefserverprocess
+[Export("OLE32.dll"), System] fn CoAddRefServerProcess() u32;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coreleaseserverprocess
+[Export("OLE32.dll"), System] fn CoReleaseServerProcess() u32;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetpsclsid
+[Export("OLE32.dll"), System] fn CoGetPSClsid(riid: *Guid, pClsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coregisterpsclsid
+[Export("OLE32.dll"), System] fn CoRegisterPSClsid(riid: *Guid, rclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coregistersurrogate
+[Export("OLE32.dll"), System] fn CoRegisterSurrogate(pSurrogate: *ISurrogate) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-codisconnectobject
+[Export("OLE32.dll"), System] fn CoDisconnectObject(pUnk: *IUnknown, dwReserved: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-colockobjectexternal
+[Export("OLE32.dll"), System] fn CoLockObjectExternal(pUnk: *IUnknown, fLock: Win32.Foundation.BOOL, fLastUnlockReleases: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coishandlerconnected
+[Export("OLE32.dll"), System] fn CoIsHandlerConnected(pUnk: *IUnknown) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cocreatefreethreadedmarshaler
+[Export("OLE32.dll"), System] fn CoCreateFreeThreadedMarshaler(punkOuter: ?*IUnknown, ppunkMarshal: **IUnknown) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cofreeunusedlibraries
+[Export("OLE32.dll"), System] fn CoFreeUnusedLibraries() void;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cofreeunusedlibrariesex
+[Export("OLE32.dll"), System] fn CoFreeUnusedLibrariesEx(dwUnloadDelay: u32, dwReserved: u32) void;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-codisconnectcontext
+[Export("OLE32.dll"), System] fn CoDisconnectContext(dwTimeout: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coinitializesecurity
+[Export("OLE32.dll"), System] fn CoInitializeSecurity(pSecDesc: Win32.Security.PSECURITY_DESCRIPTOR, cAuthSvc: i32, asAuthSvc: ?*SOLE_AUTHENTICATION_SERVICE, pReserved1: ?*void, dwAuthnLevel: RPC_C_AUTHN_LEVEL, dwImpLevel: RPC_C_IMP_LEVEL, pAuthList: ?*void, dwCapabilities: u32, pReserved3: ?*void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetcallcontext
+[Export("OLE32.dll"), System] fn CoGetCallContext(riid: *Guid, ppInterface: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coqueryproxyblanket
+[Export("OLE32.dll"), System] fn CoQueryProxyBlanket(pProxy: *IUnknown, pwAuthnSvc: ?*u32, pAuthzSvc: ?*u32, pServerPrincName: ?**utf16, pAuthnLevel: ?*u32, pImpLevel: ?*u32, pAuthInfo: ?**void, pCapabilites: ?*u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cosetproxyblanket
+[Export("OLE32.dll"), System] fn CoSetProxyBlanket(pProxy: *IUnknown, dwAuthnSvc: u32, dwAuthzSvc: u32, pServerPrincName: ?*utf16, dwAuthnLevel: RPC_C_AUTHN_LEVEL, dwImpLevel: RPC_C_IMP_LEVEL, pAuthInfo: ?*void, dwCapabilities: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cocopyproxy
+[Export("OLE32.dll"), System] fn CoCopyProxy(pProxy: *IUnknown, ppCopy: **IUnknown) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coqueryclientblanket
+[Export("OLE32.dll"), System] fn CoQueryClientBlanket(pAuthnSvc: ?*u32, pAuthzSvc: ?*u32, pServerPrincName: ?**utf16, pAuthnLevel: ?*u32, pImpLevel: ?*u32, pPrivs: ?**void, pCapabilities: ?*u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coimpersonateclient
+[Export("OLE32.dll"), System] fn CoImpersonateClient() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coreverttoself
+[Export("OLE32.dll"), System] fn CoRevertToSelf() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coqueryauthenticationservices
+[Export("OLE32.dll"), System] fn CoQueryAuthenticationServices(pcAuthSvc: *u32, asAuthSvc: **SOLE_AUTHENTICATION_SERVICE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coswitchcallcontext
+[Export("OLE32.dll"), System] fn CoSwitchCallContext(pNewObject: ?*IUnknown, ppOldObject: **IUnknown) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstance
+[Export("OLE32.dll"), System] fn CoCreateInstance(rclsid: *Guid, pUnkOuter: ?*IUnknown, dwClsContext: CLSCTX, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstanceex
+[Export("OLE32.dll"), System] fn CoCreateInstanceEx(Clsid: *Guid, punkOuter: ?*IUnknown, dwClsCtx: CLSCTX, pServerInfo: ?*COSERVERINFO, dwCount: u32, pResults: *MULTI_QI) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cocreateinstancefromapp
+[Export("OLE32.dll"), System] fn CoCreateInstanceFromApp(Clsid: *Guid, punkOuter: ?*IUnknown, dwClsCtx: CLSCTX, reserved: ?*void, dwCount: u32, pResults: *MULTI_QI) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coregisteractivationfilter
+[Export("OLE32.dll"), System] fn CoRegisterActivationFilter(pActivationFilter: *IActivationFilter) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetcancelobject
+[Export("OLE32.dll"), System] fn CoGetCancelObject(dwThreadId: u32, iid: *Guid, ppUnk: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cosetcancelobject
+[Export("OLE32.dll"), System] fn CoSetCancelObject(pUnk: ?*IUnknown) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cocancelcall
+[Export("OLE32.dll"), System] fn CoCancelCall(dwThreadId: u32, ulTimeout: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cotestcancel
+[Export("OLE32.dll"), System] fn CoTestCancel() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coenablecallcancellation
+[Export("OLE32.dll"), System] fn CoEnableCallCancellation(pReserved: ?*void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-codisablecallcancellation
+[Export("OLE32.dll"), System] fn CoDisableCallCancellation(pReserved: ?*void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-stringfromclsid
+[Export("OLE32.dll"), System] fn StringFromCLSID(rclsid: *Guid, lplpsz: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-clsidfromstring
+[Export("OLE32.dll"), System] fn CLSIDFromString(lpsz: osstring, pclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-stringfromiid
+[Export("OLE32.dll"), System] fn StringFromIID(rclsid: *Guid, lplpsz: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-iidfromstring
+[Export("OLE32.dll"), System] fn IIDFromString(lpsz: osstring, lpiid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-progidfromclsid
+[Export("OLE32.dll"), System] fn ProgIDFromCLSID(clsid: *Guid, lplpszProgID: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-clsidfromprogid
+[Export("OLE32.dll"), System] fn CLSIDFromProgID(lpszProgID: osstring, lpclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-stringfromguid2
+[Export("OLE32.dll"), System] fn StringFromGUID2(rguid: *Guid, lpsz: *utf16, cchMax: i32) i32;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cocreateguid
+[Export("OLE32.dll"), System] fn CoCreateGuid(pguid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cowaitformultiplehandles
+[Export("OLE32.dll"), System] fn CoWaitForMultipleHandles(dwFlags: u32, dwTimeout: u32, cHandles: u32, pHandles: *Win32.Foundation.HANDLE, lpdwindex: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cowaitformultipleobjects
+[Export("OLE32.dll"), System] fn CoWaitForMultipleObjects(dwFlags: u32, dwTimeout: u32, cHandles: u32, pHandles: *Win32.Foundation.HANDLE, lpdwindex: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogettreatasclass
+[Export("OLE32.dll"), System] fn CoGetTreatAsClass(clsidOld: *Guid, pClsidNew: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coinvalidateremotemachinebindings
+[Export("OLE32.dll"), System] fn CoInvalidateRemoteMachineBindings(pszMachineName: *utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemalloc
+[Export("OLE32.dll"), System] fn CoTaskMemAlloc(cb: usize) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemrealloc
+[Export("OLE32.dll"), System] fn CoTaskMemRealloc(pv: ?*void, cb: usize) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemfree
+[Export("OLE32.dll"), System] fn CoTaskMemFree(pv: ?*void) void;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-coregisterdevicecatalog
+[Export("OLE32.dll"), System] fn CoRegisterDeviceCatalog(deviceInstanceId: osstring, cookie: *CO_DEVICE_CATALOG_COOKIE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-corevokedevicecatalog
+[Export("OLE32.dll"), System] fn CoRevokeDeviceCatalog(cookie: CO_DEVICE_CATALOG_COOKIE) Win32.Foundation.HRESULT;
+[Export("URLMON.dll"), System] fn CreateUri(pwzURI: osstring, dwFlags: URI_CREATE_FLAGS, dwReserved: usize, ppURI: **IUri) Win32.Foundation.HRESULT;
+[Export("URLMON.dll"), System] fn CreateUriWithFragment(pwzURI: osstring, pwzFragment: ?osstring, dwFlags: u32, dwReserved: usize, ppURI: **IUri) Win32.Foundation.HRESULT;
+[Export("urlmon.dll"), System] fn CreateUriFromMultiByteString(pszANSIInputUri: cstring, dwEncodingFlags: u32, dwCodePage: u32, dwCreateFlags: u32, dwReserved: usize, ppUri: **IUri) Win32.Foundation.HRESULT;
+[Export("URLMON.dll"), System] fn CreateIUriBuilder(pIUri: ?*IUri, dwFlags: u32, dwReserved: usize, ppIUriBuilder: **IUriBuilder) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-seterrorinfo
+[Export("OLEAUT32.dll"), System] fn SetErrorInfo(dwReserved: u32, perrinfo: ?*IErrorInfo) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/oleauto/nf-oleauto-geterrorinfo
+[Export("OLEAUT32.dll"), System] fn GetErrorInfo(dwReserved: u32, pperrinfo: **IErrorInfo) Win32.Foundation.HRESULT;
+
+[System]
+type LPEXCEPFINO_DEFERRED_FILLIN = *fn(pExcepInfo: *EXCEPINFO) Win32.Foundation.HRESULT;
+
+bitfield URI_CREATE_FLAGS: u32 {
+    [Bit(0)] Uri_CREATE_ALLOW_RELATIVE: bool,
+    [Bit(1)] Uri_CREATE_ALLOW_IMPLICIT_WILDCARD_SCHEME: bool,
+    [Bit(2)] Uri_CREATE_ALLOW_IMPLICIT_FILE_SCHEME: bool,
+    [Bit(3)] Uri_CREATE_NOFRAG: bool,
+    [Bit(4)] Uri_CREATE_NO_CANONICALIZE: bool,
+    [Bit(8)] Uri_CREATE_CANONICALIZE: bool,
+    [Bit(5)] Uri_CREATE_FILE_USE_DOS_PATH: bool,
+    [Bit(6)] Uri_CREATE_DECODE_EXTRA_INFO: bool,
+    [Bit(7)] Uri_CREATE_NO_DECODE_EXTRA_INFO: bool,
+    [Bit(9)] Uri_CREATE_CRACK_UNKNOWN_SCHEMES: bool,
+    [Bit(10)] Uri_CREATE_NO_CRACK_UNKNOWN_SCHEMES: bool,
+    [Bit(11)] Uri_CREATE_PRE_PROCESS_HTML_URI: bool,
+    [Bit(12)] Uri_CREATE_NO_PRE_PROCESS_HTML_URI: bool,
+    [Bit(13)] Uri_CREATE_IE_SETTINGS: bool,
+    [Bit(14)] Uri_CREATE_NO_IE_SETTINGS: bool,
+    [Bit(15)] Uri_CREATE_NO_ENCODE_FORBIDDEN_CHARACTERS: bool,
+    [Bit(16)] Uri_CREATE_NORMALIZE_INTL_CHARACTERS: bool,
+    [Bit(17)] Uri_CREATE_CANONICALIZE_ABSOLUTE: bool,
+}
+
+enum RPC_C_AUTHN_LEVEL: u32 {
+    RPC_C_AUTHN_LEVEL_DEFAULT = 0,
+    RPC_C_AUTHN_LEVEL_NONE = 1,
+    RPC_C_AUTHN_LEVEL_CONNECT = 2,
+    RPC_C_AUTHN_LEVEL_CALL = 3,
+    RPC_C_AUTHN_LEVEL_PKT = 4,
+    RPC_C_AUTHN_LEVEL_PKT_INTEGRITY = 5,
+    RPC_C_AUTHN_LEVEL_PKT_PRIVACY = 6,
+}
+
+enum RPC_C_IMP_LEVEL: u32 {
+    RPC_C_IMP_LEVEL_DEFAULT = 0,
+    RPC_C_IMP_LEVEL_ANONYMOUS = 1,
+    RPC_C_IMP_LEVEL_IDENTIFY = 2,
+    RPC_C_IMP_LEVEL_IMPERSONATE = 3,
+    RPC_C_IMP_LEVEL_DELEGATE = 4,
+}
+
+bitfield ROT_FLAGS: u32 {
+    [Bit(0)] ROTFLAGS_REGISTRATIONKEEPSALIVE: bool,
+    [Bit(1)] ROTFLAGS_ALLOWANYCLIENT: bool,
+}
+
+bitfield ADVANCED_FEATURE_FLAGS: u16 {
+    [Bit(0)] FADF_AUTO: bool,
+    [Bit(1)] FADF_STATIC: bool,
+    [Bit(2)] FADF_EMBEDDED: bool,
+    [Bit(4)] FADF_FIXEDSIZE: bool,
+    [Bit(5)] FADF_RECORD: bool,
+    [Bit(6)] FADF_HAVEIID: bool,
+    [Bit(7)] FADF_HAVEVARTYPE: bool,
+    [Bit(8)] FADF_BSTR: bool,
+    [Bit(9)] FADF_UNKNOWN: bool,
+    [Bit(10)] FADF_DISPATCH: bool,
+    [Bit(11)] FADF_VARIANT: bool,
+    const FADF_RESERVED: ADVANCED_FEATURE_FLAGS = 0xf008,
+}
+
+bitfield IMPLTYPEFLAGS: i32 {
+    [Bit(0)] IMPLTYPEFLAG_FDEFAULT: bool,
+    [Bit(1)] IMPLTYPEFLAG_FSOURCE: bool,
+    [Bit(2)] IMPLTYPEFLAG_FRESTRICTED: bool,
+    [Bit(3)] IMPLTYPEFLAG_FDEFAULTVTABLE: bool,
+}
+
+bitfield IDLFLAGS: u16 {
+    [Bit(0)] IDLFLAG_FIN: bool,
+    [Bit(1)] IDLFLAG_FOUT: bool,
+    [Bit(2)] IDLFLAG_FLCID: bool,
+    [Bit(3)] IDLFLAG_FRETVAL: bool,
+    const IDLFLAG_NONE: IDLFLAGS = {  },
+}
+
+bitfield DISPATCH_FLAGS: u16 {
+    [Bit(0)] DISPATCH_METHOD: bool,
+    [Bit(1)] DISPATCH_PROPERTYGET: bool,
+    [Bit(2)] DISPATCH_PROPERTYPUT: bool,
+    [Bit(3)] DISPATCH_PROPERTYPUTREF: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/Stg/stgm-constants
+bitfield STGM: u32 {
+    [Bit(16)] STGM_TRANSACTED: bool,
+    [Bit(27)] STGM_SIMPLE: bool,
+    [Bit(0)] STGM_WRITE: bool,
+    [Bit(1)] STGM_READWRITE: bool,
+    [Bit(6)] STGM_SHARE_DENY_NONE: bool,
+    [Bit(5)] STGM_SHARE_DENY_WRITE: bool,
+    [Bit(4)] STGM_SHARE_EXCLUSIVE: bool,
+    [Bit(18)] STGM_PRIORITY: bool,
+    [Bit(26)] STGM_DELETEONRELEASE: bool,
+    [Bit(20)] STGM_NOSCRATCH: bool,
+    [Bit(12)] STGM_CREATE: bool,
+    [Bit(17)] STGM_CONVERT: bool,
+    [Bit(21)] STGM_NOSNAPSHOT: bool,
+    [Bit(22)] STGM_DIRECT_SWMR: bool,
+    const STGM_DIRECT: STGM = {  },
+    const STGM_READ: STGM = {  },
+    const STGM_SHARE_DENY_READ: STGM = { STGM_SHARE_EXCLUSIVE: true, STGM_SHARE_DENY_WRITE: true },
+    const STGM_FAILIFTHERE: STGM = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ne-wtypes-dvaspect
+enum DVASPECT: u32 {
+    DVASPECT_CONTENT = 1,
+    DVASPECT_THUMBNAIL = 2,
+    DVASPECT_ICON = 4,
+    DVASPECT_DOCPRINT = 8,
+    DVASPECT_OPAQUE = 16,
+    DVASPECT_TRANSPARENT = 32,
+}
+
+type CO_MTA_USAGE_COOKIE: isize;
+
+type CO_DEVICE_CATALOG_COOKIE: isize;
+
+type MachineGlobalObjectTableRegistrationToken: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ne-wtypes-stgc
+bitfield STGC: i32 {
+    [Bit(0)] STGC_OVERWRITE: bool,
+    [Bit(1)] STGC_ONLYIFCURRENT: bool,
+    [Bit(2)] STGC_DANGEROUSLYCOMMITMERELYTODISKCACHE: bool,
+    [Bit(3)] STGC_CONSOLIDATE: bool,
+    const STGC_DEFAULT: STGC = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ne-wtypes-statflag
+enum STATFLAG: i32 {
+    STATFLAG_DEFAULT = 0,
+    STATFLAG_NONAME = 1,
+    STATFLAG_NOOPEN = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ns-wtypes-cy~r1
+union CY {
+    Anonymous: CY_Anonymous,
+    int64: i64,
+}
+
+struct CY_Anonymous {
+    Lo: u32,
+    Hi: i32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ns-wtypes-csplatform
+struct CSPLATFORM {
+    dwPlatformId: u32,
+    dwVersionHi: u32,
+    dwVersionLo: u32,
+    dwProcessorArch: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ns-wtypes-querycontext
+struct QUERYCONTEXT {
+    dwContext: u32,
+    Platform: CSPLATFORM,
+    Locale: u32,
+    dwVersionHi: u32,
+    dwVersionLo: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ne-wtypes-tyspec
+enum TYSPEC: i32 {
+    TYSPEC_CLSID = 0,
+    TYSPEC_FILEEXT = 1,
+    TYSPEC_MIMETYPE = 2,
+    TYSPEC_FILENAME = 3,
+    TYSPEC_PROGID = 4,
+    TYSPEC_PACKAGENAME = 5,
+    TYSPEC_OBJECTID = 6,
+}
+
+struct uCLSSPEC {
+    tyspec: u32,
+    tagged_union: uCLSSPEC_tagged_union,
+}
+
+union uCLSSPEC_tagged_union {
+    clsid: Guid,
+    pFileExt: ?*utf16,
+    pMimeType: ?*utf16,
+    pProgId: ?*utf16,
+    pFileName: ?*utf16,
+    ByName: uCLSSPEC_tagged_union_ByName,
+    ByObjectId: uCLSSPEC_tagged_union_ByObjectId,
+}
+
+struct uCLSSPEC_tagged_union_ByName {
+    pPackageName: ?*utf16,
+    PolicyId: Guid,
+}
+
+struct uCLSSPEC_tagged_union_ByObjectId {
+    ObjectId: Guid,
+    PolicyId: Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/ne-combaseapi-regcls
+bitfield REGCLS: i32 {
+    [Bit(0)] REGCLS_MULTIPLEUSE: bool,
+    [Bit(1)] REGCLS_MULTI_SEPARATE: bool,
+    [Bit(2)] REGCLS_SUSPENDED: bool,
+    [Bit(3)] REGCLS_SURROGATE: bool,
+    [Bit(4)] REGCLS_AGILE: bool,
+    const REGCLS_SINGLEUSE: REGCLS = {  },
+}
+
+enum COINITBASE: i32 {
+    COINITBASE_MULTITHREADED = 0,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-coauthidentity
+struct COAUTHIDENTITY {
+    User: ?*u16,
+    UserLength: u32,
+    Domain: ?*u16,
+    DomainLength: u32,
+    Password: ?*u16,
+    PasswordLength: u32,
+    Flags: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-coauthinfo
+struct COAUTHINFO {
+    dwAuthnSvc: u32,
+    dwAuthzSvc: u32,
+    pwszServerPrincName: ?*utf16,
+    dwAuthnLevel: u32,
+    dwImpersonationLevel: u32,
+    pAuthIdentityData: ?*COAUTHIDENTITY,
+    dwCapabilities: u32,
+}
+
+enum MEMCTX: i32 {
+    MEMCTX_TASK = 1,
+    MEMCTX_SHARED = 2,
+    MEMCTX_MACSYSTEM = 3,
+    MEMCTX_UNKNOWN = -1,
+    MEMCTX_SAME = -2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypesbase/ne-wtypesbase-clsctx
+bitfield CLSCTX: u32 {
+    [Bit(0)] CLSCTX_INPROC_SERVER: bool,
+    [Bit(1)] CLSCTX_INPROC_HANDLER: bool,
+    [Bit(2)] CLSCTX_LOCAL_SERVER: bool,
+    [Bit(3)] CLSCTX_INPROC_SERVER16: bool,
+    [Bit(4)] CLSCTX_REMOTE_SERVER: bool,
+    [Bit(5)] CLSCTX_INPROC_HANDLER16: bool,
+    [Bit(6)] CLSCTX_RESERVED1: bool,
+    [Bit(7)] CLSCTX_RESERVED2: bool,
+    [Bit(8)] CLSCTX_RESERVED3: bool,
+    [Bit(9)] CLSCTX_RESERVED4: bool,
+    [Bit(10)] CLSCTX_NO_CODE_DOWNLOAD: bool,
+    [Bit(11)] CLSCTX_RESERVED5: bool,
+    [Bit(12)] CLSCTX_NO_CUSTOM_MARSHAL: bool,
+    [Bit(13)] CLSCTX_ENABLE_CODE_DOWNLOAD: bool,
+    [Bit(14)] CLSCTX_NO_FAILURE_LOG: bool,
+    [Bit(15)] CLSCTX_DISABLE_AAA: bool,
+    [Bit(16)] CLSCTX_ENABLE_AAA: bool,
+    [Bit(17)] CLSCTX_FROM_DEFAULT_CONTEXT: bool,
+    [Bit(18)] CLSCTX_ACTIVATE_X86_SERVER: bool,
+    [Bit(19)] CLSCTX_ACTIVATE_64_BIT_SERVER: bool,
+    [Bit(20)] CLSCTX_ENABLE_CLOAKING: bool,
+    [Bit(22)] CLSCTX_APPCONTAINER: bool,
+    [Bit(23)] CLSCTX_ACTIVATE_AAA_AS_IU: bool,
+    [Bit(24)] CLSCTX_RESERVED6: bool,
+    [Bit(25)] CLSCTX_ACTIVATE_ARM32_SERVER: bool,
+    [Bit(26)] CLSCTX_ALLOW_LOWER_TRUST_REGISTRATION: bool,
+    [Bit(27)] CLSCTX_SERVER_MUST_BE_EQUAL_OR_GREATER_PRIVILEGE: bool,
+    [Bit(28)] CLSCTX_DO_NOT_ELEVATE_SERVER: bool,
+    [Bit(31)] CLSCTX_PS_DLL: bool,
+    const CLSCTX_ACTIVATE_32_BIT_SERVER: CLSCTX = { CLSCTX_ACTIVATE_X86_SERVER: true },
+    const CLSCTX_ALL: CLSCTX = { CLSCTX_INPROC_SERVER: true, CLSCTX_INPROC_HANDLER: true, CLSCTX_LOCAL_SERVER: true, CLSCTX_REMOTE_SERVER: true },
+    const CLSCTX_SERVER: CLSCTX = { CLSCTX_INPROC_SERVER: true, CLSCTX_LOCAL_SERVER: true, CLSCTX_REMOTE_SERVER: true },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypesbase/ne-wtypesbase-mshlflags
+enum MSHLFLAGS: i32 {
+    MSHLFLAGS_NORMAL = 0,
+    MSHLFLAGS_TABLESTRONG = 1,
+    MSHLFLAGS_TABLEWEAK = 2,
+    MSHLFLAGS_NOPING = 4,
+    MSHLFLAGS_RESERVED1 = 8,
+    MSHLFLAGS_RESERVED2 = 16,
+    MSHLFLAGS_RESERVED3 = 32,
+    MSHLFLAGS_RESERVED4 = 64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtypesbase/ne-wtypesbase-mshctx
+enum MSHCTX: i32 {
+    MSHCTX_LOCAL = 0,
+    MSHCTX_NOSHAREDMEM = 1,
+    MSHCTX_DIFFERENTMACHINE = 2,
+    MSHCTX_INPROC = 3,
+    MSHCTX_CROSSCTX = 4,
+    MSHCTX_CONTAINER = 5,
+}
+
+struct BYTE_BLOB {
+    clSize: u32,
+    abData: [1]u8,
+}
+
+struct WORD_BLOB {
+    clSize: u32,
+    asData: [1]u16,
+}
+
+struct DWORD_BLOB {
+    clSize: u32,
+    alData: [1]u32,
+}
+
+struct FLAGGED_BYTE_BLOB {
+    fFlags: u32,
+    clSize: u32,
+    abData: [1]u8,
+}
+
+struct FLAGGED_WORD_BLOB {
+    fFlags: u32,
+    clSize: u32,
+    asData: [1]u16,
+}
+
+struct BYTE_SIZEDARR {
+    clSize: u32,
+    pData: ?*u8,
+}
+
+struct WORD_SIZEDARR {
+    clSize: u32,
+    pData: ?*u16,
+}
+
+struct DWORD_SIZEDARR {
+    clSize: u32,
+    pData: ?*u32,
+}
+
+struct HYPER_SIZEDARR {
+    clSize: u32,
+    pData: ?*i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/nspapi/ns-nspapi-blob
+struct BLOB {
+    cbSize: u32,
+    pBlobData: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/unknwn/nn-unknwn-iunknown
+[Iid("00000000-0000-0000-c000-000000000046")]
+trait IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/unknwn/nf-unknwn-iunknown-queryinterface(refiid_void)
+    fn QueryInterface(riid: *Guid, ppvObject: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/unknwn/nf-unknwn-iunknown-addref
+    fn AddRef() u32;
+    /// https://learn.microsoft.com/windows/win32/api/unknwn/nf-unknwn-iunknown-release
+    fn Release() u32;
+}
+
+[Iid("000e0000-0000-0000-c000-000000000046")]
+trait AsyncIUnknown: IUnknown {
+    fn Begin_QueryInterface(riid: *Guid) Win32.Foundation.HRESULT;
+    fn Finish_QueryInterface(ppvObject: **void) Win32.Foundation.HRESULT;
+    fn Begin_AddRef() Win32.Foundation.HRESULT;
+    fn Finish_AddRef() u32;
+    fn Begin_Release() Win32.Foundation.HRESULT;
+    fn Finish_Release() u32;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/unknwn/nn-unknwn-iclassfactory
+[Iid("00000001-0000-0000-c000-000000000046")]
+trait IClassFactory: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/unknwn/nf-unknwn-iclassfactory-createinstance
+    fn CreateInstance(pUnkOuter: ?*IUnknown, riid: *Guid, ppvObject: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/unknwn/nf-unknwn-iclassfactory-lockserver
+    fn LockServer(fLock: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ns-objidlbase-coserverinfo
+struct COSERVERINFO {
+    dwReserved1: u32,
+    pwszName: ?*utf16,
+    pAuthInfo: ?*COAUTHINFO,
+    dwReserved2: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-inomarshal
+[Iid("ecc8691b-c1db-4dc0-855e-65f6c551af49")]
+trait INoMarshal: IUnknown {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-iagileobject
+[Iid("94ea2b94-e9cc-49e0-c0ff-ee64ca8f5b90")]
+trait IAgileObject: IUnknown {
+}
+
+[Iid("00000017-0000-0000-c000-000000000046")]
+trait IActivationFilter: IUnknown {
+    fn HandleActivation(dwActivationType: u32, rclsid: *Guid, pReplacementClsId: *Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-imalloc
+[Iid("00000002-0000-0000-c000-000000000046")]
+trait IMalloc: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imalloc-alloc
+    fn Alloc(cb: usize) ?*void;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imalloc-realloc
+    fn Realloc(pv: ?*void, cb: usize) ?*void;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imalloc-free
+    fn Free(pv: ?*void) void;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imalloc-getsize
+    fn GetSize(pv: ?*void) usize;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imalloc-didalloc
+    fn DidAlloc(pv: ?*void) i32;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imalloc-heapminimize
+    fn HeapMinimize() void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-istdmarshalinfo
+[Iid("00000018-0000-0000-c000-000000000046")]
+trait IStdMarshalInfo: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-istdmarshalinfo-getclassforhandler
+    fn GetClassForHandler(dwDestContext: u32, pvDestContext: ?*void, pClsid: *Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ne-objidlbase-extconn
+enum EXTCONN: i32 {
+    EXTCONN_STRONG = 1,
+    EXTCONN_WEAK = 2,
+    EXTCONN_CALLABLE = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-iexternalconnection
+[Iid("00000019-0000-0000-c000-000000000046")]
+trait IExternalConnection: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iexternalconnection-addconnection
+    fn AddConnection(extconn: u32, reserved: u32) u32;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iexternalconnection-releaseconnection
+    fn ReleaseConnection(extconn: u32, reserved: u32, fLastReleaseCloses: Win32.Foundation.BOOL) u32;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ns-objidlbase-multi_qi
+struct MULTI_QI {
+    pIID: ?*Guid,
+    pItf: ?*IUnknown,
+    hr: Win32.Foundation.HRESULT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-imultiqi
+[Iid("00000020-0000-0000-c000-000000000046")]
+trait IMultiQI: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imultiqi-querymultipleinterfaces
+    fn QueryMultipleInterfaces(cMQIs: u32, pMQIs: *MULTI_QI) Win32.Foundation.HRESULT;
+}
+
+[Iid("000e0020-0000-0000-c000-000000000046")]
+trait AsyncIMultiQI: IUnknown {
+    fn Begin_QueryMultipleInterfaces(cMQIs: u32, pMQIs: *MULTI_QI) Win32.Foundation.HRESULT;
+    fn Finish_QueryMultipleInterfaces(pMQIs: *MULTI_QI) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-iinternalunknown
+[Iid("00000021-0000-0000-c000-000000000046")]
+trait IInternalUnknown: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iinternalunknown-queryinternalinterface
+    fn QueryInternalInterface(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-ienumunknown
+[Iid("00000100-0000-0000-c000-000000000046")]
+trait IEnumUnknown: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumunknown-next
+    fn Next(celt: u32, rgelt: **IUnknown, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumunknown-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumunknown-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumunknown-clone
+    fn Clone(ppenum: **IEnumUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-ienumstring
+[Iid("00000101-0000-0000-c000-000000000046")]
+trait IEnumString: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumstring-next
+    fn Next(celt: u32, rgelt: **utf16, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumstring-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumstring-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumstring-clone
+    fn Clone(ppenum: **IEnumString) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-isequentialstream
+[Iid("0c733a30-2a1c-11ce-ade5-00aa0044773d")]
+trait ISequentialStream: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isequentialstream-read
+    fn Read(pv: *void, cb: u32, pcbRead: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isequentialstream-write
+    fn Write(pv: *void, cb: u32, pcbWritten: ?*u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-statstg
+struct STATSTG {
+    pwcsName: ?*utf16,
+    type: u32,
+    cbSize: u64,
+    mtime: Win32.Foundation.FILETIME,
+    ctime: Win32.Foundation.FILETIME,
+    atime: Win32.Foundation.FILETIME,
+    grfMode: STGM,
+    grfLocksSupported: LOCKTYPE,
+    clsid: Guid,
+    grfStateBits: u32,
+    reserved: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-stgty
+enum STGTY: i32 {
+    STGTY_STORAGE = 1,
+    STGTY_STREAM = 2,
+    STGTY_LOCKBYTES = 3,
+    STGTY_PROPERTY = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-stream_seek
+enum STREAM_SEEK: u32 {
+    STREAM_SEEK_SET = 0,
+    STREAM_SEEK_CUR = 1,
+    STREAM_SEEK_END = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-locktype
+enum LOCKTYPE: i32 {
+    LOCK_WRITE = 1,
+    LOCK_EXCLUSIVE = 2,
+    LOCK_ONLYONCE = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-istream
+[Iid("0000000c-0000-0000-c000-000000000046")]
+trait IStream: ISequentialStream {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-seek
+    fn Seek(dlibMove: i64, dwOrigin: STREAM_SEEK, plibNewPosition: ?*u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-setsize
+    fn SetSize(libNewSize: u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-copyto
+    fn CopyTo(pstm: *IStream, cb: u64, pcbRead: ?*u64, pcbWritten: ?*u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-commit
+    fn Commit(grfCommitFlags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-revert
+    fn Revert() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-lockregion
+    fn LockRegion(libOffset: u64, cb: u64, dwLockType: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-unlockregion
+    fn UnlockRegion(libOffset: u64, cb: u64, dwLockType: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-stat
+    fn Stat(pstatstg: *STATSTG, grfStatFlag: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istream-clone
+    fn Clone(ppstm: **IStream) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ns-objidlbase-rpcolemessage
+struct RPCOLEMESSAGE {
+    reserved1: ?*void,
+    dataRepresentation: u32,
+    Buffer: ?*void,
+    cbBuffer: u32,
+    iMethod: u32,
+    reserved2: [5]*void,
+    rpcFlags: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-irpcchannelbuffer
+[Iid("d5f56b60-593b-101a-b569-08002b2dbf7a")]
+trait IRpcChannelBuffer: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcchannelbuffer-getbuffer
+    fn GetBuffer(pMessage: *RPCOLEMESSAGE, riid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcchannelbuffer-sendreceive
+    fn SendReceive(pMessage: *RPCOLEMESSAGE, pStatus: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcchannelbuffer-freebuffer
+    fn FreeBuffer(pMessage: *RPCOLEMESSAGE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcchannelbuffer-getdestctx
+    fn GetDestCtx(pdwDestContext: *u32, ppvDestContext: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcchannelbuffer-isconnected
+    fn IsConnected() Win32.Foundation.HRESULT;
+}
+
+[Iid("594f31d0-7f19-11d0-b194-00a0c90dc8bf")]
+trait IRpcChannelBuffer2: IRpcChannelBuffer {
+    fn GetProtocolVersion(pdwVersion: *u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("a5029fb6-3c34-11d1-9c99-00c04fb998aa")]
+trait IAsyncRpcChannelBuffer: IRpcChannelBuffer2 {
+    fn Send(pMsg: *RPCOLEMESSAGE, pSync: *ISynchronize, pulStatus: *u32) Win32.Foundation.HRESULT;
+    fn Receive(pMsg: *RPCOLEMESSAGE, pulStatus: *u32) Win32.Foundation.HRESULT;
+    fn GetDestCtxEx(pMsg: *RPCOLEMESSAGE, pdwDestContext: *u32, ppvDestContext: ?**void) Win32.Foundation.HRESULT;
+}
+
+[Iid("25b15600-0115-11d0-bf0d-00aa00b8dfd2")]
+trait IRpcChannelBuffer3: IRpcChannelBuffer2 {
+    fn Send(pMsg: *RPCOLEMESSAGE, pulStatus: *u32) Win32.Foundation.HRESULT;
+    fn Receive(pMsg: *RPCOLEMESSAGE, ulSize: u32, pulStatus: *u32) Win32.Foundation.HRESULT;
+    fn Cancel(pMsg: *RPCOLEMESSAGE) Win32.Foundation.HRESULT;
+    fn GetCallContext(pMsg: *RPCOLEMESSAGE, riid: *Guid, pInterface: **void) Win32.Foundation.HRESULT;
+    fn GetDestCtxEx(pMsg: *RPCOLEMESSAGE, pdwDestContext: *u32, ppvDestContext: ?**void) Win32.Foundation.HRESULT;
+    fn GetState(pMsg: *RPCOLEMESSAGE, pState: *u32) Win32.Foundation.HRESULT;
+    fn RegisterAsync(pMsg: *RPCOLEMESSAGE, pAsyncMgr: *IAsyncManager) Win32.Foundation.HRESULT;
+}
+
+[Iid("58a08519-24c8-4935-b482-3fd823333a4f")]
+trait IRpcSyntaxNegotiate: IUnknown {
+    fn NegotiateSyntax(pMsg: *RPCOLEMESSAGE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-irpcproxybuffer
+[Iid("d5f56a34-593b-101a-b569-08002b2dbf7a")]
+trait IRpcProxyBuffer: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcproxybuffer-connect
+    fn Connect(pRpcChannelBuffer: *IRpcChannelBuffer) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcproxybuffer-disconnect
+    fn Disconnect() void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-irpcstubbuffer
+[Iid("d5f56afc-593b-101a-b569-08002b2dbf7a")]
+trait IRpcStubBuffer: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcstubbuffer-connect
+    fn Connect(pUnkServer: *IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcstubbuffer-disconnect
+    fn Disconnect() void;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcstubbuffer-invoke
+    fn Invoke(_prpcmsg: *RPCOLEMESSAGE, _pRpcChannelBuffer: *IRpcChannelBuffer) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcstubbuffer-isiidsupported
+    fn IsIIDSupported(riid: *Guid) ?*IRpcStubBuffer;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcstubbuffer-countrefs
+    fn CountRefs() u32;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcstubbuffer-debugserverqueryinterface
+    fn DebugServerQueryInterface(ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcstubbuffer-debugserverrelease
+    fn DebugServerRelease(pv: *void) void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-ipsfactorybuffer
+[Iid("d5f569d0-593b-101a-b569-08002b2dbf7a")]
+trait IPSFactoryBuffer: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ipsfactorybuffer-createproxy
+    fn CreateProxy(pUnkOuter: *IUnknown, riid: *Guid, ppProxy: **IRpcProxyBuffer, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ipsfactorybuffer-createstub
+    fn CreateStub(riid: *Guid, pUnkServer: ?*IUnknown, ppStub: **IRpcStubBuffer) Win32.Foundation.HRESULT;
+}
+
+struct SChannelHookCallInfo {
+    iid: Guid,
+    cbSize: u32,
+    uCausality: Guid,
+    dwServerPid: u32,
+    iMethod: u32,
+    pObject: ?*void,
+}
+
+[Iid("1008c4a0-7613-11cf-9af1-0020af6e72f4")]
+trait IChannelHook: IUnknown {
+    fn ClientGetSize(uExtent: *Guid, riid: *Guid, pDataSize: *u32) void;
+    fn ClientFillBuffer(uExtent: *Guid, riid: *Guid, pDataSize: *u32, pDataBuffer: *void) void;
+    fn ClientNotify(uExtent: *Guid, riid: *Guid, cbDataSize: u32, pDataBuffer: *void, lDataRep: u32, hrFault: Win32.Foundation.HRESULT) void;
+    fn ServerNotify(uExtent: *Guid, riid: *Guid, cbDataSize: u32, pDataBuffer: *void, lDataRep: u32) void;
+    fn ServerGetSize(uExtent: *Guid, riid: *Guid, hrFault: Win32.Foundation.HRESULT, pDataSize: *u32) void;
+    fn ServerFillBuffer(uExtent: *Guid, riid: *Guid, pDataSize: *u32, pDataBuffer: *void, hrFault: Win32.Foundation.HRESULT) void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ns-objidlbase-sole_authentication_service
+struct SOLE_AUTHENTICATION_SERVICE {
+    dwAuthnSvc: u32,
+    dwAuthzSvc: u32,
+    pPrincipalName: ?*utf16,
+    hr: Win32.Foundation.HRESULT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ne-objidlbase-eole_authentication_capabilities
+enum EOLE_AUTHENTICATION_CAPABILITIES: i32 {
+    EOAC_NONE = 0,
+    EOAC_MUTUAL_AUTH = 1,
+    EOAC_STATIC_CLOAKING = 32,
+    EOAC_DYNAMIC_CLOAKING = 64,
+    EOAC_ANY_AUTHORITY = 128,
+    EOAC_MAKE_FULLSIC = 256,
+    EOAC_DEFAULT = 2048,
+    EOAC_SECURE_REFS = 2,
+    EOAC_ACCESS_CONTROL = 4,
+    EOAC_APPID = 8,
+    EOAC_DYNAMIC = 16,
+    EOAC_REQUIRE_FULLSIC = 512,
+    EOAC_AUTO_IMPERSONATE = 1024,
+    EOAC_DISABLE_AAA = 4096,
+    EOAC_NO_CUSTOM_MARSHAL = 8192,
+    EOAC_RESERVED1 = 16384,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ns-objidlbase-sole_authentication_info
+struct SOLE_AUTHENTICATION_INFO {
+    dwAuthnSvc: u32,
+    dwAuthzSvc: u32,
+    pAuthInfo: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ns-objidlbase-sole_authentication_list
+struct SOLE_AUTHENTICATION_LIST {
+    cAuthInfo: u32,
+    aAuthInfo: ?*SOLE_AUTHENTICATION_INFO,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iclientsecurity
+[Iid("0000013d-0000-0000-c000-000000000046")]
+trait IClientSecurity: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iclientsecurity-queryblanket
+    fn QueryBlanket(pProxy: *IUnknown, pAuthnSvc: *u32, pAuthzSvc: ?*u32, pServerPrincName: **u16, pAuthnLevel: ?*RPC_C_AUTHN_LEVEL, pImpLevel: ?*RPC_C_IMP_LEVEL, pAuthInfo: **void, pCapabilites: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iclientsecurity-setblanket
+    fn SetBlanket(pProxy: *IUnknown, dwAuthnSvc: u32, dwAuthzSvc: u32, pServerPrincName: ?*utf16, dwAuthnLevel: RPC_C_AUTHN_LEVEL, dwImpLevel: RPC_C_IMP_LEVEL, pAuthInfo: ?*void, dwCapabilities: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iclientsecurity-copyproxy
+    fn CopyProxy(pProxy: *IUnknown, ppCopy: **IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-iserversecurity
+[Iid("0000013e-0000-0000-c000-000000000046")]
+trait IServerSecurity: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iserversecurity-queryblanket
+    fn QueryBlanket(pAuthnSvc: ?*u32, pAuthzSvc: ?*u32, pServerPrincName: **u16, pAuthnLevel: ?*u32, pImpLevel: ?*u32, pPrivs: **void, pCapabilities: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iserversecurity-impersonateclient
+    fn ImpersonateClient() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iserversecurity-reverttoself
+    fn RevertToSelf() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iserversecurity-isimpersonating
+    fn IsImpersonating() Win32.Foundation.BOOL;
+}
+
+enum RPCOPT_PROPERTIES: i32 {
+    COMBND_RPCTIMEOUT = 1,
+    COMBND_SERVER_LOCALITY = 2,
+    COMBND_RESERVED1 = 4,
+    COMBND_RESERVED2 = 5,
+    COMBND_RESERVED3 = 8,
+    COMBND_RESERVED4 = 16,
+}
+
+enum RPCOPT_SERVER_LOCALITY_VALUES: i32 {
+    SERVER_LOCALITY_PROCESS_LOCAL = 0,
+    SERVER_LOCALITY_MACHINE_LOCAL = 1,
+    SERVER_LOCALITY_REMOTE = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-irpcoptions
+[Iid("00000144-0000-0000-c000-000000000046")]
+trait IRpcOptions: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcoptions-set
+    fn Set(pPrx: *IUnknown, dwProperty: RPCOPT_PROPERTIES, dwValue: usize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-irpcoptions-query
+    fn Query(pPrx: *IUnknown, dwProperty: RPCOPT_PROPERTIES, pdwValue: *usize) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ne-objidlbase-globalopt_properties
+enum GLOBALOPT_PROPERTIES: i32 {
+    COMGLB_EXCEPTION_HANDLING = 1,
+    COMGLB_APPID = 2,
+    COMGLB_RPC_THREADPOOL_SETTING = 3,
+    COMGLB_RO_SETTINGS = 4,
+    COMGLB_UNMARSHALING_POLICY = 5,
+    COMGLB_PROPERTIES_RESERVED1 = 6,
+    COMGLB_PROPERTIES_RESERVED2 = 7,
+    COMGLB_PROPERTIES_RESERVED3 = 8,
+}
+
+enum GLOBALOPT_EH_VALUES: i32 {
+    COMGLB_EXCEPTION_HANDLE = 0,
+    COMGLB_EXCEPTION_DONOT_HANDLE_FATAL = 1,
+    COMGLB_EXCEPTION_DONOT_HANDLE = 1,
+    COMGLB_EXCEPTION_DONOT_HANDLE_ANY = 2,
+}
+
+enum GLOBALOPT_RPCTP_VALUES: i32 {
+    COMGLB_RPC_THREADPOOL_SETTING_DEFAULT_POOL = 0,
+    COMGLB_RPC_THREADPOOL_SETTING_PRIVATE_POOL = 1,
+}
+
+enum GLOBALOPT_RO_FLAGS: i32 {
+    COMGLB_STA_MODALLOOP_REMOVE_TOUCH_MESSAGES = 1,
+    COMGLB_STA_MODALLOOP_SHARED_QUEUE_REMOVE_INPUT_MESSAGES = 2,
+    COMGLB_STA_MODALLOOP_SHARED_QUEUE_DONOT_REMOVE_INPUT_MESSAGES = 4,
+    COMGLB_FAST_RUNDOWN = 8,
+    COMGLB_RESERVED1 = 16,
+    COMGLB_RESERVED2 = 32,
+    COMGLB_RESERVED3 = 64,
+    COMGLB_STA_MODALLOOP_SHARED_QUEUE_REORDER_POINTER_MESSAGES = 128,
+    COMGLB_RESERVED4 = 256,
+    COMGLB_RESERVED5 = 512,
+    COMGLB_RESERVED6 = 1024,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ne-objidlbase-globalopt_unmarshaling_policy_values
+enum GLOBALOPT_UNMARSHALING_POLICY_VALUES: i32 {
+    COMGLB_UNMARSHALING_POLICY_NORMAL = 0,
+    COMGLB_UNMARSHALING_POLICY_STRONG = 1,
+    COMGLB_UNMARSHALING_POLICY_HYBRID = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-iglobaloptions
+[Iid("0000015b-0000-0000-c000-000000000046")]
+trait IGlobalOptions: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iglobaloptions-set
+    fn Set(dwProperty: GLOBALOPT_PROPERTIES, dwValue: usize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iglobaloptions-query
+    fn Query(dwProperty: GLOBALOPT_PROPERTIES, pdwValue: *usize) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-isurrogate
+[Iid("00000022-0000-0000-c000-000000000046")]
+trait ISurrogate: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isurrogate-loaddllserver
+    fn LoadDllServer(Clsid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isurrogate-freesurrogate
+    fn FreeSurrogate() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iglobalinterfacetable
+[Iid("00000146-0000-0000-c000-000000000046")]
+trait IGlobalInterfaceTable: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iglobalinterfacetable-registerinterfaceinglobal
+    fn RegisterInterfaceInGlobal(pUnk: *IUnknown, riid: *Guid, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iglobalinterfacetable-revokeinterfacefromglobal
+    fn RevokeInterfaceFromGlobal(dwCookie: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iglobalinterfacetable-getinterfacefromglobal
+    fn GetInterfaceFromGlobal(dwCookie: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-isynchronize
+[Iid("00000030-0000-0000-c000-000000000046")]
+trait ISynchronize: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isynchronize-wait
+    fn Wait(dwFlags: u32, dwMilliseconds: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isynchronize-signal
+    fn Signal() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isynchronize-reset
+    fn Reset() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-isynchronizehandle
+[Iid("00000031-0000-0000-c000-000000000046")]
+trait ISynchronizeHandle: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isynchronizehandle-gethandle
+    fn GetHandle(ph: *Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-isynchronizeevent
+[Iid("00000032-0000-0000-c000-000000000046")]
+trait ISynchronizeEvent: ISynchronizeHandle {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isynchronizeevent-seteventhandle
+    fn SetEventHandle(ph: *Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-isynchronizecontainer
+[Iid("00000033-0000-0000-c000-000000000046")]
+trait ISynchronizeContainer: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isynchronizecontainer-addsynchronize
+    fn AddSynchronize(pSync: *ISynchronize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-isynchronizecontainer-waitmultiple
+    fn WaitMultiple(dwFlags: u32, dwTimeOut: u32, ppSync: **ISynchronize) Win32.Foundation.HRESULT;
+}
+
+[Iid("00000025-0000-0000-c000-000000000046")]
+trait ISynchronizeMutex: ISynchronize {
+    fn ReleaseMutex() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-icancelmethodcalls
+[Iid("00000029-0000-0000-c000-000000000046")]
+trait ICancelMethodCalls: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icancelmethodcalls-cancel
+    fn Cancel(ulSeconds: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icancelmethodcalls-testcancel
+    fn TestCancel() Win32.Foundation.HRESULT;
+}
+
+enum DCOM_CALL_STATE: i32 {
+    DCOM_NONE = 0,
+    DCOM_CALL_COMPLETE = 1,
+    DCOM_CALL_CANCELED = 2,
+}
+
+[Iid("0000002a-0000-0000-c000-000000000046")]
+trait IAsyncManager: IUnknown {
+    fn CompleteCall(Result: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    fn GetCallContext(riid: *Guid, pInterface: **void) Win32.Foundation.HRESULT;
+    fn GetState(pulStateFlags: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-icallfactory
+[Iid("1c733a30-2a1c-11ce-ade5-00aa0044773d")]
+trait ICallFactory: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icallfactory-createcall
+    fn CreateCall(riid: *Guid, pCtrlUnk: ?*IUnknown, riid2: *Guid, ppv: **IUnknown) Win32.Foundation.HRESULT;
+}
+
+[Iid("00000149-0000-0000-c000-000000000046")]
+trait IRpcHelper: IUnknown {
+    fn GetDCOMProtocolVersion(pComVersion: *u32) Win32.Foundation.HRESULT;
+    fn GetIIDFromOBJREF(pObjRef: *void, piid: **Guid) Win32.Foundation.HRESULT;
+}
+
+[Iid("eb0cb9e8-7996-11d2-872e-0000f8080859")]
+trait IReleaseMarshalBuffers: IUnknown {
+    fn ReleaseMarshalBuffer(pMsg: *RPCOLEMESSAGE, dwFlags: u32, pChnl: ?*IUnknown) Win32.Foundation.HRESULT;
+}
+
+[Iid("0000002b-0000-0000-c000-000000000046")]
+trait IWaitMultiple: IUnknown {
+    fn WaitMultiple(timeout: u32, pSync: **ISynchronize) Win32.Foundation.HRESULT;
+    fn AddSynchronize(pSync: *ISynchronize) Win32.Foundation.HRESULT;
+}
+
+[Iid("00000147-0000-0000-c000-000000000046")]
+trait IAddrTrackingControl: IUnknown {
+    fn EnableCOMDynamicAddrTracking() Win32.Foundation.HRESULT;
+    fn DisableCOMDynamicAddrTracking() Win32.Foundation.HRESULT;
+}
+
+[Iid("00000148-0000-0000-c000-000000000046")]
+trait IAddrExclusionControl: IUnknown {
+    fn GetCurrentAddrExclusionList(riid: *Guid, ppEnumerator: **void) Win32.Foundation.HRESULT;
+    fn UpdateAddrExclusionList(pEnumerator: *IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-ipipebyte
+[Iid("db2f3aca-2f86-11d1-8e04-00c04fb9989a")]
+trait IPipeByte: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ipipebyte-pull
+    fn Pull(buf: *u8, cRequest: u32, pcReturned: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ipipebyte-push
+    fn Push(buf: *u8, cSent: u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("db2f3acb-2f86-11d1-8e04-00c04fb9989a")]
+trait AsyncIPipeByte: IUnknown {
+    fn Begin_Pull(cRequest: u32) Win32.Foundation.HRESULT;
+    fn Finish_Pull(buf: *u8, pcReturned: *u32) Win32.Foundation.HRESULT;
+    fn Begin_Push(buf: *u8, cSent: u32) Win32.Foundation.HRESULT;
+    fn Finish_Push() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-ipipelong
+[Iid("db2f3acc-2f86-11d1-8e04-00c04fb9989a")]
+trait IPipeLong: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ipipelong-pull
+    fn Pull(buf: *i32, cRequest: u32, pcReturned: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ipipelong-push
+    fn Push(buf: *i32, cSent: u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("db2f3acd-2f86-11d1-8e04-00c04fb9989a")]
+trait AsyncIPipeLong: IUnknown {
+    fn Begin_Pull(cRequest: u32) Win32.Foundation.HRESULT;
+    fn Finish_Pull(buf: *i32, pcReturned: *u32) Win32.Foundation.HRESULT;
+    fn Begin_Push(buf: *i32, cSent: u32) Win32.Foundation.HRESULT;
+    fn Finish_Push() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-ipipedouble
+[Iid("db2f3ace-2f86-11d1-8e04-00c04fb9989a")]
+trait IPipeDouble: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ipipedouble-pull
+    fn Pull(buf: *f64, cRequest: u32, pcReturned: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ipipedouble-push
+    fn Push(buf: *f64, cSent: u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("db2f3acf-2f86-11d1-8e04-00c04fb9989a")]
+trait AsyncIPipeDouble: IUnknown {
+    fn Begin_Pull(cRequest: u32) Win32.Foundation.HRESULT;
+    fn Finish_Pull(buf: *f64, pcReturned: *u32) Win32.Foundation.HRESULT;
+    fn Begin_Push(buf: *f64, cSent: u32) Win32.Foundation.HRESULT;
+    fn Finish_Push() Win32.Foundation.HRESULT;
+}
+
+struct ContextProperty {
+    policyId: Guid,
+    flags: u32,
+    pUnk: ?*IUnknown,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-ienumcontextprops
+[Iid("000001c1-0000-0000-c000-000000000046")]
+trait IEnumContextProps: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumcontextprops-next
+    fn Next(celt: u32, pContextProperties: *ContextProperty, pceltFetched: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumcontextprops-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumcontextprops-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumcontextprops-clone
+    fn Clone(ppEnumContextProps: **IEnumContextProps) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-ienumcontextprops-count
+    fn Count(pcelt: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-icontext
+[Iid("000001c0-0000-0000-c000-000000000046")]
+trait IContext: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icontext-setproperty
+    fn SetProperty(rpolicyId: *Guid, flags: u32, pUnk: *IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icontext-removeproperty
+    fn RemoveProperty(rPolicyId: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icontext-getproperty
+    fn GetProperty(rGuid: *Guid, pFlags: *u32, ppUnk: **IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icontext-enumcontextprops
+    fn EnumContextProps(ppEnumContextProps: **IEnumContextProps) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ne-objidlbase-apttypequalifier
+enum APTTYPEQUALIFIER: i32 {
+    APTTYPEQUALIFIER_NONE = 0,
+    APTTYPEQUALIFIER_IMPLICIT_MTA = 1,
+    APTTYPEQUALIFIER_NA_ON_MTA = 2,
+    APTTYPEQUALIFIER_NA_ON_STA = 3,
+    APTTYPEQUALIFIER_NA_ON_IMPLICIT_MTA = 4,
+    APTTYPEQUALIFIER_NA_ON_MAINSTA = 5,
+    APTTYPEQUALIFIER_APPLICATION_STA = 6,
+    APTTYPEQUALIFIER_RESERVED_1 = 7,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ne-objidlbase-apttype
+enum APTTYPE: i32 {
+    APTTYPE_CURRENT = -1,
+    APTTYPE_STA = 0,
+    APTTYPE_MTA = 1,
+    APTTYPE_NA = 2,
+    APTTYPE_MAINSTA = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ne-objidlbase-thdtype
+enum THDTYPE: i32 {
+    THDTYPE_BLOCKMESSAGES = 0,
+    THDTYPE_PROCESSMESSAGES = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-icomthreadinginfo
+[Iid("000001ce-0000-0000-c000-000000000046")]
+trait IComThreadingInfo: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icomthreadinginfo-getcurrentapartmenttype
+    fn GetCurrentApartmentType(pAptType: *APTTYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icomthreadinginfo-getcurrentthreadtype
+    fn GetCurrentThreadType(pThreadType: *THDTYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icomthreadinginfo-getcurrentlogicalthreadid
+    fn GetCurrentLogicalThreadId(pguidLogicalThreadId: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-icomthreadinginfo-setcurrentlogicalthreadid
+    fn SetCurrentLogicalThreadId(rguid: *Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-iprocessinitcontrol
+[Iid("72380d55-8d2b-43a3-8513-2b6ef31434e9")]
+trait IProcessInitControl: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-iprocessinitcontrol-resetinitializertimeout
+    fn ResetInitializerTimeout(dwSecondsRemaining: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-ifastrundown
+[Iid("00000040-0000-0000-c000-000000000046")]
+trait IFastRundown: IUnknown {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/ne-objidlbase-co_marshaling_context_attributes
+enum CO_MARSHALING_CONTEXT_ATTRIBUTES: i32 {
+    CO_MARSHALING_SOURCE_IS_APP_CONTAINER = 0,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_1 = -2147483648,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_2 = -2147483647,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_3 = -2147483646,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_4 = -2147483645,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_5 = -2147483644,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_6 = -2147483643,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_7 = -2147483642,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_8 = -2147483641,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_9 = -2147483640,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_10 = -2147483639,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_11 = -2147483638,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_12 = -2147483637,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_13 = -2147483636,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_14 = -2147483635,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_15 = -2147483634,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_16 = -2147483633,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_17 = -2147483632,
+    CO_MARSHALING_CONTEXT_ATTRIBUTE_RESERVED_18 = -2147483631,
+}
+
+[Iid("26d709ac-f70b-4421-a96f-d2878fafb00d")]
+trait IMachineGlobalObjectTable: IUnknown {
+    fn RegisterObject(clsid: *Guid, identifier: osstring, object: *IUnknown, token: *MachineGlobalObjectTableRegistrationToken) Win32.Foundation.HRESULT;
+    fn GetObject(clsid: *Guid, identifier: osstring, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    fn RevokeObject(token: MachineGlobalObjectTableRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+[Iid("e9956ef2-3828-4b4b-8fa9-7db61dee4954")]
+trait ISupportAllowLowerTrustActivation: IUnknown {
+}
+
+[Iid("0a18aae5-5caa-48c5-a9f4-6e46dcd58ad5")]
+trait ISupportActivationFromPackage: IUnknown {
+}
+
+[Iid("c8059efc-4e98-4fd0-bfc6-44190b80b823")]
+trait ISupportCoAddComDependencyOnPackage: IUnknown {
+}
+
+[Iid("5bdb3ee2-46bc-4313-b5fb-801c360ba5f9")]
+trait ISupportServerMustBeEqualOrGreaterPrivilegeActivation: IUnknown {
+}
+
+[Iid("40aefe22-3ff6-43dc-8108-c8c402d57b5c")]
+trait ISupportDoNotElevateServerActivation: IUnknown {
+}
+
+[Iid("765d1df2-f0af-4ef8-aa50-84789ca330ed")]
+trait ISupportActivateAsActivatorPackaged: IUnknown {
+}
+
+[Iid("8dc3444e-c7ee-449a-9fb8-b9173988d66a")]
+trait ISupportPackagedComRegistrationVisibility: IUnknown {
+}
+
+[Iid("b4219019-f712-4d4f-ade7-f468276af0b8")]
+trait ISupportPackagedComElevationEnabledClasses: IUnknown {
+}
+
+[Iid("8f146474-b228-48fb-a58c-105ebb273abc")]
+trait IPackagedComSyntaxSupport: IUnknown {
+    fn GetSupportedVersion(supportedVersion: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-imallocspy
+[Iid("0000001d-0000-0000-c000-000000000046")]
+trait IMallocSpy: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-prealloc
+    fn PreAlloc(cbRequest: usize) usize;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-postalloc
+    fn PostAlloc(pActual: *void) ?*void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-prefree
+    fn PreFree(pRequest: *void, fSpyed: Win32.Foundation.BOOL) ?*void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-postfree
+    fn PostFree(fSpyed: Win32.Foundation.BOOL) void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-prerealloc
+    fn PreRealloc(pRequest: *void, cbRequest: usize, ppNewRequest: **void, fSpyed: Win32.Foundation.BOOL) usize;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-postrealloc
+    fn PostRealloc(pActual: *void, fSpyed: Win32.Foundation.BOOL) ?*void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-pregetsize
+    fn PreGetSize(pRequest: *void, fSpyed: Win32.Foundation.BOOL) ?*void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-postgetsize
+    fn PostGetSize(cbActual: usize, fSpyed: Win32.Foundation.BOOL) usize;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-predidalloc
+    fn PreDidAlloc(pRequest: *void, fSpyed: Win32.Foundation.BOOL) ?*void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-postdidalloc
+    fn PostDidAlloc(pRequest: *void, fSpyed: Win32.Foundation.BOOL, fActual: i32) i32;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-preheapminimize
+    fn PreHeapMinimize() void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imallocspy-postheapminimize
+    fn PostHeapMinimize() void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-bind_opts
+struct BIND_OPTS {
+    cbStruct: u32,
+    grfFlags: u32,
+    grfMode: u32,
+    dwTickCountDeadline: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-bind_opts2~r1
+struct BIND_OPTS2 {
+    Base: BIND_OPTS,
+    dwTrackFlags: u32,
+    dwClassContext: u32,
+    locale: u32,
+    pServerInfo: ?*COSERVERINFO,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-bind_opts3~r1
+struct BIND_OPTS3 {
+    Base: BIND_OPTS2,
+    hwnd: Win32.Foundation.HWND,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-bind_flags
+enum BIND_FLAGS: i32 {
+    BIND_MAYBOTHERUSER = 1,
+    BIND_JUSTTESTEXISTENCE = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ibindctx
+[Iid("0000000e-0000-0000-c000-000000000046")]
+trait IBindCtx: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-registerobjectbound
+    fn RegisterObjectBound(punk: *IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-revokeobjectbound
+    fn RevokeObjectBound(punk: *IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-releaseboundobjects
+    fn ReleaseBoundObjects() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-setbindoptions
+    fn SetBindOptions(pbindopts: *BIND_OPTS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-getbindoptions
+    fn GetBindOptions(pbindopts: *BIND_OPTS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-getrunningobjecttable
+    fn GetRunningObjectTable(pprot: **IRunningObjectTable) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-registerobjectparam
+    fn RegisterObjectParam(pszKey: *utf16, punk: *IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-getobjectparam
+    fn GetObjectParam(pszKey: *utf16, ppunk: **IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-enumobjectparam
+    fn EnumObjectParam(ppenum: **IEnumString) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ibindctx-revokeobjectparam
+    fn RevokeObjectParam(pszKey: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ienummoniker
+[Iid("00000102-0000-0000-c000-000000000046")]
+trait IEnumMoniker: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienummoniker-next
+    fn Next(celt: u32, rgelt: **IMoniker, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienummoniker-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienummoniker-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienummoniker-clone
+    fn Clone(ppenum: **IEnumMoniker) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-irunnableobject
+[Iid("00000126-0000-0000-c000-000000000046")]
+trait IRunnableObject: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunnableobject-getrunningclass
+    fn GetRunningClass(lpClsid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunnableobject-run
+    fn Run(pbc: *IBindCtx) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunnableobject-isrunning
+    fn IsRunning() Win32.Foundation.BOOL;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunnableobject-lockrunning
+    fn LockRunning(fLock: Win32.Foundation.BOOL, fLastUnlockCloses: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunnableobject-setcontainedobject
+    fn SetContainedObject(fContained: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-irunningobjecttable
+[Iid("00000010-0000-0000-c000-000000000046")]
+trait IRunningObjectTable: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunningobjecttable-register
+    fn Register(grfFlags: ROT_FLAGS, punkObject: *IUnknown, pmkObjectName: *IMoniker, pdwRegister: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunningobjecttable-revoke
+    fn Revoke(dwRegister: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunningobjecttable-isrunning
+    fn IsRunning(pmkObjectName: *IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunningobjecttable-getobject
+    fn GetObject(pmkObjectName: *IMoniker, ppunkObject: **IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunningobjecttable-notechangetime
+    fn NoteChangeTime(dwRegister: u32, pfiletime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunningobjecttable-gettimeoflastchange
+    fn GetTimeOfLastChange(pmkObjectName: *IMoniker, pfiletime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irunningobjecttable-enumrunning
+    fn EnumRunning(ppenumMoniker: **IEnumMoniker) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ipersist
+[Iid("0000010c-0000-0000-c000-000000000046")]
+trait IPersist: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersist-getclassid
+    fn GetClassID(pClassID: *Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ipersiststream
+[Iid("00000109-0000-0000-c000-000000000046")]
+trait IPersistStream: IPersist {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststream-isdirty
+    fn IsDirty() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststream-load
+    fn Load(pStm: *IStream) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststream-save
+    fn Save(pStm: *IStream, fClearDirty: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststream-getsizemax
+    fn GetSizeMax(pcbSize: *u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-mksys
+enum MKSYS: i32 {
+    MKSYS_NONE = 0,
+    MKSYS_GENERICCOMPOSITE = 1,
+    MKSYS_FILEMONIKER = 2,
+    MKSYS_ANTIMONIKER = 3,
+    MKSYS_ITEMMONIKER = 4,
+    MKSYS_POINTERMONIKER = 5,
+    MKSYS_CLASSMONIKER = 7,
+    MKSYS_OBJREFMONIKER = 8,
+    MKSYS_SESSIONMONIKER = 9,
+    MKSYS_LUAMONIKER = 10,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-mkrreduce
+enum MKRREDUCE: i32 {
+    MKRREDUCE_ONE = 196608,
+    MKRREDUCE_TOUSER = 131072,
+    MKRREDUCE_THROUGHUSER = 65536,
+    MKRREDUCE_ALL = 0,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-imoniker
+[Iid("0000000f-0000-0000-c000-000000000046")]
+trait IMoniker: IPersistStream {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-bindtoobject
+    fn BindToObject(pbc: *IBindCtx, pmkToLeft: ?*IMoniker, riidResult: *Guid, ppvResult: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-bindtostorage
+    fn BindToStorage(pbc: *IBindCtx, pmkToLeft: ?*IMoniker, riid: *Guid, ppvObj: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-reduce
+    fn Reduce(pbc: *IBindCtx, dwReduceHowFar: u32, ppmkToLeft: **IMoniker, ppmkReduced: **IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-composewith
+    fn ComposeWith(pmkRight: *IMoniker, fOnlyIfNotGeneric: Win32.Foundation.BOOL, ppmkComposite: **IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-enum
+    fn Enum(fForward: Win32.Foundation.BOOL, ppenumMoniker: **IEnumMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-isequal
+    fn IsEqual(pmkOtherMoniker: *IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-hash
+    fn Hash(pdwHash: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-isrunning
+    fn IsRunning(pbc: *IBindCtx, pmkToLeft: *IMoniker, pmkNewlyRunning: *IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-gettimeoflastchange
+    fn GetTimeOfLastChange(pbc: *IBindCtx, pmkToLeft: *IMoniker, pFileTime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-inverse
+    fn Inverse(ppmk: **IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-commonprefixwith
+    fn CommonPrefixWith(pmkOther: *IMoniker, ppmkPrefix: **IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-relativepathto
+    fn RelativePathTo(pmkOther: *IMoniker, ppmkRelPath: **IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-getdisplayname
+    fn GetDisplayName(pbc: *IBindCtx, pmkToLeft: *IMoniker, ppszDisplayName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-parsedisplayname
+    fn ParseDisplayName(pbc: *IBindCtx, pmkToLeft: *IMoniker, pszDisplayName: *utf16, pchEaten: *u32, ppmkOut: **IMoniker) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imoniker-issystemmoniker
+    fn IsSystemMoniker(pdwMksys: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-irotdata
+[Iid("f29f6bc0-5021-11ce-aa15-00006901293f")]
+trait IROTData: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irotdata-getcomparisondata
+    fn GetComparisonData(pbData: *u8, cbMax: u32, pcbData: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ipersistfile
+[Iid("0000010b-0000-0000-c000-000000000046")]
+trait IPersistFile: IPersist {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-isdirty
+    fn IsDirty() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-load
+    fn Load(pszFileName: osstring, dwMode: STGM) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-save
+    fn Save(pszFileName: osstring, fRemember: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-savecompleted
+    fn SaveCompleted(pszFileName: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersistfile-getcurfile
+    fn GetCurFile(ppszFileName: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-dvtargetdevice
+struct DVTARGETDEVICE {
+    tdSize: u32,
+    tdDriverNameOffset: u16,
+    tdDeviceNameOffset: u16,
+    tdPortNameOffset: u16,
+    tdExtDevmodeOffset: u16,
+    tdData: [1]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-formatetc
+struct FORMATETC {
+    cfFormat: u16,
+    ptd: ?*DVTARGETDEVICE,
+    dwAspect: u32,
+    lindex: i32,
+    tymed: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ienumformatetc
+[Iid("00000103-0000-0000-c000-000000000046")]
+trait IEnumFORMATETC: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumformatetc-next
+    fn Next(celt: u32, rgelt: *FORMATETC, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumformatetc-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumformatetc-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumformatetc-clone
+    fn Clone(ppenum: **IEnumFORMATETC) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-advf
+enum ADVF: i32 {
+    ADVF_NODATA = 1,
+    ADVF_PRIMEFIRST = 2,
+    ADVF_ONLYONCE = 4,
+    ADVF_DATAONSTOP = 64,
+    ADVFCACHE_NOHANDLER = 8,
+    ADVFCACHE_FORCEBUILTIN = 16,
+    ADVFCACHE_ONSAVE = 32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-statdata
+struct STATDATA {
+    formatetc: FORMATETC,
+    advf: u32,
+    pAdvSink: ?*IAdviseSink,
+    dwConnection: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ienumstatdata
+[Iid("00000105-0000-0000-c000-000000000046")]
+trait IEnumSTATDATA: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumstatdata-next
+    fn Next(celt: u32, rgelt: *STATDATA, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumstatdata-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumstatdata-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumstatdata-clone
+    fn Clone(ppenum: **IEnumSTATDATA) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-tymed
+enum TYMED: i32 {
+    TYMED_HGLOBAL = 1,
+    TYMED_FILE = 2,
+    TYMED_ISTREAM = 4,
+    TYMED_ISTORAGE = 8,
+    TYMED_GDI = 16,
+    TYMED_MFPICT = 32,
+    TYMED_ENHMF = 64,
+    TYMED_NULL = 0,
+}
+
+struct RemSTGMEDIUM {
+    tymed: TYMED,
+    dwHandleType: u32,
+    pData: u32,
+    pUnkForRelease: u32,
+    cbData: u32,
+    data: [1]u8,
+}
+
+struct STGMEDIUM {
+    tymed: TYMED,
+    u: STGMEDIUM_u,
+    pUnkForRelease: ?*IUnknown,
+}
+
+union STGMEDIUM_u {
+    hBitmap: Win32.Graphics.Gdi.HBITMAP,
+    hMetaFilePict: ?*void,
+    hEnhMetaFile: Win32.Graphics.Gdi.HENHMETAFILE,
+    hGlobal: Win32.Foundation.HGLOBAL,
+    lpszFileName: ?*utf16,
+    pstm: ?*IStream,
+    pstg: ?*Win32.System.Com.StructuredStorage.IStorage,
+}
+
+struct GDI_OBJECT {
+    ObjectType: u32,
+    u: GDI_OBJECT_u,
+}
+
+union GDI_OBJECT_u {
+    hBitmap: ?*Win32.System.SystemServices.userHBITMAP,
+    hPalette: ?*Win32.System.SystemServices.userHPALETTE,
+    hGeneric: ?*Win32.System.SystemServices.userHGLOBAL,
+}
+
+struct userSTGMEDIUM {
+    u: userSTGMEDIUM_STGMEDIUM_UNION,
+    pUnkForRelease: ?*IUnknown,
+}
+
+struct userSTGMEDIUM_STGMEDIUM_UNION {
+    tymed: u32,
+    u: userSTGMEDIUM_STGMEDIUM_UNION_u,
+}
+
+union userSTGMEDIUM_STGMEDIUM_UNION_u {
+    hMetaFilePict: ?*Win32.System.SystemServices.userHMETAFILEPICT,
+    hHEnhMetaFile: ?*Win32.System.SystemServices.userHENHMETAFILE,
+    hGdiHandle: ?*GDI_OBJECT,
+    hGlobal: ?*Win32.System.SystemServices.userHGLOBAL,
+    lpszFileName: ?*utf16,
+    pstm: ?*BYTE_BLOB,
+    pstg: ?*BYTE_BLOB,
+}
+
+struct userFLAG_STGMEDIUM {
+    ContextFlags: i32,
+    fPassOwnership: i32,
+    Stgmed: userSTGMEDIUM,
+}
+
+struct FLAG_STGMEDIUM {
+    ContextFlags: i32,
+    fPassOwnership: i32,
+    Stgmed: STGMEDIUM,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iadvisesink
+[Iid("0000010f-0000-0000-c000-000000000046")]
+trait IAdviseSink: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iadvisesink-ondatachange
+    fn OnDataChange(pFormatetc: *FORMATETC, pStgmed: *STGMEDIUM) void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iadvisesink-onviewchange
+    fn OnViewChange(dwAspect: u32, lindex: i32) void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iadvisesink-onrename
+    fn OnRename(pmk: *IMoniker) void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iadvisesink-onsave
+    fn OnSave() void;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iadvisesink-onclose
+    fn OnClose() void;
+}
+
+[Iid("00000150-0000-0000-c000-000000000046")]
+trait AsyncIAdviseSink: IUnknown {
+    fn Begin_OnDataChange(pFormatetc: *FORMATETC, pStgmed: *STGMEDIUM) void;
+    fn Finish_OnDataChange() void;
+    fn Begin_OnViewChange(dwAspect: u32, lindex: i32) void;
+    fn Finish_OnViewChange() void;
+    fn Begin_OnRename(pmk: *IMoniker) void;
+    fn Finish_OnRename() void;
+    fn Begin_OnSave() void;
+    fn Finish_OnSave() void;
+    fn Begin_OnClose() void;
+    fn Finish_OnClose() void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iadvisesink2
+[Iid("00000125-0000-0000-c000-000000000046")]
+trait IAdviseSink2: IAdviseSink {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iadvisesink2-onlinksrcchange
+    fn OnLinkSrcChange(pmk: *IMoniker) void;
+}
+
+[Iid("00000151-0000-0000-c000-000000000046")]
+trait AsyncIAdviseSink2: AsyncIAdviseSink {
+    fn Begin_OnLinkSrcChange(pmk: *IMoniker) void;
+    fn Finish_OnLinkSrcChange() void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-datadir
+enum DATADIR: i32 {
+    DATADIR_GET = 1,
+    DATADIR_SET = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-idataobject
+[Iid("0000010e-0000-0000-c000-000000000046")]
+trait IDataObject: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-getdata
+    fn GetData(pformatetcIn: *FORMATETC, pmedium: *STGMEDIUM) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-getdatahere
+    fn GetDataHere(pformatetc: *FORMATETC, pmedium: *STGMEDIUM) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-querygetdata
+    fn QueryGetData(pformatetc: *FORMATETC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-getcanonicalformatetc
+    fn GetCanonicalFormatEtc(pformatectIn: *FORMATETC, pformatetcOut: *FORMATETC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-setdata
+    fn SetData(pformatetc: *FORMATETC, pmedium: *STGMEDIUM, fRelease: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-enumformatetc
+    fn EnumFormatEtc(dwDirection: u32, ppenumFormatEtc: **IEnumFORMATETC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-dadvise
+    fn DAdvise(pformatetc: *FORMATETC, advf: u32, pAdvSink: *IAdviseSink, pdwConnection: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-dunadvise
+    fn DUnadvise(dwConnection: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataobject-enumdadvise
+    fn EnumDAdvise(ppenumAdvise: **IEnumSTATDATA) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-idataadviseholder
+[Iid("00000110-0000-0000-c000-000000000046")]
+trait IDataAdviseHolder: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataadviseholder-advise
+    fn Advise(pDataObject: ?*IDataObject, pFetc: *FORMATETC, advf: u32, pAdvise: *IAdviseSink, pdwConnection: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataadviseholder-unadvise
+    fn Unadvise(dwConnection: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataadviseholder-enumadvise
+    fn EnumAdvise(ppenumAdvise: **IEnumSTATDATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idataadviseholder-sendondatachange
+    fn SendOnDataChange(pDataObject: *IDataObject, dwReserved: u32, advf: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-calltype
+enum CALLTYPE: i32 {
+    CALLTYPE_TOPLEVEL = 1,
+    CALLTYPE_NESTED = 2,
+    CALLTYPE_ASYNC = 3,
+    CALLTYPE_TOPLEVEL_CALLPENDING = 4,
+    CALLTYPE_ASYNC_CALLPENDING = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-servercall
+enum SERVERCALL: i32 {
+    SERVERCALL_ISHANDLED = 0,
+    SERVERCALL_REJECTED = 1,
+    SERVERCALL_RETRYLATER = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-pendingtype
+enum PENDINGTYPE: i32 {
+    PENDINGTYPE_TOPLEVEL = 1,
+    PENDINGTYPE_NESTED = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-pendingmsg
+enum PENDINGMSG: i32 {
+    PENDINGMSG_CANCELCALL = 0,
+    PENDINGMSG_WAITNOPROCESS = 1,
+    PENDINGMSG_WAITDEFPROCESS = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-interfaceinfo
+struct INTERFACEINFO {
+    pUnk: ?*IUnknown,
+    iid: Guid,
+    wMethod: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iclassactivator
+[Iid("00000140-0000-0000-c000-000000000046")]
+trait IClassActivator: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iclassactivator-getclassobject
+    fn GetClassObject(rclsid: *Guid, dwClassContext: u32, locale: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iprogressnotify
+[Iid("a9d758a0-4617-11cf-95fc-00aa00680db4")]
+trait IProgressNotify: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iprogressnotify-onprogress
+    fn OnProgress(dwProgressCurrent: u32, dwProgressMaximum: u32, fAccurate: Win32.Foundation.BOOL, fOwner: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-storagelayout
+struct StorageLayout {
+    LayoutType: u32,
+    pwcsElementName: ?*utf16,
+    cOffset: i64,
+    cBytes: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iblockinglock
+[Iid("30f3d47a-6447-11d1-8e3c-00c04fb9386d")]
+trait IBlockingLock: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iblockinglock-lock
+    fn Lock(dwTimeout: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iblockinglock-unlock
+    fn Unlock() Win32.Foundation.HRESULT;
+}
+
+[Iid("bc0bf6ae-8878-11d1-83e9-00c04fc2c6d4")]
+trait ITimeAndNoticeControl: IUnknown {
+    fn SuppressChanges(res1: u32, res2: u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("8d19c834-8879-11d1-83e9-00c04fc2c6d4")]
+trait IOplockStorage: IUnknown {
+    fn CreateStorageEx(pwcsName: osstring, grfMode: u32, stgfmt: u32, grfAttrs: u32, riid: *Guid, ppstgOpen: **void) Win32.Foundation.HRESULT;
+    fn OpenStorageEx(pwcsName: osstring, grfMode: u32, stgfmt: u32, grfAttrs: u32, riid: *Guid, ppstgOpen: **void) Win32.Foundation.HRESULT;
+}
+
+[Iid("00000026-0000-0000-c000-000000000046")]
+trait IUrlMon: IUnknown {
+    fn AsyncGetClassBits(rclsid: *Guid, pszTYPE: osstring, pszExt: osstring, dwFileVersionMS: u32, dwFileVersionLS: u32, pszCodeBase: osstring, pbc: *IBindCtx, dwClassContext: u32, riid: *Guid, flags: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iforegroundtransfer
+[Iid("00000145-0000-0000-c000-000000000046")]
+trait IForegroundTransfer: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iforegroundtransfer-allowforegroundtransfer
+    fn AllowForegroundTransfer(lpvReserved: ?*void) Win32.Foundation.HRESULT;
+}
+
+enum ApplicationType: i32 {
+    ServerApplication = 0,
+    LibraryApplication = 1,
+}
+
+enum ShutdownType: i32 {
+    IdleShutdown = 0,
+    ForcedShutdown = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iprocesslock
+[Iid("000001d5-0000-0000-c000-000000000046")]
+trait IProcessLock: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iprocesslock-addrefonprocess
+    fn AddRefOnProcess() u32;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iprocesslock-releaserefonprocess
+    fn ReleaseRefOnProcess() u32;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-isurrogateservice
+[Iid("000001d4-0000-0000-c000-000000000046")]
+trait ISurrogateService: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isurrogateservice-init
+    fn Init(rguidProcessID: *Guid, pProcessLock: *IProcessLock, pfApplicationAware: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isurrogateservice-applicationlaunch
+    fn ApplicationLaunch(rguidApplID: *Guid, appType: ApplicationType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isurrogateservice-applicationfree
+    fn ApplicationFree(rguidApplID: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isurrogateservice-catalogrefresh
+    fn CatalogRefresh(ulReserved: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-isurrogateservice-processshutdown
+    fn ProcessShutdown(shutdownType: ShutdownType) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iinitializespy
+[Iid("00000034-0000-0000-c000-000000000046")]
+trait IInitializeSpy: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iinitializespy-preinitialize
+    fn PreInitialize(dwCoInit: u32, dwCurThreadAptRefs: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iinitializespy-postinitialize
+    fn PostInitialize(hrCoInit: Win32.Foundation.HRESULT, dwCoInit: u32, dwNewThreadAptRefs: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iinitializespy-preuninitialize
+    fn PreUninitialize(dwCurThreadAptRefs: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iinitializespy-postuninitialize
+    fn PostUninitialize(dwNewThreadAptRefs: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objbase/ne-objbase-coinit
+bitfield COINIT: i32 {
+    [Bit(1)] COINIT_APARTMENTTHREADED: bool,
+    [Bit(2)] COINIT_DISABLE_OLE1DDE: bool,
+    [Bit(3)] COINIT_SPEED_OVER_MEMORY: bool,
+    const COINIT_MULTITHREADED: COINIT = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objbase/ne-objbase-comsd
+enum COMSD: i32 {
+    SD_LAUNCHPERMISSIONS = 0,
+    SD_ACCESSPERMISSIONS = 1,
+    SD_LAUNCHRESTRICTIONS = 2,
+    SD_ACCESSRESTRICTIONS = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/servprov/nn-servprov-iserviceprovider
+[Iid("6d5140c1-7436-11ce-8034-00aa006009fa")]
+trait IServiceProvider: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/servprov/nf-servprov-iserviceprovider-queryservice(refguid_refiid_void)
+    fn QueryService(guidService: *Guid, riid: *Guid, ppvObject: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/ne-combaseapi-cowait_flags
+bitfield COWAIT_FLAGS: i32 {
+    [Bit(0)] COWAIT_WAITALL: bool,
+    [Bit(1)] COWAIT_ALERTABLE: bool,
+    [Bit(2)] COWAIT_INPUTAVAILABLE: bool,
+    [Bit(3)] COWAIT_DISPATCH_CALLS: bool,
+    [Bit(4)] COWAIT_DISPATCH_WINDOW_MESSAGES: bool,
+    const COWAIT_DEFAULT: COWAIT_FLAGS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/ne-combaseapi-cwmo_flags
+bitfield CWMO_FLAGS: i32 {
+    [Bit(0)] CWMO_DISPATCH_CALLS: bool,
+    [Bit(1)] CWMO_DISPATCH_WINDOW_MESSAGES: bool,
+    const CWMO_DEFAULT: CWMO_FLAGS = {  },
+}
+
+[System]
+type LPFNGETCLASSOBJECT = *fn(param0: *Guid, param1: *Guid, param2: **void) Win32.Foundation.HRESULT;
+
+[System]
+type LPFNCANUNLOADNOW = *fn() Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/comcat/nn-comcat-ienumguid
+[Iid("0002e000-0000-0000-c000-000000000046")]
+trait IEnumGUID: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-ienumguid-next
+    fn Next(celt: u32, rgelt: *Guid, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-ienumguid-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-ienumguid-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-ienumguid-clone
+    fn Clone(ppenum: **IEnumGUID) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/comcat/ns-comcat-categoryinfo
+struct CATEGORYINFO {
+    catid: Guid,
+    lcid: u32,
+    szDescription: [128]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/comcat/nn-comcat-ienumcategoryinfo
+[Iid("0002e011-0000-0000-c000-000000000046")]
+trait IEnumCATEGORYINFO: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-ienumcategoryinfo-next
+    fn Next(celt: u32, rgelt: *CATEGORYINFO, pceltFetched: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-ienumcategoryinfo-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-ienumcategoryinfo-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-ienumcategoryinfo-clone
+    fn Clone(ppenum: **IEnumCATEGORYINFO) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/comcat/nn-comcat-icatregister
+[Iid("0002e012-0000-0000-c000-000000000046")]
+trait ICatRegister: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatregister-registercategories
+    fn RegisterCategories(cCategories: u32, rgCategoryInfo: *CATEGORYINFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatregister-unregistercategories
+    fn UnRegisterCategories(cCategories: u32, rgcatid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatregister-registerclassimplcategories
+    fn RegisterClassImplCategories(rclsid: *Guid, cCategories: u32, rgcatid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatregister-unregisterclassimplcategories
+    fn UnRegisterClassImplCategories(rclsid: *Guid, cCategories: u32, rgcatid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatregister-registerclassreqcategories
+    fn RegisterClassReqCategories(rclsid: *Guid, cCategories: u32, rgcatid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatregister-unregisterclassreqcategories
+    fn UnRegisterClassReqCategories(rclsid: *Guid, cCategories: u32, rgcatid: *Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/comcat/nn-comcat-icatinformation
+[Iid("0002e013-0000-0000-c000-000000000046")]
+trait ICatInformation: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatinformation-enumcategories
+    fn EnumCategories(lcid: u32, ppenumCategoryInfo: **IEnumCATEGORYINFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatinformation-getcategorydesc
+    fn GetCategoryDesc(rcatid: *Guid, lcid: u32, pszDesc: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatinformation-enumclassesofcategories
+    fn EnumClassesOfCategories(cImplemented: u32, rgcatidImpl: *Guid, cRequired: u32, rgcatidReq: *Guid, ppenumClsid: **IEnumGUID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatinformation-isclassofcategories
+    fn IsClassOfCategories(rclsid: *Guid, cImplemented: u32, rgcatidImpl: *Guid, cRequired: u32, rgcatidReq: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatinformation-enumimplcategoriesofclass
+    fn EnumImplCategoriesOfClass(rclsid: *Guid, ppenumCatid: **IEnumGUID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/comcat/nf-comcat-icatinformation-enumreqcategoriesofclass
+    fn EnumReqCategoriesOfClass(rclsid: *Guid, ppenumCatid: **IEnumGUID) Win32.Foundation.HRESULT;
+}
+
+struct ComCallData {
+    dwDispid: u32,
+    dwReserved: u32,
+    pUserDefined: ?*void,
+}
+
+[System]
+type PFNCONTEXTCALL = *fn(pParam: *ComCallData) Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/ctxtcall/nn-ctxtcall-icontextcallback
+[Iid("000001da-0000-0000-c000-000000000046")]
+trait IContextCallback: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ctxtcall/nf-ctxtcall-icontextcallback-contextcallback
+    fn ContextCallback(pfnCallback: ?PFNCONTEXTCALL, pParam: *ComCallData, riid: *Guid, iMethod: i32, pUnk: *IUnknown) Win32.Foundation.HRESULT;
+}
+
+[Iid("79eac9c0-baf9-11ce-8c82-00aa004ba90b")]
+trait IBinding: IUnknown {
+    fn Abort() Win32.Foundation.HRESULT;
+    fn Suspend() Win32.Foundation.HRESULT;
+    fn Resume() Win32.Foundation.HRESULT;
+    fn SetPriority(nPriority: i32) Win32.Foundation.HRESULT;
+    fn GetPriority(pnPriority: *i32) Win32.Foundation.HRESULT;
+    fn GetBindResult(pclsidProtocol: *Guid, pdwResult: *u32, pszResult: **utf16, pdwReserved: *u32) Win32.Foundation.HRESULT;
+}
+
+enum BINDINFOF: i32 {
+    BINDINFOF_URLENCODESTGMEDDATA = 1,
+    BINDINFOF_URLENCODEDEXTRAINFO = 2,
+}
+
+struct BINDINFO {
+    cbSize: u32,
+    szExtraInfo: ?*utf16,
+    stgmedData: STGMEDIUM,
+    grfBindInfoF: u32,
+    dwBindVerb: u32,
+    szCustomVerb: ?*utf16,
+    cbstgmedData: u32,
+    dwOptions: u32,
+    dwOptionsFlags: u32,
+    dwCodePage: u32,
+    securityAttributes: Win32.Security.SECURITY_ATTRIBUTES,
+    iid: Guid,
+    pUnk: ?*IUnknown,
+    dwReserved: u32,
+}
+
+[Iid("79eac9c1-baf9-11ce-8c82-00aa004ba90b")]
+trait IBindStatusCallback: IUnknown {
+    fn OnStartBinding(dwReserved: u32, pib: *IBinding) Win32.Foundation.HRESULT;
+    fn GetPriority(pnPriority: *i32) Win32.Foundation.HRESULT;
+    fn OnLowResource(reserved: u32) Win32.Foundation.HRESULT;
+    fn OnProgress(ulProgress: u32, ulProgressMax: u32, ulStatusCode: u32, szStatusText: osstring) Win32.Foundation.HRESULT;
+    fn OnStopBinding(hresult: Win32.Foundation.HRESULT, szError: osstring) Win32.Foundation.HRESULT;
+    fn GetBindInfo(grfBINDF: *u32, pbindinfo: *BINDINFO) Win32.Foundation.HRESULT;
+    fn OnDataAvailable(grfBSCF: u32, dwSize: u32, pformatetc: *FORMATETC, pstgmed: *STGMEDIUM) Win32.Foundation.HRESULT;
+    fn OnObjectAvailable(riid: *Guid, punk: *IUnknown) Win32.Foundation.HRESULT;
+}
+
+[Iid("aaa74ef9-8ee7-4659-88d9-f8c504da73cc")]
+trait IBindStatusCallbackEx: IBindStatusCallback {
+    fn GetBindInfoEx(grfBINDF: *u32, pbindinfo: *BINDINFO, grfBINDF2: *u32, pdwReserved: *u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("79eac9d0-baf9-11ce-8c82-00aa004ba90b")]
+trait IAuthenticate: IUnknown {
+    fn Authenticate(phwnd: *Win32.Foundation.HWND, pszUsername: **utf16, pszPassword: **utf16) Win32.Foundation.HRESULT;
+}
+
+struct AUTHENTICATEINFO {
+    dwFlags: u32,
+    dwReserved: u32,
+}
+
+[Iid("2ad1edaf-d83d-48b5-9adf-03dbe19f53bd")]
+trait IAuthenticateEx: IAuthenticate {
+    fn AuthenticateEx(phwnd: *Win32.Foundation.HWND, pszUsername: **utf16, pszPassword: **utf16, pauthinfo: *AUTHENTICATEINFO) Win32.Foundation.HRESULT;
+}
+
+enum Uri_PROPERTY: i32 {
+    Uri_PROPERTY_ABSOLUTE_URI = 0,
+    Uri_PROPERTY_STRING_START = 0,
+    Uri_PROPERTY_AUTHORITY = 1,
+    Uri_PROPERTY_DISPLAY_URI = 2,
+    Uri_PROPERTY_DOMAIN = 3,
+    Uri_PROPERTY_EXTENSION = 4,
+    Uri_PROPERTY_FRAGMENT = 5,
+    Uri_PROPERTY_HOST = 6,
+    Uri_PROPERTY_PASSWORD = 7,
+    Uri_PROPERTY_PATH = 8,
+    Uri_PROPERTY_PATH_AND_QUERY = 9,
+    Uri_PROPERTY_QUERY = 10,
+    Uri_PROPERTY_RAW_URI = 11,
+    Uri_PROPERTY_SCHEME_NAME = 12,
+    Uri_PROPERTY_USER_INFO = 13,
+    Uri_PROPERTY_USER_NAME = 14,
+    Uri_PROPERTY_STRING_LAST = 14,
+    Uri_PROPERTY_HOST_TYPE = 15,
+    Uri_PROPERTY_DWORD_START = 15,
+    Uri_PROPERTY_PORT = 16,
+    Uri_PROPERTY_SCHEME = 17,
+    Uri_PROPERTY_ZONE = 18,
+    Uri_PROPERTY_DWORD_LAST = 18,
+}
+
+[Iid("a39ee748-6a27-4817-a6f2-13914bef5890")]
+trait IUri: IUnknown {
+    fn GetPropertyBSTR(uriProp: Uri_PROPERTY, pbstrProperty: **utf16, dwFlags: u32) Win32.Foundation.HRESULT;
+    fn GetPropertyLength(uriProp: Uri_PROPERTY, pcchProperty: *u32, dwFlags: u32) Win32.Foundation.HRESULT;
+    fn GetPropertyDWORD(uriProp: Uri_PROPERTY, pdwProperty: *u32, dwFlags: u32) Win32.Foundation.HRESULT;
+    fn HasProperty(uriProp: Uri_PROPERTY, pfHasProperty: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetAbsoluteUri(pbstrAbsoluteUri: **utf16) Win32.Foundation.HRESULT;
+    fn GetAuthority(pbstrAuthority: **utf16) Win32.Foundation.HRESULT;
+    fn GetDisplayUri(pbstrDisplayString: **utf16) Win32.Foundation.HRESULT;
+    fn GetDomain(pbstrDomain: **utf16) Win32.Foundation.HRESULT;
+    fn GetExtension(pbstrExtension: **utf16) Win32.Foundation.HRESULT;
+    fn GetFragment(pbstrFragment: **utf16) Win32.Foundation.HRESULT;
+    fn GetHost(pbstrHost: **utf16) Win32.Foundation.HRESULT;
+    fn GetPassword(pbstrPassword: **utf16) Win32.Foundation.HRESULT;
+    fn GetPath(pbstrPath: **utf16) Win32.Foundation.HRESULT;
+    fn GetPathAndQuery(pbstrPathAndQuery: **utf16) Win32.Foundation.HRESULT;
+    fn GetQuery(pbstrQuery: **utf16) Win32.Foundation.HRESULT;
+    fn GetRawUri(pbstrRawUri: **utf16) Win32.Foundation.HRESULT;
+    fn GetSchemeName(pbstrSchemeName: **utf16) Win32.Foundation.HRESULT;
+    fn GetUserInfo(pbstrUserInfo: **utf16) Win32.Foundation.HRESULT;
+    fn GetUserName(pbstrUserName: **utf16) Win32.Foundation.HRESULT;
+    fn GetHostType(pdwHostType: *u32) Win32.Foundation.HRESULT;
+    fn GetPort(pdwPort: *u32) Win32.Foundation.HRESULT;
+    fn GetScheme(pdwScheme: *u32) Win32.Foundation.HRESULT;
+    fn GetZone(pdwZone: *u32) Win32.Foundation.HRESULT;
+    fn GetProperties(pdwFlags: *u32) Win32.Foundation.HRESULT;
+    fn IsEqual(pUri: *IUri, pfEqual: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+[Iid("4221b2e1-8955-46c0-bd5b-de9897565de7")]
+trait IUriBuilder: IUnknown {
+    fn CreateUriSimple(dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: **IUri) Win32.Foundation.HRESULT;
+    fn CreateUri(dwCreateFlags: u32, dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: **IUri) Win32.Foundation.HRESULT;
+    fn CreateUriWithFlags(dwCreateFlags: u32, dwUriBuilderFlags: u32, dwAllowEncodingPropertyMask: u32, dwReserved: usize, ppIUri: **IUri) Win32.Foundation.HRESULT;
+    fn GetIUri(ppIUri: **IUri) Win32.Foundation.HRESULT;
+    fn SetIUri(pIUri: ?*IUri) Win32.Foundation.HRESULT;
+    fn GetFragment(pcchFragment: *u32, ppwzFragment: **utf16) Win32.Foundation.HRESULT;
+    fn GetHost(pcchHost: *u32, ppwzHost: **utf16) Win32.Foundation.HRESULT;
+    fn GetPassword(pcchPassword: *u32, ppwzPassword: **utf16) Win32.Foundation.HRESULT;
+    fn GetPath(pcchPath: *u32, ppwzPath: **utf16) Win32.Foundation.HRESULT;
+    fn GetPort(pfHasPort: *Win32.Foundation.BOOL, pdwPort: *u32) Win32.Foundation.HRESULT;
+    fn GetQuery(pcchQuery: *u32, ppwzQuery: **utf16) Win32.Foundation.HRESULT;
+    fn GetSchemeName(pcchSchemeName: *u32, ppwzSchemeName: **utf16) Win32.Foundation.HRESULT;
+    fn GetUserName(pcchUserName: *u32, ppwzUserName: **utf16) Win32.Foundation.HRESULT;
+    fn SetFragment(pwzNewValue: ?osstring) Win32.Foundation.HRESULT;
+    fn SetHost(pwzNewValue: osstring) Win32.Foundation.HRESULT;
+    fn SetPassword(pwzNewValue: ?osstring) Win32.Foundation.HRESULT;
+    fn SetPath(pwzNewValue: ?osstring) Win32.Foundation.HRESULT;
+    fn SetPort(fHasPort: Win32.Foundation.BOOL, dwNewValue: u32) Win32.Foundation.HRESULT;
+    fn SetQuery(pwzNewValue: ?osstring) Win32.Foundation.HRESULT;
+    fn SetSchemeName(pwzNewValue: osstring) Win32.Foundation.HRESULT;
+    fn SetUserName(pwzNewValue: ?osstring) Win32.Foundation.HRESULT;
+    fn RemoveProperties(dwPropertyMask: u32) Win32.Foundation.HRESULT;
+    fn HasBeenModified(pfModified: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+[Iid("fc4801a1-2ba9-11cf-a229-00aa003d7352")]
+trait IBindHost: IUnknown {
+    fn CreateMoniker(szName: *utf16, pBC: *IBindCtx, ppmk: **IMoniker, dwReserved: u32) Win32.Foundation.HRESULT;
+    fn MonikerBindToStorage(pMk: *IMoniker, pBC: *IBindCtx, pBSC: *IBindStatusCallback, riid: *Guid, ppvObj: **void) Win32.Foundation.HRESULT;
+    fn MonikerBindToObject(pMk: *IMoniker, pBC: *IBindCtx, pBSC: *IBindStatusCallback, riid: *Guid, ppvObj: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-safearraybound
+struct SAFEARRAYBOUND {
+    cElements: u32,
+    lLbound: i32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-safearray
+struct SAFEARRAY {
+    cDims: u16,
+    fFeatures: ADVANCED_FEATURE_FLAGS,
+    cbElements: u32,
+    cLocks: u32,
+    pvData: ?*void,
+    rgsabound: [1]SAFEARRAYBOUND,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-typekind
+enum TYPEKIND: i32 {
+    TKIND_ENUM = 0,
+    TKIND_RECORD = 1,
+    TKIND_MODULE = 2,
+    TKIND_INTERFACE = 3,
+    TKIND_DISPATCH = 4,
+    TKIND_COCLASS = 5,
+    TKIND_ALIAS = 6,
+    TKIND_UNION = 7,
+    TKIND_MAX = 8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-typedesc
+struct TYPEDESC {
+    Anonymous: TYPEDESC_Anonymous,
+    vt: Win32.System.Variant.VARENUM,
+}
+
+union TYPEDESC_Anonymous {
+    lptdesc: ?*TYPEDESC,
+    lpadesc: ?*Win32.System.Ole.ARRAYDESC,
+    hreftype: u32,
+}
+
+struct IDLDESC {
+    dwReserved: usize,
+    wIDLFlags: IDLFLAGS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-elemdesc~r1
+struct ELEMDESC {
+    tdesc: TYPEDESC,
+    Anonymous: ELEMDESC_Anonymous,
+}
+
+union ELEMDESC_Anonymous {
+    idldesc: IDLDESC,
+    paramdesc: Win32.System.Ole.PARAMDESC,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-typeattr
+struct TYPEATTR {
+    guid: Guid,
+    lcid: u32,
+    dwReserved: u32,
+    memidConstructor: i32,
+    memidDestructor: i32,
+    lpstrSchema: ?*utf16,
+    cbSizeInstance: u32,
+    typekind: TYPEKIND,
+    cFuncs: u16,
+    cVars: u16,
+    cImplTypes: u16,
+    cbSizeVft: u16,
+    cbAlignment: u16,
+    wTypeFlags: u16,
+    wMajorVerNum: u16,
+    wMinorVerNum: u16,
+    tdescAlias: TYPEDESC,
+    idldescType: IDLDESC,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-dispparams
+struct DISPPARAMS {
+    rgvarg: ?*Win32.System.Variant.VARIANT,
+    rgdispidNamedArgs: ?*i32,
+    cArgs: u32,
+    cNamedArgs: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-excepinfo
+struct EXCEPINFO {
+    wCode: u16,
+    wReserved: u16,
+    bstrSource: ?*utf16,
+    bstrDescription: ?*utf16,
+    bstrHelpFile: ?*utf16,
+    dwHelpContext: u32,
+    pvReserved: ?*void,
+    pfnDeferredFillIn: ?LPEXCEPFINO_DEFERRED_FILLIN,
+    scode: i32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-callconv
+enum CALLCONV: i32 {
+    CC_FASTCALL = 0,
+    CC_CDECL = 1,
+    CC_MSCPASCAL = 2,
+    CC_PASCAL = 2,
+    CC_MACPASCAL = 3,
+    CC_STDCALL = 4,
+    CC_FPFASTCALL = 5,
+    CC_SYSCALL = 6,
+    CC_MPWCDECL = 7,
+    CC_MPWPASCAL = 8,
+    CC_MAX = 9,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-funckind
+enum FUNCKIND: i32 {
+    FUNC_VIRTUAL = 0,
+    FUNC_PUREVIRTUAL = 1,
+    FUNC_NONVIRTUAL = 2,
+    FUNC_STATIC = 3,
+    FUNC_DISPATCH = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-invokekind
+enum INVOKEKIND: i32 {
+    INVOKE_FUNC = 1,
+    INVOKE_PROPERTYGET = 2,
+    INVOKE_PROPERTYPUT = 4,
+    INVOKE_PROPERTYPUTREF = 8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-funcdesc
+struct FUNCDESC {
+    memid: i32,
+    lprgscode: ?*i32,
+    lprgelemdescParam: ?*ELEMDESC,
+    funckind: FUNCKIND,
+    invkind: INVOKEKIND,
+    callconv: CALLCONV,
+    cParams: i16,
+    cParamsOpt: i16,
+    oVft: i16,
+    cScodes: i16,
+    elemdescFunc: ELEMDESC,
+    wFuncFlags: FUNCFLAGS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-varkind
+enum VARKIND: i32 {
+    VAR_PERINSTANCE = 0,
+    VAR_STATIC = 1,
+    VAR_CONST = 2,
+    VAR_DISPATCH = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-vardesc
+struct VARDESC {
+    memid: i32,
+    lpstrSchema: ?*utf16,
+    Anonymous: VARDESC_Anonymous,
+    elemdescVar: ELEMDESC,
+    wVarFlags: VARFLAGS,
+    varkind: VARKIND,
+}
+
+union VARDESC_Anonymous {
+    oInst: u32,
+    lpvarValue: ?*Win32.System.Variant.VARIANT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-funcflags
+enum FUNCFLAGS: u16 {
+    FUNCFLAG_FRESTRICTED = 1,
+    FUNCFLAG_FSOURCE = 2,
+    FUNCFLAG_FBINDABLE = 4,
+    FUNCFLAG_FREQUESTEDIT = 8,
+    FUNCFLAG_FDISPLAYBIND = 16,
+    FUNCFLAG_FDEFAULTBIND = 32,
+    FUNCFLAG_FHIDDEN = 64,
+    FUNCFLAG_FUSESGETLASTERROR = 128,
+    FUNCFLAG_FDEFAULTCOLLELEM = 256,
+    FUNCFLAG_FUIDEFAULT = 512,
+    FUNCFLAG_FNONBROWSABLE = 1024,
+    FUNCFLAG_FREPLACEABLE = 2048,
+    FUNCFLAG_FIMMEDIATEBIND = 4096,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-varflags
+enum VARFLAGS: u16 {
+    VARFLAG_FREADONLY = 1,
+    VARFLAG_FSOURCE = 2,
+    VARFLAG_FBINDABLE = 4,
+    VARFLAG_FREQUESTEDIT = 8,
+    VARFLAG_FDISPLAYBIND = 16,
+    VARFLAG_FDEFAULTBIND = 32,
+    VARFLAG_FHIDDEN = 64,
+    VARFLAG_FRESTRICTED = 128,
+    VARFLAG_FDEFAULTCOLLELEM = 256,
+    VARFLAG_FUIDEFAULT = 512,
+    VARFLAG_FNONBROWSABLE = 1024,
+    VARFLAG_FREPLACEABLE = 2048,
+    VARFLAG_FIMMEDIATEBIND = 4096,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-custdataitem
+struct CUSTDATAITEM {
+    guid: Guid,
+    varValue: Win32.System.Variant.VARIANT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-custdata
+struct CUSTDATA {
+    cCustData: u32,
+    prgCustData: ?*CUSTDATAITEM,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-idispatch
+[Iid("00020400-0000-0000-c000-000000000046")]
+trait IDispatch: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-idispatch-gettypeinfocount
+    fn GetTypeInfoCount(pctinfo: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-idispatch-gettypeinfo
+    fn GetTypeInfo(iTInfo: u32, lcid: u32, ppTInfo: **ITypeInfo) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-idispatch-getidsofnames
+    fn GetIDsOfNames(riid: *Guid, rgszNames: **utf16, cNames: u32, lcid: u32, rgDispId: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-idispatch-invoke
+    fn Invoke(dispIdMember: i32, riid: *Guid, lcid: u32, wFlags: DISPATCH_FLAGS, pDispParams: *DISPPARAMS, pVarResult: ?*Win32.System.Variant.VARIANT, pExcepInfo: ?*EXCEPINFO, puArgErr: ?*u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-desckind
+enum DESCKIND: i32 {
+    DESCKIND_NONE = 0,
+    DESCKIND_FUNCDESC = 1,
+    DESCKIND_VARDESC = 2,
+    DESCKIND_TYPECOMP = 3,
+    DESCKIND_IMPLICITAPPOBJ = 4,
+    DESCKIND_MAX = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-bindptr
+union BINDPTR {
+    lpfuncdesc: ?*FUNCDESC,
+    lpvardesc: ?*VARDESC,
+    lptcomp: ?*ITypeComp,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-itypecomp
+[Iid("00020403-0000-0000-c000-000000000046")]
+trait ITypeComp: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypecomp-bind
+    fn Bind(szName: *utf16, lHashVal: u32, wFlags: u16, ppTInfo: **ITypeInfo, pDescKind: *DESCKIND, pBindPtr: *BINDPTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypecomp-bindtype
+    fn BindType(szName: *utf16, lHashVal: u32, ppTInfo: **ITypeInfo, ppTComp: **ITypeComp) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-itypeinfo
+[Iid("00020401-0000-0000-c000-000000000046")]
+trait ITypeInfo: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-gettypeattr
+    fn GetTypeAttr(ppTypeAttr: **TYPEATTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-gettypecomp
+    fn GetTypeComp(ppTComp: **ITypeComp) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getfuncdesc
+    fn GetFuncDesc(index: u32, ppFuncDesc: **FUNCDESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getvardesc
+    fn GetVarDesc(index: u32, ppVarDesc: **VARDESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getnames
+    fn GetNames(memid: i32, rgBstrNames: **utf16, cMaxNames: u32, pcNames: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getreftypeofimpltype
+    fn GetRefTypeOfImplType(index: u32, pRefType: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getimpltypeflags
+    fn GetImplTypeFlags(index: u32, pImplTypeFlags: *IMPLTYPEFLAGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getidsofnames
+    fn GetIDsOfNames(rgszNames: **utf16, cNames: u32, pMemId: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-invoke
+    fn Invoke(pvInstance: *void, memid: i32, wFlags: DISPATCH_FLAGS, pDispParams: *DISPPARAMS, pVarResult: *Win32.System.Variant.VARIANT, pExcepInfo: *EXCEPINFO, puArgErr: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getdocumentation
+    fn GetDocumentation(memid: i32, pBstrName: ?**utf16, pBstrDocString: ?**utf16, pdwHelpContext: *u32, pBstrHelpFile: ?**utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getdllentry
+    fn GetDllEntry(memid: i32, invKind: INVOKEKIND, pBstrDllName: ?**utf16, pBstrName: ?**utf16, pwOrdinal: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getreftypeinfo
+    fn GetRefTypeInfo(hRefType: u32, ppTInfo: **ITypeInfo) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-addressofmember
+    fn AddressOfMember(memid: i32, invKind: INVOKEKIND, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-createinstance
+    fn CreateInstance(pUnkOuter: *IUnknown, riid: *Guid, ppvObj: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getmops
+    fn GetMops(memid: i32, pBstrMops: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-getcontainingtypelib
+    fn GetContainingTypeLib(ppTLib: **ITypeLib, pIndex: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-releasetypeattr
+    fn ReleaseTypeAttr(pTypeAttr: *TYPEATTR) void;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-releasefuncdesc
+    fn ReleaseFuncDesc(pFuncDesc: *FUNCDESC) void;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo-releasevardesc
+    fn ReleaseVarDesc(pVarDesc: *VARDESC) void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-itypeinfo2
+[Iid("00020412-0000-0000-c000-000000000046")]
+trait ITypeInfo2: ITypeInfo {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-gettypekind
+    fn GetTypeKind(pTypeKind: *TYPEKIND) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-gettypeflags
+    fn GetTypeFlags(pTypeFlags: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getfuncindexofmemid
+    fn GetFuncIndexOfMemId(memid: i32, invKind: INVOKEKIND, pFuncIndex: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getvarindexofmemid
+    fn GetVarIndexOfMemId(memid: i32, pVarIndex: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getcustdata
+    fn GetCustData(guid: *Guid, pVarVal: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getfunccustdata
+    fn GetFuncCustData(index: u32, guid: *Guid, pVarVal: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getparamcustdata
+    fn GetParamCustData(indexFunc: u32, indexParam: u32, guid: *Guid, pVarVal: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getvarcustdata
+    fn GetVarCustData(index: u32, guid: *Guid, pVarVal: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getimpltypecustdata
+    fn GetImplTypeCustData(index: u32, guid: *Guid, pVarVal: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getdocumentation2
+    fn GetDocumentation2(memid: i32, lcid: u32, pbstrHelpString: ?**utf16, pdwHelpStringContext: *u32, pbstrHelpStringDll: ?**utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getallcustdata
+    fn GetAllCustData(pCustData: *CUSTDATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getallfunccustdata
+    fn GetAllFuncCustData(index: u32, pCustData: *CUSTDATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getallparamcustdata
+    fn GetAllParamCustData(indexFunc: u32, indexParam: u32, pCustData: *CUSTDATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getallvarcustdata
+    fn GetAllVarCustData(index: u32, pCustData: *CUSTDATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypeinfo2-getallimpltypecustdata
+    fn GetAllImplTypeCustData(index: u32, pCustData: *CUSTDATA) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ne-oaidl-syskind
+enum SYSKIND: i32 {
+    SYS_WIN16 = 0,
+    SYS_WIN32 = 1,
+    SYS_MAC = 2,
+    SYS_WIN64 = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-tlibattr
+struct TLIBATTR {
+    guid: Guid,
+    lcid: u32,
+    syskind: SYSKIND,
+    wMajorVerNum: u16,
+    wMinorVerNum: u16,
+    wLibFlags: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-itypelib
+[Iid("00020402-0000-0000-c000-000000000046")]
+trait ITypeLib: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-gettypeinfocount
+    fn GetTypeInfoCount() u32;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-gettypeinfo
+    fn GetTypeInfo(index: u32, ppTInfo: **ITypeInfo) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-gettypeinfotype
+    fn GetTypeInfoType(index: u32, pTKind: *TYPEKIND) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-gettypeinfoofguid
+    fn GetTypeInfoOfGuid(guid: *Guid, ppTinfo: **ITypeInfo) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-getlibattr
+    fn GetLibAttr(ppTLibAttr: **TLIBATTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-gettypecomp
+    fn GetTypeComp(ppTComp: **ITypeComp) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-getdocumentation
+    fn GetDocumentation(index: i32, pBstrName: ?**utf16, pBstrDocString: ?**utf16, pdwHelpContext: *u32, pBstrHelpFile: ?**utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-isname
+    fn IsName(szNameBuf: *utf16, lHashVal: u32, pfName: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-findname
+    fn FindName(szNameBuf: *utf16, lHashVal: u32, ppTInfo: **ITypeInfo, rgMemId: *i32, pcFound: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib-releasetlibattr
+    fn ReleaseTLibAttr(pTLibAttr: *TLIBATTR) void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-itypelib2
+[Iid("00020411-0000-0000-c000-000000000046")]
+trait ITypeLib2: ITypeLib {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib2-getcustdata
+    fn GetCustData(guid: *Guid, pVarVal: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib2-getlibstatistics
+    fn GetLibStatistics(pcUniqueNames: *u32, pcchUniqueNames: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib2-getdocumentation2
+    fn GetDocumentation2(index: i32, lcid: u32, pbstrHelpString: ?**utf16, pdwHelpStringContext: *u32, pbstrHelpStringDll: ?**utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-itypelib2-getallcustdata
+    fn GetAllCustData(pCustData: *CUSTDATA) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-ierrorinfo
+[Iid("1cf2b120-547d-101b-8e65-08002b2bd119")]
+trait IErrorInfo: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-ierrorinfo-getguid
+    fn GetGUID(pGUID: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-ierrorinfo-getsource
+    fn GetSource(pBstrSource: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-ierrorinfo-getdescription
+    fn GetDescription(pBstrDescription: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-ierrorinfo-gethelpfile
+    fn GetHelpFile(pBstrHelpFile: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-ierrorinfo-gethelpcontext
+    fn GetHelpContext(pdwHelpContext: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-isupporterrorinfo
+[Iid("df0b3d60-548f-101b-8e65-08002b2bd119")]
+trait ISupportErrorInfo: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-isupporterrorinfo-interfacesupportserrorinfo
+    fn InterfaceSupportsErrorInfo(riid: *Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-ierrorlog
+[Iid("3127ca40-446e-11ce-8135-00aa004bb851")]
+trait IErrorLog: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-ierrorlog-adderror
+    fn AddError(pszPropName: osstring, pExcepInfo: *EXCEPINFO) Win32.Foundation.HRESULT;
+}
+
+[Iid("ed6a8a2a-b160-4e77-8f73-aa7435cd5c27")]
+trait ITypeLibRegistrationReader: IUnknown {
+    fn EnumTypeLibRegistrations(ppEnumUnknown: **IEnumUnknown) Win32.Foundation.HRESULT;
+}
+
+[Iid("76a3e735-02df-4a12-98eb-043ad3600af3")]
+trait ITypeLibRegistration: IUnknown {
+    fn GetGuid(pGuid: *Guid) Win32.Foundation.HRESULT;
+    fn GetVersion(pVersion: **utf16) Win32.Foundation.HRESULT;
+    fn GetLcid(pLcid: *u32) Win32.Foundation.HRESULT;
+    fn GetWin32Path(pWin32Path: **utf16) Win32.Foundation.HRESULT;
+    fn GetWin64Path(pWin64Path: **utf16) Win32.Foundation.HRESULT;
+    fn GetDisplayName(pDisplayName: **utf16) Win32.Foundation.HRESULT;
+    fn GetFlags(pFlags: *u32) Win32.Foundation.HRESULT;
+    fn GetHelpDir(pHelpDir: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ocidl/ns-ocidl-connectdata
+struct CONNECTDATA {
+    pUnk: ?*IUnknown,
+    dwCookie: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ocidl/nn-ocidl-ienumconnections
+[Iid("b196b287-bab4-101a-b69c-00aa00341d07")]
+trait IEnumConnections: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ienumconnections-next
+    fn Next(cConnections: u32, rgcd: *CONNECTDATA, pcFetched: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ienumconnections-skip
+    fn Skip(cConnections: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ienumconnections-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ienumconnections-clone
+    fn Clone(ppEnum: **IEnumConnections) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ocidl/nn-ocidl-iconnectionpoint
+[Iid("b196b286-bab4-101a-b69c-00aa00341d07")]
+trait IConnectionPoint: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-iconnectionpoint-getconnectioninterface
+    fn GetConnectionInterface(pIID: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-iconnectionpoint-getconnectionpointcontainer
+    fn GetConnectionPointContainer(ppCPC: **IConnectionPointContainer) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-iconnectionpoint-advise
+    fn Advise(pUnkSink: *IUnknown, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-iconnectionpoint-unadvise
+    fn Unadvise(dwCookie: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-iconnectionpoint-enumconnections
+    fn EnumConnections(ppEnum: **IEnumConnections) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ocidl/nn-ocidl-ienumconnectionpoints
+[Iid("b196b285-bab4-101a-b69c-00aa00341d07")]
+trait IEnumConnectionPoints: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ienumconnectionpoints-next
+    fn Next(cConnections: u32, ppCP: **IConnectionPoint, pcFetched: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ienumconnectionpoints-skip
+    fn Skip(cConnections: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ienumconnectionpoints-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ienumconnectionpoints-clone
+    fn Clone(ppEnum: **IEnumConnectionPoints) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ocidl/nn-ocidl-iconnectionpointcontainer
+[Iid("b196b284-bab4-101a-b69c-00aa00341d07")]
+trait IConnectionPointContainer: IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-iconnectionpointcontainer-enumconnectionpoints
+    fn EnumConnectionPoints(ppEnum: **IEnumConnectionPoints) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-iconnectionpointcontainer-findconnectionpoint
+    fn FindConnectionPoint(riid: *Guid, ppCP: **IConnectionPoint) Win32.Foundation.HRESULT;
+}
+
+[Iid("bd1ae5e0-a6ae-11ce-bd37-504200c10000")]
+trait IPersistMemory: IPersist {
+    fn IsDirty() Win32.Foundation.HRESULT;
+    fn Load(pMem: *void, cbSize: u32) Win32.Foundation.HRESULT;
+    fn Save(pMem: *void, fClearDirty: Win32.Foundation.BOOL, cbSize: u32) Win32.Foundation.HRESULT;
+    fn GetSizeMax(pCbSize: *u32) Win32.Foundation.HRESULT;
+    fn InitNew() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ocidl/nn-ocidl-ipersiststreaminit
+[Iid("7fd52380-4e07-101b-ae2d-08002b2ec713")]
+trait IPersistStreamInit: IPersist {
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ipersiststreaminit-isdirty
+    fn IsDirty() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ipersiststreaminit-load
+    fn Load(pStm: *IStream) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ipersiststreaminit-save
+    fn Save(pStm: *IStream, fClearDirty: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ipersiststreaminit-getsizemax
+    fn GetSizeMax(pCbSize: *u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ocidl/nf-ocidl-ipersiststreaminit-initnew
+    fn InitNew() Win32.Foundation.HRESULT;
+}

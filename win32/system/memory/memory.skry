@@ -1,0 +1,598 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Memory;
+
+bitfield SECTION_FLAGS: u32 {
+    [Bit(0)] SECTION_QUERY: bool,
+    [Bit(1)] SECTION_MAP_WRITE: bool,
+    [Bit(2)] SECTION_MAP_READ: bool,
+    [Bit(3)] SECTION_MAP_EXECUTE: bool,
+    [Bit(4)] SECTION_EXTEND_SIZE: bool,
+    [Bit(5)] SECTION_MAP_EXECUTE_EXPLICIT: bool,
+    const SECTION_ALL_ACCESS: SECTION_FLAGS = 0xf001f,
+}
+
+bitfield FILE_MAP: u32 {
+    [Bit(1)] FILE_MAP_WRITE: bool,
+    [Bit(2)] FILE_MAP_READ: bool,
+    [Bit(5)] FILE_MAP_EXECUTE: bool,
+    [Bit(0)] FILE_MAP_COPY: bool,
+    [Bit(31)] FILE_MAP_RESERVE: bool,
+    [Bit(30)] FILE_MAP_TARGETS_INVALID: bool,
+    [Bit(29)] FILE_MAP_LARGE_PAGES: bool,
+    const FILE_MAP_ALL_ACCESS: FILE_MAP = 0xf001f,
+}
+
+bitfield HEAP_FLAGS: u32 {
+    [Bit(0)] HEAP_NO_SERIALIZE: bool,
+    [Bit(1)] HEAP_GROWABLE: bool,
+    [Bit(2)] HEAP_GENERATE_EXCEPTIONS: bool,
+    [Bit(3)] HEAP_ZERO_MEMORY: bool,
+    [Bit(4)] HEAP_REALLOC_IN_PLACE_ONLY: bool,
+    [Bit(5)] HEAP_TAIL_CHECKING_ENABLED: bool,
+    [Bit(6)] HEAP_FREE_CHECKING_ENABLED: bool,
+    [Bit(7)] HEAP_DISABLE_COALESCE_ON_FREE: bool,
+    [Bit(16)] HEAP_CREATE_ALIGN_16: bool,
+    [Bit(17)] HEAP_CREATE_ENABLE_TRACING: bool,
+    [Bit(18)] HEAP_CREATE_ENABLE_EXECUTE: bool,
+    [Bit(15)] HEAP_PSEUDO_TAG_FLAG: bool,
+    [Bit(8)] HEAP_CREATE_SEGMENT_HEAP: bool,
+    [Bit(9)] HEAP_CREATE_HARDENED: bool,
+    const HEAP_NONE: HEAP_FLAGS = {  },
+    const HEAP_MAXIMUM_TAG: HEAP_FLAGS = 0xfff,
+    const HEAP_TAG_SHIFT: HEAP_FLAGS = { HEAP_GROWABLE: true, HEAP_REALLOC_IN_PLACE_ONLY: true },
+}
+
+bitfield PAGE_PROTECTION_FLAGS: u32 {
+    [Bit(0)] PAGE_NOACCESS: bool,
+    [Bit(1)] PAGE_READONLY: bool,
+    [Bit(2)] PAGE_READWRITE: bool,
+    [Bit(3)] PAGE_WRITECOPY: bool,
+    [Bit(4)] PAGE_EXECUTE: bool,
+    [Bit(5)] PAGE_EXECUTE_READ: bool,
+    [Bit(6)] PAGE_EXECUTE_READWRITE: bool,
+    [Bit(7)] PAGE_EXECUTE_WRITECOPY: bool,
+    [Bit(8)] PAGE_GUARD: bool,
+    [Bit(9)] PAGE_NOCACHE: bool,
+    [Bit(10)] PAGE_WRITECOMBINE: bool,
+    [Bit(11)] PAGE_GRAPHICS_NOACCESS: bool,
+    [Bit(12)] PAGE_GRAPHICS_READONLY: bool,
+    [Bit(13)] PAGE_GRAPHICS_READWRITE: bool,
+    [Bit(14)] PAGE_GRAPHICS_EXECUTE: bool,
+    [Bit(15)] PAGE_GRAPHICS_EXECUTE_READ: bool,
+    [Bit(16)] PAGE_GRAPHICS_EXECUTE_READWRITE: bool,
+    [Bit(17)] PAGE_GRAPHICS_COHERENT: bool,
+    [Bit(18)] PAGE_GRAPHICS_NOCACHE: bool,
+    [Bit(31)] PAGE_ENCLAVE_THREAD_CONTROL: bool,
+    [Bit(30)] PAGE_TARGETS_NO_UPDATE: bool,
+    [Bit(29)] PAGE_ENCLAVE_UNVALIDATED: bool,
+    [Bit(28)] PAGE_ENCLAVE_MASK: bool,
+    [Bit(19)] SEC_64K_PAGES: bool,
+    [Bit(23)] SEC_FILE: bool,
+    [Bit(24)] SEC_IMAGE: bool,
+    [Bit(25)] SEC_PROTECTED_IMAGE: bool,
+    [Bit(26)] SEC_RESERVE: bool,
+    [Bit(27)] SEC_COMMIT: bool,
+    const PAGE_REVERT_TO_FILE_MAP: PAGE_PROTECTION_FLAGS = { PAGE_ENCLAVE_THREAD_CONTROL: true },
+    const PAGE_TARGETS_INVALID: PAGE_PROTECTION_FLAGS = { PAGE_TARGETS_NO_UPDATE: true },
+    const PAGE_ENCLAVE_DECOMMIT: PAGE_PROTECTION_FLAGS = { PAGE_ENCLAVE_MASK: true },
+    const PAGE_ENCLAVE_SS_FIRST: PAGE_PROTECTION_FLAGS = { PAGE_NOACCESS: true, PAGE_ENCLAVE_MASK: true },
+    const PAGE_ENCLAVE_SS_REST: PAGE_PROTECTION_FLAGS = { PAGE_READONLY: true, PAGE_ENCLAVE_MASK: true },
+    const SEC_PARTITION_OWNER_HANDLE: PAGE_PROTECTION_FLAGS = { PAGE_GRAPHICS_NOCACHE: true },
+    const SEC_NOCACHE: PAGE_PROTECTION_FLAGS = { PAGE_ENCLAVE_MASK: true },
+    const SEC_WRITECOMBINE: PAGE_PROTECTION_FLAGS = { PAGE_TARGETS_NO_UPDATE: true },
+    const SEC_LARGE_PAGES: PAGE_PROTECTION_FLAGS = { PAGE_ENCLAVE_THREAD_CONTROL: true },
+    const SEC_IMAGE_NO_EXECUTE: PAGE_PROTECTION_FLAGS = { SEC_IMAGE: true, PAGE_ENCLAVE_MASK: true },
+}
+
+enum UNMAP_VIEW_OF_FILE_FLAGS: u32 {
+    MEM_UNMAP_NONE = 0,
+    MEM_UNMAP_WITH_TRANSIENT_BOOST = 1,
+    MEM_PRESERVE_PLACEHOLDER = 2,
+}
+
+enum VIRTUAL_FREE_TYPE: u32 {
+    MEM_DECOMMIT = 16384,
+    MEM_RELEASE = 32768,
+}
+
+bitfield VIRTUAL_ALLOCATION_TYPE: u32 {
+    [Bit(12)] MEM_COMMIT: bool,
+    [Bit(13)] MEM_RESERVE: bool,
+    [Bit(19)] MEM_RESET: bool,
+    [Bit(24)] MEM_RESET_UNDO: bool,
+    [Bit(14)] MEM_REPLACE_PLACEHOLDER: bool,
+    [Bit(29)] MEM_LARGE_PAGES: bool,
+    [Bit(18)] MEM_RESERVE_PLACEHOLDER: bool,
+    [Bit(16)] MEM_FREE: bool,
+}
+
+bitfield LOCAL_ALLOC_FLAGS: u32 {
+    [Bit(1)] LMEM_MOVEABLE: bool,
+    [Bit(6)] LMEM_ZEROINIT: bool,
+    const LHND: LOCAL_ALLOC_FLAGS = { LMEM_MOVEABLE: true, LMEM_ZEROINIT: true },
+    const LMEM_FIXED: LOCAL_ALLOC_FLAGS = {  },
+    const LPTR: LOCAL_ALLOC_FLAGS = { LMEM_ZEROINIT: true },
+    const NONZEROLHND: LOCAL_ALLOC_FLAGS = { LMEM_MOVEABLE: true },
+    const NONZEROLPTR: LOCAL_ALLOC_FLAGS = {  },
+}
+
+bitfield GLOBAL_ALLOC_FLAGS: u32 {
+    [Bit(1)] GMEM_MOVEABLE: bool,
+    [Bit(6)] GMEM_ZEROINIT: bool,
+    const GHND: GLOBAL_ALLOC_FLAGS = { GMEM_MOVEABLE: true, GMEM_ZEROINIT: true },
+    const GMEM_FIXED: GLOBAL_ALLOC_FLAGS = {  },
+    const GPTR: GLOBAL_ALLOC_FLAGS = { GMEM_ZEROINIT: true },
+}
+
+bitfield PAGE_TYPE: u32 {
+    [Bit(17)] MEM_PRIVATE: bool,
+    [Bit(18)] MEM_MAPPED: bool,
+    [Bit(24)] MEM_IMAGE: bool,
+}
+
+bitfield SETPROCESSWORKINGSETSIZEEX_FLAGS: u32 {
+    [Bit(0)] QUOTA_LIMITS_HARDWS_MIN_ENABLE: bool,
+    [Bit(1)] QUOTA_LIMITS_HARDWS_MIN_DISABLE: bool,
+    [Bit(2)] QUOTA_LIMITS_HARDWS_MAX_ENABLE: bool,
+    [Bit(3)] QUOTA_LIMITS_HARDWS_MAX_DISABLE: bool,
+}
+
+const FILE_CACHE_MAX_HARD_ENABLE: u32 = 1;
+const FILE_CACHE_MAX_HARD_DISABLE: u32 = 2;
+const FILE_CACHE_MIN_HARD_ENABLE: u32 = 4;
+const FILE_CACHE_MIN_HARD_DISABLE: u32 = 8;
+const MEHC_PATROL_SCRUBBER_PRESENT: u32 = 1;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapcreate
+[Export("KERNEL32.dll"), System] fn HeapCreate(flOptions: HEAP_FLAGS, dwInitialSize: usize, dwMaximumSize: usize) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapdestroy
+[Export("KERNEL32.dll"), System] fn HeapDestroy(hHeap: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapalloc
+[Export("KERNEL32.dll"), System] fn HeapAlloc(hHeap: Win32.Foundation.HANDLE, dwFlags: HEAP_FLAGS, dwBytes: usize) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaprealloc
+[Export("KERNEL32.dll"), System] fn HeapReAlloc(hHeap: Win32.Foundation.HANDLE, dwFlags: HEAP_FLAGS, lpMem: ?*void, dwBytes: usize) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapfree
+[Export("KERNEL32.dll"), System] fn HeapFree(hHeap: Win32.Foundation.HANDLE, dwFlags: HEAP_FLAGS, lpMem: ?*void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapsize
+[Export("KERNEL32.dll"), System] fn HeapSize(hHeap: Win32.Foundation.HANDLE, dwFlags: HEAP_FLAGS, lpMem: *void) usize;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-getprocessheap
+[Export("KERNEL32.dll"), System] fn GetProcessHeap() Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapcompact
+[Export("KERNEL32.dll"), System] fn HeapCompact(hHeap: Win32.Foundation.HANDLE, dwFlags: HEAP_FLAGS) usize;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapsetinformation
+[Export("KERNEL32.dll"), System] fn HeapSetInformation(HeapHandle: Win32.Foundation.HANDLE, HeapInformationClass: HEAP_INFORMATION_CLASS, HeapInformation: ?*void, HeapInformationLength: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapvalidate
+[Export("KERNEL32.dll"), System] fn HeapValidate(hHeap: Win32.Foundation.HANDLE, dwFlags: HEAP_FLAGS, lpMem: ?*void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapsummary
+[Export("KERNEL32.dll"), System] fn HeapSummary(hHeap: Win32.Foundation.HANDLE, dwFlags: u32, lpSummary: *HEAP_SUMMARY) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-getprocessheaps
+[Export("KERNEL32.dll"), System] fn GetProcessHeaps(NumberOfHeaps: u32, ProcessHeaps: *Win32.Foundation.HANDLE) u32;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heaplock
+[Export("KERNEL32.dll"), System] fn HeapLock(hHeap: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapunlock
+[Export("KERNEL32.dll"), System] fn HeapUnlock(hHeap: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapwalk
+[Export("KERNEL32.dll"), System] fn HeapWalk(hHeap: Win32.Foundation.HANDLE, lpEntry: *PROCESS_HEAP_ENTRY) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapqueryinformation
+[Export("KERNEL32.dll"), System] fn HeapQueryInformation(HeapHandle: Win32.Foundation.HANDLE, HeapInformationClass: HEAP_INFORMATION_CLASS, HeapInformation: ?*void, HeapInformationLength: usize, ReturnLength: ?*usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc
+[Export("KERNEL32.dll"), System] fn VirtualAlloc(lpAddress: ?*void, dwSize: usize, flAllocationType: VIRTUAL_ALLOCATION_TYPE, flProtect: PAGE_PROTECTION_FLAGS) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect
+[Export("KERNEL32.dll"), System] fn VirtualProtect(lpAddress: *void, dwSize: usize, flNewProtect: PAGE_PROTECTION_FLAGS, lpflOldProtect: *PAGE_PROTECTION_FLAGS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfree
+[Export("KERNEL32.dll"), System] fn VirtualFree(lpAddress: *void, dwSize: usize, dwFreeType: VIRTUAL_FREE_TYPE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualquery
+[Export("KERNEL32.dll"), System] fn VirtualQuery(lpAddress: ?*void, lpBuffer: *MEMORY_BASIC_INFORMATION, dwLength: usize) usize;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocex
+[Export("KERNEL32.dll"), System] fn VirtualAllocEx(hProcess: Win32.Foundation.HANDLE, lpAddress: ?*void, dwSize: usize, flAllocationType: VIRTUAL_ALLOCATION_TYPE, flProtect: PAGE_PROTECTION_FLAGS) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectex
+[Export("KERNEL32.dll"), System] fn VirtualProtectEx(hProcess: Win32.Foundation.HANDLE, lpAddress: *void, dwSize: usize, flNewProtect: PAGE_PROTECTION_FLAGS, lpflOldProtect: *PAGE_PROTECTION_FLAGS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualqueryex
+[Export("KERNEL32.dll"), System] fn VirtualQueryEx(hProcess: Win32.Foundation.HANDLE, lpAddress: ?*void, lpBuffer: *MEMORY_BASIC_INFORMATION, dwLength: usize) usize;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingw
+[Export("KERNEL32.dll"), System] fn CreateFileMappingW(hFile: Win32.Foundation.HANDLE, lpFileMappingAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, flProtect: PAGE_PROTECTION_FLAGS, dwMaximumSizeHigh: u32, dwMaximumSizeLow: u32, lpName: ?osstring) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-openfilemappingw
+[Export("KERNEL32.dll"), System] fn OpenFileMappingW(dwDesiredAccess: u32, bInheritHandle: Win32.Foundation.BOOL, lpName: osstring) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile
+[Export("KERNEL32.dll"), System] fn MapViewOfFile(hFileMappingObject: Win32.Foundation.HANDLE, dwDesiredAccess: FILE_MAP, dwFileOffsetHigh: u32, dwFileOffsetLow: u32, dwNumberOfBytesToMap: usize) MEMORY_MAPPED_VIEW_ADDRESS;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffileex
+[Export("KERNEL32.dll"), System] fn MapViewOfFileEx(hFileMappingObject: Win32.Foundation.HANDLE, dwDesiredAccess: FILE_MAP, dwFileOffsetHigh: u32, dwFileOffsetLow: u32, dwNumberOfBytesToMap: usize, lpBaseAddress: ?*void) MEMORY_MAPPED_VIEW_ADDRESS;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualfreeex
+[Export("KERNEL32.dll"), System] fn VirtualFreeEx(hProcess: Win32.Foundation.HANDLE, lpAddress: *void, dwSize: usize, dwFreeType: VIRTUAL_FREE_TYPE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-flushviewoffile
+[Export("KERNEL32.dll"), System] fn FlushViewOfFile(lpBaseAddress: *void, dwNumberOfBytesToFlush: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-unmapviewoffile
+[Export("KERNEL32.dll"), System] fn UnmapViewOfFile(lpBaseAddress: MEMORY_MAPPED_VIEW_ADDRESS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getlargepageminimum
+[Export("KERNEL32.dll"), System] fn GetLargePageMinimum() usize;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getprocessworkingsetsizeex
+[Export("KERNEL32.dll"), System] fn GetProcessWorkingSetSizeEx(hProcess: Win32.Foundation.HANDLE, lpMinimumWorkingSetSize: *usize, lpMaximumWorkingSetSize: *usize, Flags: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessworkingsetsizeex
+[Export("KERNEL32.dll"), System] fn SetProcessWorkingSetSizeEx(hProcess: Win32.Foundation.HANDLE, dwMinimumWorkingSetSize: usize, dwMaximumWorkingSetSize: usize, Flags: SETPROCESSWORKINGSETSIZEEX_FLAGS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtuallock
+[Export("KERNEL32.dll"), System] fn VirtualLock(lpAddress: *void, dwSize: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualunlock
+[Export("KERNEL32.dll"), System] fn VirtualUnlock(lpAddress: *void, dwSize: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getwritewatch
+[Export("KERNEL32.dll"), System] fn GetWriteWatch(dwFlags: u32, lpBaseAddress: *void, dwRegionSize: usize, lpAddresses: ?**void, lpdwCount: ?*usize, lpdwGranularity: ?*u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-resetwritewatch
+[Export("KERNEL32.dll"), System] fn ResetWriteWatch(lpBaseAddress: *void, dwRegionSize: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-creatememoryresourcenotification
+[Export("KERNEL32.dll"), System] fn CreateMemoryResourceNotification(NotificationType: MEMORY_RESOURCE_NOTIFICATION_TYPE) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-querymemoryresourcenotification
+[Export("KERNEL32.dll"), System] fn QueryMemoryResourceNotification(ResourceNotificationHandle: Win32.Foundation.HANDLE, ResourceState: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getsystemfilecachesize
+[Export("KERNEL32.dll"), System] fn GetSystemFileCacheSize(lpMinimumFileCacheSize: *usize, lpMaximumFileCacheSize: *usize, lpFlags: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setsystemfilecachesize
+[Export("KERNEL32.dll"), System] fn SetSystemFileCacheSize(MinimumFileCacheSize: usize, MaximumFileCacheSize: usize, Flags: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingnumaw
+[Export("KERNEL32.dll"), System] fn CreateFileMappingNumaW(hFile: Win32.Foundation.HANDLE, lpFileMappingAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, flProtect: PAGE_PROTECTION_FLAGS, dwMaximumSizeHigh: u32, dwMaximumSizeLow: u32, lpName: ?osstring, nndPreferred: u32) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-prefetchvirtualmemory
+[Export("KERNEL32.dll"), System] fn PrefetchVirtualMemory(hProcess: Win32.Foundation.HANDLE, NumberOfEntries: usize, VirtualAddresses: *WIN32_MEMORY_RANGE_ENTRY, Flags: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemappingfromapp
+[Export("KERNEL32.dll"), System] fn CreateFileMappingFromApp(hFile: Win32.Foundation.HANDLE, SecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, PageProtection: PAGE_PROTECTION_FLAGS, MaximumSize: u64, Name: ?osstring) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffilefromapp
+[Export("KERNEL32.dll"), System] fn MapViewOfFileFromApp(hFileMappingObject: Win32.Foundation.HANDLE, DesiredAccess: FILE_MAP, FileOffset: u64, NumberOfBytesToMap: usize) MEMORY_MAPPED_VIEW_ADDRESS;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-unmapviewoffileex
+[Export("KERNEL32.dll"), System] fn UnmapViewOfFileEx(BaseAddress: MEMORY_MAPPED_VIEW_ADDRESS, UnmapFlags: UNMAP_VIEW_OF_FILE_FLAGS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-allocateuserphysicalpages
+[Export("KERNEL32.dll"), System] fn AllocateUserPhysicalPages(hProcess: Win32.Foundation.HANDLE, NumberOfPages: *usize, PageArray: *usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-freeuserphysicalpages
+[Export("KERNEL32.dll"), System] fn FreeUserPhysicalPages(hProcess: Win32.Foundation.HANDLE, NumberOfPages: *usize, PageArray: *usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapuserphysicalpages
+[Export("KERNEL32.dll"), System] fn MapUserPhysicalPages(VirtualAddress: *void, NumberOfPages: usize, PageArray: ?*usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-allocateuserphysicalpagesnuma
+[Export("KERNEL32.dll"), System] fn AllocateUserPhysicalPagesNuma(hProcess: Win32.Foundation.HANDLE, NumberOfPages: *usize, PageArray: *usize, nndPreferred: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocexnuma
+[Export("KERNEL32.dll"), System] fn VirtualAllocExNuma(hProcess: Win32.Foundation.HANDLE, lpAddress: ?*void, dwSize: usize, flAllocationType: VIRTUAL_ALLOCATION_TYPE, flProtect: u32, nndPreferred: u32) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-getmemoryerrorhandlingcapabilities
+[Export("KERNEL32.dll"), System] fn GetMemoryErrorHandlingCapabilities(Capabilities: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-registerbadmemorynotification
+[Export("KERNEL32.dll"), System] fn RegisterBadMemoryNotification(Callback: ?PBAD_MEMORY_CALLBACK_ROUTINE) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-unregisterbadmemorynotification
+[Export("KERNEL32.dll"), System] fn UnregisterBadMemoryNotification(RegistrationHandle: *void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-offervirtualmemory
+[Export("KERNEL32.dll"), System] fn OfferVirtualMemory(VirtualAddress: *void, Size: usize, Priority: OFFER_PRIORITY) u32;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-reclaimvirtualmemory
+[Export("KERNEL32.dll"), System] fn ReclaimVirtualMemory(VirtualAddress: *void, Size: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-discardvirtualmemory
+[Export("KERNEL32.dll"), System] fn DiscardVirtualMemory(VirtualAddress: *void, Size: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-setprocessvalidcalltargets
+[Export("api-ms-win-core-memory-l1-1-3.dll"), System] fn SetProcessValidCallTargets(hProcess: Win32.Foundation.HANDLE, VirtualAddress: *void, RegionSize: usize, NumberOfOffsets: u32, OffsetInformation: *CFG_CALL_TARGET_INFO) Win32.Foundation.BOOL;
+[Export("api-ms-win-core-memory-l1-1-7.dll"), System] fn SetProcessValidCallTargetsForMappedView(Process: Win32.Foundation.HANDLE, VirtualAddress: *void, RegionSize: usize, NumberOfOffsets: u32, OffsetInformation: *CFG_CALL_TARGET_INFO, Section: Win32.Foundation.HANDLE, ExpectedFileOffset: u64) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualallocfromapp
+[Export("api-ms-win-core-memory-l1-1-3.dll"), System] fn VirtualAllocFromApp(BaseAddress: ?*void, Size: usize, AllocationType: VIRTUAL_ALLOCATION_TYPE, Protection: u32) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualprotectfromapp
+[Export("api-ms-win-core-memory-l1-1-3.dll"), System] fn VirtualProtectFromApp(Address: *void, Size: usize, NewProtection: u32, OldProtection: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-openfilemappingfromapp
+[Export("api-ms-win-core-memory-l1-1-3.dll"), System] fn OpenFileMappingFromApp(DesiredAccess: u32, InheritHandle: Win32.Foundation.BOOL, Name: osstring) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-queryvirtualmemoryinformation
+[Export("api-ms-win-core-memory-l1-1-4.dll"), System] fn QueryVirtualMemoryInformation(Process: Win32.Foundation.HANDLE, VirtualAddress: *void, MemoryInformationClass: WIN32_MEMORY_INFORMATION_CLASS, MemoryInformation: *void, MemoryInformationSize: usize, ReturnSize: ?*usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffilenuma2
+[Export("api-ms-win-core-memory-l1-1-5.dll"), System] fn MapViewOfFileNuma2(FileMappingHandle: Win32.Foundation.HANDLE, ProcessHandle: Win32.Foundation.HANDLE, Offset: u64, BaseAddress: ?*void, ViewSize: usize, AllocationType: u32, PageProtection: u32, PreferredNode: u32) MEMORY_MAPPED_VIEW_ADDRESS;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-unmapviewoffile2
+[Export("api-ms-win-core-memory-l1-1-5.dll"), System] fn UnmapViewOfFile2(Process: Win32.Foundation.HANDLE, BaseAddress: MEMORY_MAPPED_VIEW_ADDRESS, UnmapFlags: UNMAP_VIEW_OF_FILE_FLAGS) Win32.Foundation.BOOL;
+[Export("api-ms-win-core-memory-l1-1-5.dll"), System] fn VirtualUnlockEx(Process: Win32.Foundation.HANDLE, Address: *void, Size: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2
+[Export("api-ms-win-core-memory-l1-1-6.dll"), System] fn VirtualAlloc2(Process: Win32.Foundation.HANDLE, BaseAddress: ?*void, Size: usize, AllocationType: VIRTUAL_ALLOCATION_TYPE, PageProtection: u32, ExtendedParameters: ?*MEM_EXTENDED_PARAMETER, ParameterCount: u32) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile3
+[Export("api-ms-win-core-memory-l1-1-6.dll"), System] fn MapViewOfFile3(FileMapping: Win32.Foundation.HANDLE, Process: Win32.Foundation.HANDLE, BaseAddress: ?*void, Offset: u64, ViewSize: usize, AllocationType: VIRTUAL_ALLOCATION_TYPE, PageProtection: u32, ExtendedParameters: ?*MEM_EXTENDED_PARAMETER, ParameterCount: u32) MEMORY_MAPPED_VIEW_ADDRESS;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-virtualalloc2fromapp
+[Export("api-ms-win-core-memory-l1-1-6.dll"), System] fn VirtualAlloc2FromApp(Process: Win32.Foundation.HANDLE, BaseAddress: ?*void, Size: usize, AllocationType: VIRTUAL_ALLOCATION_TYPE, PageProtection: u32, ExtendedParameters: ?*MEM_EXTENDED_PARAMETER, ParameterCount: u32) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-mapviewoffile3fromapp
+[Export("api-ms-win-core-memory-l1-1-6.dll"), System] fn MapViewOfFile3FromApp(FileMapping: Win32.Foundation.HANDLE, Process: Win32.Foundation.HANDLE, BaseAddress: ?*void, Offset: u64, ViewSize: usize, AllocationType: VIRTUAL_ALLOCATION_TYPE, PageProtection: u32, ExtendedParameters: ?*MEM_EXTENDED_PARAMETER, ParameterCount: u32) MEMORY_MAPPED_VIEW_ADDRESS;
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/nf-memoryapi-createfilemapping2
+[Export("api-ms-win-core-memory-l1-1-7.dll"), System] fn CreateFileMapping2(File: Win32.Foundation.HANDLE, SecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, DesiredAccess: u32, PageProtection: PAGE_PROTECTION_FLAGS, AllocationAttributes: u32, MaximumSize: u64, Name: ?osstring, ExtendedParameters: ?*MEM_EXTENDED_PARAMETER, ParameterCount: u32) Win32.Foundation.HANDLE;
+[Export("api-ms-win-core-memory-l1-1-8.dll"), System] fn AllocateUserPhysicalPages2(ObjectHandle: Win32.Foundation.HANDLE, NumberOfPages: *usize, PageArray: *usize, ExtendedParameters: ?*MEM_EXTENDED_PARAMETER, ExtendedParameterCount: u32) Win32.Foundation.BOOL;
+[Export("api-ms-win-core-memory-l1-1-8.dll"), System] fn OpenDedicatedMemoryPartition(Partition: Win32.Foundation.HANDLE, DedicatedMemoryTypeId: u64, DesiredAccess: u32, InheritHandle: Win32.Foundation.BOOL) Win32.Foundation.HANDLE;
+[Export("api-ms-win-core-memory-l1-1-8.dll"), System] fn QueryPartitionInformation(Partition: Win32.Foundation.HANDLE, PartitionInformationClass: WIN32_MEMORY_PARTITION_INFORMATION_CLASS, PartitionInformation: *void, PartitionInformationLength: u32) Win32.Foundation.BOOL;
+[Export("api-ms-win-core-memory-l1-1-9.dll"), System] fn GetNumaNodeMemoryClosestInitiatorNode(TargetNodeNumber: u16, InitiatorNodeNumber: *u16) Win32.Foundation.BOOL;
+[Export("api-ms-win-core-memory-l1-1-9.dll"), System] fn GetNumaNodeMemoryReadLatency(TargetNodeNumber: u16, InitiatorNodeNumber: u16, Latency: *NUMA_NODE_MEMORY_PERFORMANCE_LATENCY) Win32.Foundation.BOOL;
+[Export("api-ms-win-core-memory-l1-1-9.dll"), System] fn GetNumaNodeMemoryWriteLatency(TargetNodeNumber: u16, InitiatorNodeNumber: u16, Latency: *NUMA_NODE_MEMORY_PERFORMANCE_LATENCY) Win32.Foundation.BOOL;
+[Export("api-ms-win-core-memory-l1-1-9.dll"), System] fn GetNumaNodeMemoryReadBandwidth(TargetNodeNumber: u16, InitiatorNodeNumber: u16, Bandwidth: *NUMA_NODE_MEMORY_PERFORMANCE_BANDWIDTH) Win32.Foundation.BOOL;
+[Export("api-ms-win-core-memory-l1-1-9.dll"), System] fn GetNumaNodeMemoryWriteBandwidth(TargetNodeNumber: u16, InitiatorNodeNumber: u16, Bandwidth: *NUMA_NODE_MEMORY_PERFORMANCE_BANDWIDTH) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn RtlCompareMemory(Source1: *void, Source2: *void, Length: usize) usize;
+[Export("ntdll.dll"), System] fn RtlCrc32(Buffer: *void, Size: usize, InitialCrc: u32) u32;
+[Export("ntdll.dll"), System] fn RtlCrc64(Buffer: *void, Size: usize, InitialCrc: u64) u64;
+[Export("ntdll.dll"), System] fn RtlIsZeroMemory(Buffer: *void, Length: usize) Win32.Foundation.BOOLEAN;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalalloc
+[Export("KERNEL32.dll"), System] fn GlobalAlloc(uFlags: GLOBAL_ALLOC_FLAGS, dwBytes: usize) Win32.Foundation.HGLOBAL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalrealloc
+[Export("KERNEL32.dll"), System] fn GlobalReAlloc(hMem: Win32.Foundation.HGLOBAL, dwBytes: usize, uFlags: u32) Win32.Foundation.HGLOBAL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalsize
+[Export("KERNEL32.dll"), System] fn GlobalSize(hMem: Win32.Foundation.HGLOBAL) usize;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalunlock
+[Export("KERNEL32.dll"), System] fn GlobalUnlock(hMem: Win32.Foundation.HGLOBAL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globallock
+[Export("KERNEL32.dll"), System] fn GlobalLock(hMem: Win32.Foundation.HGLOBAL) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalflags
+[Export("KERNEL32.dll"), System] fn GlobalFlags(hMem: Win32.Foundation.HGLOBAL) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-globalhandle
+[Export("KERNEL32.dll"), System] fn GlobalHandle(pMem: *void) Win32.Foundation.HGLOBAL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-localalloc
+[Export("KERNEL32.dll"), System] fn LocalAlloc(uFlags: LOCAL_ALLOC_FLAGS, uBytes: usize) Win32.Foundation.HLOCAL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-localrealloc
+[Export("KERNEL32.dll"), System] fn LocalReAlloc(hMem: Win32.Foundation.HLOCAL, uBytes: usize, uFlags: u32) Win32.Foundation.HLOCAL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-locallock
+[Export("KERNEL32.dll"), System] fn LocalLock(hMem: Win32.Foundation.HLOCAL) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-localhandle
+[Export("KERNEL32.dll"), System] fn LocalHandle(pMem: *void) Win32.Foundation.HLOCAL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-localunlock
+[Export("KERNEL32.dll"), System] fn LocalUnlock(hMem: Win32.Foundation.HLOCAL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-localsize
+[Export("KERNEL32.dll"), System] fn LocalSize(hMem: Win32.Foundation.HLOCAL) usize;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-localflags
+[Export("KERNEL32.dll"), System] fn LocalFlags(hMem: Win32.Foundation.HLOCAL) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createfilemappinga
+[Export("KERNEL32.dll"), System] fn CreateFileMappingA(hFile: Win32.Foundation.HANDLE, lpFileMappingAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, flProtect: PAGE_PROTECTION_FLAGS, dwMaximumSizeHigh: u32, dwMaximumSizeLow: u32, lpName: ?cstring) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createfilemappingnumaa
+[Export("KERNEL32.dll"), System] fn CreateFileMappingNumaA(hFile: Win32.Foundation.HANDLE, lpFileMappingAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, flProtect: PAGE_PROTECTION_FLAGS, dwMaximumSizeHigh: u32, dwMaximumSizeLow: u32, lpName: ?cstring, nndPreferred: u32) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-openfilemappinga
+[Export("KERNEL32.dll"), System] fn OpenFileMappingA(dwDesiredAccess: u32, bInheritHandle: Win32.Foundation.BOOL, lpName: cstring) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-mapviewoffileexnuma
+[Export("KERNEL32.dll"), System] fn MapViewOfFileExNuma(hFileMappingObject: Win32.Foundation.HANDLE, dwDesiredAccess: FILE_MAP, dwFileOffsetHigh: u32, dwFileOffsetLow: u32, dwNumberOfBytesToMap: usize, lpBaseAddress: ?*void, nndPreferred: u32) MEMORY_MAPPED_VIEW_ADDRESS;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadreadptr
+[Export("KERNEL32.dll"), System] fn IsBadReadPtr(lp: ?*void, ucb: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadwriteptr
+[Export("KERNEL32.dll"), System] fn IsBadWritePtr(lp: ?*void, ucb: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadcodeptr
+[Export("KERNEL32.dll"), System] fn IsBadCodePtr(lpfn: ?Win32.Foundation.FARPROC) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadstringptra
+[Export("KERNEL32.dll"), System] fn IsBadStringPtrA(lpsz: ?cstring, ucchMax: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-isbadstringptrw
+[Export("KERNEL32.dll"), System] fn IsBadStringPtrW(lpsz: ?osstring, ucchMax: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-mapuserphysicalpagesscatter
+[Export("KERNEL32.dll"), System] fn MapUserPhysicalPagesScatter(VirtualAddresses: **void, NumberOfPages: usize, PageArray: ?*usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addsecurememorycachecallback
+[Export("KERNEL32.dll"), System] fn AddSecureMemoryCacheCallback(pfnCallBack: ?PSECURE_MEMORY_CACHE_CALLBACK) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-removesecurememorycachecallback
+[Export("KERNEL32.dll"), System] fn RemoveSecureMemoryCacheCallback(pfnCallBack: ?PSECURE_MEMORY_CACHE_CALLBACK) Win32.Foundation.BOOL;
+
+type MEMORY_MAPPED_VIEW_ADDRESS: isize;
+
+type AtlThunkData_t: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/minwinbase/ns-minwinbase-process_heap_entry
+struct PROCESS_HEAP_ENTRY {
+    lpData: ?*void,
+    cbData: u32,
+    cbOverhead: u8,
+    iRegionIndex: u8,
+    wFlags: u16,
+    Anonymous: PROCESS_HEAP_ENTRY_Anonymous,
+}
+
+union PROCESS_HEAP_ENTRY_Anonymous {
+    Block: PROCESS_HEAP_ENTRY_Anonymous_Block,
+    Region: PROCESS_HEAP_ENTRY_Anonymous_Region,
+}
+
+struct PROCESS_HEAP_ENTRY_Anonymous_Block {
+    hMem: Win32.Foundation.HANDLE,
+    dwReserved: [3]u32,
+}
+
+struct PROCESS_HEAP_ENTRY_Anonymous_Region {
+    dwCommittedSize: u32,
+    dwUnCommittedSize: u32,
+    lpFirstBlock: ?*void,
+    lpLastBlock: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/heapapi/ns-heapapi-heap_summary
+struct HEAP_SUMMARY {
+    cb: u32,
+    cbAllocated: usize,
+    cbCommitted: usize,
+    cbReserved: usize,
+    cbMaxReserve: usize,
+}
+
+enum MEMORY_RESOURCE_NOTIFICATION_TYPE: i32 {
+    LowMemoryResourceNotification = 0,
+    HighMemoryResourceNotification = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/ns-memoryapi-win32_memory_range_entry
+struct WIN32_MEMORY_RANGE_ENTRY {
+    VirtualAddress: ?*void,
+    NumberOfBytes: usize,
+}
+
+[System]
+type PBAD_MEMORY_CALLBACK_ROUTINE = *fn() void;
+
+enum OFFER_PRIORITY: i32 {
+    VmOfferPriorityVeryLow = 1,
+    VmOfferPriorityLow = 2,
+    VmOfferPriorityBelowNormal = 3,
+    VmOfferPriorityNormal = 4,
+}
+
+enum WIN32_MEMORY_INFORMATION_CLASS: i32 {
+    MemoryRegionInfo = 0,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/memoryapi/ns-memoryapi-win32_memory_region_information
+struct WIN32_MEMORY_REGION_INFORMATION {
+    AllocationBase: ?*void,
+    AllocationProtect: u32,
+    Anonymous: WIN32_MEMORY_REGION_INFORMATION_Anonymous,
+    RegionSize: usize,
+    CommitSize: usize,
+}
+
+union WIN32_MEMORY_REGION_INFORMATION_Anonymous {
+    Flags: u32,
+    Anonymous: WIN32_MEMORY_REGION_INFORMATION_Anonymous_Anonymous,
+}
+
+struct WIN32_MEMORY_REGION_INFORMATION_Anonymous_Anonymous {
+    _bitfield: bitfield: u32 { [Bit(0)] Private: u32: 1, [Bit(1)] MappedDataFile: u32: 1, [Bit(2)] MappedImage: u32: 1, [Bit(3)] MappedPageFile: u32: 1, [Bit(4)] MappedPhysical: u32: 1, [Bit(5)] DirectMapped: u32: 1, [Bit(6)] Reserved: u32: 26 },
+}
+
+enum WIN32_MEMORY_PARTITION_INFORMATION_CLASS: i32 {
+    MemoryPartitionInfo = 0,
+    MemoryPartitionDedicatedMemoryInfo = 1,
+}
+
+struct WIN32_MEMORY_PARTITION_INFORMATION {
+    Flags: u32,
+    NumaNode: u32,
+    Channel: u32,
+    NumberOfNumaNodes: u32,
+    ResidentAvailablePages: u64,
+    CommittedPages: u64,
+    CommitLimit: u64,
+    PeakCommitment: u64,
+    TotalNumberOfPages: u64,
+    AvailablePages: u64,
+    ZeroPages: u64,
+    FreePages: u64,
+    StandbyPages: u64,
+    Reserved: [16]u64,
+    MaximumCommitLimit: u64,
+    Reserved2: u64,
+    PartitionId: u32,
+}
+
+struct NUMA_NODE_MEMORY_PERFORMANCE_MEASUREMENT_CONDITION {
+    Flags: NUMA_NODE_MEMORY_PERFORMANCE_MEASUREMENT_CONDITION_Flags,
+    MinTransferSizeInBytes: u64,
+}
+
+struct NUMA_NODE_MEMORY_PERFORMANCE_MEASUREMENT_CONDITION_Flags {
+    _bitfield: bitfield: u8 { [Bit(0)] MinTransferSizeToAchieveValues: u8: 1, [Bit(1)] NonSequentialTransfers: u8: 1, [Bit(2)] Reserved: u8: 6 },
+}
+
+struct NUMA_NODE_MEMORY_PERFORMANCE_LATENCY {
+    Condition: NUMA_NODE_MEMORY_PERFORMANCE_MEASUREMENT_CONDITION,
+    Latency: u64,
+}
+
+struct NUMA_NODE_MEMORY_PERFORMANCE_BANDWIDTH {
+    Condition: NUMA_NODE_MEMORY_PERFORMANCE_MEASUREMENT_CONDITION,
+    Bandwidth: u64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-memory_basic_information
+struct MEMORY_BASIC_INFORMATION {
+    BaseAddress: ?*void,
+    AllocationBase: ?*void,
+    AllocationProtect: PAGE_PROTECTION_FLAGS,
+    [Only(x64 | arm64)] PartitionId: u16,
+    RegionSize: usize,
+    State: VIRTUAL_ALLOCATION_TYPE,
+    Protect: PAGE_PROTECTION_FLAGS,
+    Type: PAGE_TYPE,
+}
+
+struct MEMORY_BASIC_INFORMATION32 {
+    BaseAddress: u32,
+    AllocationBase: u32,
+    AllocationProtect: PAGE_PROTECTION_FLAGS,
+    RegionSize: u32,
+    State: VIRTUAL_ALLOCATION_TYPE,
+    Protect: PAGE_PROTECTION_FLAGS,
+    Type: PAGE_TYPE,
+}
+
+struct MEMORY_BASIC_INFORMATION64 {
+    BaseAddress: u64,
+    AllocationBase: u64,
+    AllocationProtect: PAGE_PROTECTION_FLAGS,
+    __alignment1: u32,
+    RegionSize: u64,
+    State: VIRTUAL_ALLOCATION_TYPE,
+    Protect: PAGE_PROTECTION_FLAGS,
+    Type: PAGE_TYPE,
+    __alignment2: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/Memory/-cfg-call-target-info
+struct CFG_CALL_TARGET_INFO {
+    Offset: usize,
+    Flags: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-mem_extended_parameter_type
+enum MEM_EXTENDED_PARAMETER_TYPE: i32 {
+    MemExtendedParameterInvalidType = 0,
+    MemExtendedParameterAddressRequirements = 1,
+    MemExtendedParameterNumaNode = 2,
+    MemExtendedParameterPartitionHandle = 3,
+    MemExtendedParameterUserPhysicalHandle = 4,
+    MemExtendedParameterAttributeFlags = 5,
+    MemExtendedParameterImageMachine = 6,
+    MemExtendedParameterMax = 7,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-mem_extended_parameter
+struct MEM_EXTENDED_PARAMETER {
+    Anonymous1: MEM_EXTENDED_PARAMETER_Anonymous1,
+    Anonymous2: MEM_EXTENDED_PARAMETER_Anonymous2,
+}
+
+struct MEM_EXTENDED_PARAMETER_Anonymous1 {
+    _bitfield: bitfield: u64 { [Bit(0)] Type: u64: 8, [Bit(8)] Reserved: u64: 56 },
+}
+
+union MEM_EXTENDED_PARAMETER_Anonymous2 {
+    ULong64: u64,
+    Pointer: ?*void,
+    Size: usize,
+    Handle: Win32.Foundation.HANDLE,
+    ULong: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-mem_address_requirements
+struct MEM_ADDRESS_REQUIREMENTS {
+    LowestStartingAddress: ?*void,
+    HighestEndingAddress: ?*void,
+    Alignment: usize,
+}
+
+enum MEM_DEDICATED_ATTRIBUTE_TYPE: i32 {
+    MemDedicatedAttributeReadBandwidth = 0,
+    MemDedicatedAttributeReadLatency = 1,
+    MemDedicatedAttributeWriteBandwidth = 2,
+    MemDedicatedAttributeWriteLatency = 3,
+    MemDedicatedAttributeMax = 4,
+}
+
+enum MEM_SECTION_EXTENDED_PARAMETER_TYPE: i32 {
+    MemSectionExtendedParameterInvalidType = 0,
+    MemSectionExtendedParameterUserPhysicalFlags = 1,
+    MemSectionExtendedParameterNumaNode = 2,
+    MemSectionExtendedParameterSigningLevel = 3,
+    MemSectionExtendedParameterAttributeFlags = 4,
+    MemSectionExtendedParameterMax = 5,
+}
+
+struct MEMORY_PARTITION_DEDICATED_MEMORY_ATTRIBUTE {
+    Type: MEM_DEDICATED_ATTRIBUTE_TYPE,
+    Reserved: u32,
+    Value: u64,
+}
+
+struct MEMORY_PARTITION_DEDICATED_MEMORY_INFORMATION {
+    NextEntryOffset: u32,
+    SizeOfInformation: u32,
+    Flags: u32,
+    AttributesOffset: u32,
+    AttributeCount: u32,
+    Reserved: u32,
+    TypeId: u64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-heap_information_class
+enum HEAP_INFORMATION_CLASS: i32 {
+    HeapCompatibilityInformation = 0,
+    HeapEnableTerminationOnCorruption = 1,
+    HeapOptimizeResources = 3,
+    HeapTag = 7,
+    HeapMemoryUsageInformation = 8,
+}
+
+[System]
+type PSECURE_MEMORY_CACHE_CALLBACK = *fn(Addr: *void, Range: usize) Win32.Foundation.BOOLEAN;

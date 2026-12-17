@@ -1,0 +1,1739 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Graphics.OpenGL;
+
+enum PFD_PIXEL_TYPE: u8 {
+    PFD_TYPE_RGBA = 0,
+    PFD_TYPE_COLORINDEX = 1,
+}
+
+enum PFD_LAYER_TYPE: i8 {
+    PFD_UNDERLAY_PLANE = -1,
+    PFD_MAIN_PLANE = 0,
+    PFD_OVERLAY_PLANE = 1,
+}
+
+bitfield PFD_FLAGS: u32 {
+    [Bit(0)] PFD_DOUBLEBUFFER: bool,
+    [Bit(1)] PFD_STEREO: bool,
+    [Bit(2)] PFD_DRAW_TO_WINDOW: bool,
+    [Bit(3)] PFD_DRAW_TO_BITMAP: bool,
+    [Bit(4)] PFD_SUPPORT_GDI: bool,
+    [Bit(5)] PFD_SUPPORT_OPENGL: bool,
+    [Bit(6)] PFD_GENERIC_FORMAT: bool,
+    [Bit(7)] PFD_NEED_PALETTE: bool,
+    [Bit(8)] PFD_NEED_SYSTEM_PALETTE: bool,
+    [Bit(9)] PFD_SWAP_EXCHANGE: bool,
+    [Bit(10)] PFD_SWAP_COPY: bool,
+    [Bit(11)] PFD_SWAP_LAYER_BUFFERS: bool,
+    [Bit(12)] PFD_GENERIC_ACCELERATED: bool,
+    [Bit(13)] PFD_SUPPORT_DIRECTDRAW: bool,
+    [Bit(14)] PFD_DIRECT3D_ACCELERATED: bool,
+    [Bit(15)] PFD_SUPPORT_COMPOSITION: bool,
+    [Bit(29)] PFD_DEPTH_DONTCARE: bool,
+    [Bit(30)] PFD_DOUBLEBUFFER_DONTCARE: bool,
+    [Bit(31)] PFD_STEREO_DONTCARE: bool,
+}
+
+const GL_VERSION_1_1: u32 = 1;
+const GL_ACCUM: u32 = 256;
+const GL_LOAD: u32 = 257;
+const GL_RETURN: u32 = 258;
+const GL_MULT: u32 = 259;
+const GL_ADD: u32 = 260;
+const GL_NEVER: u32 = 512;
+const GL_LESS: u32 = 513;
+const GL_EQUAL: u32 = 514;
+const GL_LEQUAL: u32 = 515;
+const GL_GREATER: u32 = 516;
+const GL_NOTEQUAL: u32 = 517;
+const GL_GEQUAL: u32 = 518;
+const GL_ALWAYS: u32 = 519;
+const GL_CURRENT_BIT: u32 = 1;
+const GL_POINT_BIT: u32 = 2;
+const GL_LINE_BIT: u32 = 4;
+const GL_POLYGON_BIT: u32 = 8;
+const GL_POLYGON_STIPPLE_BIT: u32 = 16;
+const GL_PIXEL_MODE_BIT: u32 = 32;
+const GL_LIGHTING_BIT: u32 = 64;
+const GL_FOG_BIT: u32 = 128;
+const GL_DEPTH_BUFFER_BIT: u32 = 256;
+const GL_ACCUM_BUFFER_BIT: u32 = 512;
+const GL_STENCIL_BUFFER_BIT: u32 = 1024;
+const GL_VIEWPORT_BIT: u32 = 2048;
+const GL_TRANSFORM_BIT: u32 = 4096;
+const GL_ENABLE_BIT: u32 = 8192;
+const GL_COLOR_BUFFER_BIT: u32 = 16384;
+const GL_HINT_BIT: u32 = 32768;
+const GL_EVAL_BIT: u32 = 65536;
+const GL_LIST_BIT: u32 = 131072;
+const GL_TEXTURE_BIT: u32 = 262144;
+const GL_SCISSOR_BIT: u32 = 524288;
+const GL_ALL_ATTRIB_BITS: u32 = 1048575;
+const GL_POINTS: u32 = 0;
+const GL_LINES: u32 = 1;
+const GL_LINE_LOOP: u32 = 2;
+const GL_LINE_STRIP: u32 = 3;
+const GL_TRIANGLES: u32 = 4;
+const GL_TRIANGLE_STRIP: u32 = 5;
+const GL_TRIANGLE_FAN: u32 = 6;
+const GL_QUADS: u32 = 7;
+const GL_QUAD_STRIP: u32 = 8;
+const GL_POLYGON: u32 = 9;
+const GL_ZERO: u32 = 0;
+const GL_ONE: u32 = 1;
+const GL_SRC_COLOR: u32 = 768;
+const GL_ONE_MINUS_SRC_COLOR: u32 = 769;
+const GL_SRC_ALPHA: u32 = 770;
+const GL_ONE_MINUS_SRC_ALPHA: u32 = 771;
+const GL_DST_ALPHA: u32 = 772;
+const GL_ONE_MINUS_DST_ALPHA: u32 = 773;
+const GL_DST_COLOR: u32 = 774;
+const GL_ONE_MINUS_DST_COLOR: u32 = 775;
+const GL_SRC_ALPHA_SATURATE: u32 = 776;
+const GL_TRUE: u32 = 1;
+const GL_FALSE: u32 = 0;
+const GL_CLIP_PLANE0: u32 = 12288;
+const GL_CLIP_PLANE1: u32 = 12289;
+const GL_CLIP_PLANE2: u32 = 12290;
+const GL_CLIP_PLANE3: u32 = 12291;
+const GL_CLIP_PLANE4: u32 = 12292;
+const GL_CLIP_PLANE5: u32 = 12293;
+const GL_BYTE: u32 = 5120;
+const GL_UNSIGNED_BYTE: u32 = 5121;
+const GL_SHORT: u32 = 5122;
+const GL_UNSIGNED_SHORT: u32 = 5123;
+const GL_INT: u32 = 5124;
+const GL_UNSIGNED_INT: u32 = 5125;
+const GL_FLOAT: u32 = 5126;
+const GL_2_BYTES: u32 = 5127;
+const GL_3_BYTES: u32 = 5128;
+const GL_4_BYTES: u32 = 5129;
+const GL_DOUBLE: u32 = 5130;
+const GL_NONE: u32 = 0;
+const GL_FRONT_LEFT: u32 = 1024;
+const GL_FRONT_RIGHT: u32 = 1025;
+const GL_BACK_LEFT: u32 = 1026;
+const GL_BACK_RIGHT: u32 = 1027;
+const GL_FRONT: u32 = 1028;
+const GL_BACK: u32 = 1029;
+const GL_LEFT: u32 = 1030;
+const GL_RIGHT: u32 = 1031;
+const GL_FRONT_AND_BACK: u32 = 1032;
+const GL_AUX0: u32 = 1033;
+const GL_AUX1: u32 = 1034;
+const GL_AUX2: u32 = 1035;
+const GL_AUX3: u32 = 1036;
+const GL_NO_ERROR: u32 = 0;
+const GL_INVALID_ENUM: u32 = 1280;
+const GL_INVALID_VALUE: u32 = 1281;
+const GL_INVALID_OPERATION: u32 = 1282;
+const GL_STACK_OVERFLOW: u32 = 1283;
+const GL_STACK_UNDERFLOW: u32 = 1284;
+const GL_OUT_OF_MEMORY: u32 = 1285;
+const GL_2D: u32 = 1536;
+const GL_3D: u32 = 1537;
+const GL_3D_COLOR: u32 = 1538;
+const GL_3D_COLOR_TEXTURE: u32 = 1539;
+const GL_4D_COLOR_TEXTURE: u32 = 1540;
+const GL_PASS_THROUGH_TOKEN: u32 = 1792;
+const GL_POINT_TOKEN: u32 = 1793;
+const GL_LINE_TOKEN: u32 = 1794;
+const GL_POLYGON_TOKEN: u32 = 1795;
+const GL_BITMAP_TOKEN: u32 = 1796;
+const GL_DRAW_PIXEL_TOKEN: u32 = 1797;
+const GL_COPY_PIXEL_TOKEN: u32 = 1798;
+const GL_LINE_RESET_TOKEN: u32 = 1799;
+const GL_EXP: u32 = 2048;
+const GL_EXP2: u32 = 2049;
+const GL_CW: u32 = 2304;
+const GL_CCW: u32 = 2305;
+const GL_COEFF: u32 = 2560;
+const GL_ORDER: u32 = 2561;
+const GL_DOMAIN: u32 = 2562;
+const GL_CURRENT_COLOR: u32 = 2816;
+const GL_CURRENT_INDEX: u32 = 2817;
+const GL_CURRENT_NORMAL: u32 = 2818;
+const GL_CURRENT_TEXTURE_COORDS: u32 = 2819;
+const GL_CURRENT_RASTER_COLOR: u32 = 2820;
+const GL_CURRENT_RASTER_INDEX: u32 = 2821;
+const GL_CURRENT_RASTER_TEXTURE_COORDS: u32 = 2822;
+const GL_CURRENT_RASTER_POSITION: u32 = 2823;
+const GL_CURRENT_RASTER_POSITION_VALID: u32 = 2824;
+const GL_CURRENT_RASTER_DISTANCE: u32 = 2825;
+const GL_POINT_SMOOTH: u32 = 2832;
+const GL_POINT_SIZE: u32 = 2833;
+const GL_POINT_SIZE_RANGE: u32 = 2834;
+const GL_POINT_SIZE_GRANULARITY: u32 = 2835;
+const GL_LINE_SMOOTH: u32 = 2848;
+const GL_LINE_WIDTH: u32 = 2849;
+const GL_LINE_WIDTH_RANGE: u32 = 2850;
+const GL_LINE_WIDTH_GRANULARITY: u32 = 2851;
+const GL_LINE_STIPPLE: u32 = 2852;
+const GL_LINE_STIPPLE_PATTERN: u32 = 2853;
+const GL_LINE_STIPPLE_REPEAT: u32 = 2854;
+const GL_LIST_MODE: u32 = 2864;
+const GL_MAX_LIST_NESTING: u32 = 2865;
+const GL_LIST_BASE: u32 = 2866;
+const GL_LIST_INDEX: u32 = 2867;
+const GL_POLYGON_MODE: u32 = 2880;
+const GL_POLYGON_SMOOTH: u32 = 2881;
+const GL_POLYGON_STIPPLE: u32 = 2882;
+const GL_EDGE_FLAG: u32 = 2883;
+const GL_CULL_FACE: u32 = 2884;
+const GL_CULL_FACE_MODE: u32 = 2885;
+const GL_FRONT_FACE: u32 = 2886;
+const GL_LIGHTING: u32 = 2896;
+const GL_LIGHT_MODEL_LOCAL_VIEWER: u32 = 2897;
+const GL_LIGHT_MODEL_TWO_SIDE: u32 = 2898;
+const GL_LIGHT_MODEL_AMBIENT: u32 = 2899;
+const GL_SHADE_MODEL: u32 = 2900;
+const GL_COLOR_MATERIAL_FACE: u32 = 2901;
+const GL_COLOR_MATERIAL_PARAMETER: u32 = 2902;
+const GL_COLOR_MATERIAL: u32 = 2903;
+const GL_FOG: u32 = 2912;
+const GL_FOG_INDEX: u32 = 2913;
+const GL_FOG_DENSITY: u32 = 2914;
+const GL_FOG_START: u32 = 2915;
+const GL_FOG_END: u32 = 2916;
+const GL_FOG_MODE: u32 = 2917;
+const GL_FOG_COLOR: u32 = 2918;
+const GL_DEPTH_RANGE: u32 = 2928;
+const GL_DEPTH_TEST: u32 = 2929;
+const GL_DEPTH_WRITEMASK: u32 = 2930;
+const GL_DEPTH_CLEAR_VALUE: u32 = 2931;
+const GL_DEPTH_FUNC: u32 = 2932;
+const GL_ACCUM_CLEAR_VALUE: u32 = 2944;
+const GL_STENCIL_TEST: u32 = 2960;
+const GL_STENCIL_CLEAR_VALUE: u32 = 2961;
+const GL_STENCIL_FUNC: u32 = 2962;
+const GL_STENCIL_VALUE_MASK: u32 = 2963;
+const GL_STENCIL_FAIL: u32 = 2964;
+const GL_STENCIL_PASS_DEPTH_FAIL: u32 = 2965;
+const GL_STENCIL_PASS_DEPTH_PASS: u32 = 2966;
+const GL_STENCIL_REF: u32 = 2967;
+const GL_STENCIL_WRITEMASK: u32 = 2968;
+const GL_MATRIX_MODE: u32 = 2976;
+const GL_NORMALIZE: u32 = 2977;
+const GL_VIEWPORT: u32 = 2978;
+const GL_MODELVIEW_STACK_DEPTH: u32 = 2979;
+const GL_PROJECTION_STACK_DEPTH: u32 = 2980;
+const GL_TEXTURE_STACK_DEPTH: u32 = 2981;
+const GL_MODELVIEW_MATRIX: u32 = 2982;
+const GL_PROJECTION_MATRIX: u32 = 2983;
+const GL_TEXTURE_MATRIX: u32 = 2984;
+const GL_ATTRIB_STACK_DEPTH: u32 = 2992;
+const GL_CLIENT_ATTRIB_STACK_DEPTH: u32 = 2993;
+const GL_ALPHA_TEST: u32 = 3008;
+const GL_ALPHA_TEST_FUNC: u32 = 3009;
+const GL_ALPHA_TEST_REF: u32 = 3010;
+const GL_DITHER: u32 = 3024;
+const GL_BLEND_DST: u32 = 3040;
+const GL_BLEND_SRC: u32 = 3041;
+const GL_BLEND: u32 = 3042;
+const GL_LOGIC_OP_MODE: u32 = 3056;
+const GL_INDEX_LOGIC_OP: u32 = 3057;
+const GL_COLOR_LOGIC_OP: u32 = 3058;
+const GL_AUX_BUFFERS: u32 = 3072;
+const GL_DRAW_BUFFER: u32 = 3073;
+const GL_READ_BUFFER: u32 = 3074;
+const GL_SCISSOR_BOX: u32 = 3088;
+const GL_SCISSOR_TEST: u32 = 3089;
+const GL_INDEX_CLEAR_VALUE: u32 = 3104;
+const GL_INDEX_WRITEMASK: u32 = 3105;
+const GL_COLOR_CLEAR_VALUE: u32 = 3106;
+const GL_COLOR_WRITEMASK: u32 = 3107;
+const GL_INDEX_MODE: u32 = 3120;
+const GL_RGBA_MODE: u32 = 3121;
+const GL_DOUBLEBUFFER: u32 = 3122;
+const GL_STEREO: u32 = 3123;
+const GL_RENDER_MODE: u32 = 3136;
+const GL_PERSPECTIVE_CORRECTION_HINT: u32 = 3152;
+const GL_POINT_SMOOTH_HINT: u32 = 3153;
+const GL_LINE_SMOOTH_HINT: u32 = 3154;
+const GL_POLYGON_SMOOTH_HINT: u32 = 3155;
+const GL_FOG_HINT: u32 = 3156;
+const GL_TEXTURE_GEN_S: u32 = 3168;
+const GL_TEXTURE_GEN_T: u32 = 3169;
+const GL_TEXTURE_GEN_R: u32 = 3170;
+const GL_TEXTURE_GEN_Q: u32 = 3171;
+const GL_PIXEL_MAP_I_TO_I: u32 = 3184;
+const GL_PIXEL_MAP_S_TO_S: u32 = 3185;
+const GL_PIXEL_MAP_I_TO_R: u32 = 3186;
+const GL_PIXEL_MAP_I_TO_G: u32 = 3187;
+const GL_PIXEL_MAP_I_TO_B: u32 = 3188;
+const GL_PIXEL_MAP_I_TO_A: u32 = 3189;
+const GL_PIXEL_MAP_R_TO_R: u32 = 3190;
+const GL_PIXEL_MAP_G_TO_G: u32 = 3191;
+const GL_PIXEL_MAP_B_TO_B: u32 = 3192;
+const GL_PIXEL_MAP_A_TO_A: u32 = 3193;
+const GL_PIXEL_MAP_I_TO_I_SIZE: u32 = 3248;
+const GL_PIXEL_MAP_S_TO_S_SIZE: u32 = 3249;
+const GL_PIXEL_MAP_I_TO_R_SIZE: u32 = 3250;
+const GL_PIXEL_MAP_I_TO_G_SIZE: u32 = 3251;
+const GL_PIXEL_MAP_I_TO_B_SIZE: u32 = 3252;
+const GL_PIXEL_MAP_I_TO_A_SIZE: u32 = 3253;
+const GL_PIXEL_MAP_R_TO_R_SIZE: u32 = 3254;
+const GL_PIXEL_MAP_G_TO_G_SIZE: u32 = 3255;
+const GL_PIXEL_MAP_B_TO_B_SIZE: u32 = 3256;
+const GL_PIXEL_MAP_A_TO_A_SIZE: u32 = 3257;
+const GL_UNPACK_SWAP_BYTES: u32 = 3312;
+const GL_UNPACK_LSB_FIRST: u32 = 3313;
+const GL_UNPACK_ROW_LENGTH: u32 = 3314;
+const GL_UNPACK_SKIP_ROWS: u32 = 3315;
+const GL_UNPACK_SKIP_PIXELS: u32 = 3316;
+const GL_UNPACK_ALIGNMENT: u32 = 3317;
+const GL_PACK_SWAP_BYTES: u32 = 3328;
+const GL_PACK_LSB_FIRST: u32 = 3329;
+const GL_PACK_ROW_LENGTH: u32 = 3330;
+const GL_PACK_SKIP_ROWS: u32 = 3331;
+const GL_PACK_SKIP_PIXELS: u32 = 3332;
+const GL_PACK_ALIGNMENT: u32 = 3333;
+const GL_MAP_COLOR: u32 = 3344;
+const GL_MAP_STENCIL: u32 = 3345;
+const GL_INDEX_SHIFT: u32 = 3346;
+const GL_INDEX_OFFSET: u32 = 3347;
+const GL_RED_SCALE: u32 = 3348;
+const GL_RED_BIAS: u32 = 3349;
+const GL_ZOOM_X: u32 = 3350;
+const GL_ZOOM_Y: u32 = 3351;
+const GL_GREEN_SCALE: u32 = 3352;
+const GL_GREEN_BIAS: u32 = 3353;
+const GL_BLUE_SCALE: u32 = 3354;
+const GL_BLUE_BIAS: u32 = 3355;
+const GL_ALPHA_SCALE: u32 = 3356;
+const GL_ALPHA_BIAS: u32 = 3357;
+const GL_DEPTH_SCALE: u32 = 3358;
+const GL_DEPTH_BIAS: u32 = 3359;
+const GL_MAX_EVAL_ORDER: u32 = 3376;
+const GL_MAX_LIGHTS: u32 = 3377;
+const GL_MAX_CLIP_PLANES: u32 = 3378;
+const GL_MAX_TEXTURE_SIZE: u32 = 3379;
+const GL_MAX_PIXEL_MAP_TABLE: u32 = 3380;
+const GL_MAX_ATTRIB_STACK_DEPTH: u32 = 3381;
+const GL_MAX_MODELVIEW_STACK_DEPTH: u32 = 3382;
+const GL_MAX_NAME_STACK_DEPTH: u32 = 3383;
+const GL_MAX_PROJECTION_STACK_DEPTH: u32 = 3384;
+const GL_MAX_TEXTURE_STACK_DEPTH: u32 = 3385;
+const GL_MAX_VIEWPORT_DIMS: u32 = 3386;
+const GL_MAX_CLIENT_ATTRIB_STACK_DEPTH: u32 = 3387;
+const GL_SUBPIXEL_BITS: u32 = 3408;
+const GL_INDEX_BITS: u32 = 3409;
+const GL_RED_BITS: u32 = 3410;
+const GL_GREEN_BITS: u32 = 3411;
+const GL_BLUE_BITS: u32 = 3412;
+const GL_ALPHA_BITS: u32 = 3413;
+const GL_DEPTH_BITS: u32 = 3414;
+const GL_STENCIL_BITS: u32 = 3415;
+const GL_ACCUM_RED_BITS: u32 = 3416;
+const GL_ACCUM_GREEN_BITS: u32 = 3417;
+const GL_ACCUM_BLUE_BITS: u32 = 3418;
+const GL_ACCUM_ALPHA_BITS: u32 = 3419;
+const GL_NAME_STACK_DEPTH: u32 = 3440;
+const GL_AUTO_NORMAL: u32 = 3456;
+const GL_MAP1_COLOR_4: u32 = 3472;
+const GL_MAP1_INDEX: u32 = 3473;
+const GL_MAP1_NORMAL: u32 = 3474;
+const GL_MAP1_TEXTURE_COORD_1: u32 = 3475;
+const GL_MAP1_TEXTURE_COORD_2: u32 = 3476;
+const GL_MAP1_TEXTURE_COORD_3: u32 = 3477;
+const GL_MAP1_TEXTURE_COORD_4: u32 = 3478;
+const GL_MAP1_VERTEX_3: u32 = 3479;
+const GL_MAP1_VERTEX_4: u32 = 3480;
+const GL_MAP2_COLOR_4: u32 = 3504;
+const GL_MAP2_INDEX: u32 = 3505;
+const GL_MAP2_NORMAL: u32 = 3506;
+const GL_MAP2_TEXTURE_COORD_1: u32 = 3507;
+const GL_MAP2_TEXTURE_COORD_2: u32 = 3508;
+const GL_MAP2_TEXTURE_COORD_3: u32 = 3509;
+const GL_MAP2_TEXTURE_COORD_4: u32 = 3510;
+const GL_MAP2_VERTEX_3: u32 = 3511;
+const GL_MAP2_VERTEX_4: u32 = 3512;
+const GL_MAP1_GRID_DOMAIN: u32 = 3536;
+const GL_MAP1_GRID_SEGMENTS: u32 = 3537;
+const GL_MAP2_GRID_DOMAIN: u32 = 3538;
+const GL_MAP2_GRID_SEGMENTS: u32 = 3539;
+const GL_TEXTURE_1D: u32 = 3552;
+const GL_TEXTURE_2D: u32 = 3553;
+const GL_FEEDBACK_BUFFER_POINTER: u32 = 3568;
+const GL_FEEDBACK_BUFFER_SIZE: u32 = 3569;
+const GL_FEEDBACK_BUFFER_TYPE: u32 = 3570;
+const GL_SELECTION_BUFFER_POINTER: u32 = 3571;
+const GL_SELECTION_BUFFER_SIZE: u32 = 3572;
+const GL_TEXTURE_WIDTH: u32 = 4096;
+const GL_TEXTURE_HEIGHT: u32 = 4097;
+const GL_TEXTURE_INTERNAL_FORMAT: u32 = 4099;
+const GL_TEXTURE_BORDER_COLOR: u32 = 4100;
+const GL_TEXTURE_BORDER: u32 = 4101;
+const GL_DONT_CARE: u32 = 4352;
+const GL_FASTEST: u32 = 4353;
+const GL_NICEST: u32 = 4354;
+const GL_LIGHT0: u32 = 16384;
+const GL_LIGHT1: u32 = 16385;
+const GL_LIGHT2: u32 = 16386;
+const GL_LIGHT3: u32 = 16387;
+const GL_LIGHT4: u32 = 16388;
+const GL_LIGHT5: u32 = 16389;
+const GL_LIGHT6: u32 = 16390;
+const GL_LIGHT7: u32 = 16391;
+const GL_AMBIENT: u32 = 4608;
+const GL_DIFFUSE: u32 = 4609;
+const GL_SPECULAR: u32 = 4610;
+const GL_POSITION: u32 = 4611;
+const GL_SPOT_DIRECTION: u32 = 4612;
+const GL_SPOT_EXPONENT: u32 = 4613;
+const GL_SPOT_CUTOFF: u32 = 4614;
+const GL_CONSTANT_ATTENUATION: u32 = 4615;
+const GL_LINEAR_ATTENUATION: u32 = 4616;
+const GL_QUADRATIC_ATTENUATION: u32 = 4617;
+const GL_COMPILE: u32 = 4864;
+const GL_COMPILE_AND_EXECUTE: u32 = 4865;
+const GL_CLEAR: u32 = 5376;
+const GL_AND: u32 = 5377;
+const GL_AND_REVERSE: u32 = 5378;
+const GL_COPY: u32 = 5379;
+const GL_AND_INVERTED: u32 = 5380;
+const GL_NOOP: u32 = 5381;
+const GL_XOR: u32 = 5382;
+const GL_OR: u32 = 5383;
+const GL_NOR: u32 = 5384;
+const GL_EQUIV: u32 = 5385;
+const GL_INVERT: u32 = 5386;
+const GL_OR_REVERSE: u32 = 5387;
+const GL_COPY_INVERTED: u32 = 5388;
+const GL_OR_INVERTED: u32 = 5389;
+const GL_NAND: u32 = 5390;
+const GL_SET: u32 = 5391;
+const GL_EMISSION: u32 = 5632;
+const GL_SHININESS: u32 = 5633;
+const GL_AMBIENT_AND_DIFFUSE: u32 = 5634;
+const GL_COLOR_INDEXES: u32 = 5635;
+const GL_MODELVIEW: u32 = 5888;
+const GL_PROJECTION: u32 = 5889;
+const GL_TEXTURE: u32 = 5890;
+const GL_COLOR: u32 = 6144;
+const GL_DEPTH: u32 = 6145;
+const GL_STENCIL: u32 = 6146;
+const GL_COLOR_INDEX: u32 = 6400;
+const GL_STENCIL_INDEX: u32 = 6401;
+const GL_DEPTH_COMPONENT: u32 = 6402;
+const GL_RED: u32 = 6403;
+const GL_GREEN: u32 = 6404;
+const GL_BLUE: u32 = 6405;
+const GL_ALPHA: u32 = 6406;
+const GL_RGB: u32 = 6407;
+const GL_RGBA: u32 = 6408;
+const GL_LUMINANCE: u32 = 6409;
+const GL_LUMINANCE_ALPHA: u32 = 6410;
+const GL_BITMAP: u32 = 6656;
+const GL_POINT: u32 = 6912;
+const GL_LINE: u32 = 6913;
+const GL_FILL: u32 = 6914;
+const GL_RENDER: u32 = 7168;
+const GL_FEEDBACK: u32 = 7169;
+const GL_SELECT: u32 = 7170;
+const GL_FLAT: u32 = 7424;
+const GL_SMOOTH: u32 = 7425;
+const GL_KEEP: u32 = 7680;
+const GL_REPLACE: u32 = 7681;
+const GL_INCR: u32 = 7682;
+const GL_DECR: u32 = 7683;
+const GL_VENDOR: u32 = 7936;
+const GL_RENDERER: u32 = 7937;
+const GL_VERSION: u32 = 7938;
+const GL_EXTENSIONS: u32 = 7939;
+const GL_S: u32 = 8192;
+const GL_T: u32 = 8193;
+const GL_R: u32 = 8194;
+const GL_Q: u32 = 8195;
+const GL_MODULATE: u32 = 8448;
+const GL_DECAL: u32 = 8449;
+const GL_TEXTURE_ENV_MODE: u32 = 8704;
+const GL_TEXTURE_ENV_COLOR: u32 = 8705;
+const GL_TEXTURE_ENV: u32 = 8960;
+const GL_EYE_LINEAR: u32 = 9216;
+const GL_OBJECT_LINEAR: u32 = 9217;
+const GL_SPHERE_MAP: u32 = 9218;
+const GL_TEXTURE_GEN_MODE: u32 = 9472;
+const GL_OBJECT_PLANE: u32 = 9473;
+const GL_EYE_PLANE: u32 = 9474;
+const GL_NEAREST: u32 = 9728;
+const GL_LINEAR: u32 = 9729;
+const GL_NEAREST_MIPMAP_NEAREST: u32 = 9984;
+const GL_LINEAR_MIPMAP_NEAREST: u32 = 9985;
+const GL_NEAREST_MIPMAP_LINEAR: u32 = 9986;
+const GL_LINEAR_MIPMAP_LINEAR: u32 = 9987;
+const GL_TEXTURE_MAG_FILTER: u32 = 10240;
+const GL_TEXTURE_MIN_FILTER: u32 = 10241;
+const GL_TEXTURE_WRAP_S: u32 = 10242;
+const GL_TEXTURE_WRAP_T: u32 = 10243;
+const GL_CLAMP: u32 = 10496;
+const GL_REPEAT: u32 = 10497;
+const GL_CLIENT_PIXEL_STORE_BIT: u32 = 1;
+const GL_CLIENT_VERTEX_ARRAY_BIT: u32 = 2;
+const GL_CLIENT_ALL_ATTRIB_BITS: u32 = 4294967295;
+const GL_POLYGON_OFFSET_FACTOR: u32 = 32824;
+const GL_POLYGON_OFFSET_UNITS: u32 = 10752;
+const GL_POLYGON_OFFSET_POINT: u32 = 10753;
+const GL_POLYGON_OFFSET_LINE: u32 = 10754;
+const GL_POLYGON_OFFSET_FILL: u32 = 32823;
+const GL_ALPHA4: u32 = 32827;
+const GL_ALPHA8: u32 = 32828;
+const GL_ALPHA12: u32 = 32829;
+const GL_ALPHA16: u32 = 32830;
+const GL_LUMINANCE4: u32 = 32831;
+const GL_LUMINANCE8: u32 = 32832;
+const GL_LUMINANCE12: u32 = 32833;
+const GL_LUMINANCE16: u32 = 32834;
+const GL_LUMINANCE4_ALPHA4: u32 = 32835;
+const GL_LUMINANCE6_ALPHA2: u32 = 32836;
+const GL_LUMINANCE8_ALPHA8: u32 = 32837;
+const GL_LUMINANCE12_ALPHA4: u32 = 32838;
+const GL_LUMINANCE12_ALPHA12: u32 = 32839;
+const GL_LUMINANCE16_ALPHA16: u32 = 32840;
+const GL_INTENSITY: u32 = 32841;
+const GL_INTENSITY4: u32 = 32842;
+const GL_INTENSITY8: u32 = 32843;
+const GL_INTENSITY12: u32 = 32844;
+const GL_INTENSITY16: u32 = 32845;
+const GL_R3_G3_B2: u32 = 10768;
+const GL_RGB4: u32 = 32847;
+const GL_RGB5: u32 = 32848;
+const GL_RGB8: u32 = 32849;
+const GL_RGB10: u32 = 32850;
+const GL_RGB12: u32 = 32851;
+const GL_RGB16: u32 = 32852;
+const GL_RGBA2: u32 = 32853;
+const GL_RGBA4: u32 = 32854;
+const GL_RGB5_A1: u32 = 32855;
+const GL_RGBA8: u32 = 32856;
+const GL_RGB10_A2: u32 = 32857;
+const GL_RGBA12: u32 = 32858;
+const GL_RGBA16: u32 = 32859;
+const GL_TEXTURE_RED_SIZE: u32 = 32860;
+const GL_TEXTURE_GREEN_SIZE: u32 = 32861;
+const GL_TEXTURE_BLUE_SIZE: u32 = 32862;
+const GL_TEXTURE_ALPHA_SIZE: u32 = 32863;
+const GL_TEXTURE_LUMINANCE_SIZE: u32 = 32864;
+const GL_TEXTURE_INTENSITY_SIZE: u32 = 32865;
+const GL_PROXY_TEXTURE_1D: u32 = 32867;
+const GL_PROXY_TEXTURE_2D: u32 = 32868;
+const GL_TEXTURE_PRIORITY: u32 = 32870;
+const GL_TEXTURE_RESIDENT: u32 = 32871;
+const GL_TEXTURE_BINDING_1D: u32 = 32872;
+const GL_TEXTURE_BINDING_2D: u32 = 32873;
+const GL_VERTEX_ARRAY: u32 = 32884;
+const GL_NORMAL_ARRAY: u32 = 32885;
+const GL_COLOR_ARRAY: u32 = 32886;
+const GL_INDEX_ARRAY: u32 = 32887;
+const GL_TEXTURE_COORD_ARRAY: u32 = 32888;
+const GL_EDGE_FLAG_ARRAY: u32 = 32889;
+const GL_VERTEX_ARRAY_SIZE: u32 = 32890;
+const GL_VERTEX_ARRAY_TYPE: u32 = 32891;
+const GL_VERTEX_ARRAY_STRIDE: u32 = 32892;
+const GL_NORMAL_ARRAY_TYPE: u32 = 32894;
+const GL_NORMAL_ARRAY_STRIDE: u32 = 32895;
+const GL_COLOR_ARRAY_SIZE: u32 = 32897;
+const GL_COLOR_ARRAY_TYPE: u32 = 32898;
+const GL_COLOR_ARRAY_STRIDE: u32 = 32899;
+const GL_INDEX_ARRAY_TYPE: u32 = 32901;
+const GL_INDEX_ARRAY_STRIDE: u32 = 32902;
+const GL_TEXTURE_COORD_ARRAY_SIZE: u32 = 32904;
+const GL_TEXTURE_COORD_ARRAY_TYPE: u32 = 32905;
+const GL_TEXTURE_COORD_ARRAY_STRIDE: u32 = 32906;
+const GL_EDGE_FLAG_ARRAY_STRIDE: u32 = 32908;
+const GL_VERTEX_ARRAY_POINTER: u32 = 32910;
+const GL_NORMAL_ARRAY_POINTER: u32 = 32911;
+const GL_COLOR_ARRAY_POINTER: u32 = 32912;
+const GL_INDEX_ARRAY_POINTER: u32 = 32913;
+const GL_TEXTURE_COORD_ARRAY_POINTER: u32 = 32914;
+const GL_EDGE_FLAG_ARRAY_POINTER: u32 = 32915;
+const GL_V2F: u32 = 10784;
+const GL_V3F: u32 = 10785;
+const GL_C4UB_V2F: u32 = 10786;
+const GL_C4UB_V3F: u32 = 10787;
+const GL_C3F_V3F: u32 = 10788;
+const GL_N3F_V3F: u32 = 10789;
+const GL_C4F_N3F_V3F: u32 = 10790;
+const GL_T2F_V3F: u32 = 10791;
+const GL_T4F_V4F: u32 = 10792;
+const GL_T2F_C4UB_V3F: u32 = 10793;
+const GL_T2F_C3F_V3F: u32 = 10794;
+const GL_T2F_N3F_V3F: u32 = 10795;
+const GL_T2F_C4F_N3F_V3F: u32 = 10796;
+const GL_T4F_C4F_N3F_V4F: u32 = 10797;
+const GL_EXT_vertex_array: u32 = 1;
+const GL_EXT_bgra: u32 = 1;
+const GL_EXT_paletted_texture: u32 = 1;
+const GL_WIN_swap_hint: u32 = 1;
+const GL_WIN_draw_range_elements: u32 = 1;
+const GL_VERTEX_ARRAY_EXT: u32 = 32884;
+const GL_NORMAL_ARRAY_EXT: u32 = 32885;
+const GL_COLOR_ARRAY_EXT: u32 = 32886;
+const GL_INDEX_ARRAY_EXT: u32 = 32887;
+const GL_TEXTURE_COORD_ARRAY_EXT: u32 = 32888;
+const GL_EDGE_FLAG_ARRAY_EXT: u32 = 32889;
+const GL_VERTEX_ARRAY_SIZE_EXT: u32 = 32890;
+const GL_VERTEX_ARRAY_TYPE_EXT: u32 = 32891;
+const GL_VERTEX_ARRAY_STRIDE_EXT: u32 = 32892;
+const GL_VERTEX_ARRAY_COUNT_EXT: u32 = 32893;
+const GL_NORMAL_ARRAY_TYPE_EXT: u32 = 32894;
+const GL_NORMAL_ARRAY_STRIDE_EXT: u32 = 32895;
+const GL_NORMAL_ARRAY_COUNT_EXT: u32 = 32896;
+const GL_COLOR_ARRAY_SIZE_EXT: u32 = 32897;
+const GL_COLOR_ARRAY_TYPE_EXT: u32 = 32898;
+const GL_COLOR_ARRAY_STRIDE_EXT: u32 = 32899;
+const GL_COLOR_ARRAY_COUNT_EXT: u32 = 32900;
+const GL_INDEX_ARRAY_TYPE_EXT: u32 = 32901;
+const GL_INDEX_ARRAY_STRIDE_EXT: u32 = 32902;
+const GL_INDEX_ARRAY_COUNT_EXT: u32 = 32903;
+const GL_TEXTURE_COORD_ARRAY_SIZE_EXT: u32 = 32904;
+const GL_TEXTURE_COORD_ARRAY_TYPE_EXT: u32 = 32905;
+const GL_TEXTURE_COORD_ARRAY_STRIDE_EXT: u32 = 32906;
+const GL_TEXTURE_COORD_ARRAY_COUNT_EXT: u32 = 32907;
+const GL_EDGE_FLAG_ARRAY_STRIDE_EXT: u32 = 32908;
+const GL_EDGE_FLAG_ARRAY_COUNT_EXT: u32 = 32909;
+const GL_VERTEX_ARRAY_POINTER_EXT: u32 = 32910;
+const GL_NORMAL_ARRAY_POINTER_EXT: u32 = 32911;
+const GL_COLOR_ARRAY_POINTER_EXT: u32 = 32912;
+const GL_INDEX_ARRAY_POINTER_EXT: u32 = 32913;
+const GL_TEXTURE_COORD_ARRAY_POINTER_EXT: u32 = 32914;
+const GL_EDGE_FLAG_ARRAY_POINTER_EXT: u32 = 32915;
+const GL_DOUBLE_EXT: u32 = 5130;
+const GL_BGR_EXT: u32 = 32992;
+const GL_BGRA_EXT: u32 = 32993;
+const GL_COLOR_TABLE_FORMAT_EXT: u32 = 32984;
+const GL_COLOR_TABLE_WIDTH_EXT: u32 = 32985;
+const GL_COLOR_TABLE_RED_SIZE_EXT: u32 = 32986;
+const GL_COLOR_TABLE_GREEN_SIZE_EXT: u32 = 32987;
+const GL_COLOR_TABLE_BLUE_SIZE_EXT: u32 = 32988;
+const GL_COLOR_TABLE_ALPHA_SIZE_EXT: u32 = 32989;
+const GL_COLOR_TABLE_LUMINANCE_SIZE_EXT: u32 = 32990;
+const GL_COLOR_TABLE_INTENSITY_SIZE_EXT: u32 = 32991;
+const GL_COLOR_INDEX1_EXT: u32 = 32994;
+const GL_COLOR_INDEX2_EXT: u32 = 32995;
+const GL_COLOR_INDEX4_EXT: u32 = 32996;
+const GL_COLOR_INDEX8_EXT: u32 = 32997;
+const GL_COLOR_INDEX12_EXT: u32 = 32998;
+const GL_COLOR_INDEX16_EXT: u32 = 32999;
+const GL_MAX_ELEMENTS_VERTICES_WIN: u32 = 33000;
+const GL_MAX_ELEMENTS_INDICES_WIN: u32 = 33001;
+const GL_PHONG_WIN: u32 = 33002;
+const GL_PHONG_HINT_WIN: u32 = 33003;
+const GL_FOG_SPECULAR_TEXTURE_WIN: u32 = 33004;
+const GL_LOGIC_OP: u32 = 3057;
+const GL_TEXTURE_COMPONENTS: u32 = 4099;
+const GLU_VERSION_1_1: u32 = 1;
+const GLU_VERSION_1_2: u32 = 1;
+const GLU_INVALID_ENUM: u32 = 100900;
+const GLU_INVALID_VALUE: u32 = 100901;
+const GLU_OUT_OF_MEMORY: u32 = 100902;
+const GLU_INCOMPATIBLE_GL_VERSION: u32 = 100903;
+const GLU_VERSION: u32 = 100800;
+const GLU_EXTENSIONS: u32 = 100801;
+const GLU_TRUE: u32 = 1;
+const GLU_FALSE: u32 = 0;
+const GLU_SMOOTH: u32 = 100000;
+const GLU_FLAT: u32 = 100001;
+const GLU_NONE: u32 = 100002;
+const GLU_POINT: u32 = 100010;
+const GLU_LINE: u32 = 100011;
+const GLU_FILL: u32 = 100012;
+const GLU_SILHOUETTE: u32 = 100013;
+const GLU_OUTSIDE: u32 = 100020;
+const GLU_INSIDE: u32 = 100021;
+const GLU_TESS_WINDING_RULE: u32 = 100140;
+const GLU_TESS_BOUNDARY_ONLY: u32 = 100141;
+const GLU_TESS_TOLERANCE: u32 = 100142;
+const GLU_TESS_WINDING_ODD: u32 = 100130;
+const GLU_TESS_WINDING_NONZERO: u32 = 100131;
+const GLU_TESS_WINDING_POSITIVE: u32 = 100132;
+const GLU_TESS_WINDING_NEGATIVE: u32 = 100133;
+const GLU_TESS_WINDING_ABS_GEQ_TWO: u32 = 100134;
+const GLU_TESS_BEGIN: u32 = 100100;
+const GLU_TESS_VERTEX: u32 = 100101;
+const GLU_TESS_END: u32 = 100102;
+const GLU_TESS_ERROR: u32 = 100103;
+const GLU_TESS_EDGE_FLAG: u32 = 100104;
+const GLU_TESS_COMBINE: u32 = 100105;
+const GLU_TESS_BEGIN_DATA: u32 = 100106;
+const GLU_TESS_VERTEX_DATA: u32 = 100107;
+const GLU_TESS_END_DATA: u32 = 100108;
+const GLU_TESS_ERROR_DATA: u32 = 100109;
+const GLU_TESS_EDGE_FLAG_DATA: u32 = 100110;
+const GLU_TESS_COMBINE_DATA: u32 = 100111;
+const GLU_TESS_ERROR1: u32 = 100151;
+const GLU_TESS_ERROR2: u32 = 100152;
+const GLU_TESS_ERROR3: u32 = 100153;
+const GLU_TESS_ERROR4: u32 = 100154;
+const GLU_TESS_ERROR5: u32 = 100155;
+const GLU_TESS_ERROR6: u32 = 100156;
+const GLU_TESS_ERROR7: u32 = 100157;
+const GLU_TESS_ERROR8: u32 = 100158;
+const GLU_TESS_MISSING_BEGIN_POLYGON: u32 = 100151;
+const GLU_TESS_MISSING_BEGIN_CONTOUR: u32 = 100152;
+const GLU_TESS_MISSING_END_POLYGON: u32 = 100153;
+const GLU_TESS_MISSING_END_CONTOUR: u32 = 100154;
+const GLU_TESS_COORD_TOO_LARGE: u32 = 100155;
+const GLU_TESS_NEED_COMBINE_CALLBACK: u32 = 100156;
+const GLU_AUTO_LOAD_MATRIX: u32 = 100200;
+const GLU_CULLING: u32 = 100201;
+const GLU_SAMPLING_TOLERANCE: u32 = 100203;
+const GLU_DISPLAY_MODE: u32 = 100204;
+const GLU_PARAMETRIC_TOLERANCE: u32 = 100202;
+const GLU_SAMPLING_METHOD: u32 = 100205;
+const GLU_U_STEP: u32 = 100206;
+const GLU_V_STEP: u32 = 100207;
+const GLU_PATH_LENGTH: u32 = 100215;
+const GLU_PARAMETRIC_ERROR: u32 = 100216;
+const GLU_DOMAIN_DISTANCE: u32 = 100217;
+const GLU_MAP1_TRIM_2: u32 = 100210;
+const GLU_MAP1_TRIM_3: u32 = 100211;
+const GLU_OUTLINE_POLYGON: u32 = 100240;
+const GLU_OUTLINE_PATCH: u32 = 100241;
+const GLU_NURBS_ERROR1: u32 = 100251;
+const GLU_NURBS_ERROR2: u32 = 100252;
+const GLU_NURBS_ERROR3: u32 = 100253;
+const GLU_NURBS_ERROR4: u32 = 100254;
+const GLU_NURBS_ERROR5: u32 = 100255;
+const GLU_NURBS_ERROR6: u32 = 100256;
+const GLU_NURBS_ERROR7: u32 = 100257;
+const GLU_NURBS_ERROR8: u32 = 100258;
+const GLU_NURBS_ERROR9: u32 = 100259;
+const GLU_NURBS_ERROR10: u32 = 100260;
+const GLU_NURBS_ERROR11: u32 = 100261;
+const GLU_NURBS_ERROR12: u32 = 100262;
+const GLU_NURBS_ERROR13: u32 = 100263;
+const GLU_NURBS_ERROR14: u32 = 100264;
+const GLU_NURBS_ERROR15: u32 = 100265;
+const GLU_NURBS_ERROR16: u32 = 100266;
+const GLU_NURBS_ERROR17: u32 = 100267;
+const GLU_NURBS_ERROR18: u32 = 100268;
+const GLU_NURBS_ERROR19: u32 = 100269;
+const GLU_NURBS_ERROR20: u32 = 100270;
+const GLU_NURBS_ERROR21: u32 = 100271;
+const GLU_NURBS_ERROR22: u32 = 100272;
+const GLU_NURBS_ERROR23: u32 = 100273;
+const GLU_NURBS_ERROR24: u32 = 100274;
+const GLU_NURBS_ERROR25: u32 = 100275;
+const GLU_NURBS_ERROR26: u32 = 100276;
+const GLU_NURBS_ERROR27: u32 = 100277;
+const GLU_NURBS_ERROR28: u32 = 100278;
+const GLU_NURBS_ERROR29: u32 = 100279;
+const GLU_NURBS_ERROR30: u32 = 100280;
+const GLU_NURBS_ERROR31: u32 = 100281;
+const GLU_NURBS_ERROR32: u32 = 100282;
+const GLU_NURBS_ERROR33: u32 = 100283;
+const GLU_NURBS_ERROR34: u32 = 100284;
+const GLU_NURBS_ERROR35: u32 = 100285;
+const GLU_NURBS_ERROR36: u32 = 100286;
+const GLU_NURBS_ERROR37: u32 = 100287;
+const GLU_CW: u32 = 100120;
+const GLU_CCW: u32 = 100121;
+const GLU_INTERIOR: u32 = 100122;
+const GLU_EXTERIOR: u32 = 100123;
+const GLU_UNKNOWN: u32 = 100124;
+const GLU_BEGIN: u32 = 100100;
+const GLU_VERTEX: u32 = 100101;
+const GLU_END: u32 = 100102;
+const GLU_ERROR: u32 = 100103;
+const GLU_EDGE_FLAG: u32 = 100104;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-choosepixelformat
+[Export("GDI32.dll"), System] fn ChoosePixelFormat(hdc: Win32.Graphics.Gdi.HDC, ppfd: *PIXELFORMATDESCRIPTOR) i32;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-describepixelformat
+[Export("GDI32.dll"), System] fn DescribePixelFormat(hdc: Win32.Graphics.Gdi.HDC, iPixelFormat: i32, nBytes: u32, ppfd: ?*PIXELFORMATDESCRIPTOR) i32;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getpixelformat
+[Export("GDI32.dll"), System] fn GetPixelFormat(hdc: Win32.Graphics.Gdi.HDC) i32;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-setpixelformat
+[Export("GDI32.dll"), System] fn SetPixelFormat(hdc: Win32.Graphics.Gdi.HDC, format: i32, ppfd: *PIXELFORMATDESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-getenhmetafilepixelformat
+[Export("GDI32.dll"), System] fn GetEnhMetaFilePixelFormat(hemf: Win32.Graphics.Gdi.HENHMETAFILE, cbBuffer: u32, ppfd: ?*PIXELFORMATDESCRIPTOR) u32;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglcopycontext
+[Export("OPENGL32.dll"), System] fn wglCopyContext(param0: HGLRC, param1: HGLRC, param2: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglcreatecontext
+[Export("OPENGL32.dll"), System] fn wglCreateContext(param0: Win32.Graphics.Gdi.HDC) HGLRC;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglcreatelayercontext
+[Export("OPENGL32.dll"), System] fn wglCreateLayerContext(param0: Win32.Graphics.Gdi.HDC, param1: i32) HGLRC;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wgldeletecontext
+[Export("OPENGL32.dll"), System] fn wglDeleteContext(param0: HGLRC) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglgetcurrentcontext
+[Export("OPENGL32.dll"), System] fn wglGetCurrentContext() HGLRC;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglgetcurrentdc
+[Export("OPENGL32.dll"), System] fn wglGetCurrentDC() Win32.Graphics.Gdi.HDC;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglgetprocaddress
+[Export("OPENGL32.dll"), System] fn wglGetProcAddress(param0: cstring) ?Win32.Foundation.PROC;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglmakecurrent
+[Export("OPENGL32.dll"), System] fn wglMakeCurrent(param0: Win32.Graphics.Gdi.HDC, param1: HGLRC) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglsharelists
+[Export("OPENGL32.dll"), System] fn wglShareLists(param0: HGLRC, param1: HGLRC) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglusefontbitmapsa
+[Export("OPENGL32.dll"), System] fn wglUseFontBitmapsA(param0: Win32.Graphics.Gdi.HDC, param1: u32, param2: u32, param3: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglusefontbitmapsw
+[Export("OPENGL32.dll"), System] fn wglUseFontBitmapsW(param0: Win32.Graphics.Gdi.HDC, param1: u32, param2: u32, param3: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-swapbuffers
+[Export("GDI32.dll"), System] fn SwapBuffers(param0: Win32.Graphics.Gdi.HDC) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglusefontoutlinesa
+[Export("OPENGL32.dll"), System] fn wglUseFontOutlinesA(param0: Win32.Graphics.Gdi.HDC, param1: u32, param2: u32, param3: u32, param4: f32, param5: f32, param6: i32, param7: *GLYPHMETRICSFLOAT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglusefontoutlinesw
+[Export("OPENGL32.dll"), System] fn wglUseFontOutlinesW(param0: Win32.Graphics.Gdi.HDC, param1: u32, param2: u32, param3: u32, param4: f32, param5: f32, param6: i32, param7: *GLYPHMETRICSFLOAT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wgldescribelayerplane
+[Export("OPENGL32.dll"), System] fn wglDescribeLayerPlane(param0: Win32.Graphics.Gdi.HDC, param1: i32, param2: i32, param3: u32, param4: *LAYERPLANEDESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglsetlayerpaletteentries
+[Export("OPENGL32.dll"), System] fn wglSetLayerPaletteEntries(param0: Win32.Graphics.Gdi.HDC, param1: i32, param2: i32, param3: i32, param4: *Win32.Foundation.COLORREF) i32;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglgetlayerpaletteentries
+[Export("OPENGL32.dll"), System] fn wglGetLayerPaletteEntries(param0: Win32.Graphics.Gdi.HDC, param1: i32, param2: i32, param3: i32, param4: *Win32.Foundation.COLORREF) i32;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglrealizelayerpalette
+[Export("OPENGL32.dll"), System] fn wglRealizeLayerPalette(param0: Win32.Graphics.Gdi.HDC, param1: i32, param2: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wingdi/nf-wingdi-wglswaplayerbuffers
+[Export("OPENGL32.dll"), System] fn wglSwapLayerBuffers(param0: Win32.Graphics.Gdi.HDC, param1: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glaccum
+[Export("OPENGL32.dll"), System] fn glAccum(op: u32, value: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glalphafunc
+[Export("OPENGL32.dll"), System] fn glAlphaFunc(func: u32, ref: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glaretexturesresident
+[Export("OPENGL32.dll"), System] fn glAreTexturesResident(n: i32, textures: *u32, residences: *u8) u8;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glarrayelement
+[Export("OPENGL32.dll"), System] fn glArrayElement(i: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glbegin
+[Export("OPENGL32.dll"), System] fn glBegin(mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glbindtexture
+[Export("OPENGL32.dll"), System] fn glBindTexture(target: u32, texture: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glbitmap
+[Export("OPENGL32.dll"), System] fn glBitmap(width: i32, height: i32, xorig: f32, yorig: f32, xmove: f32, ymove: f32, bitmap: *u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glblendfunc
+[Export("OPENGL32.dll"), System] fn glBlendFunc(sfactor: u32, dfactor: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcalllist
+[Export("OPENGL32.dll"), System] fn glCallList(list: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcalllists
+[Export("OPENGL32.dll"), System] fn glCallLists(n: i32, type: u32, lists: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glclear
+[Export("OPENGL32.dll"), System] fn glClear(mask: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glclearaccum
+[Export("OPENGL32.dll"), System] fn glClearAccum(red: f32, green: f32, blue: f32, alpha: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glclearcolor
+[Export("OPENGL32.dll"), System] fn glClearColor(red: f32, green: f32, blue: f32, alpha: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcleardepth
+[Export("OPENGL32.dll"), System] fn glClearDepth(depth: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glclearindex
+[Export("OPENGL32.dll"), System] fn glClearIndex(c: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glclearstencil
+[Export("OPENGL32.dll"), System] fn glClearStencil(s: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glclipplane
+[Export("OPENGL32.dll"), System] fn glClipPlane(plane: u32, equation: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3b
+[Export("OPENGL32.dll"), System] fn glColor3b(red: i8, green: i8, blue: i8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3bv
+[Export("OPENGL32.dll"), System] fn glColor3bv(v: *i8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3d
+[Export("OPENGL32.dll"), System] fn glColor3d(red: f64, green: f64, blue: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3dv
+[Export("OPENGL32.dll"), System] fn glColor3dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3f
+[Export("OPENGL32.dll"), System] fn glColor3f(red: f32, green: f32, blue: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3fv
+[Export("OPENGL32.dll"), System] fn glColor3fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3i
+[Export("OPENGL32.dll"), System] fn glColor3i(red: i32, green: i32, blue: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3iv
+[Export("OPENGL32.dll"), System] fn glColor3iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3s
+[Export("OPENGL32.dll"), System] fn glColor3s(red: i16, green: i16, blue: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3sv
+[Export("OPENGL32.dll"), System] fn glColor3sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3ub
+[Export("OPENGL32.dll"), System] fn glColor3ub(red: u8, green: u8, blue: u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3ubv
+[Export("OPENGL32.dll"), System] fn glColor3ubv(v: *u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3ui
+[Export("OPENGL32.dll"), System] fn glColor3ui(red: u32, green: u32, blue: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3uiv
+[Export("OPENGL32.dll"), System] fn glColor3uiv(v: *u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3us
+[Export("OPENGL32.dll"), System] fn glColor3us(red: u16, green: u16, blue: u16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor3usv
+[Export("OPENGL32.dll"), System] fn glColor3usv(v: *u16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4b
+[Export("OPENGL32.dll"), System] fn glColor4b(red: i8, green: i8, blue: i8, alpha: i8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4bv
+[Export("OPENGL32.dll"), System] fn glColor4bv(v: *i8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4d
+[Export("OPENGL32.dll"), System] fn glColor4d(red: f64, green: f64, blue: f64, alpha: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4dv
+[Export("OPENGL32.dll"), System] fn glColor4dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4f
+[Export("OPENGL32.dll"), System] fn glColor4f(red: f32, green: f32, blue: f32, alpha: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4fv
+[Export("OPENGL32.dll"), System] fn glColor4fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4i
+[Export("OPENGL32.dll"), System] fn glColor4i(red: i32, green: i32, blue: i32, alpha: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4iv
+[Export("OPENGL32.dll"), System] fn glColor4iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4s
+[Export("OPENGL32.dll"), System] fn glColor4s(red: i16, green: i16, blue: i16, alpha: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4sv
+[Export("OPENGL32.dll"), System] fn glColor4sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4ub
+[Export("OPENGL32.dll"), System] fn glColor4ub(red: u8, green: u8, blue: u8, alpha: u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4ubv
+[Export("OPENGL32.dll"), System] fn glColor4ubv(v: *u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4ui
+[Export("OPENGL32.dll"), System] fn glColor4ui(red: u32, green: u32, blue: u32, alpha: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4uiv
+[Export("OPENGL32.dll"), System] fn glColor4uiv(v: *u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4us
+[Export("OPENGL32.dll"), System] fn glColor4us(red: u16, green: u16, blue: u16, alpha: u16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolor4usv
+[Export("OPENGL32.dll"), System] fn glColor4usv(v: *u16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolormask
+[Export("OPENGL32.dll"), System] fn glColorMask(red: u8, green: u8, blue: u8, alpha: u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolormaterial
+[Export("OPENGL32.dll"), System] fn glColorMaterial(face: u32, mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcolorpointer
+[Export("OPENGL32.dll"), System] fn glColorPointer(size: i32, type: u32, stride: i32, pointer: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcopypixels
+[Export("OPENGL32.dll"), System] fn glCopyPixels(x: i32, y: i32, width: i32, height: i32, type: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcopyteximage1d
+[Export("OPENGL32.dll"), System] fn glCopyTexImage1D(target: u32, level: i32, internalFormat: u32, x: i32, y: i32, width: i32, border: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcopyteximage2d
+[Export("OPENGL32.dll"), System] fn glCopyTexImage2D(target: u32, level: i32, internalFormat: u32, x: i32, y: i32, width: i32, height: i32, border: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcopytexsubimage1d
+[Export("OPENGL32.dll"), System] fn glCopyTexSubImage1D(target: u32, level: i32, xoffset: i32, x: i32, y: i32, width: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcopytexsubimage2d
+[Export("OPENGL32.dll"), System] fn glCopyTexSubImage2D(target: u32, level: i32, xoffset: i32, yoffset: i32, x: i32, y: i32, width: i32, height: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glcullface
+[Export("OPENGL32.dll"), System] fn glCullFace(mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldeletelists
+[Export("OPENGL32.dll"), System] fn glDeleteLists(list: u32, range: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldeletetextures
+[Export("OPENGL32.dll"), System] fn glDeleteTextures(n: i32, textures: *u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldepthfunc
+[Export("OPENGL32.dll"), System] fn glDepthFunc(func: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldepthmask
+[Export("OPENGL32.dll"), System] fn glDepthMask(flag: u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldepthrange
+[Export("OPENGL32.dll"), System] fn glDepthRange(zNear: f64, zFar: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldisable
+[Export("OPENGL32.dll"), System] fn glDisable(cap: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldisableclientstate
+[Export("OPENGL32.dll"), System] fn glDisableClientState(array: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldrawarrays
+[Export("OPENGL32.dll"), System] fn glDrawArrays(mode: u32, first: i32, count: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldrawbuffer
+[Export("OPENGL32.dll"), System] fn glDrawBuffer(mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldrawelements
+[Export("OPENGL32.dll"), System] fn glDrawElements(mode: u32, count: i32, type: u32, indices: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gldrawpixels
+[Export("OPENGL32.dll"), System] fn glDrawPixels(width: i32, height: i32, format: u32, type: u32, pixels: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gledgeflag
+[Export("OPENGL32.dll"), System] fn glEdgeFlag(flag: u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gledgeflagpointer
+[Export("OPENGL32.dll"), System] fn glEdgeFlagPointer(stride: i32, pointer: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gledgeflagv
+[Export("OPENGL32.dll"), System] fn glEdgeFlagv(flag: *u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glenable
+[Export("OPENGL32.dll"), System] fn glEnable(cap: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glenableclientstate
+[Export("OPENGL32.dll"), System] fn glEnableClientState(array: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glend
+[Export("OPENGL32.dll"), System] fn glEnd() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glendlist
+[Export("OPENGL32.dll"), System] fn glEndList() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord1d
+[Export("OPENGL32.dll"), System] fn glEvalCoord1d(u: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord1dv
+[Export("OPENGL32.dll"), System] fn glEvalCoord1dv(u: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord1f
+[Export("OPENGL32.dll"), System] fn glEvalCoord1f(u: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord1fv
+[Export("OPENGL32.dll"), System] fn glEvalCoord1fv(u: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord2d
+[Export("OPENGL32.dll"), System] fn glEvalCoord2d(u: f64, v: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord2dv
+[Export("OPENGL32.dll"), System] fn glEvalCoord2dv(u: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord2f
+[Export("OPENGL32.dll"), System] fn glEvalCoord2f(u: f32, v: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalcoord2fv
+[Export("OPENGL32.dll"), System] fn glEvalCoord2fv(u: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalmesh1
+[Export("OPENGL32.dll"), System] fn glEvalMesh1(mode: u32, i1: i32, i2: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalmesh2
+[Export("OPENGL32.dll"), System] fn glEvalMesh2(mode: u32, i1: i32, i2: i32, j1: i32, j2: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalpoint1
+[Export("OPENGL32.dll"), System] fn glEvalPoint1(i: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glevalpoint2
+[Export("OPENGL32.dll"), System] fn glEvalPoint2(i: i32, j: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glfeedbackbuffer
+[Export("OPENGL32.dll"), System] fn glFeedbackBuffer(size: i32, type: u32, buffer: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glfinish
+[Export("OPENGL32.dll"), System] fn glFinish() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glflush
+[Export("OPENGL32.dll"), System] fn glFlush() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glfogf
+[Export("OPENGL32.dll"), System] fn glFogf(pname: u32, param1: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glfogfv
+[Export("OPENGL32.dll"), System] fn glFogfv(pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glfogi
+[Export("OPENGL32.dll"), System] fn glFogi(pname: u32, param1: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glfogiv
+[Export("OPENGL32.dll"), System] fn glFogiv(pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glfrontface
+[Export("OPENGL32.dll"), System] fn glFrontFace(mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glfrustum
+[Export("OPENGL32.dll"), System] fn glFrustum(left: f64, right: f64, bottom: f64, top: f64, zNear: f64, zFar: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgenlists
+[Export("OPENGL32.dll"), System] fn glGenLists(range: i32) u32;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgentextures
+[Export("OPENGL32.dll"), System] fn glGenTextures(n: i32, textures: *u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetbooleanv
+[Export("OPENGL32.dll"), System] fn glGetBooleanv(pname: u32, params: *u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetclipplane
+[Export("OPENGL32.dll"), System] fn glGetClipPlane(plane: u32, equation: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetdoublev
+[Export("OPENGL32.dll"), System] fn glGetDoublev(pname: u32, params: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgeterror
+[Export("OPENGL32.dll"), System] fn glGetError() u32;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetfloatv
+[Export("OPENGL32.dll"), System] fn glGetFloatv(pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetintegerv
+[Export("OPENGL32.dll"), System] fn glGetIntegerv(pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetlightfv
+[Export("OPENGL32.dll"), System] fn glGetLightfv(light: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetlightiv
+[Export("OPENGL32.dll"), System] fn glGetLightiv(light: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetmapdv
+[Export("OPENGL32.dll"), System] fn glGetMapdv(target: u32, query: u32, v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetmapfv
+[Export("OPENGL32.dll"), System] fn glGetMapfv(target: u32, query: u32, v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetmapiv
+[Export("OPENGL32.dll"), System] fn glGetMapiv(target: u32, query: u32, v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetmaterialfv
+[Export("OPENGL32.dll"), System] fn glGetMaterialfv(face: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetmaterialiv
+[Export("OPENGL32.dll"), System] fn glGetMaterialiv(face: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetpixelmapfv
+[Export("OPENGL32.dll"), System] fn glGetPixelMapfv(map: u32, values: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetpixelmapuiv
+[Export("OPENGL32.dll"), System] fn glGetPixelMapuiv(map: u32, values: *u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetpixelmapusv
+[Export("OPENGL32.dll"), System] fn glGetPixelMapusv(map: u32, values: *u16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetpointerv
+[Export("OPENGL32.dll"), System] fn glGetPointerv(pname: u32, params: **void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetpolygonstipple
+[Export("OPENGL32.dll"), System] fn glGetPolygonStipple(mask: *u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetstring
+[Export("OPENGL32.dll"), System] fn glGetString(name: u32) ?*u8;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexenvfv
+[Export("OPENGL32.dll"), System] fn glGetTexEnvfv(target: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexenviv
+[Export("OPENGL32.dll"), System] fn glGetTexEnviv(target: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexgendv
+[Export("OPENGL32.dll"), System] fn glGetTexGendv(coord: u32, pname: u32, params: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexgenfv
+[Export("OPENGL32.dll"), System] fn glGetTexGenfv(coord: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexgeniv
+[Export("OPENGL32.dll"), System] fn glGetTexGeniv(coord: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgetteximage
+[Export("OPENGL32.dll"), System] fn glGetTexImage(target: u32, level: i32, format: u32, type: u32, pixels: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexlevelparameterfv
+[Export("OPENGL32.dll"), System] fn glGetTexLevelParameterfv(target: u32, level: i32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexlevelparameteriv
+[Export("OPENGL32.dll"), System] fn glGetTexLevelParameteriv(target: u32, level: i32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexparameterfv
+[Export("OPENGL32.dll"), System] fn glGetTexParameterfv(target: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glgettexparameteriv
+[Export("OPENGL32.dll"), System] fn glGetTexParameteriv(target: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glhint
+[Export("OPENGL32.dll"), System] fn glHint(target: u32, mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexmask
+[Export("OPENGL32.dll"), System] fn glIndexMask(mask: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexpointer
+[Export("OPENGL32.dll"), System] fn glIndexPointer(type: u32, stride: i32, pointer: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexd
+[Export("OPENGL32.dll"), System] fn glIndexd(c: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexdv
+[Export("OPENGL32.dll"), System] fn glIndexdv(c: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexf
+[Export("OPENGL32.dll"), System] fn glIndexf(c: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexfv
+[Export("OPENGL32.dll"), System] fn glIndexfv(c: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexi
+[Export("OPENGL32.dll"), System] fn glIndexi(c: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexiv
+[Export("OPENGL32.dll"), System] fn glIndexiv(c: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexs
+[Export("OPENGL32.dll"), System] fn glIndexs(c: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glindexsv
+[Export("OPENGL32.dll"), System] fn glIndexsv(c: *i16) void;
+[Export("OPENGL32.dll"), System] fn glIndexub(c: u8) void;
+[Export("OPENGL32.dll"), System] fn glIndexubv(c: *u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glinitnames
+[Export("OPENGL32.dll"), System] fn glInitNames() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glinterleavedarrays
+[Export("OPENGL32.dll"), System] fn glInterleavedArrays(format: u32, stride: i32, pointer: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glisenabled
+[Export("OPENGL32.dll"), System] fn glIsEnabled(cap: u32) u8;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glislist
+[Export("OPENGL32.dll"), System] fn glIsList(list: u32) u8;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glistexture
+[Export("OPENGL32.dll"), System] fn glIsTexture(texture: u32) u8;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllightmodelf
+[Export("OPENGL32.dll"), System] fn glLightModelf(pname: u32, param1: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllightmodelfv
+[Export("OPENGL32.dll"), System] fn glLightModelfv(pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllightmodeli
+[Export("OPENGL32.dll"), System] fn glLightModeli(pname: u32, param1: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllightmodeliv
+[Export("OPENGL32.dll"), System] fn glLightModeliv(pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllightf
+[Export("OPENGL32.dll"), System] fn glLightf(light: u32, pname: u32, param2: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllightfv
+[Export("OPENGL32.dll"), System] fn glLightfv(light: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllighti
+[Export("OPENGL32.dll"), System] fn glLighti(light: u32, pname: u32, param2: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllightiv
+[Export("OPENGL32.dll"), System] fn glLightiv(light: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllinestipple
+[Export("OPENGL32.dll"), System] fn glLineStipple(factor: i32, pattern: u16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllinewidth
+[Export("OPENGL32.dll"), System] fn glLineWidth(width: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllistbase
+[Export("OPENGL32.dll"), System] fn glListBase(base: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glloadidentity
+[Export("OPENGL32.dll"), System] fn glLoadIdentity() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glloadmatrixd
+[Export("OPENGL32.dll"), System] fn glLoadMatrixd(m: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glloadmatrixf
+[Export("OPENGL32.dll"), System] fn glLoadMatrixf(m: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glloadname
+[Export("OPENGL32.dll"), System] fn glLoadName(name: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gllogicop
+[Export("OPENGL32.dll"), System] fn glLogicOp(opcode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmap1d
+[Export("OPENGL32.dll"), System] fn glMap1d(target: u32, u1: f64, u2: f64, stride: i32, order: i32, points: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmap1f
+[Export("OPENGL32.dll"), System] fn glMap1f(target: u32, u1: f32, u2: f32, stride: i32, order: i32, points: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmap2d
+[Export("OPENGL32.dll"), System] fn glMap2d(target: u32, u1: f64, u2: f64, ustride: i32, uorder: i32, v1: f64, v2: f64, vstride: i32, vorder: i32, points: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmap2f
+[Export("OPENGL32.dll"), System] fn glMap2f(target: u32, u1: f32, u2: f32, ustride: i32, uorder: i32, v1: f32, v2: f32, vstride: i32, vorder: i32, points: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmapgrid1d
+[Export("OPENGL32.dll"), System] fn glMapGrid1d(un: i32, u1: f64, u2: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmapgrid1f
+[Export("OPENGL32.dll"), System] fn glMapGrid1f(un: i32, u1: f32, u2: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmapgrid2d
+[Export("OPENGL32.dll"), System] fn glMapGrid2d(un: i32, u1: f64, u2: f64, vn: i32, v1: f64, v2: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmapgrid2f
+[Export("OPENGL32.dll"), System] fn glMapGrid2f(un: i32, u1: f32, u2: f32, vn: i32, v1: f32, v2: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmaterialf
+[Export("OPENGL32.dll"), System] fn glMaterialf(face: u32, pname: u32, param2: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmaterialfv
+[Export("OPENGL32.dll"), System] fn glMaterialfv(face: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmateriali
+[Export("OPENGL32.dll"), System] fn glMateriali(face: u32, pname: u32, param2: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmaterialiv
+[Export("OPENGL32.dll"), System] fn glMaterialiv(face: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmatrixmode
+[Export("OPENGL32.dll"), System] fn glMatrixMode(mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmultmatrixd
+[Export("OPENGL32.dll"), System] fn glMultMatrixd(m: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glmultmatrixf
+[Export("OPENGL32.dll"), System] fn glMultMatrixf(m: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnewlist
+[Export("OPENGL32.dll"), System] fn glNewList(list: u32, mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3b
+[Export("OPENGL32.dll"), System] fn glNormal3b(nx: i8, ny: i8, nz: i8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3bv
+[Export("OPENGL32.dll"), System] fn glNormal3bv(v: *i8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3d
+[Export("OPENGL32.dll"), System] fn glNormal3d(nx: f64, ny: f64, nz: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3dv
+[Export("OPENGL32.dll"), System] fn glNormal3dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3f
+[Export("OPENGL32.dll"), System] fn glNormal3f(nx: f32, ny: f32, nz: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3fv
+[Export("OPENGL32.dll"), System] fn glNormal3fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3i
+[Export("OPENGL32.dll"), System] fn glNormal3i(nx: i32, ny: i32, nz: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3iv
+[Export("OPENGL32.dll"), System] fn glNormal3iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3s
+[Export("OPENGL32.dll"), System] fn glNormal3s(nx: i16, ny: i16, nz: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormal3sv
+[Export("OPENGL32.dll"), System] fn glNormal3sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glnormalpointer
+[Export("OPENGL32.dll"), System] fn glNormalPointer(type: u32, stride: i32, pointer: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glortho
+[Export("OPENGL32.dll"), System] fn glOrtho(left: f64, right: f64, bottom: f64, top: f64, zNear: f64, zFar: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpassthrough
+[Export("OPENGL32.dll"), System] fn glPassThrough(token: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpixelmapfv
+[Export("OPENGL32.dll"), System] fn glPixelMapfv(map: u32, mapsize: i32, values: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpixelmapuiv
+[Export("OPENGL32.dll"), System] fn glPixelMapuiv(map: u32, mapsize: i32, values: *u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpixelmapusv
+[Export("OPENGL32.dll"), System] fn glPixelMapusv(map: u32, mapsize: i32, values: *u16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpixelstoref
+[Export("OPENGL32.dll"), System] fn glPixelStoref(pname: u32, param1: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpixelstorei
+[Export("OPENGL32.dll"), System] fn glPixelStorei(pname: u32, param1: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpixeltransferf
+[Export("OPENGL32.dll"), System] fn glPixelTransferf(pname: u32, param1: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpixeltransferi
+[Export("OPENGL32.dll"), System] fn glPixelTransferi(pname: u32, param1: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpixelzoom
+[Export("OPENGL32.dll"), System] fn glPixelZoom(xfactor: f32, yfactor: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpointsize
+[Export("OPENGL32.dll"), System] fn glPointSize(size: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpolygonmode
+[Export("OPENGL32.dll"), System] fn glPolygonMode(face: u32, mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpolygonoffset
+[Export("OPENGL32.dll"), System] fn glPolygonOffset(factor: f32, units: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpolygonstipple
+[Export("OPENGL32.dll"), System] fn glPolygonStipple(mask: *u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpopattrib
+[Export("OPENGL32.dll"), System] fn glPopAttrib() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpopclientattrib
+[Export("OPENGL32.dll"), System] fn glPopClientAttrib() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpopmatrix
+[Export("OPENGL32.dll"), System] fn glPopMatrix() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpopname
+[Export("OPENGL32.dll"), System] fn glPopName() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glprioritizetextures
+[Export("OPENGL32.dll"), System] fn glPrioritizeTextures(n: i32, textures: *u32, priorities: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpushattrib
+[Export("OPENGL32.dll"), System] fn glPushAttrib(mask: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpushclientattrib
+[Export("OPENGL32.dll"), System] fn glPushClientAttrib(mask: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpushmatrix
+[Export("OPENGL32.dll"), System] fn glPushMatrix() void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glpushname
+[Export("OPENGL32.dll"), System] fn glPushName(name: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2d
+[Export("OPENGL32.dll"), System] fn glRasterPos2d(x: f64, y: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2dv
+[Export("OPENGL32.dll"), System] fn glRasterPos2dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2f
+[Export("OPENGL32.dll"), System] fn glRasterPos2f(x: f32, y: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2fv
+[Export("OPENGL32.dll"), System] fn glRasterPos2fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2i
+[Export("OPENGL32.dll"), System] fn glRasterPos2i(x: i32, y: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2iv
+[Export("OPENGL32.dll"), System] fn glRasterPos2iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2s
+[Export("OPENGL32.dll"), System] fn glRasterPos2s(x: i16, y: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos2sv
+[Export("OPENGL32.dll"), System] fn glRasterPos2sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3d
+[Export("OPENGL32.dll"), System] fn glRasterPos3d(x: f64, y: f64, z: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3dv
+[Export("OPENGL32.dll"), System] fn glRasterPos3dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3f
+[Export("OPENGL32.dll"), System] fn glRasterPos3f(x: f32, y: f32, z: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3fv
+[Export("OPENGL32.dll"), System] fn glRasterPos3fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3i
+[Export("OPENGL32.dll"), System] fn glRasterPos3i(x: i32, y: i32, z: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3iv
+[Export("OPENGL32.dll"), System] fn glRasterPos3iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3s
+[Export("OPENGL32.dll"), System] fn glRasterPos3s(x: i16, y: i16, z: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos3sv
+[Export("OPENGL32.dll"), System] fn glRasterPos3sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4d
+[Export("OPENGL32.dll"), System] fn glRasterPos4d(x: f64, y: f64, z: f64, w: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4dv
+[Export("OPENGL32.dll"), System] fn glRasterPos4dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4f
+[Export("OPENGL32.dll"), System] fn glRasterPos4f(x: f32, y: f32, z: f32, w: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4fv
+[Export("OPENGL32.dll"), System] fn glRasterPos4fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4i
+[Export("OPENGL32.dll"), System] fn glRasterPos4i(x: i32, y: i32, z: i32, w: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4iv
+[Export("OPENGL32.dll"), System] fn glRasterPos4iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4s
+[Export("OPENGL32.dll"), System] fn glRasterPos4s(x: i16, y: i16, z: i16, w: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrasterpos4sv
+[Export("OPENGL32.dll"), System] fn glRasterPos4sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glreadbuffer
+[Export("OPENGL32.dll"), System] fn glReadBuffer(mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glreadpixels
+[Export("OPENGL32.dll"), System] fn glReadPixels(x: i32, y: i32, width: i32, height: i32, format: u32, type: u32, pixels: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrectd
+[Export("OPENGL32.dll"), System] fn glRectd(x1: f64, y1: f64, x2: f64, y2: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrectdv
+[Export("OPENGL32.dll"), System] fn glRectdv(v1: *f64, v2: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrectf
+[Export("OPENGL32.dll"), System] fn glRectf(x1: f32, y1: f32, x2: f32, y2: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrectfv
+[Export("OPENGL32.dll"), System] fn glRectfv(v1: *f32, v2: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrecti
+[Export("OPENGL32.dll"), System] fn glRecti(x1: i32, y1: i32, x2: i32, y2: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrectiv
+[Export("OPENGL32.dll"), System] fn glRectiv(v1: *i32, v2: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrects
+[Export("OPENGL32.dll"), System] fn glRects(x1: i16, y1: i16, x2: i16, y2: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrectsv
+[Export("OPENGL32.dll"), System] fn glRectsv(v1: *i16, v2: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrendermode
+[Export("OPENGL32.dll"), System] fn glRenderMode(mode: u32) i32;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrotated
+[Export("OPENGL32.dll"), System] fn glRotated(angle: f64, x: f64, y: f64, z: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glrotatef
+[Export("OPENGL32.dll"), System] fn glRotatef(angle: f32, x: f32, y: f32, z: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glscaled
+[Export("OPENGL32.dll"), System] fn glScaled(x: f64, y: f64, z: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glscalef
+[Export("OPENGL32.dll"), System] fn glScalef(x: f32, y: f32, z: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glscissor
+[Export("OPENGL32.dll"), System] fn glScissor(x: i32, y: i32, width: i32, height: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glselectbuffer
+[Export("OPENGL32.dll"), System] fn glSelectBuffer(size: i32, buffer: *u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glshademodel
+[Export("OPENGL32.dll"), System] fn glShadeModel(mode: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glstencilfunc
+[Export("OPENGL32.dll"), System] fn glStencilFunc(func: u32, ref: i32, mask: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glstencilmask
+[Export("OPENGL32.dll"), System] fn glStencilMask(mask: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glstencilop
+[Export("OPENGL32.dll"), System] fn glStencilOp(fail: u32, zfail: u32, zpass: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1d
+[Export("OPENGL32.dll"), System] fn glTexCoord1d(s: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1dv
+[Export("OPENGL32.dll"), System] fn glTexCoord1dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1f
+[Export("OPENGL32.dll"), System] fn glTexCoord1f(s: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1fv
+[Export("OPENGL32.dll"), System] fn glTexCoord1fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1i
+[Export("OPENGL32.dll"), System] fn glTexCoord1i(s: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1iv
+[Export("OPENGL32.dll"), System] fn glTexCoord1iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1s
+[Export("OPENGL32.dll"), System] fn glTexCoord1s(s: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord1sv
+[Export("OPENGL32.dll"), System] fn glTexCoord1sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2d
+[Export("OPENGL32.dll"), System] fn glTexCoord2d(s: f64, t: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2dv
+[Export("OPENGL32.dll"), System] fn glTexCoord2dv(v: *f64) void;
+[Export("OPENGL32.dll"), System] fn glTexCoord2f(s: f32, t: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2fv
+[Export("OPENGL32.dll"), System] fn glTexCoord2fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2i
+[Export("OPENGL32.dll"), System] fn glTexCoord2i(s: i32, t: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2iv
+[Export("OPENGL32.dll"), System] fn glTexCoord2iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2s
+[Export("OPENGL32.dll"), System] fn glTexCoord2s(s: i16, t: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord2sv
+[Export("OPENGL32.dll"), System] fn glTexCoord2sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3d
+[Export("OPENGL32.dll"), System] fn glTexCoord3d(s: f64, t: f64, r: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3dv
+[Export("OPENGL32.dll"), System] fn glTexCoord3dv(v: *f64) void;
+[Export("OPENGL32.dll"), System] fn glTexCoord3f(s: f32, t: f32, r: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3fv
+[Export("OPENGL32.dll"), System] fn glTexCoord3fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3i
+[Export("OPENGL32.dll"), System] fn glTexCoord3i(s: i32, t: i32, r: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3iv
+[Export("OPENGL32.dll"), System] fn glTexCoord3iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3s
+[Export("OPENGL32.dll"), System] fn glTexCoord3s(s: i16, t: i16, r: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord3sv
+[Export("OPENGL32.dll"), System] fn glTexCoord3sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4d
+[Export("OPENGL32.dll"), System] fn glTexCoord4d(s: f64, t: f64, r: f64, q: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4dv
+[Export("OPENGL32.dll"), System] fn glTexCoord4dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4f
+[Export("OPENGL32.dll"), System] fn glTexCoord4f(s: f32, t: f32, r: f32, q: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4fv
+[Export("OPENGL32.dll"), System] fn glTexCoord4fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4i
+[Export("OPENGL32.dll"), System] fn glTexCoord4i(s: i32, t: i32, r: i32, q: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4iv
+[Export("OPENGL32.dll"), System] fn glTexCoord4iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4s
+[Export("OPENGL32.dll"), System] fn glTexCoord4s(s: i16, t: i16, r: i16, q: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoord4sv
+[Export("OPENGL32.dll"), System] fn glTexCoord4sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexcoordpointer
+[Export("OPENGL32.dll"), System] fn glTexCoordPointer(size: i32, type: u32, stride: i32, pointer: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexenvf
+[Export("OPENGL32.dll"), System] fn glTexEnvf(target: u32, pname: u32, param2: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexenvfv
+[Export("OPENGL32.dll"), System] fn glTexEnvfv(target: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexenvi
+[Export("OPENGL32.dll"), System] fn glTexEnvi(target: u32, pname: u32, param2: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexenviv
+[Export("OPENGL32.dll"), System] fn glTexEnviv(target: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexgend
+[Export("OPENGL32.dll"), System] fn glTexGend(coord: u32, pname: u32, param2: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexgendv
+[Export("OPENGL32.dll"), System] fn glTexGendv(coord: u32, pname: u32, params: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexgenf
+[Export("OPENGL32.dll"), System] fn glTexGenf(coord: u32, pname: u32, param2: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexgenfv
+[Export("OPENGL32.dll"), System] fn glTexGenfv(coord: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexgeni
+[Export("OPENGL32.dll"), System] fn glTexGeni(coord: u32, pname: u32, param2: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexgeniv
+[Export("OPENGL32.dll"), System] fn glTexGeniv(coord: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glteximage1d
+[Export("OPENGL32.dll"), System] fn glTexImage1D(target: u32, level: i32, internalformat: i32, width: i32, border: i32, format: u32, type: u32, pixels: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glteximage2d
+[Export("OPENGL32.dll"), System] fn glTexImage2D(target: u32, level: i32, internalformat: i32, width: i32, height: i32, border: i32, format: u32, type: u32, pixels: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexparameterf
+[Export("OPENGL32.dll"), System] fn glTexParameterf(target: u32, pname: u32, param2: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexparameterfv
+[Export("OPENGL32.dll"), System] fn glTexParameterfv(target: u32, pname: u32, params: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexparameteri
+[Export("OPENGL32.dll"), System] fn glTexParameteri(target: u32, pname: u32, param2: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexparameteriv
+[Export("OPENGL32.dll"), System] fn glTexParameteriv(target: u32, pname: u32, params: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexsubimage1d
+[Export("OPENGL32.dll"), System] fn glTexSubImage1D(target: u32, level: i32, xoffset: i32, width: i32, format: u32, type: u32, pixels: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltexsubimage2d
+[Export("OPENGL32.dll"), System] fn glTexSubImage2D(target: u32, level: i32, xoffset: i32, yoffset: i32, width: i32, height: i32, format: u32, type: u32, pixels: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltranslated
+[Export("OPENGL32.dll"), System] fn glTranslated(x: f64, y: f64, z: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gltranslatef
+[Export("OPENGL32.dll"), System] fn glTranslatef(x: f32, y: f32, z: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex2d
+[Export("OPENGL32.dll"), System] fn glVertex2d(x: f64, y: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex2dv
+[Export("OPENGL32.dll"), System] fn glVertex2dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex2f
+[Export("OPENGL32.dll"), System] fn glVertex2f(x: f32, y: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex2fv
+[Export("OPENGL32.dll"), System] fn glVertex2fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex2i
+[Export("OPENGL32.dll"), System] fn glVertex2i(x: i32, y: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex2iv
+[Export("OPENGL32.dll"), System] fn glVertex2iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex2s
+[Export("OPENGL32.dll"), System] fn glVertex2s(x: i16, y: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex2sv
+[Export("OPENGL32.dll"), System] fn glVertex2sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex3d
+[Export("OPENGL32.dll"), System] fn glVertex3d(x: f64, y: f64, z: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex3dv
+[Export("OPENGL32.dll"), System] fn glVertex3dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex3f
+[Export("OPENGL32.dll"), System] fn glVertex3f(x: f32, y: f32, z: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex3fv
+[Export("OPENGL32.dll"), System] fn glVertex3fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex3i
+[Export("OPENGL32.dll"), System] fn glVertex3i(x: i32, y: i32, z: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex3iv
+[Export("OPENGL32.dll"), System] fn glVertex3iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex3s
+[Export("OPENGL32.dll"), System] fn glVertex3s(x: i16, y: i16, z: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex3sv
+[Export("OPENGL32.dll"), System] fn glVertex3sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex4d
+[Export("OPENGL32.dll"), System] fn glVertex4d(x: f64, y: f64, z: f64, w: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex4dv
+[Export("OPENGL32.dll"), System] fn glVertex4dv(v: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex4f
+[Export("OPENGL32.dll"), System] fn glVertex4f(x: f32, y: f32, z: f32, w: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex4fv
+[Export("OPENGL32.dll"), System] fn glVertex4fv(v: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex4i
+[Export("OPENGL32.dll"), System] fn glVertex4i(x: i32, y: i32, z: i32, w: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex4iv
+[Export("OPENGL32.dll"), System] fn glVertex4iv(v: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex4s
+[Export("OPENGL32.dll"), System] fn glVertex4s(x: i16, y: i16, z: i16, w: i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertex4sv
+[Export("OPENGL32.dll"), System] fn glVertex4sv(v: *i16) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glvertexpointer
+[Export("OPENGL32.dll"), System] fn glVertexPointer(size: i32, type: u32, stride: i32, pointer: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glviewport
+[Export("OPENGL32.dll"), System] fn glViewport(x: i32, y: i32, width: i32, height: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluerrorstring
+[Export("GLU32.dll"), System] fn gluErrorString(errCode: u32) ?*u8;
+[Export("GLU32.dll"), System] fn gluErrorUnicodeStringEXT(errCode: u32) ?*utf16;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glugetstring
+[Export("GLU32.dll"), System] fn gluGetString(name: u32) ?*u8;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluortho2d
+[Export("GLU32.dll"), System] fn gluOrtho2D(left: f64, right: f64, bottom: f64, top: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluperspective
+[Export("GLU32.dll"), System] fn gluPerspective(fovy: f64, aspect: f64, zNear: f64, zFar: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glupickmatrix
+[Export("GLU32.dll"), System] fn gluPickMatrix(x: f64, y: f64, width: f64, height: f64, viewport: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glulookat
+[Export("GLU32.dll"), System] fn gluLookAt(eyex: f64, eyey: f64, eyez: f64, centerx: f64, centery: f64, centerz: f64, upx: f64, upy: f64, upz: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluproject
+[Export("GLU32.dll"), System] fn gluProject(objx: f64, objy: f64, objz: f64, modelMatrix: *f64, projMatrix: *f64, viewport: *i32, winx: *f64, winy: *f64, winz: *f64) i32;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluunproject
+[Export("GLU32.dll"), System] fn gluUnProject(winx: f64, winy: f64, winz: f64, modelMatrix: *f64, projMatrix: *f64, viewport: *i32, objx: *f64, objy: *f64, objz: *f64) i32;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluscaleimage
+[Export("GLU32.dll"), System] fn gluScaleImage(format: u32, widthin: i32, heightin: i32, typein: u32, datain: *void, widthout: i32, heightout: i32, typeout: u32, dataout: *void) i32;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glubuild1dmipmaps
+[Export("GLU32.dll"), System] fn gluBuild1DMipmaps(target: u32, components: i32, width: i32, format: u32, type: u32, data: *void) i32;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glubuild2dmipmaps
+[Export("GLU32.dll"), System] fn gluBuild2DMipmaps(target: u32, components: i32, width: i32, height: i32, format: u32, type: u32, data: *void) i32;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glunewquadric
+[Export("GLU32.dll"), System] fn gluNewQuadric() ?*GLUquadric;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gludeletequadric
+[Export("GLU32.dll"), System] fn gluDeleteQuadric(state: *GLUquadric) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluquadricnormals
+[Export("GLU32.dll"), System] fn gluQuadricNormals(quadObject: *GLUquadric, normals: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluquadrictexture
+[Export("GLU32.dll"), System] fn gluQuadricTexture(quadObject: *GLUquadric, textureCoords: u8) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluquadricorientation
+[Export("GLU32.dll"), System] fn gluQuadricOrientation(quadObject: *GLUquadric, orientation: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluquadricdrawstyle
+[Export("GLU32.dll"), System] fn gluQuadricDrawStyle(quadObject: *GLUquadric, drawStyle: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glucylinder
+[Export("GLU32.dll"), System] fn gluCylinder(qobj: *GLUquadric, baseRadius: f64, topRadius: f64, height: f64, slices: i32, stacks: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gludisk
+[Export("GLU32.dll"), System] fn gluDisk(qobj: *GLUquadric, innerRadius: f64, outerRadius: f64, slices: i32, loops: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glupartialdisk
+[Export("GLU32.dll"), System] fn gluPartialDisk(qobj: *GLUquadric, innerRadius: f64, outerRadius: f64, slices: i32, loops: i32, startAngle: f64, sweepAngle: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glusphere
+[Export("GLU32.dll"), System] fn gluSphere(qobj: *GLUquadric, radius: f64, slices: i32, stacks: i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluquadric
+[Export("GLU32.dll"), System] fn gluQuadricCallback(qobj: *GLUquadric, which: u32, fn: isize) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glunewtess
+[Export("GLU32.dll"), System] fn gluNewTess() ?*GLUtesselator;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gludeletetess
+[Export("GLU32.dll"), System] fn gluDeleteTess(tess: *GLUtesselator) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glutessbeginpolygon
+[Export("GLU32.dll"), System] fn gluTessBeginPolygon(tess: *GLUtesselator, polygon_data: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glutessbegincontour
+[Export("GLU32.dll"), System] fn gluTessBeginContour(tess: *GLUtesselator) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glutessvertex
+[Export("GLU32.dll"), System] fn gluTessVertex(tess: *GLUtesselator, coords: *f64, data: *void) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glutessendcontour
+[Export("GLU32.dll"), System] fn gluTessEndContour(tess: *GLUtesselator) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glutessendpolygon
+[Export("GLU32.dll"), System] fn gluTessEndPolygon(tess: *GLUtesselator) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glutessproperty
+[Export("GLU32.dll"), System] fn gluTessProperty(tess: *GLUtesselator, which: u32, value: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glutessnormal
+[Export("GLU32.dll"), System] fn gluTessNormal(tess: *GLUtesselator, x: f64, y: f64, z: f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glutess
+[Export("GLU32.dll"), System] fn gluTessCallback(tess: *GLUtesselator, which: u32, fn: isize) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glugettessproperty
+[Export("GLU32.dll"), System] fn gluGetTessProperty(tess: *GLUtesselator, which: u32, value: *f64) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glunewnurbsrenderer
+[Export("GLU32.dll"), System] fn gluNewNurbsRenderer() ?*GLUnurbs;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gludeletenurbsrenderer
+[Export("GLU32.dll"), System] fn gluDeleteNurbsRenderer(nobj: *GLUnurbs) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glubeginsurface
+[Export("GLU32.dll"), System] fn gluBeginSurface(nobj: *GLUnurbs) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glubegincurve
+[Export("GLU32.dll"), System] fn gluBeginCurve(nobj: *GLUnurbs) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluendcurve
+[Export("GLU32.dll"), System] fn gluEndCurve(nobj: *GLUnurbs) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluendsurface
+[Export("GLU32.dll"), System] fn gluEndSurface(nobj: *GLUnurbs) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glubegintrim
+[Export("GLU32.dll"), System] fn gluBeginTrim(nobj: *GLUnurbs) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluendtrim
+[Export("GLU32.dll"), System] fn gluEndTrim(nobj: *GLUnurbs) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glupwlcurve
+[Export("GLU32.dll"), System] fn gluPwlCurve(nobj: *GLUnurbs, count: i32, array: *f32, stride: i32, type: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glunurbscurve
+[Export("GLU32.dll"), System] fn gluNurbsCurve(nobj: *GLUnurbs, nknots: i32, knot: *f32, stride: i32, ctlarray: *f32, order: i32, type: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glunurbssurface
+[Export("GLU32.dll"), System] fn gluNurbsSurface(nobj: *GLUnurbs, sknot_count: i32, sknot: *f32, tknot_count: i32, tknot: *f32, s_stride: i32, t_stride: i32, ctlarray: *f32, sorder: i32, torder: i32, type: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluloadsamplingmatrices
+[Export("GLU32.dll"), System] fn gluLoadSamplingMatrices(nobj: *GLUnurbs, modelMatrix: *f32, projMatrix: *f32, viewport: *i32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glunurbsproperty
+[Export("GLU32.dll"), System] fn gluNurbsProperty(nobj: *GLUnurbs, property: u32, value: f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glugetnurbsproperty
+[Export("GLU32.dll"), System] fn gluGetNurbsProperty(nobj: *GLUnurbs, property: u32, value: *f32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glunurbs
+[Export("GLU32.dll"), System] fn gluNurbsCallback(nobj: *GLUnurbs, which: u32, fn: isize) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glubeginpolygon
+[Export("GLU32.dll"), System] fn gluBeginPolygon(tess: *GLUtesselator) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/glunextcontour
+[Export("GLU32.dll"), System] fn gluNextContour(tess: *GLUtesselator, type: u32) void;
+/// https://learn.microsoft.com/windows/win32/OpenGL/gluendpolygon
+[Export("GLU32.dll"), System] fn gluEndPolygon(tess: *GLUtesselator) void;
+
+type HGLRC: isize;
+
+type GLUnurbs: isize;
+
+type GLUquadric: isize;
+
+type GLUtesselator: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-pixelformatdescriptor
+struct PIXELFORMATDESCRIPTOR {
+    nSize: u16,
+    nVersion: u16,
+    dwFlags: PFD_FLAGS,
+    iPixelType: PFD_PIXEL_TYPE,
+    cColorBits: u8,
+    cRedBits: u8,
+    cRedShift: u8,
+    cGreenBits: u8,
+    cGreenShift: u8,
+    cBlueBits: u8,
+    cBlueShift: u8,
+    cAlphaBits: u8,
+    cAlphaShift: u8,
+    cAccumBits: u8,
+    cAccumRedBits: u8,
+    cAccumGreenBits: u8,
+    cAccumBlueBits: u8,
+    cAccumAlphaBits: u8,
+    cDepthBits: u8,
+    cStencilBits: u8,
+    cAuxBuffers: u8,
+    iLayerType: PFD_LAYER_TYPE,
+    bReserved: u8,
+    dwLayerMask: u32,
+    dwVisibleMask: u32,
+    dwDamageMask: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-emrpixelformat
+struct EMRPIXELFORMAT {
+    emr: Win32.Graphics.Gdi.EMR,
+    pfd: PIXELFORMATDESCRIPTOR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-pointfloat
+struct POINTFLOAT {
+    x: f32,
+    y: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-glyphmetricsfloat
+struct GLYPHMETRICSFLOAT {
+    gmfBlackBoxX: f32,
+    gmfBlackBoxY: f32,
+    gmfptGlyphOrigin: POINTFLOAT,
+    gmfCellIncX: f32,
+    gmfCellIncY: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-layerplanedescriptor
+struct LAYERPLANEDESCRIPTOR {
+    nSize: u16,
+    nVersion: u16,
+    dwFlags: u32,
+    iPixelType: u8,
+    cColorBits: u8,
+    cRedBits: u8,
+    cRedShift: u8,
+    cGreenBits: u8,
+    cGreenShift: u8,
+    cBlueBits: u8,
+    cBlueShift: u8,
+    cAlphaBits: u8,
+    cAlphaShift: u8,
+    cAccumBits: u8,
+    cAccumRedBits: u8,
+    cAccumGreenBits: u8,
+    cAccumBlueBits: u8,
+    cAccumAlphaBits: u8,
+    cDepthBits: u8,
+    cStencilBits: u8,
+    cAuxBuffers: u8,
+    iLayerPlane: u8,
+    bReserved: u8,
+    crTransparent: Win32.Foundation.COLORREF,
+}
+
+[System]
+type PFNGLARRAYELEMENTEXTPROC = *fn(i: i32) void;
+
+[System]
+type PFNGLDRAWARRAYSEXTPROC = *fn(mode: u32, first: i32, count: i32) void;
+
+[System]
+type PFNGLVERTEXPOINTEREXTPROC = *fn(size: i32, type: u32, stride: i32, count: i32, pointer: *void) void;
+
+[System]
+type PFNGLNORMALPOINTEREXTPROC = *fn(type: u32, stride: i32, count: i32, pointer: *void) void;
+
+[System]
+type PFNGLCOLORPOINTEREXTPROC = *fn(size: i32, type: u32, stride: i32, count: i32, pointer: *void) void;
+
+[System]
+type PFNGLINDEXPOINTEREXTPROC = *fn(type: u32, stride: i32, count: i32, pointer: *void) void;
+
+[System]
+type PFNGLTEXCOORDPOINTEREXTPROC = *fn(size: i32, type: u32, stride: i32, count: i32, pointer: *void) void;
+
+[System]
+type PFNGLEDGEFLAGPOINTEREXTPROC = *fn(stride: i32, count: i32, pointer: *u8) void;
+
+[System]
+type PFNGLGETPOINTERVEXTPROC = *fn(pname: u32, params: **void) void;
+
+[System]
+type PFNGLARRAYELEMENTARRAYEXTPROC = *fn(mode: u32, count: i32, pi: *void) void;
+
+[System]
+type PFNGLDRAWRANGEELEMENTSWINPROC = *fn(mode: u32, start: u32, end: u32, count: i32, type: u32, indices: *void) void;
+
+[System]
+type PFNGLADDSWAPHINTRECTWINPROC = *fn(x: i32, y: i32, width: i32, height: i32) void;
+
+[System]
+type PFNGLCOLORTABLEEXTPROC = *fn(target: u32, internalFormat: u32, width: i32, format: u32, type: u32, data: *void) void;
+
+[System]
+type PFNGLCOLORSUBTABLEEXTPROC = *fn(target: u32, start: i32, count: i32, format: u32, type: u32, data: *void) void;
+
+[System]
+type PFNGLGETCOLORTABLEEXTPROC = *fn(target: u32, format: u32, type: u32, data: *void) void;
+
+[System]
+type PFNGLGETCOLORTABLEPARAMETERIVEXTPROC = *fn(target: u32, pname: u32, params: *i32) void;
+
+[System]
+type PFNGLGETCOLORTABLEPARAMETERFVEXTPROC = *fn(target: u32, pname: u32, params: *f32) void;
+
+[System]
+type GLUquadricErrorProc = *fn(param0: u32) void;
+
+[System]
+type GLUtessBeginProc = *fn(param0: u32) void;
+
+[System]
+type GLUtessEdgeFlagProc = *fn(param0: u8) void;
+
+[System]
+type GLUtessVertexProc = *fn(param0: *void) void;
+
+[System]
+type GLUtessEndProc = *fn() void;
+
+[System]
+type GLUtessErrorProc = *fn(param0: u32) void;
+
+[System]
+type GLUtessCombineProc = *fn(param0: *f64, param1: **void, param2: *f32, param3: **void) void;
+
+[System]
+type GLUtessBeginDataProc = *fn(param0: u32, param1: *void) void;
+
+[System]
+type GLUtessEdgeFlagDataProc = *fn(param0: u8, param1: *void) void;
+
+[System]
+type GLUtessVertexDataProc = *fn(param0: *void, param1: *void) void;
+
+[System]
+type GLUtessEndDataProc = *fn(param0: *void) void;
+
+[System]
+type GLUtessErrorDataProc = *fn(param0: u32, param1: *void) void;
+
+[System]
+type GLUtessCombineDataProc = *fn(param0: *f64, param1: **void, param2: *f32, param3: **void, param4: *void) void;
+
+[System]
+type GLUnurbsErrorProc = *fn(param0: u32) void;

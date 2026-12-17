@@ -1,0 +1,23 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.UI.ColorSystem;
+
+enum LCSCSTYPE: i32 {
+    LCS_CALIBRATED_RGB = 0,
+    LCS_sRGB = 1934772034,
+    LCS_WINDOWS_COLOR_SPACE = 1466527264,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wingdi/ns-wingdi-logcolorspacew
+struct LOGCOLORSPACEW {
+    lcsSignature: u32,
+    lcsVersion: u32,
+    lcsSize: u32,
+    lcsCSType: LCSCSTYPE,
+    lcsIntent: i32,
+    lcsEndpoints: Win32.Graphics.Gdi.CIEXYZTRIPLE,
+    lcsGammaRed: u32,
+    lcsGammaGreen: u32,
+    lcsGammaBlue: u32,
+    lcsFilename: [260]utf16,
+}

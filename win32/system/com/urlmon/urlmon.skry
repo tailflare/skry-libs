@@ -1,0 +1,20 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Com.Urlmon;
+
+/// https://learn.microsoft.com/windows/win32/api/urlmon/ns-urlmon-softdistinfo
+struct SOFTDISTINFO {
+    cbSize: u32,
+    dwFlags: u32,
+    dwAdState: u32,
+    szTitle: ?*utf16,
+    szAbstract: ?*utf16,
+    szHREF: ?*utf16,
+    dwInstalledVersionMS: u32,
+    dwInstalledVersionLS: u32,
+    dwUpdateVersionMS: u32,
+    dwUpdateVersionLS: u32,
+    dwAdvertisedVersionMS: u32,
+    dwAdvertisedVersionLS: u32,
+    dwReserved: u32,
+}

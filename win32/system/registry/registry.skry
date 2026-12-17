@@ -1,0 +1,1069 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Registry;
+
+const HKEY_CLASSES_ROOT: HKEY = -2147483648;
+const HKEY_CURRENT_USER: HKEY = -2147483647;
+const HKEY_LOCAL_MACHINE: HKEY = -2147483646;
+const HKEY_USERS: HKEY = -2147483645;
+const HKEY_PERFORMANCE_DATA: HKEY = -2147483644;
+const HKEY_PERFORMANCE_TEXT: HKEY = -2147483568;
+const HKEY_PERFORMANCE_NLSTEXT: HKEY = -2147483552;
+const HKEY_CURRENT_CONFIG: HKEY = -2147483643;
+const HKEY_DYN_DATA: HKEY = -2147483642;
+const HKEY_CURRENT_USER_LOCAL_SETTINGS: HKEY = -2147483641;
+const REG_PROCESS_APPKEY: u32 = 1;
+const REG_USE_CURRENT_SECURITY_CONTEXT: u32 = 2;
+const PROVIDER_KEEPS_VALUE_LENGTH: u32 = 1;
+const REG_MUI_STRING_TRUNCATE: u32 = 1;
+const REG_SECURE_CONNECTION: u32 = 1;
+const REG_ALLOW_TRANSPORT_FALLBACK: u32 = 2;
+const REG_ALLOW_UNSECURE_CONNECTION: u32 = 4;
+const REGSTR_KEY_CLASS: string = "Class";
+const REGSTR_KEY_CONFIG: string = "Config";
+const REGSTR_KEY_ENUM: string = "Enum";
+const REGSTR_KEY_ROOTENUM: string = "Root";
+const REGSTR_KEY_BIOSENUM: string = "BIOS";
+const REGSTR_KEY_ACPIENUM: string = "ACPI";
+const REGSTR_KEY_PCMCIAENUM: string = "PCMCIA";
+const REGSTR_KEY_PCIENUM: string = "PCI";
+const REGSTR_KEY_VPOWERDENUM: string = "VPOWERD";
+const REGSTR_KEY_ISAENUM: string = "ISAPnP";
+const REGSTR_KEY_EISAENUM: string = "EISA";
+const REGSTR_KEY_LOGCONFIG: string = "LogConfig";
+const REGSTR_KEY_SYSTEMBOARD: string = "*PNP0C01";
+const REGSTR_KEY_APM: string = "*PNP0C05";
+const REGSTR_KEY_INIUPDATE: string = "IniUpdate";
+const REG_KEY_INSTDEV: string = "Installed";
+const REGSTR_KEY_DOSOPTCDROM: string = "CD-ROM";
+const REGSTR_KEY_DOSOPTMOUSE: string = "MOUSE";
+const REGSTR_KEY_KNOWNDOCKINGSTATES: string = "Hardware Profiles";
+const REGSTR_KEY_DEVICEPARAMETERS: string = "Device Parameters";
+const REGSTR_KEY_DRIVERPARAMETERS: string = "Driver Parameters";
+const REGSTR_DEFAULT_INSTANCE: string = "0000";
+const REGSTR_PATH_RELIABILITY_POLICY_SHUTDOWNREASONUI: string = "ShutdownReasonUI";
+const REGSTR_PATH_RELIABILITY_POLICY_SNAPSHOT: string = "Snapshot";
+const REGSTR_PATH_RELIABILITY_POLICY_REPORTSNAPSHOT: string = "ReportSnapshot";
+const REGSTR_VAL_DISPLAY: string = "display";
+const REGSTR_PATH_ENUM: string = "Enum";
+const REGSTR_MAX_VALUE_LENGTH: u32 = 256;
+const REGSTR_KEY_DEVICE_PROPERTIES: string = "Properties";
+const REGSTR_VAL_SERVICE: string = "Service";
+const REGSTR_VAL_CLASSGUID: string = "ClassGUID";
+const REGSTR_VAL_DISABLECOUNT: string = "DisableCount";
+const REGSTR_VAL_DOCKSTATE: string = "DockState";
+const REGSTR_VAL_DEVICE_INSTANCE: string = "DeviceInstance";
+const REGSTR_VAL_SYMBOLIC_LINK: string = "SymbolicLink";
+const REGSTR_VAL_DEFAULT: string = "Default";
+const REGSTR_VAL_LOWERFILTERS: string = "LowerFilters";
+const REGSTR_VAL_UPPERFILTERS: string = "UpperFilters";
+const REGSTR_VAL_LOCATION_INFORMATION: string = "LocationInformation";
+const REGSTR_VAL_UI_NUMBER: string = "UINumber";
+const REGSTR_VAL_UI_NUMBER_DESC_FORMAT: string = "UINumberDescFormat";
+const REGSTR_VAL_CAPABILITIES: string = "Capabilities";
+const REGSTR_VAL_ADDRESS: string = "Address";
+const REGSTR_VAL_DEVICE_TYPE: string = "DeviceType";
+const REGSTR_VAL_DEVICE_CHARACTERISTICS: string = "DeviceCharacteristics";
+const REGSTR_VAL_DEVICE_SECURITY_DESCRIPTOR: string = "Security";
+const REGSTR_VAL_DEVICE_EXCLUSIVE: string = "Exclusive";
+const REGSTR_VAL_RESOURCE_PICKER_TAGS: string = "ResourcePickerTags";
+const REGSTR_VAL_RESOURCE_PICKER_EXCEPTIONS: string = "ResourcePickerExceptions";
+const REGSTR_VAL_CUSTOM_PROPERTY_CACHE_DATE: string = "CustomPropertyCacheDate";
+const REGSTR_VAL_CUSTOM_PROPERTY_HW_ID_KEY: string = "CustomPropertyHwIdKey";
+const REGSTR_VAL_LAST_UPDATE_TIME: string = "LastUpdateTime";
+const REGSTR_VAL_CONTAINERID: string = "ContainerID";
+const REGSTR_VAL_EJECT_PRIORITY: string = "EjectPriority";
+const REGSTR_KEY_CONTROL: string = "Control";
+const REGSTR_VAL_ACTIVESERVICE: string = "ActiveService";
+const REGSTR_VAL_LINKED: string = "Linked";
+const REGSTR_VAL_PHYSICALDEVICEOBJECT: string = "PhysicalDeviceObject";
+const REGSTR_VAL_REMOVAL_POLICY: string = "RemovalPolicy";
+const REGSTR_KEY_FILTERS: string = "Filters";
+const REGSTR_VAL_LOWER_FILTER_DEFAULT_LEVEL: string = "LowerFilterDefaultLevel";
+const REGSTR_VAL_UPPER_FILTER_DEFAULT_LEVEL: string = "UpperFilterDefaultLevel";
+const REGSTR_KEY_LOWER_FILTER_LEVEL_DEFAULT: string = "*Lower";
+const REGSTR_KEY_UPPER_FILTER_LEVEL_DEFAULT: string = "*Upper";
+const REGSTR_VAL_LOWER_FILTER_LEVELS: string = "LowerFilterLevels";
+const REGSTR_VAL_UPPER_FILTER_LEVELS: string = "UpperFilterLevels";
+const REGSTR_VAL_CURRENT_VERSION: string = "CurrentVersion";
+const REGSTR_VAL_CURRENT_BUILD: string = "CurrentBuildNumber";
+const REGSTR_VAL_CURRENT_CSDVERSION: string = "CSDVersion";
+const REGSTR_VAL_CURRENT_TYPE: string = "CurrentType";
+const REGSTR_VAL_BITSPERPIXEL: string = "BitsPerPixel";
+const REGSTR_VAL_RESOLUTION: string = "Resolution";
+const REGSTR_VAL_DPILOGICALX: string = "DPILogicalX";
+const REGSTR_VAL_DPILOGICALY: string = "DPILogicalY";
+const REGSTR_VAL_DPIPHYSICALX: string = "DPIPhysicalX";
+const REGSTR_VAL_DPIPHYSICALY: string = "DPIPhysicalY";
+const REGSTR_VAL_REFRESHRATE: string = "RefreshRate";
+const REGSTR_VAL_DISPLAYFLAGS: string = "DisplayFlags";
+const REGSTR_PATH_CONTROLPANEL: string = "Control Panel";
+const REGSTR_VAL_DOSCP: string = "OEMCP";
+const REGSTR_VAL_WINCP: string = "ACP";
+const REGSTR_VAL_DONTUSEMEM: string = "DontAllocLastMem";
+const REGSTR_VAL_SYSTEMROOT: string = "SystemRoot";
+const REGSTR_VAL_BOOTCOUNT: string = "BootCount";
+const REGSTR_VAL_REALNETSTART: string = "RealNetStart";
+const REGSTR_VAL_MEDIA: string = "MediaPath";
+const REGSTR_VAL_CONFIG: string = "ConfigPath";
+const REGSTR_VAL_DEVICEPATH: string = "DevicePath";
+const REGSTR_VAL_SRCPATH: string = "SourcePath";
+const REGSTR_VAL_DRIVERCACHEPATH: string = "DriverCachePath";
+const REGSTR_VAL_OLDWINDIR: string = "OldWinDir";
+const REGSTR_VAL_SETUPFLAGS: string = "SetupFlags";
+const REGSTR_VAL_REGOWNER: string = "RegisteredOwner";
+const REGSTR_VAL_REGORGANIZATION: string = "RegisteredOrganization";
+const REGSTR_VAL_LICENSINGINFO: string = "LicensingInfo";
+const REGSTR_VAL_OLDMSDOSVER: string = "OldMSDOSVer";
+const REGSTR_VAL_FIRSTINSTALLDATETIME: string = "FirstInstallDateTime";
+const REGSTR_VAL_INSTALLTYPE: string = "InstallType";
+const IT_COMPACT: u32 = 0;
+const IT_TYPICAL: u32 = 1;
+const IT_PORTABLE: u32 = 2;
+const IT_CUSTOM: u32 = 3;
+const REGSTR_VAL_WRAPPER: string = "Wrapper";
+const REGSTR_KEY_RUNHISTORY: string = "RunHistory";
+const REGSTR_VAL_LASTALIVEINTERVAL: string = "TimeStampInterval";
+const REGSTR_VAL_DIRTYSHUTDOWN: string = "DirtyShutdown";
+const REGSTR_VAL_DIRTYSHUTDOWNTIME: string = "DirtyShutdownTime";
+const REGSTR_VAL_BT: string = "6005BT";
+const REGSTR_VAL_LASTCOMPUTERNAME: string = "LastComputerName";
+const REGSTR_VAL_LASTALIVEBT: string = "LastAliveBT";
+const REGSTR_VAL_LASTALIVESTAMP: string = "LastAliveStamp";
+const REGSTR_VAL_LASTALIVESTAMPFORCED: string = "LastAliveStampForced";
+const REGSTR_VAL_LASTALIVESTAMPINTERVAL: string = "LastAliveStampInterval";
+const REGSTR_VAL_LASTALIVESTAMPPOLICYINTERVAL: string = "LastAliveStampPolicyInterval";
+const REGSTR_VAL_LASTALIVEUPTIME: string = "LastAliveUptime";
+const REGSTR_VAL_LASTALIVEPMPOLICY: string = "LastAlivePMPolicy";
+const REGSTR_VAL_REASONCODE: string = "ReasonCode";
+const REGSTR_VAL_COMMENT: string = "Comment";
+const REGSTR_VAL_SHUTDOWNREASON: string = "ShutdownReason";
+const REGSTR_VAL_SHUTDOWNREASON_CODE: string = "ShutdownReasonCode";
+const REGSTR_VAL_SHUTDOWNREASON_COMMENT: string = "ShutdownReasonComment";
+const REGSTR_VAL_SHUTDOWNREASON_PROCESS: string = "ShutdownReasonProcess";
+const REGSTR_VAL_SHUTDOWNREASON_USERNAME: string = "ShutdownReasonUserName";
+const REGSTR_VAL_SHOWREASONUI: string = "ShutdownReasonUI";
+const REGSTR_VAL_SHUTDOWN_IGNORE_PREDEFINED: string = "ShutdownIgnorePredefinedReasons";
+const REGSTR_VAL_SHUTDOWN_STATE_SNAPSHOT: string = "ShutdownStateSnapshot";
+const REGSTR_VAL_BOOTDIR: string = "BootDir";
+const REGSTR_VAL_WINBOOTDIR: string = "WinbootDir";
+const REGSTR_VAL_WINDIR: string = "WinDir";
+const REGSTR_VAL_APPINSTPATH: string = "AppInstallPath";
+const REGSTR_KEY_EBDFILESLOCAL: string = "EBDFilesLocale";
+const REGSTR_KEY_EBDFILESKEYBOARD: string = "EBDFilesKeyboard";
+const REGSTR_KEY_EBDAUTOEXECBATLOCAL: string = "EBDAutoexecBatLocale";
+const REGSTR_KEY_EBDAUTOEXECBATKEYBOARD: string = "EBDAutoexecBatKeyboard";
+const REGSTR_KEY_EBDCONFIGSYSLOCAL: string = "EBDConfigSysLocale";
+const REGSTR_KEY_EBDCONFIGSYSKEYBOARD: string = "EBDConfigSysKeyboard";
+const REGSTR_VAL_POLICY: string = "Policy";
+const REGSTR_VAL_BEHAVIOR_ON_FAILED_VERIFY: string = "BehaviorOnFailedVerify";
+const DRIVERSIGN_NONE: u32 = 0;
+const DRIVERSIGN_WARNING: u32 = 1;
+const DRIVERSIGN_BLOCKING: u32 = 2;
+const REGSTR_VAL_MSDOSMODE: string = "MSDOSMode";
+const REGSTR_VAL_MSDOSMODEDISCARD: string = "Discard";
+const REGSTR_VAL_DOSOPTGLOBALFLAGS: string = "GlobalFlags";
+const DOSOPTGF_DEFCLEAN: i32 = 1;
+const REGSTR_VAL_DOSOPTFLAGS: string = "Flags";
+const REGSTR_VAL_OPTORDER: string = "Order";
+const REGSTR_VAL_CONFIGSYS: string = "Config.Sys";
+const REGSTR_VAL_AUTOEXEC: string = "Autoexec.Bat";
+const REGSTR_VAL_STDDOSOPTION: string = "StdOption";
+const REGSTR_VAL_DOSOPTTIP: string = "TipText";
+const DOSOPTF_DEFAULT: i32 = 1;
+const DOSOPTF_SUPPORTED: i32 = 2;
+const DOSOPTF_ALWAYSUSE: i32 = 4;
+const DOSOPTF_USESPMODE: i32 = 8;
+const DOSOPTF_PROVIDESUMB: i32 = 16;
+const DOSOPTF_NEEDSETUP: i32 = 32;
+const DOSOPTF_INDOSSTART: i32 = 64;
+const DOSOPTF_MULTIPLE: i32 = 128;
+const SUF_FIRSTTIME: i32 = 1;
+const SUF_EXPRESS: i32 = 2;
+const SUF_BATCHINF: i32 = 4;
+const SUF_CLEAN: i32 = 8;
+const SUF_INSETUP: i32 = 16;
+const SUF_NETSETUP: i32 = 32;
+const SUF_NETHDBOOT: i32 = 64;
+const SUF_NETRPLBOOT: i32 = 128;
+const SUF_SBSCOPYOK: i32 = 256;
+const REGSTR_VAL_DOSPAGER: string = "DOSPager";
+const REGSTR_VAL_VXDGROUPS: string = "VXDGroups";
+const REGSTR_VAL_VPOWERDFLAGS: string = "Flags";
+const VPDF_DISABLEPWRMGMT: u32 = 1;
+const VPDF_FORCEAPM10MODE: u32 = 2;
+const VPDF_SKIPINTELSLCHECK: u32 = 4;
+const VPDF_DISABLEPWRSTATUSPOLL: u32 = 8;
+const VPDF_DISABLERINGRESUME: u32 = 16;
+const VPDF_SHOWMULTIBATT: u32 = 32;
+const BIF_SHOWSIMILARDRIVERS: u32 = 1;
+const BIF_RAWDEVICENEEDSDRIVER: u32 = 2;
+const REGSTR_VAL_WORKGROUP: string = "Workgroup";
+const REGSTR_VAL_DIRECTHOST: string = "DirectHost";
+const REGSTR_VAL_FILESHARING: string = "FileSharing";
+const REGSTR_VAL_PRINTSHARING: string = "PrintSharing";
+const REGSTR_VAL_FIRSTNETDRIVE: string = "FirstNetworkDrive";
+const REGSTR_VAL_MAXCONNECTIONS: string = "MaxConnections";
+const REGSTR_VAL_APISUPPORT: string = "APISupport";
+const REGSTR_VAL_MAXRETRY: string = "MaxRetry";
+const REGSTR_VAL_MINRETRY: string = "MinRetry";
+const REGSTR_VAL_SUPPORTLFN: string = "SupportLFN";
+const REGSTR_VAL_SUPPORTBURST: string = "SupportBurst";
+const REGSTR_VAL_SUPPORTTUNNELLING: string = "SupportTunnelling";
+const REGSTR_VAL_FULLTRACE: string = "FullTrace";
+const REGSTR_VAL_READCACHING: string = "ReadCaching";
+const REGSTR_VAL_SHOWDOTS: string = "ShowDots";
+const REGSTR_VAL_GAPTIME: string = "GapTime";
+const REGSTR_VAL_SEARCHMODE: string = "SearchMode";
+const REGSTR_VAL_SHELLVERSION: string = "ShellVersion";
+const REGSTR_VAL_MAXLIP: string = "MaxLIP";
+const REGSTR_VAL_PRESERVECASE: string = "PreserveCase";
+const REGSTR_VAL_OPTIMIZESFN: string = "OptimizeSFN";
+const REGSTR_VAL_NCP_BROWSEMASTER: string = "BrowseMaster";
+const REGSTR_VAL_NCP_USEPEERBROWSING: string = "Use_PeerBrowsing";
+const REGSTR_VAL_NCP_USESAP: string = "Use_Sap";
+const REGSTR_VAL_PCCARD_POWER: string = "EnablePowerManagement";
+const REGSTR_VAL_WIN31FILESYSTEM: string = "Win31FileSystem";
+const REGSTR_VAL_PRESERVELONGNAMES: string = "PreserveLongNames";
+const REGSTR_VAL_DRIVEWRITEBEHIND: string = "DriveWriteBehind";
+const REGSTR_VAL_ASYNCFILECOMMIT: string = "AsyncFileCommit";
+const REGSTR_VAL_PATHCACHECOUNT: string = "PathCache";
+const REGSTR_VAL_NAMECACHECOUNT: string = "NameCache";
+const REGSTR_VAL_CONTIGFILEALLOC: string = "ContigFileAllocSize";
+const REGSTR_VAL_FREESPACERATIO: string = "FreeSpaceRatio";
+const REGSTR_VAL_VOLIDLETIMEOUT: string = "VolumeIdleTimeout";
+const REGSTR_VAL_BUFFIDLETIMEOUT: string = "BufferIdleTimeout";
+const REGSTR_VAL_BUFFAGETIMEOUT: string = "BufferAgeTimeout";
+const REGSTR_VAL_NAMENUMERICTAIL: string = "NameNumericTail";
+const REGSTR_VAL_READAHEADTHRESHOLD: string = "ReadAheadThreshold";
+const REGSTR_VAL_DOUBLEBUFFER: string = "DoubleBuffer";
+const REGSTR_VAL_SOFTCOMPATMODE: string = "SoftCompatMode";
+const REGSTR_VAL_DRIVESPINDOWN: string = "DriveSpinDown";
+const REGSTR_VAL_FORCEPMIO: string = "ForcePMIO";
+const REGSTR_VAL_FORCERMIO: string = "ForceRMIO";
+const REGSTR_VAL_LASTBOOTPMDRVS: string = "LastBootPMDrvs";
+const REGSTR_VAL_ACSPINDOWNPREVIOUS: string = "ACSpinDownPrevious";
+const REGSTR_VAL_BATSPINDOWNPREVIOUS: string = "BatSpinDownPrevious";
+const REGSTR_VAL_VIRTUALHDIRQ: string = "VirtualHDIRQ";
+const REGSTR_VAL_SRVNAMECACHECOUNT: string = "ServerNameCacheMax";
+const REGSTR_VAL_SRVNAMECACHE: string = "ServerNameCache";
+const REGSTR_VAL_SRVNAMECACHENETPROV: string = "ServerNameCacheNumNets";
+const REGSTR_VAL_AUTOMOUNT: string = "AutoMountDrives";
+const REGSTR_VAL_COMPRESSIONMETHOD: string = "CompressionAlgorithm";
+const REGSTR_VAL_COMPRESSIONTHRESHOLD: string = "CompressionThreshold";
+const REGSTR_VAL_ACDRIVESPINDOWN: string = "ACDriveSpinDown";
+const REGSTR_VAL_BATDRIVESPINDOWN: string = "BatDriveSpinDown";
+const REGSTR_VAL_CDCACHESIZE: string = "CacheSize";
+const REGSTR_VAL_CDPREFETCH: string = "Prefetch";
+const REGSTR_VAL_CDPREFETCHTAIL: string = "PrefetchTail";
+const REGSTR_VAL_CDRAWCACHE: string = "RawCache";
+const REGSTR_VAL_CDEXTERRORS: string = "ExtendedErrors";
+const REGSTR_VAL_CDSVDSENSE: string = "SVDSense";
+const REGSTR_VAL_CDSHOWVERSIONS: string = "ShowVersions";
+const REGSTR_VAL_CDCOMPATNAMES: string = "MSCDEXCompatNames";
+const REGSTR_VAL_CDNOREADAHEAD: string = "NoReadAhead";
+const REGSTR_VAL_DISK: string = "GenDisk";
+const REGSTR_VAL_CDROM: string = "GenCD";
+const REGSTR_VAL_TAPE: string = "TAPE";
+const REGSTR_VAL_SCANNER: string = "SCANNER";
+const REGSTR_VAL_FLOPPY: string = "FLOPPY";
+const REGSTR_VAL_SCSITID: string = "SCSITargetID";
+const REGSTR_VAL_SCSILUN: string = "SCSILUN";
+const REGSTR_VAL_REVLEVEL: string = "RevisionLevel";
+const REGSTR_VAL_PRODUCTID: string = "ProductId";
+const REGSTR_VAL_PRODUCTTYPE: string = "ProductType";
+const REGSTR_VAL_DEVTYPE: string = "DeviceType";
+const REGSTR_VAL_REMOVABLE: string = "Removable";
+const REGSTR_VAL_CURDRVLET: string = "CurrentDriveLetterAssignment";
+const REGSTR_VAL_USRDRVLET: string = "UserDriveLetterAssignment";
+const REGSTR_VAL_SYNCDATAXFER: string = "SyncDataXfer";
+const REGSTR_VAL_AUTOINSNOTE: string = "AutoInsertNotification";
+const REGSTR_VAL_DISCONNECT: string = "Disconnect";
+const REGSTR_VAL_INT13: string = "Int13";
+const REGSTR_VAL_PMODE_INT13: string = "PModeInt13";
+const REGSTR_VAL_USERSETTINGS: string = "AdapterSettings";
+const REGSTR_VAL_NOIDE: string = "NoIDE";
+const REGSTR_VAL_DISKCLASSNAME: string = "DiskDrive";
+const REGSTR_VAL_CDROMCLASSNAME: string = "CDROM";
+const REGSTR_VAL_FORCELOAD: string = "ForceLoadPD";
+const REGSTR_VAL_FORCEFIFO: string = "ForceFIFO";
+const REGSTR_VAL_FORCECL: string = "ForceChangeLine";
+const REGSTR_VAL_NOUSECLASS: string = "NoUseClass";
+const REGSTR_VAL_NOINSTALLCLASS: string = "NoInstallClass";
+const REGSTR_VAL_NODISPLAYCLASS: string = "NoDisplayClass";
+const REGSTR_VAL_SILENTINSTALL: string = "SilentInstall";
+const REGSTR_VAL_FSFILTERCLASS: string = "FSFilterClass";
+const REGSTR_KEY_PCMCIA_CLASS: string = "PCMCIA";
+const REGSTR_KEY_SCSI_CLASS: string = "SCSIAdapter";
+const REGSTR_KEY_PORTS_CLASS: string = "ports";
+const REGSTR_KEY_MEDIA_CLASS: string = "MEDIA";
+const REGSTR_KEY_DISPLAY_CLASS: string = "Display";
+const REGSTR_KEY_KEYBOARD_CLASS: string = "Keyboard";
+const REGSTR_KEY_MOUSE_CLASS: string = "Mouse";
+const REGSTR_KEY_MONITOR_CLASS: string = "Monitor";
+const REGSTR_KEY_MODEM_CLASS: string = "Modem";
+const REGSTR_VAL_PCMCIA_OPT: string = "Options";
+const PCMCIA_OPT_HAVE_SOCKET: i32 = 1;
+const PCMCIA_OPT_AUTOMEM: i32 = 4;
+const PCMCIA_OPT_NO_SOUND: i32 = 8;
+const PCMCIA_OPT_NO_AUDIO: i32 = 16;
+const PCMCIA_OPT_NO_APMREMOVE: i32 = 32;
+const REGSTR_VAL_PCMCIA_MEM: string = "Memory";
+const PCMCIA_DEF_MEMBEGIN: u32 = 786432;
+const PCMCIA_DEF_MEMEND: u32 = 16777215;
+const PCMCIA_DEF_MEMLEN: u32 = 4096;
+const REGSTR_VAL_PCMCIA_ALLOC: string = "AllocMemWin";
+const REGSTR_VAL_PCMCIA_ATAD: string = "ATADelay";
+const REGSTR_VAL_PCMCIA_SIZ: string = "MinRegionSize";
+const PCMCIA_DEF_MIN_REGION: u32 = 65536;
+const REGSTR_VAL_P1284MDL: string = "Model";
+const REGSTR_VAL_P1284MFG: string = "Manufacturer";
+const REGSTR_VAL_ISAPNP: string = "ISAPNP";
+const REGSTR_VAL_ISAPNP_RDP_OVERRIDE: string = "RDPOverRide";
+const REGSTR_VAL_PCI: string = "PCI";
+const REGSTR_PCI_OPTIONS: string = "Options";
+const REGSTR_PCI_DUAL_IDE: string = "PCIDualIDE";
+const PCI_OPTIONS_USE_BIOS: i32 = 1;
+const PCI_OPTIONS_USE_IRQ_STEERING: i32 = 2;
+const AGP_FLAG_NO_1X_RATE: i32 = 1;
+const AGP_FLAG_NO_2X_RATE: i32 = 2;
+const AGP_FLAG_NO_4X_RATE: i32 = 4;
+const AGP_FLAG_NO_8X_RATE: i32 = 8;
+const AGP_FLAG_REVERSE_INITIALIZATION: i32 = 128;
+const AGP_FLAG_NO_SBA_ENABLE: i32 = 256;
+const AGP_FLAG_NO_FW_ENABLE: i32 = 512;
+const AGP_FLAG_SPECIAL_TARGET: i32 = 1048575;
+const AGP_FLAG_SPECIAL_RESERVE: i32 = 1015808;
+const REGSTR_KEY_CRASHES: string = "Crashes";
+const REGSTR_KEY_DANGERS: string = "Dangers";
+const REGSTR_KEY_DETMODVARS: string = "DetModVars";
+const REGSTR_KEY_NDISINFO: string = "NDISInfo";
+const REGSTR_VAL_PROTINIPATH: string = "ProtIniPath";
+const REGSTR_VAL_RESOURCES: string = "Resources";
+const REGSTR_VAL_CRASHFUNCS: string = "CrashFuncs";
+const REGSTR_VAL_CLASS: string = "Class";
+const REGSTR_VAL_CLASSDESC: string = "ClassDesc";
+const REGSTR_VAL_DEVDESC: string = "DeviceDesc";
+const REGSTR_VAL_BOOTCONFIG: string = "BootConfig";
+const REGSTR_VAL_DETFUNC: string = "DetFunc";
+const REGSTR_VAL_DETFLAGS: string = "DetFlags";
+const REGSTR_VAL_COMPATIBLEIDS: string = "CompatibleIDs";
+const REGSTR_VAL_DETCONFIG: string = "DetConfig";
+const REGSTR_VAL_VERIFYKEY: string = "VerifyKey";
+const REGSTR_VAL_COMINFO: string = "ComInfo";
+const REGSTR_VAL_INFNAME: string = "InfName";
+const REGSTR_VAL_CARDSPECIFIC: string = "CardSpecific";
+const REGSTR_VAL_NETOSTYPE: string = "NetOSType";
+const REGSTR_DATA_NETOS_NDIS: string = "NDIS";
+const REGSTR_DATA_NETOS_ODI: string = "ODI";
+const REGSTR_DATA_NETOS_IPX: string = "IPX";
+const REGSTR_VAL_MFG: string = "Mfg";
+const REGSTR_VAL_SCAN_ONLY_FIRST: string = "ScanOnlyFirstDrive";
+const REGSTR_VAL_SHARE_IRQ: string = "ForceIRQSharing";
+const REGSTR_VAL_NONSTANDARD_ATAPI: string = "NonStandardATAPI";
+const REGSTR_VAL_IDE_FORCE_SERIALIZE: string = "ForceSerialization";
+const REGSTR_VAL_MAX_HCID_LEN: u32 = 1024;
+const REGSTR_VAL_HWREV: string = "HWRevision";
+const REGSTR_VAL_ENABLEINTS: string = "EnableInts";
+const REGDF_NOTDETIO: u32 = 1;
+const REGDF_NOTDETMEM: u32 = 2;
+const REGDF_NOTDETIRQ: u32 = 4;
+const REGDF_NOTDETDMA: u32 = 8;
+const REGDF_NEEDFULLCONFIG: u32 = 16;
+const REGDF_GENFORCEDCONFIG: u32 = 32;
+const REGDF_NODETCONFIG: u32 = 32768;
+const REGDF_CONFLICTIO: u32 = 65536;
+const REGDF_CONFLICTMEM: u32 = 131072;
+const REGDF_CONFLICTIRQ: u32 = 262144;
+const REGDF_CONFLICTDMA: u32 = 524288;
+const REGDF_MAPIRQ2TO9: u32 = 1048576;
+const REGDF_NOTVERIFIED: u32 = 2147483648;
+const REGSTR_VAL_APMBIOSVER: string = "APMBiosVer";
+const REGSTR_VAL_APMFLAGS: string = "APMFlags";
+const REGSTR_VAL_SLSUPPORT: string = "SLSupport";
+const REGSTR_VAL_MACHINETYPE: string = "MachineType";
+const REGSTR_VAL_SETUPMACHINETYPE: string = "SetupMachineType";
+const REGSTR_MACHTYPE_UNKNOWN: string = "Unknown";
+const REGSTR_MACHTYPE_IBMPC: string = "IBM PC";
+const REGSTR_MACHTYPE_IBMPCJR: string = "IBM PCjr";
+const REGSTR_MACHTYPE_IBMPCCONV: string = "IBM PC Convertible";
+const REGSTR_MACHTYPE_IBMPCXT: string = "IBM PC/XT";
+const REGSTR_MACHTYPE_IBMPCXT_286: string = "IBM PC/XT 286";
+const REGSTR_MACHTYPE_IBMPCAT: string = "IBM PC/AT";
+const REGSTR_MACHTYPE_IBMPS2_25: string = "IBM PS/2-25";
+const REGSTR_MACHTYPE_IBMPS2_30_286: string = "IBM PS/2-30 286";
+const REGSTR_MACHTYPE_IBMPS2_30: string = "IBM PS/2-30";
+const REGSTR_MACHTYPE_IBMPS2_50: string = "IBM PS/2-50";
+const REGSTR_MACHTYPE_IBMPS2_50Z: string = "IBM PS/2-50Z";
+const REGSTR_MACHTYPE_IBMPS2_55SX: string = "IBM PS/2-55SX";
+const REGSTR_MACHTYPE_IBMPS2_60: string = "IBM PS/2-60";
+const REGSTR_MACHTYPE_IBMPS2_65SX: string = "IBM PS/2-65SX";
+const REGSTR_MACHTYPE_IBMPS2_70: string = "IBM PS/2-70";
+const REGSTR_MACHTYPE_IBMPS2_P70: string = "IBM PS/2-P70";
+const REGSTR_MACHTYPE_IBMPS2_70_80: string = "IBM PS/2-70/80";
+const REGSTR_MACHTYPE_IBMPS2_80: string = "IBM PS/2-80";
+const REGSTR_MACHTYPE_IBMPS2_90: string = "IBM PS/2-90";
+const REGSTR_MACHTYPE_IBMPS1: string = "IBM PS/1";
+const REGSTR_MACHTYPE_PHOENIX_PCAT: string = "Phoenix PC/AT Compatible";
+const REGSTR_MACHTYPE_HP_VECTRA: string = "HP Vectra";
+const REGSTR_MACHTYPE_ATT_PC: string = "AT&T PC";
+const REGSTR_MACHTYPE_ZENITH_PC: string = "Zenith PC";
+const REGSTR_VAL_APMMENUSUSPEND: string = "APMMenuSuspend";
+const APMMENUSUSPEND_DISABLED: u32 = 0;
+const APMMENUSUSPEND_ENABLED: u32 = 1;
+const APMMENUSUSPEND_UNDOCKED: u32 = 2;
+const APMMENUSUSPEND_NOCHANGE: u32 = 128;
+const REGSTR_VAL_APMACTIMEOUT: string = "APMACTimeout";
+const REGSTR_VAL_APMBATTIMEOUT: string = "APMBatTimeout";
+const APMTIMEOUT_DISABLED: u32 = 0;
+const REGSTR_VAL_APMSHUTDOWNPOWER: string = "APMShutDownPower";
+const REGSTR_VAL_BUSTYPE: string = "BusType";
+const REGSTR_VAL_CPU: string = "CPU";
+const REGSTR_VAL_NDP: string = "NDP";
+const REGSTR_VAL_PNPBIOSVER: string = "PnPBIOSVer";
+const REGSTR_VAL_PNPSTRUCOFFSET: string = "PnPStrucOffset";
+const REGSTR_VAL_PCIBIOSVER: string = "PCIBIOSVer";
+const REGSTR_VAL_HWMECHANISM: string = "HWMechanism";
+const REGSTR_VAL_LASTPCIBUSNUM: string = "LastPCIBusNum";
+const REGSTR_VAL_CONVMEM: string = "ConvMem";
+const REGSTR_VAL_EXTMEM: string = "ExtMem";
+const REGSTR_VAL_COMPUTERNAME: string = "ComputerName";
+const REGSTR_VAL_BIOSNAME: string = "BIOSName";
+const REGSTR_VAL_BIOSVERSION: string = "BIOSVersion";
+const REGSTR_VAL_BIOSDATE: string = "BIOSDate";
+const REGSTR_VAL_MODEL: string = "Model";
+const REGSTR_VAL_SUBMODEL: string = "Submodel";
+const REGSTR_VAL_REVISION: string = "Revision";
+const REGSTR_VAL_FIFODEPTH: string = "FIFODepth";
+const REGSTR_VAL_RDINTTHRESHOLD: string = "RDIntThreshold";
+const REGSTR_VAL_WRINTTHRESHOLD: string = "WRIntThreshold";
+const REGSTR_VAL_PRIORITY: string = "Priority";
+const REGSTR_VAL_DRIVER: string = "Driver";
+const REGSTR_VAL_FUNCDESC: string = "FunctionDesc";
+const REGSTR_VAL_FORCEDCONFIG: string = "ForcedConfig";
+const REGSTR_VAL_CONFIGFLAGS: string = "ConfigFlags";
+const REGSTR_VAL_CSCONFIGFLAGS: string = "CSConfigFlags";
+const CSCONFIGFLAG_BITS: u32 = 7;
+const CSCONFIGFLAG_DISABLED: u32 = 1;
+const CSCONFIGFLAG_DO_NOT_CREATE: u32 = 2;
+const CSCONFIGFLAG_DO_NOT_START: u32 = 4;
+const DMSTATEFLAG_APPLYTOALL: u32 = 1;
+const REGSTR_PATH_MULTI_FUNCTION: string = "MF";
+const REGSTR_VAL_RESOURCE_MAP: string = "ResourceMap";
+const REGSTR_PATH_CHILD_PREFIX: string = "Child";
+const NUM_RESOURCE_MAP: u32 = 256;
+const REGSTR_VAL_MF_FLAGS: string = "MFFlags";
+const MF_FLAGS_EVEN_IF_NO_RESOURCE: u32 = 1;
+const MF_FLAGS_NO_CREATE_IF_NO_RESOURCE: u32 = 2;
+const MF_FLAGS_FILL_IN_UNKNOWN_RESOURCE: u32 = 4;
+const MF_FLAGS_CREATE_BUT_NO_SHOW_DISABLED: u32 = 8;
+const REGSTR_VAL_EISA_RANGES: string = "EISARanges";
+const REGSTR_VAL_EISA_FUNCTIONS: string = "EISAFunctions";
+const REGSTR_VAL_EISA_FUNCTIONS_MASK: string = "EISAFunctionsMask";
+const REGSTR_VAL_EISA_FLAGS: string = "EISAFlags";
+const REGSTR_VAL_EISA_SIMULATE_INT15: string = "EISASimulateInt15";
+const EISAFLAG_NO_IO_MERGE: u32 = 1;
+const EISAFLAG_SLOT_IO_FIRST: u32 = 2;
+const EISA_NO_MAX_FUNCTION: u32 = 255;
+const NUM_EISA_RANGES: u32 = 4;
+const REGSTR_VAL_DRVDESC: string = "DriverDesc";
+const REGSTR_VAL_DEVLOADER: string = "DevLoader";
+const REGSTR_VAL_STATICVXD: string = "StaticVxD";
+const REGSTR_VAL_PROPERTIES: string = "Properties";
+const REGSTR_VAL_MANUFACTURER: string = "Manufacturer";
+const REGSTR_VAL_EXISTS: string = "Exists";
+const REGSTR_VAL_CMENUMFLAGS: string = "CMEnumFlags";
+const REGSTR_VAL_CMDRIVFLAGS: string = "CMDrivFlags";
+const REGSTR_VAL_ENUMERATOR: string = "Enumerator";
+const REGSTR_VAL_DEVICEDRIVER: string = "DeviceDriver";
+const REGSTR_VAL_PORTNAME: string = "PortName";
+const REGSTR_VAL_INFPATH: string = "InfPath";
+const REGSTR_VAL_INFSECTION: string = "InfSection";
+const REGSTR_VAL_INFSECTIONEXT: string = "InfSectionExt";
+const REGSTR_VAL_POLLING: string = "Polling";
+const REGSTR_VAL_DONTLOADIFCONFLICT: string = "DontLoadIfConflict";
+const REGSTR_VAL_PORTSUBCLASS: string = "PortSubClass";
+const REGSTR_VAL_NETCLEAN: string = "NetClean";
+const REGSTR_VAL_IDE_NO_SERIALIZE: string = "IDENoSerialize";
+const REGSTR_VAL_NOCMOSORFDPT: string = "NoCMOSorFDPT";
+const REGSTR_VAL_COMVERIFYBASE: string = "COMVerifyBase";
+const REGSTR_VAL_MATCHINGDEVID: string = "MatchingDeviceId";
+const REGSTR_VAL_DRIVERDATE: string = "DriverDate";
+const REGSTR_VAL_DRIVERDATEDATA: string = "DriverDateData";
+const REGSTR_VAL_DRIVERVERSION: string = "DriverVersion";
+const REGSTR_VAL_LOCATION_INFORMATION_OVERRIDE: string = "LocationInformationOverride";
+const REGSTR_KEY_OVERRIDE: string = "Override";
+const REGSTR_VAL_CONFIGMG: string = "CONFIGMG";
+const REGSTR_VAL_SYSDM: string = "SysDM";
+const REGSTR_VAL_SYSDMFUNC: string = "SysDMFunc";
+const REGSTR_VAL_PRIVATE: string = "Private";
+const REGSTR_VAL_PRIVATEFUNC: string = "PrivateFunc";
+const REGSTR_VAL_DETECT: string = "Detect";
+const REGSTR_VAL_DETECTFUNC: string = "DetectFunc";
+const REGSTR_VAL_ASKFORCONFIG: string = "AskForConfig";
+const REGSTR_VAL_ASKFORCONFIGFUNC: string = "AskForConfigFunc";
+const REGSTR_VAL_WAITFORUNDOCK: string = "WaitForUndock";
+const REGSTR_VAL_WAITFORUNDOCKFUNC: string = "WaitForUndockFunc";
+const REGSTR_VAL_REMOVEROMOKAY: string = "RemoveRomOkay";
+const REGSTR_VAL_REMOVEROMOKAYFUNC: string = "RemoveRomOkayFunc";
+const REGSTR_VAL_CURCONFIG: string = "CurrentConfig";
+const REGSTR_VAL_FRIENDLYNAME: string = "FriendlyName";
+const REGSTR_VAL_CURRENTCONFIG: string = "CurrentConfig";
+const REGSTR_VAL_MAP: string = "Map";
+const REGSTR_VAL_ID: string = "CurrentID";
+const REGSTR_VAL_DOCKED: string = "CurrentDockedState";
+const REGSTR_VAL_CHECKSUM: string = "CurrentChecksum";
+const REGSTR_VAL_HWDETECT: string = "HardwareDetect";
+const REGSTR_VAL_INHIBITRESULTS: string = "InhibitResults";
+const REGSTR_VAL_PROFILEFLAGS: string = "ProfileFlags";
+const REGSTR_KEY_PCUNKNOWN: string = "UNKNOWN_MANUFACTURER";
+const REGSTR_VAL_PCSSDRIVER: string = "Driver";
+const REGSTR_KEY_PCMTD: string = "MTD-";
+const REGSTR_VAL_PCMTDRIVER: string = "MTD";
+const REGSTR_VAL_HARDWAREID: string = "HardwareID";
+const REGSTR_VAL_INSTALLER: string = "Installer";
+const REGSTR_VAL_INSTALLER_32: string = "Installer32";
+const REGSTR_VAL_INSICON: string = "Icon";
+const REGSTR_VAL_ENUMPROPPAGES: string = "EnumPropPages";
+const REGSTR_VAL_ENUMPROPPAGES_32: string = "EnumPropPages32";
+const REGSTR_VAL_BASICPROPERTIES: string = "BasicProperties";
+const REGSTR_VAL_BASICPROPERTIES_32: string = "BasicProperties32";
+const REGSTR_VAL_COINSTALLERS_32: string = "CoInstallers32";
+const REGSTR_VAL_PRIVATEPROBLEM: string = "PrivateProblem";
+const REGSTR_KEY_CURRENT: string = "Current";
+const REGSTR_KEY_DEFAULT: string = "Default";
+const REGSTR_KEY_MODES: string = "Modes";
+const REGSTR_VAL_MODE: string = "Mode";
+const REGSTR_VAL_BPP: string = "BPP";
+const REGSTR_VAL_HRES: string = "HRes";
+const REGSTR_VAL_VRES: string = "VRes";
+const REGSTR_VAL_FONTSIZE: string = "FontSize";
+const REGSTR_VAL_DRV: string = "drv";
+const REGSTR_VAL_GRB: string = "grb";
+const REGSTR_VAL_VDD: string = "vdd";
+const REGSTR_VAL_VER: string = "Ver";
+const REGSTR_VAL_MAXRES: string = "MaxResolution";
+const REGSTR_VAL_DPMS: string = "DPMS";
+const REGSTR_VAL_RESUMERESET: string = "ResumeReset";
+const REGSTR_KEY_SYSTEM: string = "System";
+const REGSTR_KEY_USER: string = "User";
+const REGSTR_VAL_DPI: string = "dpi";
+const REGSTR_VAL_PCICOPTIONS: string = "PCICOptions";
+const PCIC_DEFAULT_IRQMASK: u32 = 20152;
+const PCIC_DEFAULT_NUMSOCKETS: u32 = 0;
+const REGSTR_VAL_PCICIRQMAP: string = "PCICIRQMap";
+const REGSTR_VAL_CUSTOMCOLORS: string = "CustomColors";
+const REGSTR_VALUE_USESCRPASSWORD: string = "ScreenSaveUsePassword";
+const REGSTR_VALUE_SCRPASSWORD: string = "ScreenSave_Data";
+const REGSTR_VALUE_LOWPOWERTIMEOUT: string = "ScreenSaveLowPowerTimeout";
+const REGSTR_VALUE_POWEROFFTIMEOUT: string = "ScreenSavePowerOffTimeout";
+const REGSTR_VALUE_LOWPOWERACTIVE: string = "ScreenSaveLowPowerActive";
+const REGSTR_VALUE_POWEROFFACTIVE: string = "ScreenSavePowerOffActive";
+const REGSTR_VAL_SYSTRAYSVCS: string = "Services";
+const REGSTR_VAL_SYSTRAYBATFLAGS: string = "PowerFlags";
+const REGSTR_VAL_SYSTRAYPCCARDFLAGS: string = "PCMCIAFlags";
+const REGSTR_PATH_NETWORK_USERSETTINGS: string = "Network";
+const REGSTR_VAL_REMOTE_PATH: string = "RemotePath";
+const REGSTR_VAL_USER_NAME: string = "UserName";
+const REGSTR_VAL_PROVIDER_NAME: string = "ProviderName";
+const REGSTR_VAL_CONNECTION_TYPE: string = "ConnectionType";
+const REGSTR_VAL_UPGRADE: string = "Upgrade";
+const REGSTR_VAL_MUSTBEVALIDATED: string = "MustBeValidated";
+const REGSTR_VAL_RUNLOGINSCRIPT: string = "ProcessLoginScript";
+const REGSTR_VAL_AUTHENT_AGENT: string = "AuthenticatingAgent";
+const REGSTR_VAL_PREFREDIR: string = "PreferredRedir";
+const REGSTR_VAL_AUTOSTART: string = "AutoStart";
+const REGSTR_VAL_AUTOLOGON: string = "AutoLogon";
+const REGSTR_VAL_NETCARD: string = "Netcard";
+const REGSTR_VAL_TRANSPORT: string = "Transport";
+const REGSTR_VAL_DYNAMIC: string = "Dynamic";
+const REGSTR_VAL_TRANSITION: string = "Transition";
+const REGSTR_VAL_STATICDRIVE: string = "StaticDrive";
+const REGSTR_VAL_LOADHI: string = "LoadHi";
+const REGSTR_VAL_LOADRMDRIVERS: string = "LoadRMDrivers";
+const REGSTR_VAL_SETUPN: string = "SetupN";
+const REGSTR_VAL_SETUPNPATH: string = "SetupNPath";
+const REGSTR_VAL_WRKGRP_FORCEMAPPING: string = "WrkgrpForceMapping";
+const REGSTR_VAL_WRKGRP_REQUIRED: string = "WrkgrpRequired";
+const REGSTR_VAL_CURRENT_USER: string = "Current User";
+const REGSTR_VAL_PWDPROVIDER_PATH: string = "ProviderPath";
+const REGSTR_VAL_PWDPROVIDER_DESC: string = "Description";
+const REGSTR_VAL_PWDPROVIDER_CHANGEPWD: string = "ChangePassword";
+const REGSTR_VAL_PWDPROVIDER_CHANGEPWDHWND: string = "ChangePasswordHwnd";
+const REGSTR_VAL_PWDPROVIDER_GETPWDSTATUS: string = "GetPasswordStatus";
+const REGSTR_VAL_PWDPROVIDER_ISNP: string = "NetworkProvider";
+const REGSTR_VAL_PWDPROVIDER_CHANGEORDER: string = "ChangeOrder";
+const REGSTR_VALUE_ENABLE: string = "Enable";
+const REGSTR_VALUE_VERBOSE: string = "Verbose";
+const REGSTR_VALUE_NETPATH: string = "NetworkPath";
+const REGSTR_VALUE_DEFAULTLOC: string = "UseDefaultNetLocation";
+const REGSTR_KEY_NETWORK: string = "Network";
+const REGSTR_KEY_PRINTERS: string = "Printers";
+const REGSTR_KEY_WINOLDAPP: string = "WinOldApp";
+const REGSTR_KEY_EXPLORER: string = "Explorer";
+const REGSTR_VAL_NOFILESHARING: string = "NoFileSharing";
+const REGSTR_VAL_NOPRINTSHARING: string = "NoPrintSharing";
+const REGSTR_VAL_NOFILESHARINGCTRL: string = "NoFileSharingControl";
+const REGSTR_VAL_NOPRINTSHARINGCTRL: string = "NoPrintSharingControl";
+const REGSTR_VAL_HIDESHAREPWDS: string = "HideSharePwds";
+const REGSTR_VAL_DISABLEPWDCACHING: string = "DisablePwdCaching";
+const REGSTR_VAL_ALPHANUMPWDS: string = "AlphanumPwds";
+const REGSTR_VAL_NETSETUP_DISABLE: string = "NoNetSetup";
+const REGSTR_VAL_NETSETUP_NOCONFIGPAGE: string = "NoNetSetupConfigPage";
+const REGSTR_VAL_NETSETUP_NOIDPAGE: string = "NoNetSetupIDPage";
+const REGSTR_VAL_NETSETUP_NOSECURITYPAGE: string = "NoNetSetupSecurityPage";
+const REGSTR_VAL_SYSTEMCPL_NOVIRTMEMPAGE: string = "NoVirtMemPage";
+const REGSTR_VAL_SYSTEMCPL_NODEVMGRPAGE: string = "NoDevMgrPage";
+const REGSTR_VAL_SYSTEMCPL_NOCONFIGPAGE: string = "NoConfigPage";
+const REGSTR_VAL_SYSTEMCPL_NOFILESYSPAGE: string = "NoFileSysPage";
+const REGSTR_VAL_DISPCPL_NODISPCPL: string = "NoDispCPL";
+const REGSTR_VAL_DISPCPL_NOBACKGROUNDPAGE: string = "NoDispBackgroundPage";
+const REGSTR_VAL_DISPCPL_NOSCRSAVPAGE: string = "NoDispScrSavPage";
+const REGSTR_VAL_DISPCPL_NOAPPEARANCEPAGE: string = "NoDispAppearancePage";
+const REGSTR_VAL_DISPCPL_NOSETTINGSPAGE: string = "NoDispSettingsPage";
+const REGSTR_VAL_SECCPL_NOSECCPL: string = "NoSecCPL";
+const REGSTR_VAL_SECCPL_NOPWDPAGE: string = "NoPwdPage";
+const REGSTR_VAL_SECCPL_NOADMINPAGE: string = "NoAdminPage";
+const REGSTR_VAL_SECCPL_NOPROFILEPAGE: string = "NoProfilePage";
+const REGSTR_VAL_PRINTERS_HIDETABS: string = "NoPrinterTabs";
+const REGSTR_VAL_PRINTERS_NODELETE: string = "NoDeletePrinter";
+const REGSTR_VAL_PRINTERS_NOADD: string = "NoAddPrinter";
+const REGSTR_VAL_WINOLDAPP_DISABLED: string = "Disabled";
+const REGSTR_VAL_WINOLDAPP_NOREALMODE: string = "NoRealMode";
+const REGSTR_VAL_NOENTIRENETWORK: string = "NoEntireNetwork";
+const REGSTR_VAL_NOWORKGROUPCONTENTS: string = "NoWorkgroupContents";
+const REGSTR_VAL_UNDOCK_WITHOUT_LOGON: string = "UndockWithoutLogon";
+const REGSTR_VAL_MINPWDLEN: string = "MinPwdLen";
+const REGSTR_VAL_PWDEXPIRATION: string = "PwdExpiration";
+const REGSTR_VAL_WIN31PROVIDER: string = "Win31Provider";
+const REGSTR_VAL_DISABLEREGTOOLS: string = "DisableRegistryTools";
+const REGSTR_VAL_LEGALNOTICECAPTION: string = "LegalNoticeCaption";
+const REGSTR_VAL_LEGALNOTICETEXT: string = "LegalNoticeText";
+const REGSTR_VAL_DRIVE_SPINDOWN: string = "NoDispSpinDown";
+const REGSTR_VAL_SHUTDOWN_FLAGS: string = "ShutdownFlags";
+const REGSTR_VAL_RESTRICTRUN: string = "RestrictRun";
+const REGSTR_KEY_POL_USERS: string = "Users";
+const REGSTR_KEY_POL_COMPUTERS: string = "Computers";
+const REGSTR_KEY_POL_USERGROUPS: string = "UserGroups";
+const REGSTR_KEY_POL_DEFAULT: string = ".default";
+const REGSTR_VAL_TZBIAS: string = "Bias";
+const REGSTR_VAL_TZDLTBIAS: string = "DaylightBias";
+const REGSTR_VAL_TZSTDBIAS: string = "StandardBias";
+const REGSTR_VAL_TZACTBIAS: string = "ActiveTimeBias";
+const REGSTR_VAL_TZDLTFLAG: string = "DaylightFlag";
+const REGSTR_VAL_TZSTDSTART: string = "StandardStart";
+const REGSTR_VAL_TZDLTSTART: string = "DaylightStart";
+const REGSTR_VAL_TZDLTNAME: string = "DaylightName";
+const REGSTR_VAL_TZSTDNAME: string = "StandardName";
+const REGSTR_VAL_TZNOCHANGESTART: string = "NoChangeStart";
+const REGSTR_VAL_TZNOCHANGEEND: string = "NoChangeEnd";
+const REGSTR_VAL_TZNOAUTOTIME: string = "DisableAutoDaylightTimeSet";
+const REGSTR_VAL_COMPUTRNAME: string = "ComputerName";
+const REGSTR_VAL_FORCEREBOOT: string = "ForceReboot";
+const REGSTR_VAL_SETUPPROGRAMRAN: string = "SetupProgramRan";
+const REGSTR_VAL_DOES_POLLING: string = "PollingSupportNeeded";
+const REGSTR_VAL_UNINSTALLER_DISPLAYNAME: string = "DisplayName";
+const REGSTR_VAL_UNINSTALLER_COMMANDLINE: string = "UninstallString";
+const REGSTR_VAL_REINSTALL_DISPLAYNAME: string = "DisplayName";
+const REGSTR_VAL_REINSTALL_STRING: string = "ReinstallString";
+const REGSTR_VAL_REINSTALL_DEVICEINSTANCEIDS: string = "DeviceInstanceIds";
+const REGSTR_PATH_CHECKDISKSET: string = "Settings";
+const REGSTR_PATH_CHECKDISKUDRVS: string = "NoUnknownDDErrDrvs";
+const REGSTR_VAL_FAULT_LOGFILE: string = "LogFile";
+const REGSTR_VAL_AEDEBUG_DEBUGGER: string = "Debugger";
+const REGSTR_VAL_AEDEBUG_AUTO: string = "Auto";
+const REGSTR_VAL_REGITEMDELETEMESSAGE: string = "Removal Message";
+const DTRESULTOK: u32 = 0;
+const DTRESULTFIX: u32 = 1;
+const DTRESULTPROB: u32 = 2;
+const DTRESULTPART: u32 = 3;
+const REGSTR_VAL_SHARES_FLAGS: string = "Flags";
+const REGSTR_VAL_SHARES_TYPE: string = "Type";
+const REGSTR_VAL_SHARES_PATH: string = "Path";
+const REGSTR_VAL_SHARES_REMARK: string = "Remark";
+const REGSTR_VAL_SHARES_RW_PASS: string = "Parm1";
+const REGSTR_VAL_SHARES_RO_PASS: string = "Parm2";
+const REGSTR_VAL_START_ON_BOOT: string = "StartOnBoot";
+const REGSTR_VAL_PRINTERS_MASK: string = "PrintersMask";
+const REGSTR_VAL_DOS_SPOOL_MASK: string = "DOSSpoolMask";
+const REGSTR_KEY_JOYCURR: string = "CurrentJoystickSettings";
+const REGSTR_KEY_JOYSETTINGS: string = "JoystickSettings";
+const REGSTR_VAL_JOYUSERVALUES: string = "JoystickUserValues";
+const REGSTR_VAL_JOYCALLOUT: string = "JoystickCallout";
+const REGSTR_VAL_JOYNCONFIG: string = "Joystick%dConfiguration";
+const REGSTR_VAL_JOYNOEMNAME: string = "Joystick%dOEMName";
+const REGSTR_VAL_JOYNOEMCALLOUT: string = "Joystick%dOEMCallout";
+const REGSTR_VAL_JOYOEMCALLOUT: string = "OEMCallout";
+const REGSTR_VAL_JOYOEMNAME: string = "OEMName";
+const REGSTR_VAL_JOYOEMDATA: string = "OEMData";
+const REGSTR_VAL_JOYOEMXYLABEL: string = "OEMXYLabel";
+const REGSTR_VAL_JOYOEMZLABEL: string = "OEMZLabel";
+const REGSTR_VAL_JOYOEMRLABEL: string = "OEMRLabel";
+const REGSTR_VAL_JOYOEMPOVLABEL: string = "OEMPOVLabel";
+const REGSTR_VAL_JOYOEMULABEL: string = "OEMULabel";
+const REGSTR_VAL_JOYOEMVLABEL: string = "OEMVLabel";
+const REGSTR_VAL_JOYOEMTESTMOVEDESC: string = "OEMTestMoveDesc";
+const REGSTR_VAL_JOYOEMTESTBUTTONDESC: string = "OEMTestButtonDesc";
+const REGSTR_VAL_JOYOEMTESTMOVECAP: string = "OEMTestMoveCap";
+const REGSTR_VAL_JOYOEMTESTBUTTONCAP: string = "OEMTestButtonCap";
+const REGSTR_VAL_JOYOEMTESTWINCAP: string = "OEMTestWinCap";
+const REGSTR_VAL_JOYOEMCALCAP: string = "OEMCalCap";
+const REGSTR_VAL_JOYOEMCALWINCAP: string = "OEMCalWinCap";
+const REGSTR_VAL_JOYOEMCAL1: string = "OEMCal1";
+const REGSTR_VAL_JOYOEMCAL2: string = "OEMCal2";
+const REGSTR_VAL_JOYOEMCAL3: string = "OEMCal3";
+const REGSTR_VAL_JOYOEMCAL4: string = "OEMCal4";
+const REGSTR_VAL_JOYOEMCAL5: string = "OEMCal5";
+const REGSTR_VAL_JOYOEMCAL6: string = "OEMCal6";
+const REGSTR_VAL_JOYOEMCAL7: string = "OEMCal7";
+const REGSTR_VAL_JOYOEMCAL8: string = "OEMCal8";
+const REGSTR_VAL_JOYOEMCAL9: string = "OEMCal9";
+const REGSTR_VAL_JOYOEMCAL10: string = "OEMCal10";
+const REGSTR_VAL_JOYOEMCAL11: string = "OEMCal11";
+const REGSTR_VAL_JOYOEMCAL12: string = "OEMCal12";
+const REGSTR_VAL_AUDIO_BITMAP: string = "bitmap";
+const REGSTR_VAL_AUDIO_ICON: string = "icon";
+const REGSTR_VAL_SEARCHOPTIONS: string = "SearchOptions";
+const REGSTR_VAL_OPTIONS: string = "Options";
+const REGSTR_VAL_STAT: string = "Status";
+const REGSTR_VAL_TABLE_STAT: string = "TableStatus";
+const REGSTR_VAL_MINIPORT_STAT: string = "MiniportStatus";
+const PIR_OPTION_ENABLED: u32 = 1;
+const PIR_OPTION_REGISTRY: u32 = 2;
+const PIR_OPTION_MSSPEC: u32 = 4;
+const PIR_OPTION_REALMODE: u32 = 8;
+const PIR_OPTION_DEFAULT: u32 = 15;
+const PIR_STATUS_ERROR: u32 = 0;
+const PIR_STATUS_ENABLED: u32 = 1;
+const PIR_STATUS_DISABLED: u32 = 2;
+const PIR_STATUS_MAX: u32 = 3;
+const PIR_STATUS_TABLE_REGISTRY: u32 = 0;
+const PIR_STATUS_TABLE_MSSPEC: u32 = 1;
+const PIR_STATUS_TABLE_REALMODE: u32 = 2;
+const PIR_STATUS_TABLE_NONE: u32 = 3;
+const PIR_STATUS_TABLE_ERROR: u32 = 4;
+const PIR_STATUS_TABLE_BAD: u32 = 5;
+const PIR_STATUS_TABLE_SUCCESS: u32 = 6;
+const PIR_STATUS_TABLE_MAX: u32 = 7;
+const PIR_STATUS_MINIPORT_NORMAL: u32 = 0;
+const PIR_STATUS_MINIPORT_COMPATIBLE: u32 = 1;
+const PIR_STATUS_MINIPORT_OVERRIDE: u32 = 2;
+const PIR_STATUS_MINIPORT_NONE: u32 = 3;
+const PIR_STATUS_MINIPORT_ERROR: u32 = 4;
+const PIR_STATUS_MINIPORT_NOKEY: u32 = 5;
+const PIR_STATUS_MINIPORT_SUCCESS: u32 = 6;
+const PIR_STATUS_MINIPORT_INVALID: u32 = 7;
+const PIR_STATUS_MINIPORT_MAX: u32 = 8;
+const LASTGOOD_OPERATION: u32 = 255;
+const LASTGOOD_OPERATION_NOPOSTPROC: u32 = 0;
+const LASTGOOD_OPERATION_DELETE: u32 = 1;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regclosekey
+[Export("ADVAPI32.dll"), System] fn RegCloseKey(hKey: HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regoverridepredefkey
+[Export("ADVAPI32.dll"), System] fn RegOverridePredefKey(hKey: HKEY, hNewHKey: HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenuserclassesroot
+[Export("ADVAPI32.dll"), System] fn RegOpenUserClassesRoot(hToken: Win32.Foundation.HANDLE, dwOptions: u32, samDesired: u32, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopencurrentuser
+[Export("ADVAPI32.dll"), System] fn RegOpenCurrentUser(samDesired: u32, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdisablepredefinedcache
+[Export("ADVAPI32.dll"), System] fn RegDisablePredefinedCache() Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdisablepredefinedcacheex
+[Export("ADVAPI32.dll"), System] fn RegDisablePredefinedCacheEx() Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regconnectregistrya
+[Export("ADVAPI32.dll"), System] fn RegConnectRegistryA(lpMachineName: ?cstring, hKey: HKEY, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regconnectregistryw
+[Export("ADVAPI32.dll"), System] fn RegConnectRegistryW(lpMachineName: ?osstring, hKey: HKEY, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+[Export("ADVAPI32.dll"), System] fn RegConnectRegistryExA(lpMachineName: ?cstring, hKey: HKEY, Flags: u32, phkResult: *HKEY) i32;
+[Export("ADVAPI32.dll"), System] fn RegConnectRegistryExW(lpMachineName: ?osstring, hKey: HKEY, Flags: u32, phkResult: *HKEY) i32;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeya
+[Export("ADVAPI32.dll"), System] fn RegCreateKeyA(hKey: HKEY, lpSubKey: ?cstring, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeyw
+[Export("ADVAPI32.dll"), System] fn RegCreateKeyW(hKey: HKEY, lpSubKey: ?osstring, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeyexa
+[Export("ADVAPI32.dll"), System] fn RegCreateKeyExA(hKey: HKEY, lpSubKey: cstring, Reserved: u32, lpClass: ?*utf8, dwOptions: REG_OPEN_CREATE_OPTIONS, samDesired: REG_SAM_FLAGS, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, phkResult: *HKEY, lpdwDisposition: ?*REG_CREATE_KEY_DISPOSITION) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeyexw
+[Export("ADVAPI32.dll"), System] fn RegCreateKeyExW(hKey: HKEY, lpSubKey: osstring, Reserved: u32, lpClass: ?*utf16, dwOptions: REG_OPEN_CREATE_OPTIONS, samDesired: REG_SAM_FLAGS, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, phkResult: *HKEY, lpdwDisposition: ?*REG_CREATE_KEY_DISPOSITION) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeytransacteda
+[Export("ADVAPI32.dll"), System] fn RegCreateKeyTransactedA(hKey: HKEY, lpSubKey: cstring, Reserved: u32, lpClass: ?*utf8, dwOptions: REG_OPEN_CREATE_OPTIONS, samDesired: REG_SAM_FLAGS, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, phkResult: *HKEY, lpdwDisposition: ?*REG_CREATE_KEY_DISPOSITION, hTransaction: Win32.Foundation.HANDLE, pExtendedParemeter: ?*void) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcreatekeytransactedw
+[Export("ADVAPI32.dll"), System] fn RegCreateKeyTransactedW(hKey: HKEY, lpSubKey: osstring, Reserved: u32, lpClass: ?*utf16, dwOptions: REG_OPEN_CREATE_OPTIONS, samDesired: REG_SAM_FLAGS, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, phkResult: *HKEY, lpdwDisposition: ?*REG_CREATE_KEY_DISPOSITION, hTransaction: Win32.Foundation.HANDLE, pExtendedParemeter: ?*void) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeya
+[Export("ADVAPI32.dll"), System] fn RegDeleteKeyA(hKey: HKEY, lpSubKey: cstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyw
+[Export("ADVAPI32.dll"), System] fn RegDeleteKeyW(hKey: HKEY, lpSubKey: osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyexa
+[Export("ADVAPI32.dll"), System] fn RegDeleteKeyExA(hKey: HKEY, lpSubKey: cstring, samDesired: u32, Reserved: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyexw
+[Export("ADVAPI32.dll"), System] fn RegDeleteKeyExW(hKey: HKEY, lpSubKey: osstring, samDesired: u32, Reserved: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeytransacteda
+[Export("ADVAPI32.dll"), System] fn RegDeleteKeyTransactedA(hKey: HKEY, lpSubKey: cstring, samDesired: u32, Reserved: u32, hTransaction: Win32.Foundation.HANDLE, pExtendedParameter: ?*void) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeytransactedw
+[Export("ADVAPI32.dll"), System] fn RegDeleteKeyTransactedW(hKey: HKEY, lpSubKey: osstring, samDesired: u32, Reserved: u32, hTransaction: Win32.Foundation.HANDLE, pExtendedParameter: ?*void) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdisablereflectionkey
+[Export("ADVAPI32.dll"), System] fn RegDisableReflectionKey(hBase: HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenablereflectionkey
+[Export("ADVAPI32.dll"), System] fn RegEnableReflectionKey(hBase: HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryreflectionkey
+[Export("ADVAPI32.dll"), System] fn RegQueryReflectionKey(hBase: HKEY, bIsReflectionDisabled: *Win32.Foundation.BOOL) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletevaluea
+[Export("ADVAPI32.dll"), System] fn RegDeleteValueA(hKey: HKEY, lpValueName: ?cstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletevaluew
+[Export("ADVAPI32.dll"), System] fn RegDeleteValueW(hKey: HKEY, lpValueName: ?osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeya
+[Export("ADVAPI32.dll"), System] fn RegEnumKeyA(hKey: HKEY, dwIndex: u32, lpName: ?*utf8, cchName: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeyw
+[Export("ADVAPI32.dll"), System] fn RegEnumKeyW(hKey: HKEY, dwIndex: u32, lpName: ?*utf16, cchName: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeyexa
+[Export("ADVAPI32.dll"), System] fn RegEnumKeyExA(hKey: HKEY, dwIndex: u32, lpName: ?*utf8, lpcchName: *u32, lpReserved: ?*u32, lpClass: ?*utf8, lpcchClass: ?*u32, lpftLastWriteTime: ?*Win32.Foundation.FILETIME) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumkeyexw
+[Export("ADVAPI32.dll"), System] fn RegEnumKeyExW(hKey: HKEY, dwIndex: u32, lpName: ?*utf16, lpcchName: *u32, lpReserved: ?*u32, lpClass: ?*utf16, lpcchClass: ?*u32, lpftLastWriteTime: ?*Win32.Foundation.FILETIME) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumvaluea
+[Export("ADVAPI32.dll"), System] fn RegEnumValueA(hKey: HKEY, dwIndex: u32, lpValueName: ?*utf8, lpcchValueName: *u32, lpReserved: ?*u32, lpType: ?*u32, lpData: ?*u8, lpcbData: ?*u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regenumvaluew
+[Export("ADVAPI32.dll"), System] fn RegEnumValueW(hKey: HKEY, dwIndex: u32, lpValueName: ?*utf16, lpcchValueName: *u32, lpReserved: ?*u32, lpType: ?*u32, lpData: ?*u8, lpcbData: ?*u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regflushkey
+[Export("ADVAPI32.dll"), System] fn RegFlushKey(hKey: HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-reggetkeysecurity
+[Export("ADVAPI32.dll"), System] fn RegGetKeySecurity(hKey: HKEY, SecurityInformation: Win32.Security.OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: Win32.Security.PSECURITY_DESCRIPTOR, lpcbSecurityDescriptor: *u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadkeya
+[Export("ADVAPI32.dll"), System] fn RegLoadKeyA(hKey: HKEY, lpSubKey: ?cstring, lpFile: cstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadkeyw
+[Export("ADVAPI32.dll"), System] fn RegLoadKeyW(hKey: HKEY, lpSubKey: ?osstring, lpFile: osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regnotifychangekeyvalue
+[Export("ADVAPI32.dll"), System] fn RegNotifyChangeKeyValue(hKey: HKEY, bWatchSubtree: Win32.Foundation.BOOL, dwNotifyFilter: REG_NOTIFY_FILTER, hEvent: Win32.Foundation.HANDLE, fAsynchronous: Win32.Foundation.BOOL) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeya
+[Export("ADVAPI32.dll"), System] fn RegOpenKeyA(hKey: HKEY, lpSubKey: ?cstring, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyw
+[Export("ADVAPI32.dll"), System] fn RegOpenKeyW(hKey: HKEY, lpSubKey: ?osstring, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexa
+[Export("ADVAPI32.dll"), System] fn RegOpenKeyExA(hKey: HKEY, lpSubKey: ?cstring, ulOptions: u32, samDesired: REG_SAM_FLAGS, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeyexw
+[Export("ADVAPI32.dll"), System] fn RegOpenKeyExW(hKey: HKEY, lpSubKey: ?osstring, ulOptions: u32, samDesired: REG_SAM_FLAGS, phkResult: *HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeytransacteda
+[Export("ADVAPI32.dll"), System] fn RegOpenKeyTransactedA(hKey: HKEY, lpSubKey: ?cstring, ulOptions: u32, samDesired: REG_SAM_FLAGS, phkResult: *HKEY, hTransaction: Win32.Foundation.HANDLE, pExtendedParemeter: ?*void) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regopenkeytransactedw
+[Export("ADVAPI32.dll"), System] fn RegOpenKeyTransactedW(hKey: HKEY, lpSubKey: ?osstring, ulOptions: u32, samDesired: REG_SAM_FLAGS, phkResult: *HKEY, hTransaction: Win32.Foundation.HANDLE, pExtendedParemeter: ?*void) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryinfokeya
+[Export("ADVAPI32.dll"), System] fn RegQueryInfoKeyA(hKey: HKEY, lpClass: ?*utf8, lpcchClass: ?*u32, lpReserved: ?*u32, lpcSubKeys: ?*u32, lpcbMaxSubKeyLen: ?*u32, lpcbMaxClassLen: ?*u32, lpcValues: ?*u32, lpcbMaxValueNameLen: ?*u32, lpcbMaxValueLen: ?*u32, lpcbSecurityDescriptor: ?*u32, lpftLastWriteTime: ?*Win32.Foundation.FILETIME) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryinfokeyw
+[Export("ADVAPI32.dll"), System] fn RegQueryInfoKeyW(hKey: HKEY, lpClass: ?*utf16, lpcchClass: ?*u32, lpReserved: ?*u32, lpcSubKeys: ?*u32, lpcbMaxSubKeyLen: ?*u32, lpcbMaxClassLen: ?*u32, lpcValues: ?*u32, lpcbMaxValueNameLen: ?*u32, lpcbMaxValueLen: ?*u32, lpcbSecurityDescriptor: ?*u32, lpftLastWriteTime: ?*Win32.Foundation.FILETIME) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvaluea
+[Export("ADVAPI32.dll"), System] fn RegQueryValueA(hKey: HKEY, lpSubKey: ?cstring, lpData: ?*utf8, lpcbData: ?*i32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvaluew
+[Export("ADVAPI32.dll"), System] fn RegQueryValueW(hKey: HKEY, lpSubKey: ?osstring, lpData: ?*utf16, lpcbData: ?*i32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regquerymultiplevaluesa
+[Export("ADVAPI32.dll"), System] fn RegQueryMultipleValuesA(hKey: HKEY, val_list: *VALENTA, num_vals: u32, lpValueBuf: ?*utf8, ldwTotsize: ?*u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regquerymultiplevaluesw
+[Export("ADVAPI32.dll"), System] fn RegQueryMultipleValuesW(hKey: HKEY, val_list: *VALENTW, num_vals: u32, lpValueBuf: ?*utf16, ldwTotsize: ?*u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvalueexa
+[Export("ADVAPI32.dll"), System] fn RegQueryValueExA(hKey: HKEY, lpValueName: ?cstring, lpReserved: ?*u32, lpType: ?*REG_VALUE_TYPE, lpData: ?*u8, lpcbData: ?*u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regqueryvalueexw
+[Export("ADVAPI32.dll"), System] fn RegQueryValueExW(hKey: HKEY, lpValueName: ?osstring, lpReserved: ?*u32, lpType: ?*REG_VALUE_TYPE, lpData: ?*u8, lpcbData: ?*u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regreplacekeya
+[Export("ADVAPI32.dll"), System] fn RegReplaceKeyA(hKey: HKEY, lpSubKey: ?cstring, lpNewFile: cstring, lpOldFile: cstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regreplacekeyw
+[Export("ADVAPI32.dll"), System] fn RegReplaceKeyW(hKey: HKEY, lpSubKey: ?osstring, lpNewFile: osstring, lpOldFile: osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regrestorekeya
+[Export("ADVAPI32.dll"), System] fn RegRestoreKeyA(hKey: HKEY, lpFile: cstring, dwFlags: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regrestorekeyw
+[Export("ADVAPI32.dll"), System] fn RegRestoreKeyW(hKey: HKEY, lpFile: osstring, dwFlags: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regrenamekey
+[Export("ADVAPI32.dll"), System] fn RegRenameKey(hKey: HKEY, lpSubKeyName: ?osstring, lpNewKeyName: osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsavekeya
+[Export("ADVAPI32.dll"), System] fn RegSaveKeyA(hKey: HKEY, lpFile: cstring, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsavekeyw
+[Export("ADVAPI32.dll"), System] fn RegSaveKeyW(hKey: HKEY, lpFile: osstring, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetkeysecurity
+[Export("ADVAPI32.dll"), System] fn RegSetKeySecurity(hKey: HKEY, SecurityInformation: Win32.Security.OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: Win32.Security.PSECURITY_DESCRIPTOR) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvaluea
+[Export("ADVAPI32.dll"), System] fn RegSetValueA(hKey: HKEY, lpSubKey: ?cstring, dwType: REG_VALUE_TYPE, lpData: ?cstring, cbData: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvaluew
+[Export("ADVAPI32.dll"), System] fn RegSetValueW(hKey: HKEY, lpSubKey: ?osstring, dwType: REG_VALUE_TYPE, lpData: ?osstring, cbData: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvalueexa
+[Export("ADVAPI32.dll"), System] fn RegSetValueExA(hKey: HKEY, lpValueName: ?cstring, Reserved: u32, dwType: REG_VALUE_TYPE, lpData: ?*u8, cbData: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetvalueexw
+[Export("ADVAPI32.dll"), System] fn RegSetValueExW(hKey: HKEY, lpValueName: ?osstring, Reserved: u32, dwType: REG_VALUE_TYPE, lpData: ?*u8, cbData: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regunloadkeya
+[Export("ADVAPI32.dll"), System] fn RegUnLoadKeyA(hKey: HKEY, lpSubKey: ?cstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regunloadkeyw
+[Export("ADVAPI32.dll"), System] fn RegUnLoadKeyW(hKey: HKEY, lpSubKey: ?osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyvaluea
+[Export("ADVAPI32.dll"), System] fn RegDeleteKeyValueA(hKey: HKEY, lpSubKey: ?cstring, lpValueName: ?cstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletekeyvaluew
+[Export("ADVAPI32.dll"), System] fn RegDeleteKeyValueW(hKey: HKEY, lpSubKey: ?osstring, lpValueName: ?osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetkeyvaluea
+[Export("ADVAPI32.dll"), System] fn RegSetKeyValueA(hKey: HKEY, lpSubKey: ?cstring, lpValueName: ?cstring, dwType: u32, lpData: ?*void, cbData: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsetkeyvaluew
+[Export("ADVAPI32.dll"), System] fn RegSetKeyValueW(hKey: HKEY, lpSubKey: ?osstring, lpValueName: ?osstring, dwType: u32, lpData: ?*void, cbData: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletetreea
+[Export("ADVAPI32.dll"), System] fn RegDeleteTreeA(hKey: HKEY, lpSubKey: ?cstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regdeletetreew
+[Export("ADVAPI32.dll"), System] fn RegDeleteTreeW(hKey: HKEY, lpSubKey: ?osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcopytreea
+[Export("ADVAPI32.dll"), System] fn RegCopyTreeA(hKeySrc: HKEY, lpSubKey: ?cstring, hKeyDest: HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-reggetvaluea
+[Export("ADVAPI32.dll"), System] fn RegGetValueA(hkey: HKEY, lpSubKey: ?cstring, lpValue: ?cstring, dwFlags: REG_ROUTINE_FLAGS, pdwType: ?*REG_VALUE_TYPE, pvData: ?*void, pcbData: ?*u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-reggetvaluew
+[Export("ADVAPI32.dll"), System] fn RegGetValueW(hkey: HKEY, lpSubKey: ?osstring, lpValue: ?osstring, dwFlags: REG_ROUTINE_FLAGS, pdwType: ?*REG_VALUE_TYPE, pvData: ?*void, pcbData: ?*u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regcopytreew
+[Export("ADVAPI32.dll"), System] fn RegCopyTreeW(hKeySrc: HKEY, lpSubKey: ?osstring, hKeyDest: HKEY) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadmuistringa
+[Export("ADVAPI32.dll"), System] fn RegLoadMUIStringA(hKey: HKEY, pszValue: ?cstring, pszOutBuf: ?*utf8, cbOutBuf: u32, pcbData: ?*u32, Flags: u32, pszDirectory: ?cstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadmuistringw
+[Export("ADVAPI32.dll"), System] fn RegLoadMUIStringW(hKey: HKEY, pszValue: ?osstring, pszOutBuf: ?*utf16, cbOutBuf: u32, pcbData: ?*u32, Flags: u32, pszDirectory: ?osstring) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadappkeya
+[Export("ADVAPI32.dll"), System] fn RegLoadAppKeyA(lpFile: cstring, phkResult: *HKEY, samDesired: u32, dwOptions: u32, Reserved: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regloadappkeyw
+[Export("ADVAPI32.dll"), System] fn RegLoadAppKeyW(lpFile: osstring, phkResult: *HKEY, samDesired: u32, dwOptions: u32, Reserved: u32) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsavekeyexa
+[Export("ADVAPI32.dll"), System] fn RegSaveKeyExA(hKey: HKEY, lpFile: cstring, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, Flags: REG_SAVE_FORMAT) Win32.Foundation.WIN32_ERROR;
+/// https://learn.microsoft.com/windows/win32/api/winreg/nf-winreg-regsavekeyexw
+[Export("ADVAPI32.dll"), System] fn RegSaveKeyExW(hKey: HKEY, lpFile: osstring, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, Flags: REG_SAVE_FORMAT) Win32.Foundation.WIN32_ERROR;
+[Export("api-ms-win-core-state-helpers-l1-1-0.dll"), System] fn GetRegistryValueWithFallbackW(hkeyPrimary: HKEY, pwszPrimarySubKey: ?osstring, hkeyFallback: HKEY, pwszFallbackSubKey: ?osstring, pwszValue: osstring, dwFlags: u32, pdwType: ?*u32, pvData: ?*void, cbDataIn: u32, pcbDataOut: ?*u32) Win32.Foundation.WIN32_ERROR;
+
+enum REG_VALUE_TYPE: u32 {
+    REG_NONE = 0,
+    REG_SZ = 1,
+    REG_EXPAND_SZ = 2,
+    REG_BINARY = 3,
+    REG_DWORD = 4,
+    REG_DWORD_LITTLE_ENDIAN = 4,
+    REG_DWORD_BIG_ENDIAN = 5,
+    REG_LINK = 6,
+    REG_MULTI_SZ = 7,
+    REG_RESOURCE_LIST = 8,
+    REG_FULL_RESOURCE_DESCRIPTOR = 9,
+    REG_RESOURCE_REQUIREMENTS_LIST = 10,
+    REG_QWORD = 11,
+    REG_QWORD_LITTLE_ENDIAN = 11,
+}
+
+bitfield REG_SAM_FLAGS: u32 {
+    [Bit(0)] KEY_QUERY_VALUE: bool,
+    [Bit(1)] KEY_SET_VALUE: bool,
+    [Bit(2)] KEY_CREATE_SUB_KEY: bool,
+    [Bit(3)] KEY_ENUMERATE_SUB_KEYS: bool,
+    [Bit(4)] KEY_NOTIFY: bool,
+    [Bit(5)] KEY_CREATE_LINK: bool,
+    [Bit(9)] KEY_WOW64_32KEY: bool,
+    [Bit(8)] KEY_WOW64_64KEY: bool,
+    const KEY_WOW64_RES: REG_SAM_FLAGS = { KEY_WOW64_64KEY: true, KEY_WOW64_32KEY: true },
+    const KEY_READ: REG_SAM_FLAGS = 0x20019,
+    const KEY_WRITE: REG_SAM_FLAGS = 0x20006,
+    const KEY_EXECUTE: REG_SAM_FLAGS = 0x20019,
+    const KEY_ALL_ACCESS: REG_SAM_FLAGS = 0xf003f,
+}
+
+bitfield REG_OPEN_CREATE_OPTIONS: u32 {
+    [Bit(0)] REG_OPTION_VOLATILE: bool,
+    [Bit(1)] REG_OPTION_CREATE_LINK: bool,
+    [Bit(2)] REG_OPTION_BACKUP_RESTORE: bool,
+    [Bit(3)] REG_OPTION_OPEN_LINK: bool,
+    [Bit(4)] REG_OPTION_DONT_VIRTUALIZE: bool,
+    const REG_OPTION_RESERVED: REG_OPEN_CREATE_OPTIONS = {  },
+    const REG_OPTION_NON_VOLATILE: REG_OPEN_CREATE_OPTIONS = {  },
+}
+
+enum REG_CREATE_KEY_DISPOSITION: u32 {
+    REG_CREATED_NEW_KEY = 1,
+    REG_OPENED_EXISTING_KEY = 2,
+}
+
+enum REG_SAVE_FORMAT: u32 {
+    REG_STANDARD_FORMAT = 1,
+    REG_LATEST_FORMAT = 2,
+    REG_NO_COMPRESSION = 4,
+}
+
+enum REG_RESTORE_KEY_FLAGS: i32 {
+    REG_FORCE_RESTORE = 8,
+    REG_WHOLE_HIVE_VOLATILE = 1,
+}
+
+bitfield REG_NOTIFY_FILTER: u32 {
+    [Bit(0)] REG_NOTIFY_CHANGE_NAME: bool,
+    [Bit(1)] REG_NOTIFY_CHANGE_ATTRIBUTES: bool,
+    [Bit(2)] REG_NOTIFY_CHANGE_LAST_SET: bool,
+    [Bit(3)] REG_NOTIFY_CHANGE_SECURITY: bool,
+    [Bit(28)] REG_NOTIFY_THREAD_AGNOSTIC: bool,
+}
+
+bitfield REG_ROUTINE_FLAGS: u32 {
+    [Bit(0)] RRF_RT_REG_NONE: bool,
+    [Bit(1)] RRF_RT_REG_SZ: bool,
+    [Bit(2)] RRF_RT_REG_EXPAND_SZ: bool,
+    [Bit(3)] RRF_RT_REG_BINARY: bool,
+    [Bit(4)] RRF_RT_REG_DWORD: bool,
+    [Bit(5)] RRF_RT_REG_MULTI_SZ: bool,
+    [Bit(6)] RRF_RT_REG_QWORD: bool,
+    [Bit(16)] RRF_SUBKEY_WOW6464KEY: bool,
+    [Bit(17)] RRF_SUBKEY_WOW6432KEY: bool,
+    [Bit(28)] RRF_NOEXPAND: bool,
+    [Bit(29)] RRF_ZEROONFAILURE: bool,
+    const RRF_RT_DWORD: REG_ROUTINE_FLAGS = { RRF_RT_REG_BINARY: true, RRF_RT_REG_DWORD: true },
+    const RRF_RT_QWORD: REG_ROUTINE_FLAGS = { RRF_RT_REG_BINARY: true, RRF_RT_REG_QWORD: true },
+    const RRF_RT_ANY: REG_ROUTINE_FLAGS = 0xffff,
+    const RRF_WOW64_MASK: REG_ROUTINE_FLAGS = { RRF_SUBKEY_WOW6464KEY: true, RRF_SUBKEY_WOW6432KEY: true },
+}
+
+type HKEY: isize;
+
+struct val_context {
+    valuelen: i32,
+    value_context: ?*void,
+    val_buff_ptr: ?*void,
+}
+
+struct PVALUEA {
+    pv_valuename: ?*utf8,
+    pv_valuelen: i32,
+    pv_value_context: ?*void,
+    pv_type: u32,
+}
+
+struct PVALUEW {
+    pv_valuename: ?*utf16,
+    pv_valuelen: i32,
+    pv_value_context: ?*void,
+    pv_type: u32,
+}
+
+[Cdecl]
+type PQUERYHANDLER = *fn(keycontext: *void, val_list: *val_context, num_vals: u32, outputbuffer: *void, total_outlen: *u32, input_blen: u32) u32;
+
+struct REG_PROVIDER {
+    pi_R0_1val: ?PQUERYHANDLER,
+    pi_R0_allvals: ?PQUERYHANDLER,
+    pi_R3_1val: ?PQUERYHANDLER,
+    pi_R3_allvals: ?PQUERYHANDLER,
+    pi_flags: u32,
+    pi_key_context: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winreg/ns-winreg-valenta
+struct VALENTA {
+    ve_valuename: ?*utf8,
+    ve_valuelen: u32,
+    ve_valueptr: usize,
+    ve_type: REG_VALUE_TYPE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winreg/ns-winreg-valentw
+struct VALENTW {
+    ve_valuename: ?*utf16,
+    ve_valuelen: u32,
+    ve_valueptr: usize,
+    ve_type: REG_VALUE_TYPE,
+}
+
+struct DSKTLSYSTEMTIME {
+    wYear: u16,
+    wMonth: u16,
+    wDayOfWeek: u16,
+    wDay: u16,
+    wHour: u16,
+    wMinute: u16,
+    wSecond: u16,
+    wMilliseconds: u16,
+    wResult: u16,
+}

@@ -1,0 +1,143 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Diagnostics.ToolHelp;
+
+bitfield CREATE_TOOLHELP_SNAPSHOT_FLAGS: u32 {
+    [Bit(31)] TH32CS_INHERIT: bool,
+    [Bit(0)] TH32CS_SNAPHEAPLIST: bool,
+    [Bit(3)] TH32CS_SNAPMODULE: bool,
+    [Bit(4)] TH32CS_SNAPMODULE32: bool,
+    [Bit(1)] TH32CS_SNAPPROCESS: bool,
+    [Bit(2)] TH32CS_SNAPTHREAD: bool,
+    const TH32CS_SNAPALL: CREATE_TOOLHELP_SNAPSHOT_FLAGS = { TH32CS_SNAPHEAPLIST: true, TH32CS_SNAPPROCESS: true, TH32CS_SNAPTHREAD: true, TH32CS_SNAPMODULE: true },
+}
+
+enum HEAPENTRY32_FLAGS: u32 {
+    LF32_FIXED = 1,
+    LF32_FREE = 2,
+    LF32_MOVEABLE = 4,
+}
+
+const MAX_MODULE_NAME32: u32 = 255;
+const HF32_DEFAULT: u32 = 1;
+const HF32_SHARED: u32 = 2;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-createtoolhelp32snapshot
+[Export("KERNEL32.dll"), System] fn CreateToolhelp32Snapshot(dwFlags: CREATE_TOOLHELP_SNAPSHOT_FLAGS, th32ProcessID: u32) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listfirst
+[Export("KERNEL32.dll"), System] fn Heap32ListFirst(hSnapshot: Win32.Foundation.HANDLE, lphl: *HEAPLIST32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32listnext
+[Export("KERNEL32.dll"), System] fn Heap32ListNext(hSnapshot: Win32.Foundation.HANDLE, lphl: *HEAPLIST32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32first
+[Export("KERNEL32.dll"), System] fn Heap32First(lphe: *HEAPENTRY32, th32ProcessID: u32, th32HeapID: usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-heap32next
+[Export("KERNEL32.dll"), System] fn Heap32Next(lphe: *HEAPENTRY32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-toolhelp32readprocessmemory
+[Export("KERNEL32.dll"), System] fn Toolhelp32ReadProcessMemory(th32ProcessID: u32, lpBaseAddress: *void, lpBuffer: *void, cbRead: usize, lpNumberOfBytesRead: *usize) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32firstw
+[Export("KERNEL32.dll"), System] fn Process32FirstW(hSnapshot: Win32.Foundation.HANDLE, lppe: *PROCESSENTRY32W) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32nextw
+[Export("KERNEL32.dll"), System] fn Process32NextW(hSnapshot: Win32.Foundation.HANDLE, lppe: *PROCESSENTRY32W) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32first
+[Export("KERNEL32.dll"), System] fn Process32First(hSnapshot: Win32.Foundation.HANDLE, lppe: *PROCESSENTRY32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-process32next
+[Export("KERNEL32.dll"), System] fn Process32Next(hSnapshot: Win32.Foundation.HANDLE, lppe: *PROCESSENTRY32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32first
+[Export("KERNEL32.dll"), System] fn Thread32First(hSnapshot: Win32.Foundation.HANDLE, lpte: *THREADENTRY32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-thread32next
+[Export("KERNEL32.dll"), System] fn Thread32Next(hSnapshot: Win32.Foundation.HANDLE, lpte: *THREADENTRY32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32firstw
+[Export("KERNEL32.dll"), System] fn Module32FirstW(hSnapshot: Win32.Foundation.HANDLE, lpme: *MODULEENTRY32W) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32nextw
+[Export("KERNEL32.dll"), System] fn Module32NextW(hSnapshot: Win32.Foundation.HANDLE, lpme: *MODULEENTRY32W) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32first
+[Export("KERNEL32.dll"), System] fn Module32First(hSnapshot: Win32.Foundation.HANDLE, lpme: *MODULEENTRY32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/nf-tlhelp32-module32next
+[Export("KERNEL32.dll"), System] fn Module32Next(hSnapshot: Win32.Foundation.HANDLE, lpme: *MODULEENTRY32) Win32.Foundation.BOOL;
+
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heaplist32
+struct HEAPLIST32 {
+    dwSize: usize,
+    th32ProcessID: u32,
+    th32HeapID: usize,
+    dwFlags: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-heapentry32
+struct HEAPENTRY32 {
+    dwSize: usize,
+    hHandle: Win32.Foundation.HANDLE,
+    dwAddress: usize,
+    dwBlockSize: usize,
+    dwFlags: HEAPENTRY32_FLAGS,
+    dwLockCount: u32,
+    dwResvd: u32,
+    th32ProcessID: u32,
+    th32HeapID: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32w
+struct PROCESSENTRY32W {
+    dwSize: u32,
+    cntUsage: u32,
+    th32ProcessID: u32,
+    th32DefaultHeapID: usize,
+    th32ModuleID: u32,
+    cntThreads: u32,
+    th32ParentProcessID: u32,
+    pcPriClassBase: i32,
+    dwFlags: u32,
+    szExeFile: [260]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-processentry32
+struct PROCESSENTRY32 {
+    dwSize: u32,
+    cntUsage: u32,
+    th32ProcessID: u32,
+    th32DefaultHeapID: usize,
+    th32ModuleID: u32,
+    cntThreads: u32,
+    th32ParentProcessID: u32,
+    pcPriClassBase: i32,
+    dwFlags: u32,
+    szExeFile: [260]Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-threadentry32
+struct THREADENTRY32 {
+    dwSize: u32,
+    cntUsage: u32,
+    th32ThreadID: u32,
+    th32OwnerProcessID: u32,
+    tpBasePri: i32,
+    tpDeltaPri: i32,
+    dwFlags: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32w
+struct MODULEENTRY32W {
+    dwSize: u32,
+    th32ModuleID: u32,
+    th32ProcessID: u32,
+    GlblcntUsage: u32,
+    ProccntUsage: u32,
+    modBaseAddr: ?*u8,
+    modBaseSize: u32,
+    hModule: Win32.Foundation.HMODULE,
+    szModule: [256]utf16,
+    szExePath: [260]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tlhelp32/ns-tlhelp32-moduleentry32
+struct MODULEENTRY32 {
+    dwSize: u32,
+    th32ModuleID: u32,
+    th32ProcessID: u32,
+    GlblcntUsage: u32,
+    ProccntUsage: u32,
+    modBaseAddr: ?*u8,
+    modBaseSize: u32,
+    hModule: Win32.Foundation.HMODULE,
+    szModule: [256]Win32.Foundation.CHAR,
+    szExePath: [260]Win32.Foundation.CHAR,
+}

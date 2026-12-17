@@ -1,0 +1,316 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Environment;
+
+const ENCLAVE_RUNTIME_POLICY_ALLOW_FULL_DEBUG: u32 = 1;
+const ENCLAVE_RUNTIME_POLICY_ALLOW_DYNAMIC_DEBUG: u32 = 2;
+const ENCLAVE_UNSEAL_FLAG_STALE_KEY: u32 = 1;
+const ENCLAVE_FLAG_FULL_DEBUG_ENABLED: u32 = 1;
+const ENCLAVE_FLAG_DYNAMIC_DEBUG_ENABLED: u32 = 2;
+const ENCLAVE_FLAG_DYNAMIC_DEBUG_ACTIVE: u32 = 4;
+const VBS_ENCLAVE_REPORT_PKG_HEADER_VERSION_CURRENT: u32 = 1;
+const VBS_ENCLAVE_REPORT_SIGNATURE_SCHEME_SHA256_RSA_PSS_SHA256: u32 = 1;
+const VBS_ENCLAVE_REPORT_VERSION_CURRENT: u32 = 1;
+const ENCLAVE_REPORT_DATA_LENGTH: u32 = 64;
+const VBS_ENCLAVE_VARDATA_INVALID: u32 = 0;
+const VBS_ENCLAVE_VARDATA_MODULE: u32 = 1;
+const VBS_ENCLAVE_VARDATA_PACKAGE: u32 = 2;
+const ENCLAVE_VBS_BASIC_KEY_FLAG_MEASUREMENT: u32 = 1;
+const ENCLAVE_VBS_BASIC_KEY_FLAG_FAMILY_ID: u32 = 2;
+const ENCLAVE_VBS_BASIC_KEY_FLAG_IMAGE_ID: u32 = 4;
+const ENCLAVE_VBS_BASIC_KEY_FLAG_DEBUG_KEY: u32 = 8;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentstringsw
+[Export("KERNEL32.dll"), System] fn SetEnvironmentStringsW(NewEnvironment: *utf16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getcommandlinea
+[Export("KERNEL32.dll"), System] fn GetCommandLineA() ?*utf8;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getcommandlinew
+[Export("KERNEL32.dll"), System] fn GetCommandLineW() ?*utf16;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentstrings
+[Export("KERNEL32.dll"), System] fn GetEnvironmentStrings() ?*utf8;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentstringsw
+[Export("KERNEL32.dll"), System] fn GetEnvironmentStringsW() ?*utf16;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-freeenvironmentstringsa
+[Export("KERNEL32.dll"), System] fn FreeEnvironmentStringsA(penv: *utf8) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-freeenvironmentstringsw
+[Export("KERNEL32.dll"), System] fn FreeEnvironmentStringsW(penv: *utf16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentvariablea
+[Export("KERNEL32.dll"), System] fn GetEnvironmentVariableA(lpName: ?cstring, lpBuffer: ?*utf8, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-getenvironmentvariablew
+[Export("KERNEL32.dll"), System] fn GetEnvironmentVariableW(lpName: ?osstring, lpBuffer: ?*utf16, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablea
+[Export("KERNEL32.dll"), System] fn SetEnvironmentVariableA(lpName: cstring, lpValue: ?cstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setenvironmentvariablew
+[Export("KERNEL32.dll"), System] fn SetEnvironmentVariableW(lpName: osstring, lpValue: ?osstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsa
+[Export("KERNEL32.dll"), System] fn ExpandEnvironmentStringsA(lpSrc: cstring, lpDst: ?*utf8, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-expandenvironmentstringsw
+[Export("KERNEL32.dll"), System] fn ExpandEnvironmentStringsW(lpSrc: osstring, lpDst: ?*utf16, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcurrentdirectory
+[Export("KERNEL32.dll"), System] fn SetCurrentDirectoryA(lpPathName: cstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setcurrentdirectory
+[Export("KERNEL32.dll"), System] fn SetCurrentDirectoryW(lpPathName: osstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcurrentdirectory
+[Export("KERNEL32.dll"), System] fn GetCurrentDirectoryA(nBufferLength: u32, lpBuffer: ?*utf8) u32;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getcurrentdirectory
+[Export("KERNEL32.dll"), System] fn GetCurrentDirectoryW(nBufferLength: u32, lpBuffer: ?*utf16) u32;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepatha
+[Export("KERNEL32.dll"), System] fn NeedCurrentDirectoryForExePathA(ExeName: cstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-needcurrentdirectoryforexepathw
+[Export("KERNEL32.dll"), System] fn NeedCurrentDirectoryForExePathW(ExeName: osstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-createenvironmentblock
+[Export("USERENV.dll"), System] fn CreateEnvironmentBlock(lpEnvironment: **void, hToken: Win32.Foundation.HANDLE, bInherit: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-destroyenvironmentblock
+[Export("USERENV.dll"), System] fn DestroyEnvironmentBlock(lpEnvironment: *void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-expandenvironmentstringsforusera
+[Export("USERENV.dll"), System] fn ExpandEnvironmentStringsForUserA(hToken: Win32.Foundation.HANDLE, lpSrc: cstring, lpDest: *utf8, dwSize: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/userenv/nf-userenv-expandenvironmentstringsforuserw
+[Export("USERENV.dll"), System] fn ExpandEnvironmentStringsForUserW(hToken: Win32.Foundation.HANDLE, lpSrc: osstring, lpDest: *utf16, dwSize: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-isenclavetypesupported
+[Export("KERNEL32.dll"), System] fn IsEnclaveTypeSupported(flEnclaveType: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-createenclave
+[Export("KERNEL32.dll"), System] fn CreateEnclave(hProcess: Win32.Foundation.HANDLE, lpAddress: ?*void, dwSize: usize, dwInitialCommitment: usize, flEnclaveType: u32, lpEnclaveInformation: *void, dwInfoLength: u32, lpEnclaveError: ?*u32) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclavedata
+[Export("KERNEL32.dll"), System] fn LoadEnclaveData(hProcess: Win32.Foundation.HANDLE, lpAddress: *void, lpBuffer: *void, nSize: usize, flProtect: u32, lpPageInformation: *void, dwInfoLength: u32, lpNumberOfBytesWritten: *usize, lpEnclaveError: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-initializeenclave
+[Export("KERNEL32.dll"), System] fn InitializeEnclave(hProcess: Win32.Foundation.HANDLE, lpAddress: *void, lpEnclaveInformation: *void, dwInfoLength: u32, lpEnclaveError: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagea
+[Export("api-ms-win-core-enclave-l1-1-1.dll"), System] fn LoadEnclaveImageA(lpEnclaveAddress: *void, lpImageName: cstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-loadenclaveimagew
+[Export("api-ms-win-core-enclave-l1-1-1.dll"), System] fn LoadEnclaveImageW(lpEnclaveAddress: *void, lpImageName: osstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-callenclave
+[Export("vertdll.dll"), System] fn CallEnclave(lpRoutine: isize, lpParameter: *void, fWaitForThread: Win32.Foundation.BOOL, lpReturnValue: **void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-terminateenclave
+[Export("vertdll.dll"), System] fn TerminateEnclave(lpAddress: *void, fWait: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/enclaveapi/nf-enclaveapi-deleteenclave
+[Export("api-ms-win-core-enclave-l1-1-1.dll"), System] fn DeleteEnclave(lpAddress: *void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetattestationreport
+[Export("vertdll.dll"), System] fn EnclaveGetAttestationReport(EnclaveData: ?*u8, Report: ?*void, BufferSize: u32, OutputSize: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaveverifyattestationreport
+[Export("vertdll.dll"), System] fn EnclaveVerifyAttestationReport(EnclaveType: u32, Report: *void, ReportSize: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavesealdata
+[Export("vertdll.dll"), System] fn EnclaveSealData(DataToEncrypt: *void, DataToEncryptSize: u32, IdentityPolicy: ENCLAVE_SEALING_IDENTITY_POLICY, RuntimePolicy: u32, ProtectedBlob: ?*void, BufferSize: u32, ProtectedBlobSize: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclaveunsealdata
+[Export("vertdll.dll"), System] fn EnclaveUnsealData(ProtectedBlob: *void, ProtectedBlobSize: u32, DecryptedData: ?*void, BufferSize: u32, DecryptedDataSize: *u32, SealingIdentity: ?*ENCLAVE_IDENTITY, UnsealingFlags: ?*u32) Win32.Foundation.HRESULT;
+[Export("vertdll.dll"), System] fn EnclaveEncryptDataForTrustlet(DataToEncrypt: *void, DataToEncryptSize: u32, TrustletBindingData: *TRUSTLET_BINDING_DATA, EncryptedData: ?*void, BufferSize: u32, EncryptedDataSize: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winenclaveapi/nf-winenclaveapi-enclavegetenclaveinformation
+[Export("vertdll.dll"), System] fn EnclaveGetEnclaveInformation(InformationSize: u32, EnclaveInformation: *ENCLAVE_INFORMATION) Win32.Foundation.HRESULT;
+[Export("vertdll.dll"), System] fn EnclaveUsesAttestedKeys() Win32.Foundation.BOOLEAN;
+[Export("vertdll.dll"), System] fn EnclaveRestrictContainingProcessAccess(RestrictAccess: Win32.Foundation.BOOL, PreviouslyRestricted: ?*Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+[Export("vertdll.dll"), System] fn EnclaveCopyIntoEnclave(EnclaveAddress: *void, UnsecureAddress: *void, NumberOfBytes: usize) Win32.Foundation.HRESULT;
+[Export("vertdll.dll"), System] fn EnclaveCopyOutOfEnclave(UnsecureAddress: *void, EnclaveAddress: *void, NumberOfBytes: usize) Win32.Foundation.HRESULT;
+
+[Only(x64)]
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_RETURN_FROM_EXCEPTION = *fn(ExceptionRecord: *VBS_BASIC_ENCLAVE_EXCEPTION_AMD64) i32;
+
+[Only(x64 | arm64)]
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_TERMINATE_THREAD = *fn(ThreadDescriptor: *VBS_BASIC_ENCLAVE_THREAD_DESCRIPTOR64) i32;
+
+[Only(x64 | arm64)]
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_INTERRUPT_THREAD = *fn(ThreadDescriptor: *VBS_BASIC_ENCLAVE_THREAD_DESCRIPTOR64) i32;
+
+[Only(x64 | arm64)]
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_CREATE_THREAD = *fn(ThreadDescriptor: *VBS_BASIC_ENCLAVE_THREAD_DESCRIPTOR64) i32;
+
+/// https://learn.microsoft.com/windows/win32/api/ntenclv/ne-ntenclv-enclave_sealing_identity_policy
+enum ENCLAVE_SEALING_IDENTITY_POLICY: i32 {
+    ENCLAVE_IDENTITY_POLICY_SEAL_INVALID = 0,
+    ENCLAVE_IDENTITY_POLICY_SEAL_EXACT_CODE = 1,
+    ENCLAVE_IDENTITY_POLICY_SEAL_SAME_PRIMARY_CODE = 2,
+    ENCLAVE_IDENTITY_POLICY_SEAL_SAME_IMAGE = 3,
+    ENCLAVE_IDENTITY_POLICY_SEAL_SAME_FAMILY = 4,
+    ENCLAVE_IDENTITY_POLICY_SEAL_SAME_AUTHOR = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-enclave_identity
+[Pack(1)]
+struct ENCLAVE_IDENTITY {
+    OwnerId: [32]u8,
+    UniqueId: [32]u8,
+    AuthorId: [32]u8,
+    FamilyId: [16]u8,
+    ImageId: [16]u8,
+    EnclaveSvn: u32,
+    SecureKernelSvn: u32,
+    PlatformSvn: u32,
+    Flags: u32,
+    SigningLevel: u32,
+    EnclaveType: u32,
+}
+
+[Pack(1)]
+struct ENCLAVE_PACKAGE_IDENTITY {
+    PackageId: [32]u8,
+    PackageSvn: u64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-vbs_enclave_report_pkg_header
+[Pack(1)]
+struct VBS_ENCLAVE_REPORT_PKG_HEADER {
+    PackageSize: u32,
+    Version: u32,
+    SignatureScheme: u32,
+    SignedStatementSize: u32,
+    SignatureSize: u32,
+    Reserved: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-vbs_enclave_report
+[Pack(1)]
+struct VBS_ENCLAVE_REPORT {
+    ReportSize: u32,
+    ReportVersion: u32,
+    EnclaveData: [64]u8,
+    EnclaveIdentity: ENCLAVE_IDENTITY,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-vbs_enclave_report_vardata_header
+[Pack(1)]
+struct VBS_ENCLAVE_REPORT_VARDATA_HEADER {
+    DataType: u32,
+    Size: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-vbs_enclave_report_module
+[Pack(1)]
+struct VBS_ENCLAVE_REPORT_MODULE {
+    Header: VBS_ENCLAVE_REPORT_VARDATA_HEADER,
+    UniqueId: [32]u8,
+    AuthorId: [32]u8,
+    FamilyId: [16]u8,
+    ImageId: [16]u8,
+    Svn: u32,
+    ModuleName: [1]utf16,
+}
+
+struct VBS_ENCLAVE_REPORT_PACKAGE_ID {
+    Header: VBS_ENCLAVE_REPORT_VARDATA_HEADER,
+    PackageIdentity: ENCLAVE_PACKAGE_IDENTITY,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntenclv/ns-ntenclv-enclave_information
+struct ENCLAVE_INFORMATION {
+    EnclaveType: u32,
+    Reserved: u32,
+    BaseAddress: ?*void,
+    Size: usize,
+    Identity: ENCLAVE_IDENTITY,
+}
+
+struct VBS_BASIC_ENCLAVE_THREAD_DESCRIPTOR32 {
+    ThreadContext: [4]u32,
+    EntryPoint: u32,
+    StackPointer: u32,
+    ExceptionEntryPoint: u32,
+    ExceptionStack: u32,
+    ExceptionActive: u32,
+}
+
+struct VBS_BASIC_ENCLAVE_THREAD_DESCRIPTOR64 {
+    ThreadContext: [4]u64,
+    EntryPoint: u64,
+    StackPointer: u64,
+    ExceptionEntryPoint: u64,
+    ExceptionStack: u64,
+    ExceptionActive: u32,
+}
+
+struct VBS_BASIC_ENCLAVE_EXCEPTION_AMD64 {
+    ExceptionCode: u32,
+    NumberParameters: u32,
+    ExceptionInformation: [3]usize,
+    ExceptionRAX: usize,
+    ExceptionRCX: usize,
+    ExceptionRIP: usize,
+    ExceptionRFLAGS: usize,
+    ExceptionRSP: usize,
+}
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_RETURN_FROM_ENCLAVE = *fn(ReturnValue: usize) void;
+
+[Only(x86 | arm64)]
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_RETURN_FROM_EXCEPTION_x86_arm64 = *fn(ExceptionRecord: *void) i32;
+
+[Only(x86)]
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_TERMINATE_THREAD_x86 = *fn(ThreadDescriptor: *VBS_BASIC_ENCLAVE_THREAD_DESCRIPTOR32) i32;
+
+[Only(x86)]
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_INTERRUPT_THREAD_x86 = *fn(ThreadDescriptor: *VBS_BASIC_ENCLAVE_THREAD_DESCRIPTOR32) i32;
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_COMMIT_PAGES = *fn(EnclaveAddress: *void, NumberOfBytes: usize, SourceAddress: ?*void, PageProtection: u32) i32;
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_DECOMMIT_PAGES = *fn(EnclaveAddress: *void, NumberOfBytes: usize) i32;
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_PROTECT_PAGES = *fn(EnclaveAddress: *void, NumberOfytes: usize, PageProtection: u32) i32;
+
+[Only(x86)]
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_CREATE_THREAD_x86 = *fn(ThreadDescriptor: *VBS_BASIC_ENCLAVE_THREAD_DESCRIPTOR32) i32;
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_GET_ENCLAVE_INFORMATION = *fn(EnclaveInfo: *ENCLAVE_INFORMATION) i32;
+
+struct ENCLAVE_VBS_BASIC_KEY_REQUEST {
+    RequestSize: u32,
+    Flags: u32,
+    EnclaveSVN: u32,
+    SystemKeyID: u32,
+    CurrentSystemKeyID: u32,
+}
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_GENERATE_KEY = *fn(KeyRequest: *ENCLAVE_VBS_BASIC_KEY_REQUEST, RequestedKeySize: u32, ReturnedKey: *u8) i32;
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_GENERATE_REPORT = *fn(EnclaveData: ?*u8, Report: ?*void, BufferSize: u32, OutputSize: *u32) i32;
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_VERIFY_REPORT = *fn(Report: *void, ReportSize: u32) i32;
+
+[System]
+type VBS_BASIC_ENCLAVE_BASIC_CALL_GENERATE_RANDOM_DATA = *fn(Buffer: *u8, NumberOfBytes: u32, Generation: *u64) i32;
+
+struct VBS_BASIC_ENCLAVE_SYSCALL_PAGE {
+    ReturnFromEnclave: ?VBS_BASIC_ENCLAVE_BASIC_CALL_RETURN_FROM_ENCLAVE,
+    [Only(x64)] ReturnFromException: ?VBS_BASIC_ENCLAVE_BASIC_CALL_RETURN_FROM_EXCEPTION,
+    [Only(x64)] TerminateThread: ?VBS_BASIC_ENCLAVE_BASIC_CALL_TERMINATE_THREAD,
+    [Only(x64)] InterruptThread: ?VBS_BASIC_ENCLAVE_BASIC_CALL_INTERRUPT_THREAD,
+    [Only(x86 | arm64)] ReturnFromException: ?VBS_BASIC_ENCLAVE_BASIC_CALL_RETURN_FROM_EXCEPTION_x86_arm64,
+    [Only(arm64)] TerminateThread: ?VBS_BASIC_ENCLAVE_BASIC_CALL_TERMINATE_THREAD,
+    [Only(arm64)] InterruptThread: ?VBS_BASIC_ENCLAVE_BASIC_CALL_INTERRUPT_THREAD,
+    [Only(x86)] TerminateThread: ?VBS_BASIC_ENCLAVE_BASIC_CALL_TERMINATE_THREAD_x86,
+    [Only(x86)] InterruptThread: ?VBS_BASIC_ENCLAVE_BASIC_CALL_INTERRUPT_THREAD_x86,
+    CommitPages: ?VBS_BASIC_ENCLAVE_BASIC_CALL_COMMIT_PAGES,
+    DecommitPages: ?VBS_BASIC_ENCLAVE_BASIC_CALL_DECOMMIT_PAGES,
+    ProtectPages: ?VBS_BASIC_ENCLAVE_BASIC_CALL_PROTECT_PAGES,
+    [Only(x64 | arm64)] CreateThread: ?VBS_BASIC_ENCLAVE_BASIC_CALL_CREATE_THREAD,
+    [Only(x86)] CreateThread: ?VBS_BASIC_ENCLAVE_BASIC_CALL_CREATE_THREAD_x86,
+    GetEnclaveInformation: ?VBS_BASIC_ENCLAVE_BASIC_CALL_GET_ENCLAVE_INFORMATION,
+    GenerateKey: ?VBS_BASIC_ENCLAVE_BASIC_CALL_GENERATE_KEY,
+    GenerateReport: ?VBS_BASIC_ENCLAVE_BASIC_CALL_GENERATE_REPORT,
+    VerifyReport: ?VBS_BASIC_ENCLAVE_BASIC_CALL_VERIFY_REPORT,
+    GenerateRandomData: ?VBS_BASIC_ENCLAVE_BASIC_CALL_GENERATE_RANDOM_DATA,
+}
+
+struct PS_TRUSTLET_TKSESSION_ID {
+    SessionId: [4]u64,
+}
+
+[Pack(1)]
+struct TRUSTLET_BINDING_DATA {
+    TrustletIdentity: u64,
+    TrustletSessionId: PS_TRUSTLET_TKSESSION_ID,
+    TrustletSvn: u32,
+    Reserved1: u32,
+    Reserved2: u64,
+}

@@ -1,0 +1,20 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Com.Marshal;
+
+/// https://learn.microsoft.com/windows/win32/api/objidlbase/nn-objidlbase-imarshal
+[Iid("00000003-0000-0000-c000-000000000046")]
+trait IMarshal: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imarshal-getunmarshalclass
+    fn GetUnmarshalClass(riid: *Guid, pv: ?*void, dwDestContext: u32, pvDestContext: ?*void, mshlflags: u32, pCid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imarshal-getmarshalsizemax
+    fn GetMarshalSizeMax(riid: *Guid, pv: ?*void, dwDestContext: u32, pvDestContext: ?*void, mshlflags: u32, pSize: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imarshal-marshalinterface
+    fn MarshalInterface(pStm: *Win32.System.Com.IStream, riid: *Guid, pv: ?*void, dwDestContext: u32, pvDestContext: ?*void, mshlflags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imarshal-unmarshalinterface
+    fn UnmarshalInterface(pStm: *Win32.System.Com.IStream, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imarshal-releasemarshaldata
+    fn ReleaseMarshalData(pStm: *Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidlbase/nf-objidlbase-imarshal-disconnectobject
+    fn DisconnectObject(dwReserved: u32) Win32.Foundation.HRESULT;
+}

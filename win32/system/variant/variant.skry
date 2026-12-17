@@ -1,0 +1,136 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Variant;
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ne-wtypes-varenum
+bitfield VARENUM: u16 {
+    [Bit(0)] VT_NULL: bool,
+    [Bit(1)] VT_I2: bool,
+    [Bit(2)] VT_R4: bool,
+    [Bit(3)] VT_BSTR: bool,
+    [Bit(4)] VT_I1: bool,
+    [Bit(6)] VT_FILETIME: bool,
+    [Bit(12)] VT_VECTOR: bool,
+    [Bit(13)] VT_ARRAY: bool,
+    [Bit(14)] VT_BYREF: bool,
+    [Bit(15)] VT_RESERVED: bool,
+    const VT_EMPTY: VARENUM = {  },
+    const VT_I4: VARENUM = { VT_NULL: true, VT_I2: true },
+    const VT_R8: VARENUM = { VT_NULL: true, VT_R4: true },
+    const VT_CY: VARENUM = { VT_I2: true, VT_R4: true },
+    const VT_DATE: VARENUM = { VT_NULL: true, VT_I2: true, VT_R4: true },
+    const VT_DISPATCH: VARENUM = { VT_NULL: true, VT_BSTR: true },
+    const VT_ERROR: VARENUM = { VT_I2: true, VT_BSTR: true },
+    const VT_BOOL: VARENUM = { VT_NULL: true, VT_I2: true, VT_BSTR: true },
+    const VT_VARIANT: VARENUM = { VT_R4: true, VT_BSTR: true },
+    const VT_UNKNOWN: VARENUM = { VT_NULL: true, VT_R4: true, VT_BSTR: true },
+    const VT_DECIMAL: VARENUM = { VT_I2: true, VT_R4: true, VT_BSTR: true },
+    const VT_UI1: VARENUM = { VT_NULL: true, VT_I1: true },
+    const VT_UI2: VARENUM = { VT_I2: true, VT_I1: true },
+    const VT_UI4: VARENUM = { VT_NULL: true, VT_I2: true, VT_I1: true },
+    const VT_I8: VARENUM = { VT_R4: true, VT_I1: true },
+    const VT_UI8: VARENUM = { VT_NULL: true, VT_R4: true, VT_I1: true },
+    const VT_INT: VARENUM = { VT_I2: true, VT_R4: true, VT_I1: true },
+    const VT_UINT: VARENUM = { VT_NULL: true, VT_I2: true, VT_R4: true, VT_I1: true },
+    const VT_VOID: VARENUM = { VT_BSTR: true, VT_I1: true },
+    const VT_HRESULT: VARENUM = { VT_NULL: true, VT_BSTR: true, VT_I1: true },
+    const VT_PTR: VARENUM = { VT_I2: true, VT_BSTR: true, VT_I1: true },
+    const VT_SAFEARRAY: VARENUM = { VT_NULL: true, VT_I2: true, VT_BSTR: true, VT_I1: true },
+    const VT_CARRAY: VARENUM = { VT_R4: true, VT_BSTR: true, VT_I1: true },
+    const VT_USERDEFINED: VARENUM = { VT_NULL: true, VT_R4: true, VT_BSTR: true, VT_I1: true },
+    const VT_LPSTR: VARENUM = { VT_I2: true, VT_R4: true, VT_BSTR: true, VT_I1: true },
+    const VT_LPWSTR: VARENUM = { VT_NULL: true, VT_I2: true, VT_R4: true, VT_BSTR: true, VT_I1: true },
+    const VT_RECORD: VARENUM = 0x24,
+    const VT_INT_PTR: VARENUM = 0x25,
+    const VT_UINT_PTR: VARENUM = 0x26,
+    const VT_BLOB: VARENUM = { VT_NULL: true, VT_FILETIME: true },
+    const VT_STREAM: VARENUM = { VT_I2: true, VT_FILETIME: true },
+    const VT_STORAGE: VARENUM = { VT_NULL: true, VT_I2: true, VT_FILETIME: true },
+    const VT_STREAMED_OBJECT: VARENUM = { VT_R4: true, VT_FILETIME: true },
+    const VT_STORED_OBJECT: VARENUM = { VT_NULL: true, VT_R4: true, VT_FILETIME: true },
+    const VT_BLOB_OBJECT: VARENUM = { VT_I2: true, VT_R4: true, VT_FILETIME: true },
+    const VT_CF: VARENUM = { VT_NULL: true, VT_I2: true, VT_R4: true, VT_FILETIME: true },
+    const VT_CLSID: VARENUM = { VT_BSTR: true, VT_FILETIME: true },
+    const VT_VERSIONED_STREAM: VARENUM = { VT_NULL: true, VT_BSTR: true, VT_FILETIME: true },
+    const VT_BSTR_BLOB: VARENUM = 0xfff,
+    const VT_ILLEGAL: VARENUM = 0xffff,
+    const VT_ILLEGALMASKED: VARENUM = 0xfff,
+    const VT_TYPEMASK: VARENUM = 0xfff,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/ns-oaidl-variant
+struct VARIANT {
+    Anonymous: VARIANT_Anonymous,
+}
+
+union VARIANT_Anonymous {
+    Anonymous: VARIANT_Anonymous_Anonymous,
+    decVal: Win32.Foundation.DECIMAL,
+}
+
+struct VARIANT_Anonymous_Anonymous {
+    vt: VARENUM,
+    wReserved1: u16,
+    wReserved2: u16,
+    wReserved3: u16,
+    Anonymous: VARIANT_Anonymous_Anonymous_Anonymous,
+}
+
+union VARIANT_Anonymous_Anonymous_Anonymous {
+    llVal: i64,
+    lVal: i32,
+    bVal: u8,
+    iVal: i16,
+    fltVal: f32,
+    dblVal: f64,
+    boolVal: Win32.Foundation.VARIANT_BOOL,
+    __OBSOLETE__VARIANT_BOOL: Win32.Foundation.VARIANT_BOOL,
+    scode: i32,
+    cyVal: Win32.System.Com.CY,
+    date: f64,
+    bstrVal: ?*utf16,
+    punkVal: ?*Win32.System.Com.IUnknown,
+    pdispVal: ?*Win32.System.Com.IDispatch,
+    parray: ?*Win32.System.Com.SAFEARRAY,
+    pbVal: ?*u8,
+    piVal: ?*i16,
+    plVal: ?*i32,
+    pllVal: ?*i64,
+    pfltVal: ?*f32,
+    pdblVal: ?*f64,
+    pboolVal: ?*Win32.Foundation.VARIANT_BOOL,
+    __OBSOLETE__VARIANT_PBOOL: ?*Win32.Foundation.VARIANT_BOOL,
+    pscode: ?*i32,
+    pcyVal: ?*Win32.System.Com.CY,
+    pdate: ?*f64,
+    pbstrVal: ?**utf16,
+    ppunkVal: ?**Win32.System.Com.IUnknown,
+    ppdispVal: ?**Win32.System.Com.IDispatch,
+    pparray: ?**Win32.System.Com.SAFEARRAY,
+    pvarVal: ?*VARIANT,
+    byref: ?*void,
+    cVal: Win32.Foundation.CHAR,
+    uiVal: u16,
+    ulVal: u32,
+    ullVal: u64,
+    intVal: i32,
+    uintVal: u32,
+    pdecVal: ?*Win32.Foundation.DECIMAL,
+    pcVal: ?*utf8,
+    puiVal: ?*u16,
+    pulVal: ?*u32,
+    pullVal: ?*u64,
+    pintVal: ?*i32,
+    puintVal: ?*u32,
+    Anonymous: VARIANT_Anonymous_Anonymous_Anonymous_Anonymous,
+}
+
+struct VARIANT_Anonymous_Anonymous_Anonymous_Anonymous {
+    pvRecord: ?*void,
+    pRecInfo: ?*Win32.System.Ole.IRecordInfo,
+}
+
+bitfield PSTIME_FLAGS: i32 {
+    [Bit(0)] PSTF_LOCAL: bool,
+    const PSTF_UTC: PSTIME_FLAGS = {  },
+}

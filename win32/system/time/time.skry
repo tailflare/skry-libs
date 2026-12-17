@@ -1,0 +1,14 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Time;
+
+/// https://learn.microsoft.com/windows/win32/api/timezoneapi/ns-timezoneapi-time_zone_information
+struct TIME_ZONE_INFORMATION {
+    Bias: i32,
+    StandardName: [32]utf16,
+    StandardDate: Win32.Foundation.SYSTEMTIME,
+    StandardBias: i32,
+    DaylightName: [32]utf16,
+    DaylightDate: Win32.Foundation.SYSTEMTIME,
+    DaylightBias: i32,
+}

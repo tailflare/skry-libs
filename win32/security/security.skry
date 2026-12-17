@@ -1,0 +1,1311 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Security;
+
+bitfield TOKEN_PRIVILEGES_ATTRIBUTES: u32 {
+    [Bit(1)] SE_PRIVILEGE_ENABLED: bool,
+    [Bit(0)] SE_PRIVILEGE_ENABLED_BY_DEFAULT: bool,
+    [Bit(2)] SE_PRIVILEGE_REMOVED: bool,
+    [Bit(31)] SE_PRIVILEGE_USED_FOR_ACCESS: bool,
+}
+
+enum LOGON32_PROVIDER: u32 {
+    LOGON32_PROVIDER_DEFAULT = 0,
+    LOGON32_PROVIDER_WINNT50 = 3,
+    LOGON32_PROVIDER_WINNT40 = 2,
+}
+
+bitfield CREATE_RESTRICTED_TOKEN_FLAGS: u32 {
+    [Bit(0)] DISABLE_MAX_PRIVILEGE: bool,
+    [Bit(1)] SANDBOX_INERT: bool,
+    [Bit(2)] LUA_TOKEN: bool,
+    [Bit(3)] WRITE_RESTRICTED: bool,
+}
+
+enum LOGON32_LOGON: u32 {
+    LOGON32_LOGON_BATCH = 4,
+    LOGON32_LOGON_INTERACTIVE = 2,
+    LOGON32_LOGON_NETWORK = 3,
+    LOGON32_LOGON_NETWORK_CLEARTEXT = 8,
+    LOGON32_LOGON_NEW_CREDENTIALS = 9,
+    LOGON32_LOGON_SERVICE = 5,
+    LOGON32_LOGON_UNLOCK = 7,
+}
+
+bitfield ACE_FLAGS: u32 {
+    [Bit(1)] CONTAINER_INHERIT_ACE: bool,
+    [Bit(7)] FAILED_ACCESS_ACE_FLAG: bool,
+    [Bit(3)] INHERIT_ONLY_ACE: bool,
+    [Bit(4)] INHERITED_ACE: bool,
+    [Bit(2)] NO_PROPAGATE_INHERIT_ACE: bool,
+    [Bit(0)] OBJECT_INHERIT_ACE: bool,
+    [Bit(6)] SUCCESSFUL_ACCESS_ACE_FLAG: bool,
+    const SUB_CONTAINERS_AND_OBJECTS_INHERIT: ACE_FLAGS = { OBJECT_INHERIT_ACE: true, CONTAINER_INHERIT_ACE: true },
+    const SUB_CONTAINERS_ONLY_INHERIT: ACE_FLAGS = { CONTAINER_INHERIT_ACE: true },
+    const SUB_OBJECTS_ONLY_INHERIT: ACE_FLAGS = { OBJECT_INHERIT_ACE: true },
+    const INHERIT_NO_PROPAGATE: ACE_FLAGS = { NO_PROPAGATE_INHERIT_ACE: true },
+    const INHERIT_ONLY: ACE_FLAGS = { INHERIT_ONLY_ACE: true },
+    const NO_INHERITANCE: ACE_FLAGS = {  },
+}
+
+bitfield OBJECT_SECURITY_INFORMATION: u32 {
+    [Bit(5)] ATTRIBUTE_SECURITY_INFORMATION: bool,
+    [Bit(16)] BACKUP_SECURITY_INFORMATION: bool,
+    [Bit(2)] DACL_SECURITY_INFORMATION: bool,
+    [Bit(1)] GROUP_SECURITY_INFORMATION: bool,
+    [Bit(4)] LABEL_SECURITY_INFORMATION: bool,
+    [Bit(0)] OWNER_SECURITY_INFORMATION: bool,
+    [Bit(31)] PROTECTED_DACL_SECURITY_INFORMATION: bool,
+    [Bit(30)] PROTECTED_SACL_SECURITY_INFORMATION: bool,
+    [Bit(3)] SACL_SECURITY_INFORMATION: bool,
+    [Bit(6)] SCOPE_SECURITY_INFORMATION: bool,
+    [Bit(29)] UNPROTECTED_DACL_SECURITY_INFORMATION: bool,
+    [Bit(28)] UNPROTECTED_SACL_SECURITY_INFORMATION: bool,
+}
+
+bitfield SECURITY_AUTO_INHERIT_FLAGS: u32 {
+    [Bit(4)] SEF_AVOID_OWNER_CHECK: bool,
+    [Bit(12)] SEF_AVOID_OWNER_RESTRICTION: bool,
+    [Bit(3)] SEF_AVOID_PRIVILEGE_CHECK: bool,
+    [Bit(0)] SEF_DACL_AUTO_INHERIT: bool,
+    [Bit(2)] SEF_DEFAULT_DESCRIPTOR_FOR_OBJECT: bool,
+    [Bit(6)] SEF_DEFAULT_GROUP_FROM_PARENT: bool,
+    [Bit(5)] SEF_DEFAULT_OWNER_FROM_PARENT: bool,
+    [Bit(10)] SEF_MACL_NO_EXECUTE_UP: bool,
+    [Bit(9)] SEF_MACL_NO_READ_UP: bool,
+    [Bit(8)] SEF_MACL_NO_WRITE_UP: bool,
+    [Bit(1)] SEF_SACL_AUTO_INHERIT: bool,
+}
+
+enum ACE_REVISION: u32 {
+    ACL_REVISION = 2,
+    ACL_REVISION_DS = 4,
+}
+
+enum TOKEN_MANDATORY_POLICY_ID: u32 {
+    TOKEN_MANDATORY_POLICY_OFF = 0,
+    TOKEN_MANDATORY_POLICY_NO_WRITE_UP = 1,
+    TOKEN_MANDATORY_POLICY_NEW_PROCESS_MIN = 2,
+    TOKEN_MANDATORY_POLICY_VALID_MASK = 3,
+}
+
+bitfield SYSTEM_AUDIT_OBJECT_ACE_FLAGS: u32 {
+    [Bit(0)] ACE_OBJECT_TYPE_PRESENT: bool,
+    [Bit(1)] ACE_INHERITED_OBJECT_TYPE_PRESENT: bool,
+}
+
+bitfield CLAIM_SECURITY_ATTRIBUTE_FLAGS: u32 {
+    [Bit(0)] CLAIM_SECURITY_ATTRIBUTE_NON_INHERITABLE: bool,
+    [Bit(1)] CLAIM_SECURITY_ATTRIBUTE_VALUE_CASE_SENSITIVE: bool,
+    [Bit(2)] CLAIM_SECURITY_ATTRIBUTE_USE_FOR_DENY_ONLY: bool,
+    [Bit(3)] CLAIM_SECURITY_ATTRIBUTE_DISABLED_BY_DEFAULT: bool,
+    [Bit(4)] CLAIM_SECURITY_ATTRIBUTE_DISABLED: bool,
+    [Bit(5)] CLAIM_SECURITY_ATTRIBUTE_MANDATORY: bool,
+}
+
+enum CLAIM_SECURITY_ATTRIBUTE_VALUE_TYPE: u16 {
+    CLAIM_SECURITY_ATTRIBUTE_TYPE_INT64 = 1,
+    CLAIM_SECURITY_ATTRIBUTE_TYPE_UINT64 = 2,
+    CLAIM_SECURITY_ATTRIBUTE_TYPE_STRING = 3,
+    CLAIM_SECURITY_ATTRIBUTE_TYPE_OCTET_STRING = 16,
+    CLAIM_SECURITY_ATTRIBUTE_TYPE_FQBN = 4,
+    CLAIM_SECURITY_ATTRIBUTE_TYPE_SID = 5,
+    CLAIM_SECURITY_ATTRIBUTE_TYPE_BOOLEAN = 6,
+}
+
+bitfield SECURITY_DESCRIPTOR_CONTROL: u16 {
+    [Bit(0)] SE_OWNER_DEFAULTED: bool,
+    [Bit(1)] SE_GROUP_DEFAULTED: bool,
+    [Bit(2)] SE_DACL_PRESENT: bool,
+    [Bit(3)] SE_DACL_DEFAULTED: bool,
+    [Bit(4)] SE_SACL_PRESENT: bool,
+    [Bit(5)] SE_SACL_DEFAULTED: bool,
+    [Bit(8)] SE_DACL_AUTO_INHERIT_REQ: bool,
+    [Bit(9)] SE_SACL_AUTO_INHERIT_REQ: bool,
+    [Bit(10)] SE_DACL_AUTO_INHERITED: bool,
+    [Bit(11)] SE_SACL_AUTO_INHERITED: bool,
+    [Bit(12)] SE_DACL_PROTECTED: bool,
+    [Bit(13)] SE_SACL_PROTECTED: bool,
+    [Bit(14)] SE_RM_CONTROL_VALID: bool,
+    [Bit(15)] SE_SELF_RELATIVE: bool,
+}
+
+const SECURITY_DYNAMIC_TRACKING: Win32.Foundation.BOOLEAN = 1;
+const SECURITY_STATIC_TRACKING: Win32.Foundation.BOOLEAN = 0;
+const SECURITY_MAX_SID_SIZE: u32 = 68;
+const SE_CREATE_TOKEN_NAME: string = "SeCreateTokenPrivilege";
+const SE_ASSIGNPRIMARYTOKEN_NAME: string = "SeAssignPrimaryTokenPrivilege";
+const SE_LOCK_MEMORY_NAME: string = "SeLockMemoryPrivilege";
+const SE_INCREASE_QUOTA_NAME: string = "SeIncreaseQuotaPrivilege";
+const SE_UNSOLICITED_INPUT_NAME: string = "SeUnsolicitedInputPrivilege";
+const SE_MACHINE_ACCOUNT_NAME: string = "SeMachineAccountPrivilege";
+const SE_TCB_NAME: string = "SeTcbPrivilege";
+const SE_SECURITY_NAME: string = "SeSecurityPrivilege";
+const SE_TAKE_OWNERSHIP_NAME: string = "SeTakeOwnershipPrivilege";
+const SE_LOAD_DRIVER_NAME: string = "SeLoadDriverPrivilege";
+const SE_SYSTEM_PROFILE_NAME: string = "SeSystemProfilePrivilege";
+const SE_SYSTEMTIME_NAME: string = "SeSystemtimePrivilege";
+const SE_PROF_SINGLE_PROCESS_NAME: string = "SeProfileSingleProcessPrivilege";
+const SE_INC_BASE_PRIORITY_NAME: string = "SeIncreaseBasePriorityPrivilege";
+const SE_CREATE_PAGEFILE_NAME: string = "SeCreatePagefilePrivilege";
+const SE_CREATE_PERMANENT_NAME: string = "SeCreatePermanentPrivilege";
+const SE_BACKUP_NAME: string = "SeBackupPrivilege";
+const SE_RESTORE_NAME: string = "SeRestorePrivilege";
+const SE_SHUTDOWN_NAME: string = "SeShutdownPrivilege";
+const SE_DEBUG_NAME: string = "SeDebugPrivilege";
+const SE_AUDIT_NAME: string = "SeAuditPrivilege";
+const SE_SYSTEM_ENVIRONMENT_NAME: string = "SeSystemEnvironmentPrivilege";
+const SE_CHANGE_NOTIFY_NAME: string = "SeChangeNotifyPrivilege";
+const SE_REMOTE_SHUTDOWN_NAME: string = "SeRemoteShutdownPrivilege";
+const SE_UNDOCK_NAME: string = "SeUndockPrivilege";
+const SE_SYNC_AGENT_NAME: string = "SeSyncAgentPrivilege";
+const SE_ENABLE_DELEGATION_NAME: string = "SeEnableDelegationPrivilege";
+const SE_MANAGE_VOLUME_NAME: string = "SeManageVolumePrivilege";
+const SE_IMPERSONATE_NAME: string = "SeImpersonatePrivilege";
+const SE_CREATE_GLOBAL_NAME: string = "SeCreateGlobalPrivilege";
+const SE_TRUSTED_CREDMAN_ACCESS_NAME: string = "SeTrustedCredManAccessPrivilege";
+const SE_RELABEL_NAME: string = "SeRelabelPrivilege";
+const SE_INC_WORKING_SET_NAME: string = "SeIncreaseWorkingSetPrivilege";
+const SE_TIME_ZONE_NAME: string = "SeTimeZonePrivilege";
+const SE_CREATE_SYMBOLIC_LINK_NAME: string = "SeCreateSymbolicLinkPrivilege";
+const SE_DELEGATE_SESSION_USER_IMPERSONATE_NAME: string = "SeDelegateSessionUserImpersonatePrivilege";
+const cwcHRESULTSTRING: u32 = 40;
+const szLBRACE: string = "{";
+const szRBRACE: string = "}";
+const wszLBRACE: string = "{";
+const wszRBRACE: string = "}";
+const szLPAREN: string = "(";
+const szRPAREN: string = ")";
+const wszLPAREN: string = "(";
+const wszRPAREN: string = ")";
+const CVT_SECONDS: u32 = 1;
+const cwcFILENAMESUFFIXMAX: u32 = 20;
+const wszFCSAPARM_SERVERDNSNAME: string = "%1";
+const wszFCSAPARM_SERVERSHORTNAME: string = "%2";
+const wszFCSAPARM_SANITIZEDCANAME: string = "%3";
+const wszFCSAPARM_CERTFILENAMESUFFIX: string = "%4";
+const wszFCSAPARM_DOMAINDN: string = "%5";
+const wszFCSAPARM_CONFIGDN: string = "%6";
+const wszFCSAPARM_SANITIZEDCANAMEHASH: string = "%7";
+const wszFCSAPARM_CRLFILENAMESUFFIX: string = "%8";
+const wszFCSAPARM_CRLDELTAFILENAMESUFFIX: string = "%9";
+const wszFCSAPARM_DSCRLATTRIBUTE: string = "%10";
+const wszFCSAPARM_DSCACERTATTRIBUTE: string = "%11";
+const wszFCSAPARM_DSUSERCERTATTRIBUTE: string = "%12";
+const wszFCSAPARM_DSKRACERTATTRIBUTE: string = "%13";
+const wszFCSAPARM_DSCROSSCERTPAIRATTRIBUTE: string = "%14";
+const SIGNING_LEVEL_FILE_CACHE_FLAG_NOT_VALIDATED: u32 = 1;
+const SIGNING_LEVEL_FILE_CACHE_FLAG_VALIDATE_ONLY: u32 = 4;
+const SIGNING_LEVEL_MICROSOFT: u32 = 8;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheck
+[Export("ADVAPI32.dll"), System] fn AccessCheck(pSecurityDescriptor: PSECURITY_DESCRIPTOR, ClientToken: Win32.Foundation.HANDLE, DesiredAccess: u32, GenericMapping: *GENERIC_MAPPING, PrivilegeSet: ?*PRIVILEGE_SET, PrivilegeSetLength: *u32, GrantedAccess: *u32, AccessStatus: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheckandauditalarmw
+[Export("ADVAPI32.dll"), System] fn AccessCheckAndAuditAlarmW(SubsystemName: osstring, HandleId: ?*void, ObjectTypeName: *utf16, ObjectName: ?*utf16, SecurityDescriptor: PSECURITY_DESCRIPTOR, DesiredAccess: u32, GenericMapping: *GENERIC_MAPPING, ObjectCreation: Win32.Foundation.BOOL, GrantedAccess: *u32, AccessStatus: *Win32.Foundation.BOOL, pfGenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheckbytype
+[Export("ADVAPI32.dll"), System] fn AccessCheckByType(pSecurityDescriptor: PSECURITY_DESCRIPTOR, PrincipalSelfSid: PSID, ClientToken: Win32.Foundation.HANDLE, DesiredAccess: u32, ObjectTypeList: ?*OBJECT_TYPE_LIST, ObjectTypeListLength: u32, GenericMapping: *GENERIC_MAPPING, PrivilegeSet: ?*PRIVILEGE_SET, PrivilegeSetLength: *u32, GrantedAccess: *u32, AccessStatus: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheckbytyperesultlist
+[Export("ADVAPI32.dll"), System] fn AccessCheckByTypeResultList(pSecurityDescriptor: PSECURITY_DESCRIPTOR, PrincipalSelfSid: PSID, ClientToken: Win32.Foundation.HANDLE, DesiredAccess: u32, ObjectTypeList: ?*OBJECT_TYPE_LIST, ObjectTypeListLength: u32, GenericMapping: *GENERIC_MAPPING, PrivilegeSet: ?*PRIVILEGE_SET, PrivilegeSetLength: *u32, GrantedAccessList: *u32, AccessStatusList: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheckbytypeandauditalarmw
+[Export("ADVAPI32.dll"), System] fn AccessCheckByTypeAndAuditAlarmW(SubsystemName: osstring, HandleId: *void, ObjectTypeName: osstring, ObjectName: ?osstring, SecurityDescriptor: PSECURITY_DESCRIPTOR, PrincipalSelfSid: PSID, DesiredAccess: u32, AuditType: AUDIT_EVENT_TYPE, Flags: u32, ObjectTypeList: ?*OBJECT_TYPE_LIST, ObjectTypeListLength: u32, GenericMapping: *GENERIC_MAPPING, ObjectCreation: Win32.Foundation.BOOL, GrantedAccess: *u32, AccessStatus: *Win32.Foundation.BOOL, pfGenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheckbytyperesultlistandauditalarmw
+[Export("ADVAPI32.dll"), System] fn AccessCheckByTypeResultListAndAuditAlarmW(SubsystemName: osstring, HandleId: *void, ObjectTypeName: osstring, ObjectName: ?osstring, SecurityDescriptor: PSECURITY_DESCRIPTOR, PrincipalSelfSid: PSID, DesiredAccess: u32, AuditType: AUDIT_EVENT_TYPE, Flags: u32, ObjectTypeList: ?*OBJECT_TYPE_LIST, ObjectTypeListLength: u32, GenericMapping: *GENERIC_MAPPING, ObjectCreation: Win32.Foundation.BOOL, GrantedAccessList: *u32, AccessStatusList: *u32, pfGenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-accesscheckbytyperesultlistandauditalarmbyhandlew
+[Export("ADVAPI32.dll"), System] fn AccessCheckByTypeResultListAndAuditAlarmByHandleW(SubsystemName: osstring, HandleId: *void, ClientToken: Win32.Foundation.HANDLE, ObjectTypeName: osstring, ObjectName: ?osstring, SecurityDescriptor: PSECURITY_DESCRIPTOR, PrincipalSelfSid: PSID, DesiredAccess: u32, AuditType: AUDIT_EVENT_TYPE, Flags: u32, ObjectTypeList: ?*OBJECT_TYPE_LIST, ObjectTypeListLength: u32, GenericMapping: *GENERIC_MAPPING, ObjectCreation: Win32.Foundation.BOOL, GrantedAccessList: *u32, AccessStatusList: *u32, pfGenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addaccessallowedace
+[Export("ADVAPI32.dll"), System] fn AddAccessAllowedAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AccessMask: u32, pSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addaccessallowedaceex
+[Export("ADVAPI32.dll"), System] fn AddAccessAllowedAceEx(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, AccessMask: u32, pSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addaccessallowedobjectace
+[Export("ADVAPI32.dll"), System] fn AddAccessAllowedObjectAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, AccessMask: u32, ObjectTypeGuid: ?*Guid, InheritedObjectTypeGuid: ?*Guid, pSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addaccessdeniedace
+[Export("ADVAPI32.dll"), System] fn AddAccessDeniedAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AccessMask: u32, pSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addaccessdeniedaceex
+[Export("ADVAPI32.dll"), System] fn AddAccessDeniedAceEx(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, AccessMask: u32, pSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addaccessdeniedobjectace
+[Export("ADVAPI32.dll"), System] fn AddAccessDeniedObjectAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, AccessMask: u32, ObjectTypeGuid: ?*Guid, InheritedObjectTypeGuid: ?*Guid, pSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addace
+[Export("ADVAPI32.dll"), System] fn AddAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, dwStartingAceIndex: u32, pAceList: *void, nAceListLength: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addauditaccessace
+[Export("ADVAPI32.dll"), System] fn AddAuditAccessAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, dwAccessMask: u32, pSid: PSID, bAuditSuccess: Win32.Foundation.BOOL, bAuditFailure: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addauditaccessaceex
+[Export("ADVAPI32.dll"), System] fn AddAuditAccessAceEx(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, dwAccessMask: u32, pSid: PSID, bAuditSuccess: Win32.Foundation.BOOL, bAuditFailure: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addauditaccessobjectace
+[Export("ADVAPI32.dll"), System] fn AddAuditAccessObjectAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, AccessMask: u32, ObjectTypeGuid: ?*Guid, InheritedObjectTypeGuid: ?*Guid, pSid: PSID, bAuditSuccess: Win32.Foundation.BOOL, bAuditFailure: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addmandatoryace
+[Export("ADVAPI32.dll"), System] fn AddMandatoryAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, MandatoryPolicy: u32, pLabelSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addresourceattributeace
+[Export("KERNEL32.dll"), System] fn AddResourceAttributeAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, AccessMask: u32, pSid: PSID, pAttributeInfo: *CLAIM_SECURITY_ATTRIBUTES_INFORMATION, pReturnLength: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-addscopedpolicyidace
+[Export("KERNEL32.dll"), System] fn AddScopedPolicyIDAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, AccessMask: u32, pSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-adjusttokengroups
+[Export("ADVAPI32.dll"), System] fn AdjustTokenGroups(TokenHandle: Win32.Foundation.HANDLE, ResetToDefault: Win32.Foundation.BOOL, NewState: ?*TOKEN_GROUPS, BufferLength: u32, PreviousState: ?*TOKEN_GROUPS, ReturnLength: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-adjusttokenprivileges
+[Export("ADVAPI32.dll"), System] fn AdjustTokenPrivileges(TokenHandle: Win32.Foundation.HANDLE, DisableAllPrivileges: Win32.Foundation.BOOL, NewState: ?*TOKEN_PRIVILEGES, BufferLength: u32, PreviousState: ?*TOKEN_PRIVILEGES, ReturnLength: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-allocateandinitializesid
+[Export("ADVAPI32.dll"), System] fn AllocateAndInitializeSid(pIdentifierAuthority: *SID_IDENTIFIER_AUTHORITY, nSubAuthorityCount: u8, nSubAuthority0: u32, nSubAuthority1: u32, nSubAuthority2: u32, nSubAuthority3: u32, nSubAuthority4: u32, nSubAuthority5: u32, nSubAuthority6: u32, nSubAuthority7: u32, pSid: *PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-allocatelocallyuniqueid
+[Export("ADVAPI32.dll"), System] fn AllocateLocallyUniqueId(Luid: *Win32.Foundation.LUID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-areallaccessesgranted
+[Export("ADVAPI32.dll"), System] fn AreAllAccessesGranted(GrantedAccess: u32, DesiredAccess: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-areanyaccessesgranted
+[Export("ADVAPI32.dll"), System] fn AreAnyAccessesGranted(GrantedAccess: u32, DesiredAccess: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-checktokenmembership
+[Export("ADVAPI32.dll"), System] fn CheckTokenMembership(TokenHandle: Win32.Foundation.HANDLE, SidToCheck: PSID, IsMember: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-checktokencapability
+[Export("KERNEL32.dll"), System] fn CheckTokenCapability(TokenHandle: Win32.Foundation.HANDLE, CapabilitySidToCheck: PSID, HasCapability: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getappcontainerace
+[Export("KERNEL32.dll"), System] fn GetAppContainerAce(Acl: *ACL, StartingAceIndex: u32, AppContainerAce: **void, AppContainerAceIndex: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-checktokenmembershipex
+[Export("KERNEL32.dll"), System] fn CheckTokenMembershipEx(TokenHandle: Win32.Foundation.HANDLE, SidToCheck: PSID, Flags: u32, IsMember: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-converttoautoinheritprivateobjectsecurity
+[Export("ADVAPI32.dll"), System] fn ConvertToAutoInheritPrivateObjectSecurity(ParentDescriptor: PSECURITY_DESCRIPTOR, CurrentSecurityDescriptor: PSECURITY_DESCRIPTOR, NewSecurityDescriptor: *PSECURITY_DESCRIPTOR, ObjectType: ?*Guid, IsDirectoryObject: Win32.Foundation.BOOLEAN, GenericMapping: *GENERIC_MAPPING) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-copysid
+[Export("ADVAPI32.dll"), System] fn CopySid(nDestinationSidLength: u32, pDestinationSid: PSID, pSourceSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-createprivateobjectsecurity
+[Export("ADVAPI32.dll"), System] fn CreatePrivateObjectSecurity(ParentDescriptor: PSECURITY_DESCRIPTOR, CreatorDescriptor: PSECURITY_DESCRIPTOR, NewDescriptor: *PSECURITY_DESCRIPTOR, IsDirectoryObject: Win32.Foundation.BOOL, Token: Win32.Foundation.HANDLE, GenericMapping: *GENERIC_MAPPING) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-createprivateobjectsecurityex
+[Export("ADVAPI32.dll"), System] fn CreatePrivateObjectSecurityEx(ParentDescriptor: PSECURITY_DESCRIPTOR, CreatorDescriptor: PSECURITY_DESCRIPTOR, NewDescriptor: *PSECURITY_DESCRIPTOR, ObjectType: ?*Guid, IsContainerObject: Win32.Foundation.BOOL, AutoInheritFlags: SECURITY_AUTO_INHERIT_FLAGS, Token: Win32.Foundation.HANDLE, GenericMapping: *GENERIC_MAPPING) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-createprivateobjectsecuritywithmultipleinheritance
+[Export("ADVAPI32.dll"), System] fn CreatePrivateObjectSecurityWithMultipleInheritance(ParentDescriptor: PSECURITY_DESCRIPTOR, CreatorDescriptor: PSECURITY_DESCRIPTOR, NewDescriptor: *PSECURITY_DESCRIPTOR, ObjectTypes: ?**Guid, GuidCount: u32, IsContainerObject: Win32.Foundation.BOOL, AutoInheritFlags: SECURITY_AUTO_INHERIT_FLAGS, Token: Win32.Foundation.HANDLE, GenericMapping: *GENERIC_MAPPING) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-createrestrictedtoken
+[Export("ADVAPI32.dll"), System] fn CreateRestrictedToken(ExistingTokenHandle: Win32.Foundation.HANDLE, Flags: CREATE_RESTRICTED_TOKEN_FLAGS, DisableSidCount: u32, SidsToDisable: ?*SID_AND_ATTRIBUTES, DeletePrivilegeCount: u32, PrivilegesToDelete: ?*LUID_AND_ATTRIBUTES, RestrictedSidCount: u32, SidsToRestrict: ?*SID_AND_ATTRIBUTES, NewTokenHandle: *Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-createwellknownsid
+[Export("ADVAPI32.dll"), System] fn CreateWellKnownSid(WellKnownSidType: WELL_KNOWN_SID_TYPE, DomainSid: PSID, pSid: PSID, cbSid: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-equaldomainsid
+[Export("ADVAPI32.dll"), System] fn EqualDomainSid(pSid1: PSID, pSid2: PSID, pfEqual: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-deleteace
+[Export("ADVAPI32.dll"), System] fn DeleteAce(pAcl: *ACL, dwAceIndex: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-destroyprivateobjectsecurity
+[Export("ADVAPI32.dll"), System] fn DestroyPrivateObjectSecurity(ObjectDescriptor: *PSECURITY_DESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-duplicatetoken
+[Export("ADVAPI32.dll"), System] fn DuplicateToken(ExistingTokenHandle: Win32.Foundation.HANDLE, ImpersonationLevel: SECURITY_IMPERSONATION_LEVEL, DuplicateTokenHandle: *Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-duplicatetokenex
+[Export("ADVAPI32.dll"), System] fn DuplicateTokenEx(hExistingToken: Win32.Foundation.HANDLE, dwDesiredAccess: TOKEN_ACCESS_MASK, lpTokenAttributes: ?*SECURITY_ATTRIBUTES, ImpersonationLevel: SECURITY_IMPERSONATION_LEVEL, TokenType: TOKEN_TYPE, phNewToken: *Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-equalprefixsid
+[Export("ADVAPI32.dll"), System] fn EqualPrefixSid(pSid1: PSID, pSid2: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-equalsid
+[Export("ADVAPI32.dll"), System] fn EqualSid(pSid1: PSID, pSid2: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-findfirstfreeace
+[Export("ADVAPI32.dll"), System] fn FindFirstFreeAce(pAcl: *ACL, pAce: **void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-freesid
+[Export("ADVAPI32.dll"), System] fn FreeSid(pSid: PSID) ?*void;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getace
+[Export("ADVAPI32.dll"), System] fn GetAce(pAcl: *ACL, dwAceIndex: u32, pAce: **void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getaclinformation
+[Export("ADVAPI32.dll"), System] fn GetAclInformation(pAcl: *ACL, pAclInformation: *void, nAclInformationLength: u32, dwAclInformationClass: ACL_INFORMATION_CLASS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getfilesecurityw
+[Export("ADVAPI32.dll"), System] fn GetFileSecurityW(lpFileName: osstring, RequestedInformation: u32, pSecurityDescriptor: PSECURITY_DESCRIPTOR, nLength: u32, lpnLengthNeeded: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getkernelobjectsecurity
+[Export("ADVAPI32.dll"), System] fn GetKernelObjectSecurity(Handle: Win32.Foundation.HANDLE, RequestedInformation: u32, pSecurityDescriptor: PSECURITY_DESCRIPTOR, nLength: u32, lpnLengthNeeded: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getlengthsid
+[Export("ADVAPI32.dll"), System] fn GetLengthSid(pSid: PSID) u32;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getprivateobjectsecurity
+[Export("ADVAPI32.dll"), System] fn GetPrivateObjectSecurity(ObjectDescriptor: PSECURITY_DESCRIPTOR, SecurityInformation: OBJECT_SECURITY_INFORMATION, ResultantDescriptor: PSECURITY_DESCRIPTOR, DescriptorLength: u32, ReturnLength: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptorcontrol
+[Export("ADVAPI32.dll"), System] fn GetSecurityDescriptorControl(pSecurityDescriptor: PSECURITY_DESCRIPTOR, pControl: *u16, lpdwRevision: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptordacl
+[Export("ADVAPI32.dll"), System] fn GetSecurityDescriptorDacl(pSecurityDescriptor: PSECURITY_DESCRIPTOR, lpbDaclPresent: *Win32.Foundation.BOOL, pDacl: **ACL, lpbDaclDefaulted: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptorgroup
+[Export("ADVAPI32.dll"), System] fn GetSecurityDescriptorGroup(pSecurityDescriptor: PSECURITY_DESCRIPTOR, pGroup: *PSID, lpbGroupDefaulted: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptorlength
+[Export("ADVAPI32.dll"), System] fn GetSecurityDescriptorLength(pSecurityDescriptor: PSECURITY_DESCRIPTOR) u32;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptorowner
+[Export("ADVAPI32.dll"), System] fn GetSecurityDescriptorOwner(pSecurityDescriptor: PSECURITY_DESCRIPTOR, pOwner: *PSID, lpbOwnerDefaulted: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptorrmcontrol
+[Export("ADVAPI32.dll"), System] fn GetSecurityDescriptorRMControl(SecurityDescriptor: PSECURITY_DESCRIPTOR, RMControl: *u8) u32;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsecuritydescriptorsacl
+[Export("ADVAPI32.dll"), System] fn GetSecurityDescriptorSacl(pSecurityDescriptor: PSECURITY_DESCRIPTOR, lpbSaclPresent: *Win32.Foundation.BOOL, pSacl: **ACL, lpbSaclDefaulted: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsididentifierauthority
+[Export("ADVAPI32.dll"), System] fn GetSidIdentifierAuthority(pSid: PSID) ?*SID_IDENTIFIER_AUTHORITY;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsidlengthrequired
+[Export("ADVAPI32.dll"), System] fn GetSidLengthRequired(nSubAuthorityCount: u8) u32;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsidsubauthority
+[Export("ADVAPI32.dll"), System] fn GetSidSubAuthority(pSid: PSID, nSubAuthority: u32) ?*u32;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getsidsubauthoritycount
+[Export("ADVAPI32.dll"), System] fn GetSidSubAuthorityCount(pSid: PSID) ?*u8;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-gettokeninformation
+[Export("ADVAPI32.dll"), System] fn GetTokenInformation(TokenHandle: Win32.Foundation.HANDLE, TokenInformationClass: TOKEN_INFORMATION_CLASS, TokenInformation: ?*void, TokenInformationLength: u32, ReturnLength: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getwindowsaccountdomainsid
+[Export("ADVAPI32.dll"), System] fn GetWindowsAccountDomainSid(pSid: PSID, pDomainSid: PSID, cbDomainSid: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateanonymoustoken
+[Export("ADVAPI32.dll"), System] fn ImpersonateAnonymousToken(ThreadHandle: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateloggedonuser
+[Export("ADVAPI32.dll"), System] fn ImpersonateLoggedOnUser(hToken: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-impersonateself
+[Export("ADVAPI32.dll"), System] fn ImpersonateSelf(ImpersonationLevel: SECURITY_IMPERSONATION_LEVEL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-initializeacl
+[Export("ADVAPI32.dll"), System] fn InitializeAcl(pAcl: *ACL, nAclLength: u32, dwAclRevision: ACE_REVISION) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-initializesecuritydescriptor
+[Export("ADVAPI32.dll"), System] fn InitializeSecurityDescriptor(pSecurityDescriptor: PSECURITY_DESCRIPTOR, dwRevision: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-initializesid
+[Export("ADVAPI32.dll"), System] fn InitializeSid(Sid: PSID, pIdentifierAuthority: *SID_IDENTIFIER_AUTHORITY, nSubAuthorityCount: u8) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-istokenrestricted
+[Export("ADVAPI32.dll"), System] fn IsTokenRestricted(TokenHandle: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidacl
+[Export("ADVAPI32.dll"), System] fn IsValidAcl(pAcl: *ACL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidsecuritydescriptor
+[Export("ADVAPI32.dll"), System] fn IsValidSecurityDescriptor(pSecurityDescriptor: PSECURITY_DESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-isvalidsid
+[Export("ADVAPI32.dll"), System] fn IsValidSid(pSid: PSID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-iswellknownsid
+[Export("ADVAPI32.dll"), System] fn IsWellKnownSid(pSid: PSID, WellKnownSidType: WELL_KNOWN_SID_TYPE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-makeabsolutesd
+[Export("ADVAPI32.dll"), System] fn MakeAbsoluteSD(pSelfRelativeSecurityDescriptor: PSECURITY_DESCRIPTOR, pAbsoluteSecurityDescriptor: PSECURITY_DESCRIPTOR, lpdwAbsoluteSecurityDescriptorSize: *u32, pDacl: ?*ACL, lpdwDaclSize: *u32, pSacl: ?*ACL, lpdwSaclSize: *u32, pOwner: PSID, lpdwOwnerSize: *u32, pPrimaryGroup: PSID, lpdwPrimaryGroupSize: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-makeselfrelativesd
+[Export("ADVAPI32.dll"), System] fn MakeSelfRelativeSD(pAbsoluteSecurityDescriptor: PSECURITY_DESCRIPTOR, pSelfRelativeSecurityDescriptor: PSECURITY_DESCRIPTOR, lpdwBufferLength: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-mapgenericmask
+[Export("ADVAPI32.dll"), System] fn MapGenericMask(AccessMask: *u32, GenericMapping: *GENERIC_MAPPING) void;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-objectcloseauditalarmw
+[Export("ADVAPI32.dll"), System] fn ObjectCloseAuditAlarmW(SubsystemName: osstring, HandleId: *void, GenerateOnClose: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-objectdeleteauditalarmw
+[Export("ADVAPI32.dll"), System] fn ObjectDeleteAuditAlarmW(SubsystemName: osstring, HandleId: *void, GenerateOnClose: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-objectopenauditalarmw
+[Export("ADVAPI32.dll"), System] fn ObjectOpenAuditAlarmW(SubsystemName: osstring, HandleId: *void, ObjectTypeName: *utf16, ObjectName: ?*utf16, pSecurityDescriptor: PSECURITY_DESCRIPTOR, ClientToken: Win32.Foundation.HANDLE, DesiredAccess: u32, GrantedAccess: u32, Privileges: ?*PRIVILEGE_SET, ObjectCreation: Win32.Foundation.BOOL, AccessGranted: Win32.Foundation.BOOL, GenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-objectprivilegeauditalarmw
+[Export("ADVAPI32.dll"), System] fn ObjectPrivilegeAuditAlarmW(SubsystemName: osstring, HandleId: *void, ClientToken: Win32.Foundation.HANDLE, DesiredAccess: u32, Privileges: *PRIVILEGE_SET, AccessGranted: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-privilegecheck
+[Export("ADVAPI32.dll"), System] fn PrivilegeCheck(ClientToken: Win32.Foundation.HANDLE, RequiredPrivileges: *PRIVILEGE_SET, pfResult: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-privilegedserviceauditalarmw
+[Export("ADVAPI32.dll"), System] fn PrivilegedServiceAuditAlarmW(SubsystemName: osstring, ServiceName: osstring, ClientToken: Win32.Foundation.HANDLE, Privileges: *PRIVILEGE_SET, AccessGranted: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-querysecurityaccessmask
+[Export("ADVAPI32.dll"), System] fn QuerySecurityAccessMask(SecurityInformation: OBJECT_SECURITY_INFORMATION, DesiredAccess: *u32) void;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-reverttoself
+[Export("ADVAPI32.dll"), System] fn RevertToSelf() Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setaclinformation
+[Export("ADVAPI32.dll"), System] fn SetAclInformation(pAcl: *ACL, pAclInformation: *void, nAclInformationLength: u32, dwAclInformationClass: ACL_INFORMATION_CLASS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setfilesecurityw
+[Export("ADVAPI32.dll"), System] fn SetFileSecurityW(lpFileName: osstring, SecurityInformation: OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: PSECURITY_DESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setkernelobjectsecurity
+[Export("ADVAPI32.dll"), System] fn SetKernelObjectSecurity(Handle: Win32.Foundation.HANDLE, SecurityInformation: OBJECT_SECURITY_INFORMATION, SecurityDescriptor: PSECURITY_DESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setprivateobjectsecurity
+[Export("ADVAPI32.dll"), System] fn SetPrivateObjectSecurity(SecurityInformation: OBJECT_SECURITY_INFORMATION, ModificationDescriptor: PSECURITY_DESCRIPTOR, ObjectsSecurityDescriptor: *PSECURITY_DESCRIPTOR, GenericMapping: *GENERIC_MAPPING, Token: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setprivateobjectsecurityex
+[Export("ADVAPI32.dll"), System] fn SetPrivateObjectSecurityEx(SecurityInformation: OBJECT_SECURITY_INFORMATION, ModificationDescriptor: PSECURITY_DESCRIPTOR, ObjectsSecurityDescriptor: *PSECURITY_DESCRIPTOR, AutoInheritFlags: SECURITY_AUTO_INHERIT_FLAGS, GenericMapping: *GENERIC_MAPPING, Token: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setsecurityaccessmask
+[Export("ADVAPI32.dll"), System] fn SetSecurityAccessMask(SecurityInformation: OBJECT_SECURITY_INFORMATION, DesiredAccess: *u32) void;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setsecuritydescriptorcontrol
+[Export("ADVAPI32.dll"), System] fn SetSecurityDescriptorControl(pSecurityDescriptor: PSECURITY_DESCRIPTOR, ControlBitsOfInterest: SECURITY_DESCRIPTOR_CONTROL, ControlBitsToSet: SECURITY_DESCRIPTOR_CONTROL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setsecuritydescriptordacl
+[Export("ADVAPI32.dll"), System] fn SetSecurityDescriptorDacl(pSecurityDescriptor: PSECURITY_DESCRIPTOR, bDaclPresent: Win32.Foundation.BOOL, pDacl: ?*ACL, bDaclDefaulted: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setsecuritydescriptorgroup
+[Export("ADVAPI32.dll"), System] fn SetSecurityDescriptorGroup(pSecurityDescriptor: PSECURITY_DESCRIPTOR, pGroup: PSID, bGroupDefaulted: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setsecuritydescriptorowner
+[Export("ADVAPI32.dll"), System] fn SetSecurityDescriptorOwner(pSecurityDescriptor: PSECURITY_DESCRIPTOR, pOwner: PSID, bOwnerDefaulted: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setsecuritydescriptorrmcontrol
+[Export("ADVAPI32.dll"), System] fn SetSecurityDescriptorRMControl(SecurityDescriptor: PSECURITY_DESCRIPTOR, RMControl: ?*u8) u32;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setsecuritydescriptorsacl
+[Export("ADVAPI32.dll"), System] fn SetSecurityDescriptorSacl(pSecurityDescriptor: PSECURITY_DESCRIPTOR, bSaclPresent: Win32.Foundation.BOOL, pSacl: ?*ACL, bSaclDefaulted: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-settokeninformation
+[Export("ADVAPI32.dll"), System] fn SetTokenInformation(TokenHandle: Win32.Foundation.HANDLE, TokenInformationClass: TOKEN_INFORMATION_CLASS, TokenInformation: *void, TokenInformationLength: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-setcachedsigninglevel
+[Export("KERNEL32.dll"), System] fn SetCachedSigningLevel(SourceFiles: *Win32.Foundation.HANDLE, SourceFileCount: u32, Flags: u32, TargetFile: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-getcachedsigninglevel
+[Export("KERNEL32.dll"), System] fn GetCachedSigningLevel(File: Win32.Foundation.HANDLE, Flags: *u32, SigningLevel: *u32, Thumbprint: ?*u8, ThumbprintSize: ?*u32, ThumbprintAlgorithm: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/securitybaseapi/nf-securitybaseapi-derivecapabilitysidsfromname
+[Export("api-ms-win-security-base-l1-2-2.dll"), System] fn DeriveCapabilitySidsFromName(CapName: osstring, CapabilityGroupSids: **PSID, CapabilityGroupSidCount: *u32, CapabilitySids: **PSID, CapabilitySidCount: *u32) Win32.Foundation.BOOL;
+[Export("ntdll.dll"), System] fn RtlNormalizeSecurityDescriptor(SecurityDescriptor: *PSECURITY_DESCRIPTOR, SecurityDescriptorLength: u32, NewSecurityDescriptor: ?*PSECURITY_DESCRIPTOR, NewSecurityDescriptorLength: ?*u32, CheckOnly: Win32.Foundation.BOOLEAN) Win32.Foundation.BOOLEAN;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setuserobjectsecurity
+[Export("USER32.dll"), System] fn SetUserObjectSecurity(hObj: Win32.Foundation.HANDLE, pSIRequested: *OBJECT_SECURITY_INFORMATION, pSID: PSECURITY_DESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getuserobjectsecurity
+[Export("USER32.dll"), System] fn GetUserObjectSecurity(hObj: Win32.Foundation.HANDLE, pSIRequested: *u32, pSID: PSECURITY_DESCRIPTOR, nLength: u32, lpnLengthNeeded: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-accesscheckandauditalarma
+[Export("ADVAPI32.dll"), System] fn AccessCheckAndAuditAlarmA(SubsystemName: cstring, HandleId: ?*void, ObjectTypeName: *utf8, ObjectName: ?*utf8, SecurityDescriptor: PSECURITY_DESCRIPTOR, DesiredAccess: u32, GenericMapping: *GENERIC_MAPPING, ObjectCreation: Win32.Foundation.BOOL, GrantedAccess: *u32, AccessStatus: *Win32.Foundation.BOOL, pfGenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-accesscheckbytypeandauditalarma
+[Export("ADVAPI32.dll"), System] fn AccessCheckByTypeAndAuditAlarmA(SubsystemName: cstring, HandleId: *void, ObjectTypeName: cstring, ObjectName: ?cstring, SecurityDescriptor: PSECURITY_DESCRIPTOR, PrincipalSelfSid: PSID, DesiredAccess: u32, AuditType: AUDIT_EVENT_TYPE, Flags: u32, ObjectTypeList: ?*OBJECT_TYPE_LIST, ObjectTypeListLength: u32, GenericMapping: *GENERIC_MAPPING, ObjectCreation: Win32.Foundation.BOOL, GrantedAccess: *u32, AccessStatus: *Win32.Foundation.BOOL, pfGenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-accesscheckbytyperesultlistandauditalarma
+[Export("ADVAPI32.dll"), System] fn AccessCheckByTypeResultListAndAuditAlarmA(SubsystemName: cstring, HandleId: *void, ObjectTypeName: cstring, ObjectName: ?cstring, SecurityDescriptor: PSECURITY_DESCRIPTOR, PrincipalSelfSid: PSID, DesiredAccess: u32, AuditType: AUDIT_EVENT_TYPE, Flags: u32, ObjectTypeList: ?*OBJECT_TYPE_LIST, ObjectTypeListLength: u32, GenericMapping: *GENERIC_MAPPING, ObjectCreation: Win32.Foundation.BOOL, GrantedAccess: *u32, AccessStatusList: *u32, pfGenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-accesscheckbytyperesultlistandauditalarmbyhandlea
+[Export("ADVAPI32.dll"), System] fn AccessCheckByTypeResultListAndAuditAlarmByHandleA(SubsystemName: cstring, HandleId: *void, ClientToken: Win32.Foundation.HANDLE, ObjectTypeName: cstring, ObjectName: ?cstring, SecurityDescriptor: PSECURITY_DESCRIPTOR, PrincipalSelfSid: PSID, DesiredAccess: u32, AuditType: AUDIT_EVENT_TYPE, Flags: u32, ObjectTypeList: ?*OBJECT_TYPE_LIST, ObjectTypeListLength: u32, GenericMapping: *GENERIC_MAPPING, ObjectCreation: Win32.Foundation.BOOL, GrantedAccess: *u32, AccessStatusList: *u32, pfGenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-objectopenauditalarma
+[Export("ADVAPI32.dll"), System] fn ObjectOpenAuditAlarmA(SubsystemName: cstring, HandleId: *void, ObjectTypeName: *utf8, ObjectName: ?*utf8, pSecurityDescriptor: PSECURITY_DESCRIPTOR, ClientToken: Win32.Foundation.HANDLE, DesiredAccess: u32, GrantedAccess: u32, Privileges: ?*PRIVILEGE_SET, ObjectCreation: Win32.Foundation.BOOL, AccessGranted: Win32.Foundation.BOOL, GenerateOnClose: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-objectprivilegeauditalarma
+[Export("ADVAPI32.dll"), System] fn ObjectPrivilegeAuditAlarmA(SubsystemName: cstring, HandleId: *void, ClientToken: Win32.Foundation.HANDLE, DesiredAccess: u32, Privileges: *PRIVILEGE_SET, AccessGranted: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-objectcloseauditalarma
+[Export("ADVAPI32.dll"), System] fn ObjectCloseAuditAlarmA(SubsystemName: cstring, HandleId: *void, GenerateOnClose: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-objectdeleteauditalarma
+[Export("ADVAPI32.dll"), System] fn ObjectDeleteAuditAlarmA(SubsystemName: cstring, HandleId: *void, GenerateOnClose: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-privilegedserviceauditalarma
+[Export("ADVAPI32.dll"), System] fn PrivilegedServiceAuditAlarmA(SubsystemName: cstring, ServiceName: cstring, ClientToken: Win32.Foundation.HANDLE, Privileges: *PRIVILEGE_SET, AccessGranted: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-addconditionalace
+[Export("ADVAPI32.dll"), System] fn AddConditionalAce(pAcl: *ACL, dwAceRevision: ACE_REVISION, AceFlags: ACE_FLAGS, AceType: u8, AccessMask: u32, pSid: PSID, ConditionStr: *utf16, ReturnLength: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-setfilesecuritya
+[Export("ADVAPI32.dll"), System] fn SetFileSecurityA(lpFileName: cstring, SecurityInformation: OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: PSECURITY_DESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getfilesecuritya
+[Export("ADVAPI32.dll"), System] fn GetFileSecurityA(lpFileName: cstring, RequestedInformation: u32, pSecurityDescriptor: PSECURITY_DESCRIPTOR, nLength: u32, lpnLengthNeeded: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupaccountsida
+[Export("ADVAPI32.dll"), System] fn LookupAccountSidA(lpSystemName: ?cstring, Sid: PSID, Name: ?*utf8, cchName: *u32, ReferencedDomainName: ?*utf8, cchReferencedDomainName: *u32, peUse: *SID_NAME_USE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupaccountsidw
+[Export("ADVAPI32.dll"), System] fn LookupAccountSidW(lpSystemName: ?osstring, Sid: PSID, Name: ?*utf16, cchName: *u32, ReferencedDomainName: ?*utf16, cchReferencedDomainName: *u32, peUse: *SID_NAME_USE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupaccountnamea
+[Export("ADVAPI32.dll"), System] fn LookupAccountNameA(lpSystemName: ?cstring, lpAccountName: cstring, Sid: PSID, cbSid: *u32, ReferencedDomainName: ?*utf8, cchReferencedDomainName: *u32, peUse: *SID_NAME_USE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupaccountnamew
+[Export("ADVAPI32.dll"), System] fn LookupAccountNameW(lpSystemName: ?osstring, lpAccountName: osstring, Sid: PSID, cbSid: *u32, ReferencedDomainName: ?*utf16, cchReferencedDomainName: *u32, peUse: *SID_NAME_USE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupprivilegevaluea
+[Export("ADVAPI32.dll"), System] fn LookupPrivilegeValueA(lpSystemName: ?cstring, lpName: cstring, lpLuid: *Win32.Foundation.LUID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupprivilegevaluew
+[Export("ADVAPI32.dll"), System] fn LookupPrivilegeValueW(lpSystemName: ?osstring, lpName: osstring, lpLuid: *Win32.Foundation.LUID) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupprivilegenamea
+[Export("ADVAPI32.dll"), System] fn LookupPrivilegeNameA(lpSystemName: ?cstring, lpLuid: *Win32.Foundation.LUID, lpName: ?*utf8, cchName: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupprivilegenamew
+[Export("ADVAPI32.dll"), System] fn LookupPrivilegeNameW(lpSystemName: ?osstring, lpLuid: *Win32.Foundation.LUID, lpName: ?*utf16, cchName: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupprivilegedisplaynamea
+[Export("ADVAPI32.dll"), System] fn LookupPrivilegeDisplayNameA(lpSystemName: ?cstring, lpName: cstring, lpDisplayName: ?*utf8, cchDisplayName: *u32, lpLanguageId: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-lookupprivilegedisplaynamew
+[Export("ADVAPI32.dll"), System] fn LookupPrivilegeDisplayNameW(lpSystemName: ?osstring, lpName: osstring, lpDisplayName: ?*utf16, cchDisplayName: *u32, lpLanguageId: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-logonusera
+[Export("ADVAPI32.dll"), System] fn LogonUserA(lpszUsername: cstring, lpszDomain: ?cstring, lpszPassword: ?cstring, dwLogonType: LOGON32_LOGON, dwLogonProvider: LOGON32_PROVIDER, phToken: *Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-logonuserw
+[Export("ADVAPI32.dll"), System] fn LogonUserW(lpszUsername: osstring, lpszDomain: ?osstring, lpszPassword: ?osstring, dwLogonType: LOGON32_LOGON, dwLogonProvider: LOGON32_PROVIDER, phToken: *Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-logonuserexa
+[Export("ADVAPI32.dll"), System] fn LogonUserExA(lpszUsername: cstring, lpszDomain: ?cstring, lpszPassword: ?cstring, dwLogonType: LOGON32_LOGON, dwLogonProvider: LOGON32_PROVIDER, phToken: ?*Win32.Foundation.HANDLE, ppLogonSid: ?*PSID, ppProfileBuffer: ?**void, pdwProfileLength: ?*u32, pQuotaLimits: ?*QUOTA_LIMITS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-logonuserexw
+[Export("ADVAPI32.dll"), System] fn LogonUserExW(lpszUsername: osstring, lpszDomain: ?osstring, lpszPassword: ?osstring, dwLogonType: LOGON32_LOGON, dwLogonProvider: LOGON32_PROVIDER, phToken: ?*Win32.Foundation.HANDLE, ppLogonSid: ?*PSID, ppProfileBuffer: ?**void, pdwProfileLength: ?*u32, pQuotaLimits: ?*QUOTA_LIMITS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-rtlconvertsidtounicodestring
+[Export("ntdll.dll"), System] fn RtlConvertSidToUnicodeString(UnicodeString: *Win32.Foundation.UNICODE_STRING, Sid: PSID, AllocateDestinationString: Win32.Foundation.BOOLEAN) Win32.Foundation.NTSTATUS;
+
+[System]
+type PLSA_AP_CALL_PACKAGE_UNTRUSTED = *fn(ClientRequest: **void, ProtocolSubmitBuffer: *void, ClientBufferBase: *void, SubmitBufferLength: u32, ProtocolReturnBuffer: **void, ReturnBufferLength: *u32, ProtocolStatus: *i32) Win32.Foundation.NTSTATUS;
+
+[System]
+type SEC_THREAD_START = *fn(lpThreadParameter: *void) u32;
+
+bitfield TOKEN_ACCESS_MASK: u32 {
+    [Bit(16)] TOKEN_DELETE: bool,
+    [Bit(17)] TOKEN_READ_CONTROL: bool,
+    [Bit(18)] TOKEN_WRITE_DAC: bool,
+    [Bit(19)] TOKEN_WRITE_OWNER: bool,
+    [Bit(24)] TOKEN_ACCESS_SYSTEM_SECURITY: bool,
+    [Bit(0)] TOKEN_ASSIGN_PRIMARY: bool,
+    [Bit(1)] TOKEN_DUPLICATE: bool,
+    [Bit(2)] TOKEN_IMPERSONATE: bool,
+    [Bit(3)] TOKEN_QUERY: bool,
+    [Bit(4)] TOKEN_QUERY_SOURCE: bool,
+    [Bit(5)] TOKEN_ADJUST_PRIVILEGES: bool,
+    [Bit(6)] TOKEN_ADJUST_GROUPS: bool,
+    [Bit(7)] TOKEN_ADJUST_DEFAULT: bool,
+    [Bit(8)] TOKEN_ADJUST_SESSIONID: bool,
+    const TOKEN_READ: TOKEN_ACCESS_MASK = { TOKEN_QUERY: true, TOKEN_READ_CONTROL: true },
+    const TOKEN_WRITE: TOKEN_ACCESS_MASK = { TOKEN_ADJUST_PRIVILEGES: true, TOKEN_ADJUST_GROUPS: true, TOKEN_ADJUST_DEFAULT: true, TOKEN_READ_CONTROL: true },
+    const TOKEN_EXECUTE: TOKEN_ACCESS_MASK = { TOKEN_READ_CONTROL: true },
+    const TOKEN_TRUST_CONSTRAINT_MASK: TOKEN_ACCESS_MASK = { TOKEN_QUERY: true, TOKEN_QUERY_SOURCE: true, TOKEN_READ_CONTROL: true },
+    const TOKEN_ACCESS_PSEUDO_HANDLE_WIN8: TOKEN_ACCESS_MASK = { TOKEN_QUERY: true, TOKEN_QUERY_SOURCE: true },
+    const TOKEN_ACCESS_PSEUDO_HANDLE: TOKEN_ACCESS_MASK = { TOKEN_QUERY: true, TOKEN_QUERY_SOURCE: true },
+    const TOKEN_ALL_ACCESS: TOKEN_ACCESS_MASK = { TOKEN_ASSIGN_PRIMARY: true, TOKEN_DUPLICATE: true, TOKEN_IMPERSONATE: true, TOKEN_QUERY: true, TOKEN_QUERY_SOURCE: true, TOKEN_ADJUST_PRIVILEGES: true, TOKEN_ADJUST_GROUPS: true, TOKEN_ADJUST_DEFAULT: true, TOKEN_ADJUST_SESSIONID: true, TOKEN_DELETE: true, TOKEN_READ_CONTROL: true, TOKEN_WRITE_DAC: true, TOKEN_WRITE_OWNER: true },
+}
+
+type PSID: isize;
+
+type NCRYPT_DESCRIPTOR_HANDLE: isize;
+
+type NCRYPT_STREAM_HANDLE: isize;
+
+type SAFER_LEVEL_HANDLE: isize;
+
+type PSECURITY_DESCRIPTOR: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/wtypesbase/ns-wtypesbase-security_attributes
+struct SECURITY_ATTRIBUTES {
+    nLength: u32,
+    lpSecurityDescriptor: ?*void,
+    bInheritHandle: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/celib/ne-celib-enum_period
+enum ENUM_PERIOD: i32 {
+    ENUM_PERIOD_INVALID = -1,
+    ENUM_PERIOD_SECONDS = 0,
+    ENUM_PERIOD_MINUTES = 1,
+    ENUM_PERIOD_HOURS = 2,
+    ENUM_PERIOD_DAYS = 3,
+    ENUM_PERIOD_WEEKS = 4,
+    ENUM_PERIOD_MONTHS = 5,
+    ENUM_PERIOD_YEARS = 6,
+}
+
+struct LLFILETIME {
+    Anonymous: LLFILETIME_Anonymous,
+}
+
+union LLFILETIME_Anonymous {
+    ll: i64,
+    ft: Win32.Foundation.FILETIME,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-generic_mapping
+struct GENERIC_MAPPING {
+    GenericRead: u32,
+    GenericWrite: u32,
+    GenericExecute: u32,
+    GenericAll: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-luid_and_attributes
+struct LUID_AND_ATTRIBUTES {
+    Luid: Win32.Foundation.LUID,
+    Attributes: TOKEN_PRIVILEGES_ATTRIBUTES,
+}
+
+/// https://learn.microsoft.com/windows/win32/NetMgmt/odj-sid_identifier_authority
+struct SID_IDENTIFIER_AUTHORITY {
+    Value: [6]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-sid
+struct SID {
+    Revision: u8,
+    SubAuthorityCount: u8,
+    IdentifierAuthority: SID_IDENTIFIER_AUTHORITY,
+    SubAuthority: [1]u32,
+}
+
+union SE_SID {
+    Sid: SID,
+    Buffer: [68]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-sid_name_use
+enum SID_NAME_USE: i32 {
+    SidTypeUser = 1,
+    SidTypeGroup = 2,
+    SidTypeDomain = 3,
+    SidTypeAlias = 4,
+    SidTypeWellKnownGroup = 5,
+    SidTypeDeletedAccount = 6,
+    SidTypeInvalid = 7,
+    SidTypeUnknown = 8,
+    SidTypeComputer = 9,
+    SidTypeLabel = 10,
+    SidTypeLogonSession = 11,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-sid_and_attributes
+struct SID_AND_ATTRIBUTES {
+    Sid: PSID,
+    Attributes: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-sid_and_attributes_hash
+struct SID_AND_ATTRIBUTES_HASH {
+    SidCount: u32,
+    SidAttr: ?*SID_AND_ATTRIBUTES,
+    Hash: [32]usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-well_known_sid_type
+enum WELL_KNOWN_SID_TYPE: i32 {
+    WinNullSid = 0,
+    WinWorldSid = 1,
+    WinLocalSid = 2,
+    WinCreatorOwnerSid = 3,
+    WinCreatorGroupSid = 4,
+    WinCreatorOwnerServerSid = 5,
+    WinCreatorGroupServerSid = 6,
+    WinNtAuthoritySid = 7,
+    WinDialupSid = 8,
+    WinNetworkSid = 9,
+    WinBatchSid = 10,
+    WinInteractiveSid = 11,
+    WinServiceSid = 12,
+    WinAnonymousSid = 13,
+    WinProxySid = 14,
+    WinEnterpriseControllersSid = 15,
+    WinSelfSid = 16,
+    WinAuthenticatedUserSid = 17,
+    WinRestrictedCodeSid = 18,
+    WinTerminalServerSid = 19,
+    WinRemoteLogonIdSid = 20,
+    WinLogonIdsSid = 21,
+    WinLocalSystemSid = 22,
+    WinLocalServiceSid = 23,
+    WinNetworkServiceSid = 24,
+    WinBuiltinDomainSid = 25,
+    WinBuiltinAdministratorsSid = 26,
+    WinBuiltinUsersSid = 27,
+    WinBuiltinGuestsSid = 28,
+    WinBuiltinPowerUsersSid = 29,
+    WinBuiltinAccountOperatorsSid = 30,
+    WinBuiltinSystemOperatorsSid = 31,
+    WinBuiltinPrintOperatorsSid = 32,
+    WinBuiltinBackupOperatorsSid = 33,
+    WinBuiltinReplicatorSid = 34,
+    WinBuiltinPreWindows2000CompatibleAccessSid = 35,
+    WinBuiltinRemoteDesktopUsersSid = 36,
+    WinBuiltinNetworkConfigurationOperatorsSid = 37,
+    WinAccountAdministratorSid = 38,
+    WinAccountGuestSid = 39,
+    WinAccountKrbtgtSid = 40,
+    WinAccountDomainAdminsSid = 41,
+    WinAccountDomainUsersSid = 42,
+    WinAccountDomainGuestsSid = 43,
+    WinAccountComputersSid = 44,
+    WinAccountControllersSid = 45,
+    WinAccountCertAdminsSid = 46,
+    WinAccountSchemaAdminsSid = 47,
+    WinAccountEnterpriseAdminsSid = 48,
+    WinAccountPolicyAdminsSid = 49,
+    WinAccountRasAndIasServersSid = 50,
+    WinNTLMAuthenticationSid = 51,
+    WinDigestAuthenticationSid = 52,
+    WinSChannelAuthenticationSid = 53,
+    WinThisOrganizationSid = 54,
+    WinOtherOrganizationSid = 55,
+    WinBuiltinIncomingForestTrustBuildersSid = 56,
+    WinBuiltinPerfMonitoringUsersSid = 57,
+    WinBuiltinPerfLoggingUsersSid = 58,
+    WinBuiltinAuthorizationAccessSid = 59,
+    WinBuiltinTerminalServerLicenseServersSid = 60,
+    WinBuiltinDCOMUsersSid = 61,
+    WinBuiltinIUsersSid = 62,
+    WinIUserSid = 63,
+    WinBuiltinCryptoOperatorsSid = 64,
+    WinUntrustedLabelSid = 65,
+    WinLowLabelSid = 66,
+    WinMediumLabelSid = 67,
+    WinHighLabelSid = 68,
+    WinSystemLabelSid = 69,
+    WinWriteRestrictedCodeSid = 70,
+    WinCreatorOwnerRightsSid = 71,
+    WinCacheablePrincipalsGroupSid = 72,
+    WinNonCacheablePrincipalsGroupSid = 73,
+    WinEnterpriseReadonlyControllersSid = 74,
+    WinAccountReadonlyControllersSid = 75,
+    WinBuiltinEventLogReadersGroup = 76,
+    WinNewEnterpriseReadonlyControllersSid = 77,
+    WinBuiltinCertSvcDComAccessGroup = 78,
+    WinMediumPlusLabelSid = 79,
+    WinLocalLogonSid = 80,
+    WinConsoleLogonSid = 81,
+    WinThisOrganizationCertificateSid = 82,
+    WinApplicationPackageAuthoritySid = 83,
+    WinBuiltinAnyPackageSid = 84,
+    WinCapabilityInternetClientSid = 85,
+    WinCapabilityInternetClientServerSid = 86,
+    WinCapabilityPrivateNetworkClientServerSid = 87,
+    WinCapabilityPicturesLibrarySid = 88,
+    WinCapabilityVideosLibrarySid = 89,
+    WinCapabilityMusicLibrarySid = 90,
+    WinCapabilityDocumentsLibrarySid = 91,
+    WinCapabilitySharedUserCertificatesSid = 92,
+    WinCapabilityEnterpriseAuthenticationSid = 93,
+    WinCapabilityRemovableStorageSid = 94,
+    WinBuiltinRDSRemoteAccessServersSid = 95,
+    WinBuiltinRDSEndpointServersSid = 96,
+    WinBuiltinRDSManagementServersSid = 97,
+    WinUserModeDriversSid = 98,
+    WinBuiltinHyperVAdminsSid = 99,
+    WinAccountCloneableControllersSid = 100,
+    WinBuiltinAccessControlAssistanceOperatorsSid = 101,
+    WinBuiltinRemoteManagementUsersSid = 102,
+    WinAuthenticationAuthorityAssertedSid = 103,
+    WinAuthenticationServiceAssertedSid = 104,
+    WinLocalAccountSid = 105,
+    WinLocalAccountAndAdministratorSid = 106,
+    WinAccountProtectedUsersSid = 107,
+    WinCapabilityAppointmentsSid = 108,
+    WinCapabilityContactsSid = 109,
+    WinAccountDefaultSystemManagedSid = 110,
+    WinBuiltinDefaultSystemManagedGroupSid = 111,
+    WinBuiltinStorageReplicaAdminsSid = 112,
+    WinAccountKeyAdminsSid = 113,
+    WinAccountEnterpriseKeyAdminsSid = 114,
+    WinAuthenticationKeyTrustSid = 115,
+    WinAuthenticationKeyPropertyMFASid = 116,
+    WinAuthenticationKeyPropertyAttestationSid = 117,
+    WinAuthenticationFreshKeyAuthSid = 118,
+    WinBuiltinDeviceOwnersSid = 119,
+    WinBuiltinUserModeHardwareOperatorsSid = 120,
+    WinBuiltinOpenSSHUsersSid = 121,
+    WinBuiltinCUAUsersSid = 122,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl
+struct ACL {
+    AclRevision: u8,
+    Sbz1: u8,
+    AclSize: u16,
+    AceCount: u16,
+    Sbz2: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-ace_header
+struct ACE_HEADER {
+    AceType: u8,
+    AceFlags: u8,
+    AceSize: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-access_allowed_ace
+struct ACCESS_ALLOWED_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-access_denied_ace
+struct ACCESS_DENIED_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_audit_ace
+struct SYSTEM_AUDIT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_alarm_ace
+struct SYSTEM_ALARM_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_resource_attribute_ace
+struct SYSTEM_RESOURCE_ATTRIBUTE_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_scoped_policy_id_ace
+struct SYSTEM_SCOPED_POLICY_ID_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_mandatory_label_ace
+struct SYSTEM_MANDATORY_LABEL_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+struct SYSTEM_PROCESS_TRUST_LABEL_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+struct SYSTEM_ACCESS_FILTER_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-access_allowed_object_ace
+struct ACCESS_ALLOWED_OBJECT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    Flags: SYSTEM_AUDIT_OBJECT_ACE_FLAGS,
+    ObjectType: Guid,
+    InheritedObjectType: Guid,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-access_denied_object_ace
+struct ACCESS_DENIED_OBJECT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    Flags: SYSTEM_AUDIT_OBJECT_ACE_FLAGS,
+    ObjectType: Guid,
+    InheritedObjectType: Guid,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_audit_object_ace
+struct SYSTEM_AUDIT_OBJECT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    Flags: SYSTEM_AUDIT_OBJECT_ACE_FLAGS,
+    ObjectType: Guid,
+    InheritedObjectType: Guid,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_alarm_object_ace
+struct SYSTEM_ALARM_OBJECT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    Flags: u32,
+    ObjectType: Guid,
+    InheritedObjectType: Guid,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-access_allowed_callback_ace
+struct ACCESS_ALLOWED_CALLBACK_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-access_denied_callback_ace
+struct ACCESS_DENIED_CALLBACK_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_audit_callback_ace
+struct SYSTEM_AUDIT_CALLBACK_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_alarm_callback_ace
+struct SYSTEM_ALARM_CALLBACK_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-access_allowed_callback_object_ace
+struct ACCESS_ALLOWED_CALLBACK_OBJECT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    Flags: SYSTEM_AUDIT_OBJECT_ACE_FLAGS,
+    ObjectType: Guid,
+    InheritedObjectType: Guid,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-access_denied_callback_object_ace
+struct ACCESS_DENIED_CALLBACK_OBJECT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    Flags: SYSTEM_AUDIT_OBJECT_ACE_FLAGS,
+    ObjectType: Guid,
+    InheritedObjectType: Guid,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_audit_callback_object_ace
+struct SYSTEM_AUDIT_CALLBACK_OBJECT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    Flags: SYSTEM_AUDIT_OBJECT_ACE_FLAGS,
+    ObjectType: Guid,
+    InheritedObjectType: Guid,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_alarm_callback_object_ace
+struct SYSTEM_ALARM_CALLBACK_OBJECT_ACE {
+    Header: ACE_HEADER,
+    Mask: u32,
+    Flags: SYSTEM_AUDIT_OBJECT_ACE_FLAGS,
+    ObjectType: Guid,
+    InheritedObjectType: Guid,
+    SidStart: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-acl_information_class
+enum ACL_INFORMATION_CLASS: i32 {
+    AclRevisionInformation = 1,
+    AclSizeInformation = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl_revision_information
+struct ACL_REVISION_INFORMATION {
+    AclRevision: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-acl_size_information
+struct ACL_SIZE_INFORMATION {
+    AceCount: u32,
+    AclBytesInUse: u32,
+    AclBytesFree: u32,
+}
+
+struct SECURITY_DESCRIPTOR_RELATIVE {
+    Revision: u8,
+    Sbz1: u8,
+    Control: SECURITY_DESCRIPTOR_CONTROL,
+    Owner: u32,
+    Group: u32,
+    Sacl: u32,
+    Dacl: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-security_descriptor
+struct SECURITY_DESCRIPTOR {
+    Revision: u8,
+    Sbz1: u8,
+    Control: SECURITY_DESCRIPTOR_CONTROL,
+    Owner: PSID,
+    Group: PSID,
+    Sacl: ?*ACL,
+    Dacl: ?*ACL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-object_type_list
+struct OBJECT_TYPE_LIST {
+    Level: u16,
+    Sbz: u16,
+    ObjectType: ?*Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-audit_event_type
+enum AUDIT_EVENT_TYPE: i32 {
+    AuditEventObjectAccess = 0,
+    AuditEventDirectoryServiceAccess = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-privilege_set
+struct PRIVILEGE_SET {
+    PrivilegeCount: u32,
+    Control: u32,
+    Privilege: [1]LUID_AND_ATTRIBUTES,
+}
+
+struct ACCESS_REASONS {
+    Data: [32]u32,
+}
+
+struct SE_SECURITY_DESCRIPTOR {
+    Size: u32,
+    Flags: u32,
+    SecurityDescriptor: PSECURITY_DESCRIPTOR,
+}
+
+struct SE_ACCESS_REQUEST {
+    Size: u32,
+    SeSecurityDescriptor: ?*SE_SECURITY_DESCRIPTOR,
+    DesiredAccess: u32,
+    PreviouslyGrantedAccess: u32,
+    PrincipalSelfSid: PSID,
+    GenericMapping: ?*GENERIC_MAPPING,
+    ObjectTypeListCount: u32,
+    ObjectTypeList: ?*OBJECT_TYPE_LIST,
+}
+
+struct SE_ACCESS_REPLY {
+    Size: u32,
+    ResultListCount: u32,
+    GrantedAccess: ?*u32,
+    AccessStatus: ?*u32,
+    AccessReason: ?*ACCESS_REASONS,
+    Privileges: ?**PRIVILEGE_SET,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-security_impersonation_level
+enum SECURITY_IMPERSONATION_LEVEL: i32 {
+    SecurityAnonymous = 0,
+    SecurityIdentification = 1,
+    SecurityImpersonation = 2,
+    SecurityDelegation = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-token_type
+enum TOKEN_TYPE: i32 {
+    TokenPrimary = 1,
+    TokenImpersonation = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-token_elevation_type
+enum TOKEN_ELEVATION_TYPE: i32 {
+    TokenElevationTypeDefault = 1,
+    TokenElevationTypeFull = 2,
+    TokenElevationTypeLimited = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-token_information_class
+enum TOKEN_INFORMATION_CLASS: i32 {
+    TokenUser = 1,
+    TokenGroups = 2,
+    TokenPrivileges = 3,
+    TokenOwner = 4,
+    TokenPrimaryGroup = 5,
+    TokenDefaultDacl = 6,
+    TokenSource = 7,
+    TokenType = 8,
+    TokenImpersonationLevel = 9,
+    TokenStatistics = 10,
+    TokenRestrictedSids = 11,
+    TokenSessionId = 12,
+    TokenGroupsAndPrivileges = 13,
+    TokenSessionReference = 14,
+    TokenSandBoxInert = 15,
+    TokenAuditPolicy = 16,
+    TokenOrigin = 17,
+    TokenElevationType = 18,
+    TokenLinkedToken = 19,
+    TokenElevation = 20,
+    TokenHasRestrictions = 21,
+    TokenAccessInformation = 22,
+    TokenVirtualizationAllowed = 23,
+    TokenVirtualizationEnabled = 24,
+    TokenIntegrityLevel = 25,
+    TokenUIAccess = 26,
+    TokenMandatoryPolicy = 27,
+    TokenLogonSid = 28,
+    TokenIsAppContainer = 29,
+    TokenCapabilities = 30,
+    TokenAppContainerSid = 31,
+    TokenAppContainerNumber = 32,
+    TokenUserClaimAttributes = 33,
+    TokenDeviceClaimAttributes = 34,
+    TokenRestrictedUserClaimAttributes = 35,
+    TokenRestrictedDeviceClaimAttributes = 36,
+    TokenDeviceGroups = 37,
+    TokenRestrictedDeviceGroups = 38,
+    TokenSecurityAttributes = 39,
+    TokenIsRestricted = 40,
+    TokenProcessTrustLevel = 41,
+    TokenPrivateNameSpace = 42,
+    TokenSingletonAttributes = 43,
+    TokenBnoIsolation = 44,
+    TokenChildProcessFlags = 45,
+    TokenIsLessPrivilegedAppContainer = 46,
+    TokenIsSandboxed = 47,
+    TokenIsAppSilo = 48,
+    TokenLoggingInformation = 49,
+    TokenLearningMode = 50,
+    TokenIsSystemManagedAdmin = 51,
+    TokenIsInstaller = 52,
+    MaxTokenInfoClass = 53,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_user
+struct TOKEN_USER {
+    User: SID_AND_ATTRIBUTES,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_groups
+struct TOKEN_GROUPS {
+    GroupCount: u32,
+    Groups: [1]SID_AND_ATTRIBUTES,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_privileges
+struct TOKEN_PRIVILEGES {
+    PrivilegeCount: u32,
+    Privileges: [1]LUID_AND_ATTRIBUTES,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_owner
+struct TOKEN_OWNER {
+    Owner: PSID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_primary_group
+struct TOKEN_PRIMARY_GROUP {
+    PrimaryGroup: PSID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_default_dacl
+struct TOKEN_DEFAULT_DACL {
+    DefaultDacl: ?*ACL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_user_claims
+struct TOKEN_USER_CLAIMS {
+    UserClaims: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_device_claims
+struct TOKEN_DEVICE_CLAIMS {
+    DeviceClaims: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_groups_and_privileges
+struct TOKEN_GROUPS_AND_PRIVILEGES {
+    SidCount: u32,
+    SidLength: u32,
+    Sids: ?*SID_AND_ATTRIBUTES,
+    RestrictedSidCount: u32,
+    RestrictedSidLength: u32,
+    RestrictedSids: ?*SID_AND_ATTRIBUTES,
+    PrivilegeCount: u32,
+    PrivilegeLength: u32,
+    Privileges: ?*LUID_AND_ATTRIBUTES,
+    AuthenticationId: Win32.Foundation.LUID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_linked_token
+struct TOKEN_LINKED_TOKEN {
+    LinkedToken: Win32.Foundation.HANDLE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_elevation
+struct TOKEN_ELEVATION {
+    TokenIsElevated: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_mandatory_label
+struct TOKEN_MANDATORY_LABEL {
+    Label: SID_AND_ATTRIBUTES,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_mandatory_policy
+struct TOKEN_MANDATORY_POLICY {
+    Policy: TOKEN_MANDATORY_POLICY_ID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_access_information
+struct TOKEN_ACCESS_INFORMATION {
+    SidHash: ?*SID_AND_ATTRIBUTES_HASH,
+    RestrictedSidHash: ?*SID_AND_ATTRIBUTES_HASH,
+    Privileges: ?*TOKEN_PRIVILEGES,
+    AuthenticationId: Win32.Foundation.LUID,
+    TokenType: TOKEN_TYPE,
+    ImpersonationLevel: SECURITY_IMPERSONATION_LEVEL,
+    MandatoryPolicy: TOKEN_MANDATORY_POLICY,
+    Flags: u32,
+    AppContainerNumber: u32,
+    PackageSid: PSID,
+    CapabilitiesHash: ?*SID_AND_ATTRIBUTES_HASH,
+    TrustLevelSid: PSID,
+    SecurityAttributes: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_audit_policy
+struct TOKEN_AUDIT_POLICY {
+    PerUserPolicy: [31]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_source
+struct TOKEN_SOURCE {
+    SourceName: [8]Win32.Foundation.CHAR,
+    SourceIdentifier: Win32.Foundation.LUID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_statistics
+struct TOKEN_STATISTICS {
+    TokenId: Win32.Foundation.LUID,
+    AuthenticationId: Win32.Foundation.LUID,
+    ExpirationTime: i64,
+    TokenType: TOKEN_TYPE,
+    ImpersonationLevel: SECURITY_IMPERSONATION_LEVEL,
+    DynamicCharged: u32,
+    DynamicAvailable: u32,
+    GroupCount: u32,
+    PrivilegeCount: u32,
+    ModifiedId: Win32.Foundation.LUID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_control
+struct TOKEN_CONTROL {
+    TokenId: Win32.Foundation.LUID,
+    AuthenticationId: Win32.Foundation.LUID,
+    ModifiedId: Win32.Foundation.LUID,
+    TokenSource: TOKEN_SOURCE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_origin
+struct TOKEN_ORIGIN {
+    OriginatingLogonSession: Win32.Foundation.LUID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-mandatory_level
+enum MANDATORY_LEVEL: i32 {
+    MandatoryLevelUntrusted = 0,
+    MandatoryLevelLow = 1,
+    MandatoryLevelMedium = 2,
+    MandatoryLevelHigh = 3,
+    MandatoryLevelSystem = 4,
+    MandatoryLevelSecureProcess = 5,
+    MandatoryLevelCount = 6,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-token_appcontainer_information
+struct TOKEN_APPCONTAINER_INFORMATION {
+    TokenAppContainer: PSID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-claim_security_attribute_fqbn_value
+struct CLAIM_SECURITY_ATTRIBUTE_FQBN_VALUE {
+    Version: u64,
+    Name: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-claim_security_attribute_octet_string_value
+struct CLAIM_SECURITY_ATTRIBUTE_OCTET_STRING_VALUE {
+    pValue: ?*void,
+    ValueLength: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-claim_security_attribute_v1
+struct CLAIM_SECURITY_ATTRIBUTE_V1 {
+    Name: ?*utf16,
+    ValueType: CLAIM_SECURITY_ATTRIBUTE_VALUE_TYPE,
+    Reserved: u16,
+    Flags: u32,
+    ValueCount: u32,
+    Values: CLAIM_SECURITY_ATTRIBUTE_V1_Values,
+}
+
+union CLAIM_SECURITY_ATTRIBUTE_V1_Values {
+    pInt64: ?*i64,
+    pUint64: ?*u64,
+    ppString: ?**utf16,
+    pFqbn: ?*CLAIM_SECURITY_ATTRIBUTE_FQBN_VALUE,
+    pOctetString: ?*CLAIM_SECURITY_ATTRIBUTE_OCTET_STRING_VALUE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-claim_security_attribute_relative_v1
+struct CLAIM_SECURITY_ATTRIBUTE_RELATIVE_V1 {
+    Name: u32,
+    ValueType: CLAIM_SECURITY_ATTRIBUTE_VALUE_TYPE,
+    Reserved: u16,
+    Flags: CLAIM_SECURITY_ATTRIBUTE_FLAGS,
+    ValueCount: u32,
+    Values: CLAIM_SECURITY_ATTRIBUTE_RELATIVE_V1_Values,
+}
+
+union CLAIM_SECURITY_ATTRIBUTE_RELATIVE_V1_Values {
+    pInt64: [1]u32,
+    pUint64: [1]u32,
+    ppString: [1]u32,
+    pFqbn: [1]u32,
+    pOctetString: [1]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-claim_security_attributes_information
+struct CLAIM_SECURITY_ATTRIBUTES_INFORMATION {
+    Version: u16,
+    Reserved: u16,
+    AttributeCount: u32,
+    Attribute: CLAIM_SECURITY_ATTRIBUTES_INFORMATION_Attribute,
+}
+
+union CLAIM_SECURITY_ATTRIBUTES_INFORMATION_Attribute {
+    pAttributeV1: ?*CLAIM_SECURITY_ATTRIBUTE_V1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-security_quality_of_service
+struct SECURITY_QUALITY_OF_SERVICE {
+    Length: u32,
+    ImpersonationLevel: SECURITY_IMPERSONATION_LEVEL,
+    ContextTrackingMode: u8,
+    EffectiveOnly: Win32.Foundation.BOOLEAN,
+}
+
+struct SE_IMPERSONATION_STATE {
+    Token: ?*void,
+    CopyOnOpen: Win32.Foundation.BOOLEAN,
+    EffectiveOnly: Win32.Foundation.BOOLEAN,
+    Level: SECURITY_IMPERSONATION_LEVEL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-security_capabilities
+struct SECURITY_CAPABILITIES {
+    AppContainerSid: PSID,
+    Capabilities: ?*SID_AND_ATTRIBUTES,
+    CapabilityCount: u32,
+    Reserved: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-quota_limits
+struct QUOTA_LIMITS {
+    PagedPoolLimit: usize,
+    NonPagedPoolLimit: usize,
+    MinimumWorkingSetSize: usize,
+    MaximumWorkingSetSize: usize,
+    PagefileLimit: usize,
+    TimeLimit: i64,
+}

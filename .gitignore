@@ -1,0 +1,4 @@
+.zig-cache/
+zig-out/
+test/cs/obj/
+zig-pkg/

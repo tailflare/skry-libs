@@ -1,0 +1,9 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Storage.Vhd;
+
+/// https://learn.microsoft.com/windows/win32/api/virtdisk/ns-virtdisk-virtual_storage_type
+struct VIRTUAL_STORAGE_TYPE {
+    DeviceId: u32,
+    VendorId: Guid,
+}

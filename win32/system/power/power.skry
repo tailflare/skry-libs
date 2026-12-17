@@ -1,0 +1,19 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Power;
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-system_battery_state
+struct SYSTEM_BATTERY_STATE {
+    AcOnLine: Win32.Foundation.BOOLEAN,
+    BatteryPresent: Win32.Foundation.BOOLEAN,
+    Charging: Win32.Foundation.BOOLEAN,
+    Discharging: Win32.Foundation.BOOLEAN,
+    Spare1: [3]Win32.Foundation.BOOLEAN,
+    Tag: u8,
+    MaxCapacity: u32,
+    RemainingCapacity: u32,
+    Rate: u32,
+    EstimatedTime: u32,
+    DefaultAlert1: u32,
+    DefaultAlert2: u32,
+}

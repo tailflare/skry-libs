@@ -1,0 +1,98 @@
+//! .NET hosting, from `hostfxr.h` and `coreclr_delegates.h` at v9.0.0. Written by hand.
+
+namespace DotNet.Hosting;
+
+type hostfxr_handle = *void;
+
+enum hostfxr_delegate_type: i32 {
+    hdt_com_activation = 0,
+    hdt_load_in_memory_assembly = 1,
+    hdt_winrt_activation = 2,
+    hdt_com_register = 3,
+    hdt_com_unregister = 4,
+    hdt_load_assembly_and_get_function_pointer = 5,
+    hdt_get_function_pointer = 6,
+    hdt_load_assembly = 7,
+    hdt_load_assembly_bytes = 8,
+}
+
+/// A `delegate_type_name` for methods marked `[UnmanagedCallersOnly]`.
+const UNMANAGEDCALLERSONLY_METHOD: isize = -1;
+
+struct hostfxr_initialize_parameters {
+    size: usize,
+    host_path: osstring,
+    dotnet_root: osstring,
+}
+
+struct hostfxr_dotnet_environment_sdk_info {
+    size: usize,
+    version: osstring,
+    path: osstring,
+}
+
+struct hostfxr_dotnet_environment_framework_info {
+    size: usize,
+    name: osstring,
+    version: osstring,
+    path: osstring,
+}
+
+struct hostfxr_dotnet_environment_info {
+    size: usize,
+    hostfxr_version: osstring,
+    hostfxr_commit_hash: osstring,
+    sdk_count: usize,
+    sdks: *hostfxr_dotnet_environment_sdk_info,
+    framework_count: usize,
+    frameworks: *hostfxr_dotnet_environment_framework_info,
+}
+
+struct hostfxr_framework_result {
+    size: usize,
+    name: osstring,
+    requested_version: osstring,
+    resolved_version: osstring,
+    resolved_path: osstring,
+}
+
+struct hostfxr_resolve_frameworks_result {
+    size: usize,
+    resolved_count: usize,
+    resolved_frameworks: *hostfxr_framework_result,
+    unresolved_count: usize,
+    unresolved_frameworks: *hostfxr_framework_result,
+}
+
+[Cdecl] type hostfxr_error_writer_fn = *fn(message: osstring) void;
+[Cdecl] type hostfxr_get_dotnet_environment_info_result_fn = *fn(info: *hostfxr_dotnet_environment_info, result_context: ?*void) void;
+[Cdecl] type hostfxr_resolve_frameworks_result_fn = *fn(result: *hostfxr_resolve_frameworks_result, result_context: ?*void) void;
+
+[System] type load_assembly_and_get_function_pointer_fn = *fn(assembly_path: osstring, type_name: osstring, method_name: osstring, delegate_type_name: osstring, reserved: ?*void, delegate: *?*void) i32;
+[System] type component_entry_point_fn = *fn(arg: ?*void, arg_size_in_bytes: i32) i32;
+[System] type get_function_pointer_fn = *fn(type_name: osstring, method_name: osstring, delegate_type_name: osstring, load_context: ?*void, reserved: ?*void, delegate: *?*void) i32;
+[System] type load_assembly_fn = *fn(assembly_path: osstring, load_context: ?*void, reserved: ?*void) i32;
+[System] type load_assembly_bytes_fn = *fn(assembly_bytes: *void, assembly_bytes_len: usize, symbols_bytes: ?*void, symbols_bytes_len: usize, load_context: ?*void, reserved: ?*void) i32;
+
+/// Finds a library's export by name, with `GetProcAddress` or `dlsym`.
+[Export(windows: "kernel32.dll!GetProcAddress", linux: "libc.so.6!dlsym", macos: "libSystem.B.dylib!dlsym"), System]
+fn findSymbol(module: *void, name: cstring) ?*void;
+
+/// hostfxr's exports. Load it first, then use `Fxr.load(module)`.
+[Loads(findSymbol)]
+namespace Fxr {
+    [Cdecl] fn hostfxr_main(argc: i32, argv: *osstring) i32;
+    [Cdecl] fn hostfxr_main_startupinfo(argc: i32, argv: *osstring, host_path: osstring, dotnet_root: osstring, app_path: osstring) i32;
+    [Cdecl] fn hostfxr_main_bundle_startupinfo(argc: i32, argv: *osstring, host_path: osstring, dotnet_root: osstring, app_path: osstring, bundle_header_offset: i64) i32;
+    [Cdecl] fn hostfxr_set_error_writer(error_writer: ?hostfxr_error_writer_fn) ?hostfxr_error_writer_fn;
+    [Cdecl] fn hostfxr_initialize_for_dotnet_command_line(argc: i32, argv: *osstring, parameters: ?*hostfxr_initialize_parameters, host_context_handle: *?hostfxr_handle) i32;
+    [Cdecl] fn hostfxr_initialize_for_runtime_config(runtime_config_path: osstring, parameters: ?*hostfxr_initialize_parameters, host_context_handle: *?hostfxr_handle) i32;
+    [Cdecl] fn hostfxr_get_runtime_property_value(host_context_handle: ?hostfxr_handle, name: osstring, value: *osstring) i32;
+    [Cdecl] fn hostfxr_set_runtime_property_value(host_context_handle: ?hostfxr_handle, name: osstring, value: osstring) i32;
+    [Cdecl] fn hostfxr_get_runtime_properties(host_context_handle: ?hostfxr_handle, count: *usize, keys: ?*osstring, values: ?*osstring) i32;
+    [Cdecl] fn hostfxr_run_app(host_context_handle: hostfxr_handle) i32;
+    [Cdecl] fn hostfxr_get_runtime_delegate(host_context_handle: hostfxr_handle, type: hostfxr_delegate_type, delegate: *?*void) i32;
+    [Cdecl] fn hostfxr_close(host_context_handle: hostfxr_handle) i32;
+    [Cdecl] fn hostfxr_get_dotnet_environment_info(dotnet_root: osstring, reserved: ?*void, result: hostfxr_get_dotnet_environment_info_result_fn, result_context: ?*void) i32;
+    [Cdecl] fn hostfxr_resolve_frameworks_for_runtime_config(runtime_config_path: osstring, parameters: ?*hostfxr_initialize_parameters, callback: ?hostfxr_resolve_frameworks_result_fn, result_context: ?*void) i32;
+}

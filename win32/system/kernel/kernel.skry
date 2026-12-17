@@ -1,0 +1,258 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Kernel;
+
+enum EXCEPTION_DISPOSITION: i32 {
+    ExceptionContinueExecution = 0,
+    ExceptionContinueSearch = 1,
+    ExceptionNestedException = 2,
+    ExceptionCollidedUnwind = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-slist_entry
+struct SLIST_ENTRY {
+    Next: ?*SLIST_ENTRY,
+}
+
+const OBJ_HANDLE_TAGBITS: i32 = 3;
+const RTL_BALANCED_NODE_RESERVED_PARENT_MASK: u32 = 3;
+const NULL64: u32 = 0;
+const MAXUCHAR: u32 = 255;
+const MAXUSHORT: u32 = 65535;
+const MAXULONG: u32 = 4294967295;
+/// https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinitializeslisthead
+[Export("ntdll.dll"), System] fn RtlInitializeSListHead(ListHead: *SLIST_HEADER) void;
+/// https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlfirstentryslist
+[Export("ntdll.dll"), System] fn RtlFirstEntrySList(ListHead: *SLIST_HEADER) ?*SLIST_ENTRY;
+/// https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpopentryslist
+[Export("ntdll.dll"), System] fn RtlInterlockedPopEntrySList(ListHead: *SLIST_HEADER) ?*SLIST_ENTRY;
+/// https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedpushentryslist
+[Export("ntdll.dll"), System] fn RtlInterlockedPushEntrySList(ListHead: *SLIST_HEADER, ListEntry: *SLIST_ENTRY) ?*SLIST_ENTRY;
+[Export("ntdll.dll"), System] fn RtlInterlockedPushListSListEx(ListHead: *SLIST_HEADER, List: *SLIST_ENTRY, ListEnd: *SLIST_ENTRY, Count: u32) ?*SLIST_ENTRY;
+/// https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlinterlockedflushslist
+[Export("ntdll.dll"), System] fn RtlInterlockedFlushSList(ListHead: *SLIST_HEADER) ?*SLIST_ENTRY;
+/// https://learn.microsoft.com/windows/win32/api/winnt/nf-winnt-rtlquerydepthslist
+[Export("ntdll.dll"), System] fn RtlQueryDepthSList(ListHead: *SLIST_HEADER) u16;
+
+union SLIST_HEADER {
+    [Only(x86)] Alignment: u64,
+    [Only(x86)] Anonymous: SLIST_HEADER_Anonymous_x86,
+    [Only(x64)] Anonymous: SLIST_HEADER_Anonymous_x64,
+    [Only(x64)] HeaderX64: SLIST_HEADER_HeaderX64_x64,
+    [Only(arm64)] Anonymous: SLIST_HEADER_Anonymous_arm64,
+    [Only(arm64)] HeaderArm64: SLIST_HEADER_HeaderArm64_arm64,
+}
+
+[Only(arm64)]
+struct SLIST_HEADER_Anonymous_arm64 {
+    Alignment: u64,
+    Region: u64,
+}
+
+[Only(arm64)]
+struct SLIST_HEADER_HeaderArm64_arm64 {
+    _bitfield1: bitfield: u64 { [Bit(0)] Depth: u64: 16, [Bit(16)] Sequence: u64: 48 },
+    _bitfield2: bitfield: u64 { [Bit(0)] Reserved: u64: 4, [Bit(4)] NextEntry: u64: 60 },
+}
+
+struct QUAD {
+    Anonymous: QUAD_Anonymous,
+}
+
+union QUAD_Anonymous {
+    UseThisFieldToCopy: i64,
+    DoNotUseThisField: f64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ns-winnt-processor_number
+struct PROCESSOR_NUMBER {
+    Group: u16,
+    Number: u8,
+    Reserved: u8,
+}
+
+enum EVENT_TYPE: i32 {
+    NotificationEvent = 0,
+    SynchronizationEvent = 1,
+}
+
+enum TIMER_TYPE: i32 {
+    NotificationTimer = 0,
+    SynchronizationTimer = 1,
+}
+
+enum WAIT_TYPE: i32 {
+    WaitAll = 0,
+    WaitAny = 1,
+    WaitNotification = 2,
+    WaitDequeue = 3,
+    WaitDpc = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-string
+struct STRING {
+    Length: u16,
+    MaximumLength: u16,
+    Buffer: ?*utf8,
+}
+
+struct CSTRING {
+    Length: u16,
+    MaximumLength: u16,
+    Buffer: ?cstring,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-list_entry
+struct LIST_ENTRY {
+    Flink: ?*LIST_ENTRY,
+    Blink: ?*LIST_ENTRY,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-single_list_entry
+struct SINGLE_LIST_ENTRY {
+    Next: ?*SINGLE_LIST_ENTRY,
+}
+
+struct RTL_BALANCED_NODE {
+    Anonymous1: RTL_BALANCED_NODE_Anonymous1,
+    Anonymous2: RTL_BALANCED_NODE_Anonymous2,
+}
+
+union RTL_BALANCED_NODE_Anonymous1 {
+    Children: [2]*RTL_BALANCED_NODE,
+    Anonymous: RTL_BALANCED_NODE_Anonymous1_Anonymous,
+}
+
+struct RTL_BALANCED_NODE_Anonymous1_Anonymous {
+    Left: ?*RTL_BALANCED_NODE,
+    Right: ?*RTL_BALANCED_NODE,
+}
+
+union RTL_BALANCED_NODE_Anonymous2 {
+    _bitfield: bitfield: u8 { [Bit(0)] Red: u8: 1, [Bit(1)] Balance: u8: 2 },
+    ParentValue: usize,
+}
+
+struct LIST_ENTRY32 {
+    Flink: u32,
+    Blink: u32,
+}
+
+struct LIST_ENTRY64 {
+    Flink: u64,
+    Blink: u64,
+}
+
+struct SINGLE_LIST_ENTRY32 {
+    Next: u32,
+}
+
+struct WNF_STATE_NAME {
+    Data: [2]u32,
+}
+
+struct STRING32 {
+    Length: u16,
+    MaximumLength: u16,
+    Buffer: u32,
+}
+
+struct STRING64 {
+    Length: u16,
+    MaximumLength: u16,
+    Buffer: u64,
+}
+
+struct OBJECTID {
+    Lineage: Guid,
+    Uniquifier: u32,
+}
+
+[System]
+type EXCEPTION_ROUTINE = *fn(ExceptionRecord: *Win32.System.Diagnostics.Debug.EXCEPTION_RECORD, EstablisherFrame: *void, ContextRecord: *Win32.System.Diagnostics.Debug.CONTEXT, DispatcherContext: *void) EXCEPTION_DISPOSITION;
+
+enum NT_PRODUCT_TYPE: i32 {
+    NtProductWinNt = 1,
+    NtProductLanManNt = 2,
+    NtProductServer = 3,
+}
+
+enum SUITE_TYPE: i32 {
+    SmallBusiness = 0,
+    Enterprise = 1,
+    BackOffice = 2,
+    CommunicationServer = 3,
+    TerminalServer = 4,
+    SmallBusinessRestricted = 5,
+    EmbeddedNT = 6,
+    DataCenter = 7,
+    SingleUserTS = 8,
+    Personal = 9,
+    Blade = 10,
+    EmbeddedRestricted = 11,
+    SecurityAppliance = 12,
+    StorageServer = 13,
+    ComputeServer = 14,
+    WHServer = 15,
+    PhoneNT = 16,
+    MultiUserTS = 17,
+    MaxSuiteType = 18,
+}
+
+[Only(x64)]
+struct SLIST_HEADER_Anonymous_x64 {
+    Alignment: u64,
+    Region: u64,
+}
+
+[Only(x64)]
+struct SLIST_HEADER_HeaderX64_x64 {
+    _bitfield1: bitfield: u64 { [Bit(0)] Depth: u64: 16, [Bit(16)] Sequence: u64: 48 },
+    _bitfield2: bitfield: u64 { [Bit(0)] Reserved: u64: 4, [Bit(4)] NextEntry: u64: 60 },
+}
+
+struct FLOATING_SAVE_AREA {
+    ControlWord: u32,
+    StatusWord: u32,
+    TagWord: u32,
+    ErrorOffset: u32,
+    ErrorSelector: u32,
+    DataOffset: u32,
+    DataSelector: u32,
+    RegisterArea: [80]u8,
+    [Only(x86)] Spare0: u32,
+    [Only(x64 | arm64)] Cr0NpxState: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winnt/ne-winnt-compartment_id
+enum COMPARTMENT_ID: i32 {
+    UNSPECIFIED_COMPARTMENT_ID = 0,
+    DEFAULT_COMPARTMENT_ID = 1,
+}
+
+struct EXCEPTION_REGISTRATION_RECORD {
+    Next: ?*EXCEPTION_REGISTRATION_RECORD,
+    Handler: ?EXCEPTION_ROUTINE,
+}
+
+struct NT_TIB {
+    ExceptionList: ?*EXCEPTION_REGISTRATION_RECORD,
+    StackBase: ?*void,
+    StackLimit: ?*void,
+    SubSystemTib: ?*void,
+    Anonymous: NT_TIB_Anonymous,
+    ArbitraryUserPointer: ?*void,
+    Self: ?*NT_TIB,
+}
+
+union NT_TIB_Anonymous {
+    FiberData: ?*void,
+    Version: u32,
+}
+
+[Only(x86)]
+struct SLIST_HEADER_Anonymous_x86 {
+    Next: SINGLE_LIST_ENTRY,
+    Depth: u16,
+    CpuId: u16,
+}

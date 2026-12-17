@@ -1,0 +1,3388 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.RemoteDesktop;
+
+const WTS_CURRENT_SERVER: Win32.Foundation.HANDLE = 0;
+const WTS_CURRENT_SERVER_HANDLE: Win32.Foundation.HANDLE = 0;
+const WTS_CURRENT_SERVER_NAME: string = "";
+const WTS_DOMAIN_LENGTH: u32 = 255;
+const WTS_USERNAME_LENGTH: u32 = 255;
+const WTS_PASSWORD_LENGTH: u32 = 255;
+const WTS_DIRECTORY_LENGTH: u32 = 256;
+const WTS_INITIALPROGRAM_LENGTH: u32 = 256;
+const WTS_PROTOCOL_NAME_LENGTH: u32 = 8;
+const WTS_DRIVER_NAME_LENGTH: u32 = 8;
+const WTS_DEVICE_NAME_LENGTH: u32 = 19;
+const WTS_IMEFILENAME_LENGTH: u32 = 32;
+const WTS_CLIENTNAME_LENGTH: u32 = 20;
+const WTS_CLIENTADDRESS_LENGTH: u32 = 30;
+const WTS_CLIENT_PRODUCT_ID_LENGTH: u32 = 32;
+const WTS_MAX_PROTOCOL_CACHE: u32 = 4;
+const WTS_MAX_CACHE_RESERVED: u32 = 20;
+const WTS_MAX_RESERVED: u32 = 100;
+const WTS_MAX_COUNTERS: u32 = 100;
+const WTS_MAX_DISPLAY_IOCTL_DATA: u32 = 256;
+const WTS_PERF_DISABLE_NOTHING: u32 = 0;
+const WTS_PERF_DISABLE_WALLPAPER: u32 = 1;
+const WTS_PERF_DISABLE_FULLWINDOWDRAG: u32 = 2;
+const WTS_PERF_DISABLE_MENUANIMATIONS: u32 = 4;
+const WTS_PERF_DISABLE_THEMING: u32 = 8;
+const WTS_PERF_ENABLE_ENHANCED_GRAPHICS: u32 = 16;
+const WTS_PERF_DISABLE_CURSOR_SHADOW: u32 = 32;
+const WTS_PERF_DISABLE_CURSORSETTINGS: u32 = 64;
+const WTS_PERF_ENABLE_FONT_SMOOTHING: u32 = 128;
+const WTS_PERF_ENABLE_DESKTOP_COMPOSITION: u32 = 256;
+const WTS_VALUE_TYPE_ULONG: u32 = 1;
+const WTS_VALUE_TYPE_STRING: u32 = 2;
+const WTS_VALUE_TYPE_BINARY: u32 = 3;
+const WTS_VALUE_TYPE_GUID: u32 = 4;
+const WTS_KEY_EXCHANGE_ALG_RSA: u32 = 1;
+const WTS_KEY_EXCHANGE_ALG_DH: u32 = 2;
+const WTS_LICENSE_PROTOCOL_VERSION: u32 = 65536;
+const WTS_LICENSE_PREAMBLE_VERSION: u32 = 3;
+const WRDS_DOMAIN_LENGTH: u32 = 255;
+const WRDS_USERNAME_LENGTH: u32 = 255;
+const WRDS_PASSWORD_LENGTH: u32 = 255;
+const WRDS_DIRECTORY_LENGTH: u32 = 256;
+const WRDS_INITIALPROGRAM_LENGTH: u32 = 256;
+const WRDS_PROTOCOL_NAME_LENGTH: u32 = 8;
+const WRDS_DRIVER_NAME_LENGTH: u32 = 8;
+const WRDS_DEVICE_NAME_LENGTH: u32 = 19;
+const WRDS_IMEFILENAME_LENGTH: u32 = 32;
+const WRDS_CLIENTNAME_LENGTH: u32 = 20;
+const WRDS_CLIENTADDRESS_LENGTH: u32 = 30;
+const WRDS_CLIENT_PRODUCT_ID_LENGTH: u32 = 32;
+const WRDS_MAX_PROTOCOL_CACHE: u32 = 4;
+const WRDS_MAX_CACHE_RESERVED: u32 = 20;
+const WRDS_MAX_RESERVED: u32 = 100;
+const WRDS_MAX_COUNTERS: u32 = 100;
+const WRDS_MAX_DISPLAY_IOCTL_DATA: u32 = 256;
+const WRDS_PERF_DISABLE_NOTHING: u32 = 0;
+const WRDS_PERF_DISABLE_WALLPAPER: u32 = 1;
+const WRDS_PERF_DISABLE_FULLWINDOWDRAG: u32 = 2;
+const WRDS_PERF_DISABLE_MENUANIMATIONS: u32 = 4;
+const WRDS_PERF_DISABLE_THEMING: u32 = 8;
+const WRDS_PERF_ENABLE_ENHANCED_GRAPHICS: u32 = 16;
+const WRDS_PERF_DISABLE_CURSOR_SHADOW: u32 = 32;
+const WRDS_PERF_DISABLE_CURSORSETTINGS: u32 = 64;
+const WRDS_PERF_ENABLE_FONT_SMOOTHING: u32 = 128;
+const WRDS_PERF_ENABLE_DESKTOP_COMPOSITION: u32 = 256;
+const WRDS_VALUE_TYPE_ULONG: u32 = 1;
+const WRDS_VALUE_TYPE_STRING: u32 = 2;
+const WRDS_VALUE_TYPE_BINARY: u32 = 3;
+const WRDS_VALUE_TYPE_GUID: u32 = 4;
+const WRDS_KEY_EXCHANGE_ALG_RSA: u32 = 1;
+const WRDS_KEY_EXCHANGE_ALG_DH: u32 = 2;
+const WRDS_LICENSE_PROTOCOL_VERSION: u32 = 65536;
+const WRDS_LICENSE_PREAMBLE_VERSION: u32 = 3;
+const WRDS_CREDENTIAL_SCENARIO_INTERACTIVE_UNLOCK: Guid = { data1: 0xb419e9ce, data2: 0x25cd, data3: 0x44bc, data4: { 0x8d, 0xa5, 0x6f, 0xf7, 0x5e, 0xdd, 0x1e, 0x28 } };
+const WRDS_CREDENTIAL_SCENARIO_INTERACTIVE_LOGON: Guid = { data1: 0x75cc6d06, data2: 0x3a48, data3: 0x43a1, data4: { 0xbc, 0xd0, 0xcb, 0x46, 0xeb, 0x8f, 0x9a, 0xae } };
+const SINGLE_SESSION: u32 = 1;
+const FORCE_REJOIN: u32 = 2;
+const FORCE_REJOIN_IN_CLUSTERMODE: u32 = 3;
+const RESERVED_FOR_LEGACY: u32 = 4;
+const KEEP_EXISTING_SESSIONS: u32 = 8;
+const CHANNEL_EVENT_INITIALIZED: u32 = 0;
+const CHANNEL_EVENT_CONNECTED: u32 = 1;
+const CHANNEL_EVENT_V1_CONNECTED: u32 = 2;
+const CHANNEL_EVENT_DISCONNECTED: u32 = 3;
+const CHANNEL_EVENT_TERMINATED: u32 = 4;
+const CHANNEL_EVENT_DATA_RECEIVED: u32 = 10;
+const CHANNEL_EVENT_WRITE_COMPLETE: u32 = 11;
+const CHANNEL_EVENT_WRITE_CANCELLED: u32 = 12;
+const CHANNEL_RC_OK: u32 = 0;
+const CHANNEL_RC_ALREADY_INITIALIZED: u32 = 1;
+const CHANNEL_RC_NOT_INITIALIZED: u32 = 2;
+const CHANNEL_RC_ALREADY_CONNECTED: u32 = 3;
+const CHANNEL_RC_NOT_CONNECTED: u32 = 4;
+const CHANNEL_RC_TOO_MANY_CHANNELS: u32 = 5;
+const CHANNEL_RC_BAD_CHANNEL: u32 = 6;
+const CHANNEL_RC_BAD_CHANNEL_HANDLE: u32 = 7;
+const CHANNEL_RC_NO_BUFFER: u32 = 8;
+const CHANNEL_RC_BAD_INIT_HANDLE: u32 = 9;
+const CHANNEL_RC_NOT_OPEN: u32 = 10;
+const CHANNEL_RC_BAD_PROC: u32 = 11;
+const CHANNEL_RC_NO_MEMORY: u32 = 12;
+const CHANNEL_RC_UNKNOWN_CHANNEL_NAME: u32 = 13;
+const CHANNEL_RC_ALREADY_OPEN: u32 = 14;
+const CHANNEL_RC_NOT_IN_VIRTUALCHANNELENTRY: u32 = 15;
+const CHANNEL_RC_NULL_DATA: u32 = 16;
+const CHANNEL_RC_ZERO_LENGTH: u32 = 17;
+const CHANNEL_RC_INVALID_INSTANCE: u32 = 18;
+const CHANNEL_RC_UNSUPPORTED_VERSION: u32 = 19;
+const CHANNEL_RC_INITIALIZATION_ERROR: u32 = 20;
+const VIRTUAL_CHANNEL_VERSION_WIN2000: u32 = 1;
+const CHANNEL_CHUNK_LENGTH: u32 = 1600;
+const CHANNEL_BUFFER_SIZE: u32 = 65535;
+const CHANNEL_FLAG_FIRST: u32 = 1;
+const CHANNEL_FLAG_LAST: u32 = 2;
+const CHANNEL_FLAG_MIDDLE: u32 = 0;
+const CHANNEL_FLAG_FAIL: u32 = 256;
+const CHANNEL_OPTION_INITIALIZED: u32 = 2147483648;
+const CHANNEL_OPTION_ENCRYPT_RDP: u32 = 1073741824;
+const CHANNEL_OPTION_ENCRYPT_SC: u32 = 536870912;
+const CHANNEL_OPTION_ENCRYPT_CS: u32 = 268435456;
+const CHANNEL_OPTION_PRI_HIGH: u32 = 134217728;
+const CHANNEL_OPTION_PRI_MED: u32 = 67108864;
+const CHANNEL_OPTION_PRI_LOW: u32 = 33554432;
+const CHANNEL_OPTION_COMPRESS_RDP: u32 = 8388608;
+const CHANNEL_OPTION_COMPRESS: u32 = 4194304;
+const CHANNEL_OPTION_SHOW_PROTOCOL: u32 = 2097152;
+const CHANNEL_OPTION_REMOTE_CONTROL_PERSISTENT: u32 = 1048576;
+const CHANNEL_MAX_COUNT: u32 = 30;
+const CHANNEL_NAME_LEN: u32 = 7;
+const MAX_POLICY_ATTRIBUTES: u32 = 20;
+const WTS_CURRENT_SESSION: u32 = 4294967295;
+const USERNAME_LENGTH: u32 = 20;
+const CLIENTNAME_LENGTH: u32 = 20;
+const CLIENTADDRESS_LENGTH: u32 = 30;
+const WTS_WSD_LOGOFF: u32 = 1;
+const WTS_WSD_SHUTDOWN: u32 = 2;
+const WTS_WSD_REBOOT: u32 = 4;
+const WTS_WSD_POWEROFF: u32 = 8;
+const WTS_WSD_FASTREBOOT: u32 = 16;
+const MAX_ELAPSED_TIME_LENGTH: u32 = 15;
+const MAX_DATE_TIME_LENGTH: u32 = 56;
+const WINSTATIONNAME_LENGTH: u32 = 32;
+const DOMAIN_LENGTH: u32 = 17;
+const WTS_DRIVE_LENGTH: u32 = 3;
+const WTS_LISTENER_NAME_LENGTH: u32 = 32;
+const WTS_COMMENT_LENGTH: u32 = 60;
+const WTS_LISTENER_CREATE: u32 = 1;
+const WTS_LISTENER_UPDATE: u32 = 16;
+const WTS_PROTOCOL_TYPE_CONSOLE: u32 = 0;
+const WTS_PROTOCOL_TYPE_ICA: u32 = 1;
+const WTS_PROTOCOL_TYPE_RDP: u32 = 2;
+const WTS_SESSIONSTATE_UNKNOWN: u32 = 4294967295;
+const WTS_SESSIONSTATE_LOCK: u32 = 0;
+const WTS_SESSIONSTATE_UNLOCK: u32 = 1;
+const PRODUCTINFO_COMPANYNAME_LENGTH: u32 = 256;
+const PRODUCTINFO_PRODUCTID_LENGTH: u32 = 4;
+const VALIDATIONINFORMATION_LICENSE_LENGTH: u32 = 16384;
+const VALIDATIONINFORMATION_HARDWAREID_LENGTH: u32 = 20;
+const WTS_EVENT_NONE: u32 = 0;
+const WTS_EVENT_CREATE: u32 = 1;
+const WTS_EVENT_DELETE: u32 = 2;
+const WTS_EVENT_RENAME: u32 = 4;
+const WTS_EVENT_CONNECT: u32 = 8;
+const WTS_EVENT_DISCONNECT: u32 = 16;
+const WTS_EVENT_LOGON: u32 = 32;
+const WTS_EVENT_LOGOFF: u32 = 64;
+const WTS_EVENT_STATECHANGE: u32 = 128;
+const WTS_EVENT_LICENSE: u32 = 256;
+const WTS_EVENT_ALL: u32 = 2147483647;
+const WTS_EVENT_FLUSH: u32 = 2147483648;
+const REMOTECONTROL_KBDSHIFT_HOTKEY: u32 = 1;
+const REMOTECONTROL_KBDCTRL_HOTKEY: u32 = 2;
+const REMOTECONTROL_KBDALT_HOTKEY: u32 = 4;
+const WTS_CHANNEL_OPTION_DYNAMIC: u32 = 1;
+const WTS_CHANNEL_OPTION_DYNAMIC_PRI_LOW: u32 = 0;
+const WTS_CHANNEL_OPTION_DYNAMIC_PRI_MED: u32 = 2;
+const WTS_CHANNEL_OPTION_DYNAMIC_PRI_HIGH: u32 = 4;
+const WTS_CHANNEL_OPTION_DYNAMIC_PRI_REAL: u32 = 6;
+const WTS_CHANNEL_OPTION_DYNAMIC_NO_COMPRESS: u32 = 8;
+const NOTIFY_FOR_ALL_SESSIONS: u32 = 1;
+const NOTIFY_FOR_THIS_SESSION: u32 = 0;
+const WTS_PROCESS_INFO_LEVEL_0: u32 = 0;
+const WTS_PROCESS_INFO_LEVEL_1: u32 = 1;
+const PLUGIN_CAPABILITY_EXTERNAL_REDIRECTION: u32 = 1;
+const MaxFQDN_Len: u32 = 256;
+const MaxNetBiosName_Len: u32 = 16;
+const MaxNumOfExposed_IPs: u32 = 12;
+const MaxUserName_Len: u32 = 104;
+const MaxDomainName_Len: u32 = 256;
+const MaxFarm_Len: u32 = 256;
+const MaxAppName_Len: u32 = 256;
+const WKS_FLAG_CLEAR_CREDS_ON_LAST_RESOURCE: u32 = 1;
+const WKS_FLAG_PASSWORD_ENCRYPTED: u32 = 2;
+const WKS_FLAG_CREDS_AUTHENTICATED: u32 = 4;
+const SB_SYNCH_CONFLICT_MAX_WRITE_ATTEMPTS: u32 = 100;
+const ACQUIRE_TARGET_LOCK_TIMEOUT: u32 = 300000;
+const RENDER_HINT_CLEAR: u32 = 0;
+const RENDER_HINT_VIDEO: u32 = 1;
+const RENDER_HINT_MAPPEDWINDOW: u32 = 2;
+const WTS_PROPERTY_DEFAULT_CONFIG: string = "DefaultConfig";
+const TS_VC_LISTENER_STATIC_CHANNEL: u32 = 1;
+const WRdsGraphicsChannels_LossyChannelMaxMessageSize: u32 = 988;
+const RFX_RDP_MSG_PREFIX: u32 = 0;
+const RFX_GFX_MSG_PREFIX: u32 = 48;
+const RFX_GFX_MSG_PREFIX_MASK: u32 = 48;
+const RFX_GFX_MAX_SUPPORTED_MONITORS: u32 = 16;
+const RFX_CLIENT_ID_LENGTH: u32 = 32;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_CONNECT: u32 = 701;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_DISCONNECT: u32 = 702;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_RECONNECT: u32 = 703;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_DELETE_SAVED_CREDENTIALS: u32 = 704;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_UPDATE_SESSION_DISPLAYSETTINGS: u32 = 705;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_ATTACH_EVENT: u32 = 706;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_DETACH_EVENT: u32 = 707;
+const DISPID_PROP_REMOTEDESKTOPCLIENT_SETTINGS: u32 = 710;
+const DISPID_PROP_REMOTEDESKTOPCLIENT_ACTIONS: u32 = 711;
+const DISPID_PROP_REMOTEDESKTOPCLIENT_TOUCH_POINTER: u32 = 712;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_SET_RDPPROPERTY: u32 = 720;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_GET_RDPPROPERTY: u32 = 721;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_APPLY_SETTINGS: u32 = 722;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_RETRIEVE_SETTINGS: u32 = 723;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_SUSPEND_SCREEN_UPDATES: u32 = 730;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_RESUME_SCREEN_UPDATES: u32 = 731;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_EXECUTE_REMOTE_ACTION: u32 = 732;
+const DISPID_METHOD_REMOTEDESKTOPCLIENT_GET_SNAPSHOT: u32 = 733;
+const DISPID_PROP_REMOTEDESKTOPCLIENT_TOUCHPOINTER_ENABLED: u32 = 740;
+const DISPID_PROP_REMOTEDESKTOPCLIENT_TOUCHPOINTER_EVENTSENABLED: u32 = 741;
+const DISPID_PROP_REMOTEDESKTOPCLIENT_TOUCHPOINTER_POINTERSPEED: u32 = 742;
+const DISPID_AX_CONNECTING: u32 = 750;
+const DISPID_AX_CONNECTED: u32 = 751;
+const DISPID_AX_LOGINCOMPLETED: u32 = 752;
+const DISPID_AX_DISCONNECTED: u32 = 753;
+const DISPID_AX_STATUSCHANGED: u32 = 754;
+const DISPID_AX_AUTORECONNECTING: u32 = 755;
+const DISPID_AX_AUTORECONNECTED: u32 = 756;
+const DISPID_AX_DIALOGDISPLAYING: u32 = 757;
+const DISPID_AX_DIALOGDISMISSED: u32 = 758;
+const DISPID_AX_NETWORKSTATUSCHANGED: u32 = 759;
+const DISPID_AX_ADMINMESSAGERECEIVED: u32 = 760;
+const DISPID_AX_KEYCOMBINATIONPRESSED: u32 = 761;
+const DISPID_AX_REMOTEDESKTOPSIZECHANGED: u32 = 762;
+const DISPID_AX_TOUCHPOINTERCURSORMOVED: u32 = 800;
+const RDCLIENT_BITMAP_RENDER_SERVICE: Guid = { data1: 0xe4cc08cb, data2: 0x942e, data3: 0x4b19, data4: { 0x85, 0x04, 0xbd, 0x5a, 0x89, 0xa7, 0x47, 0xf5 } };
+const RDCLIENT_WINDOW_INFO_SERVICE: Guid = { data1: 0xa9a17a6b, data2: 0xcdb3, data3: 0x4e81, data4: { 0xb5, 0xc8, 0xbd, 0x63, 0x82, 0x2a, 0x8d, 0x6c } };
+const WTS_QUERY_ALLOWED_INITIAL_APP: Guid = { data1: 0xc77d1b30, data2: 0x5be1, data3: 0x4c6b, data4: { 0xa0, 0xe1, 0xbd, 0x6d, 0x2e, 0x5c, 0x9f, 0xcc } };
+const WTS_QUERY_LOGON_SCREEN_SIZE: Guid = { data1: 0x8b8e0fe7, data2: 0x0804, data3: 0x4a0e, data4: { 0xb2, 0x79, 0x86, 0x60, 0xb1, 0xdf, 0x00, 0x49 } };
+const WTS_QUERY_AUDIOENUM_DLL: Guid = { data1: 0x9bf4fa97, data2: 0xc883, data3: 0x4c2a, data4: { 0x80, 0xab, 0x5a, 0x39, 0xc9, 0xaf, 0x00, 0xdb } };
+const WTS_QUERY_MF_FORMAT_SUPPORT: Guid = { data1: 0x41869ad0, data2: 0x6332, data3: 0x4dc8, data4: { 0x95, 0xd5, 0xdb, 0x74, 0x9e, 0x2f, 0x1d, 0x94 } };
+const WRDS_SERVICE_ID_GRAPHICS_GUID: Guid = { data1: 0xd2993f4d, data2: 0x02cf, data3: 0x4280, data4: { 0x8c, 0x48, 0x16, 0x24, 0xb4, 0x4f, 0x87, 0x06 } };
+const PROPERTY_DYNAMIC_TIME_ZONE_INFORMATION: Guid = { data1: 0x0cdfd28e, data2: 0xd0b9, data3: 0x4c1f, data4: { 0xa5, 0xeb, 0x6d, 0x1f, 0x6c, 0x65, 0x35, 0xb9 } };
+const PROPERTY_TYPE_GET_FAST_RECONNECT: Guid = { data1: 0x6212d757, data2: 0x0043, data3: 0x4862, data4: { 0x99, 0xc3, 0x9f, 0x30, 0x59, 0xac, 0x2a, 0x3b } };
+const PROPERTY_TYPE_GET_FAST_RECONNECT_USER_SID: Guid = { data1: 0x197c427a, data2: 0x0135, data3: 0x4b6d, data4: { 0x9c, 0x5e, 0xe6, 0x57, 0x9a, 0x0a, 0xb6, 0x25 } };
+const PROPERTY_TYPE_ENABLE_UNIVERSAL_APPS_FOR_CUSTOM_SHELL: Guid = { data1: 0xed2c3fda, data2: 0x338d, data3: 0x4d3f, data4: { 0x81, 0xa3, 0xe7, 0x67, 0x31, 0x0d, 0x90, 0x8e } };
+const CONNECTION_PROPERTY_IDLE_TIME_WARNING: Guid = { data1: 0x693f7ff5, data2: 0x0c4e, data3: 0x4d17, data4: { 0xb8, 0xe0, 0x1f, 0x70, 0x32, 0x5e, 0x5d, 0x58 } };
+const CONNECTION_PROPERTY_CURSOR_BLINK_DISABLED: Guid = { data1: 0x4b150580, data2: 0xfea4, data3: 0x4d3c, data4: { 0x9d, 0xe4, 0x74, 0x33, 0xa6, 0x66, 0x18, 0xf7 } };
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsstopremotecontrolsession
+[Export("WTSAPI32.dll"), System] fn WTSStopRemoteControlSession(LogonId: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsstartremotecontrolsessionw
+[Export("WTSAPI32.dll"), System] fn WTSStartRemoteControlSessionW(pTargetServerName: *utf16, TargetLogonId: u32, HotkeyVk: u8, HotkeyModifiers: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsstartremotecontrolsessiona
+[Export("WTSAPI32.dll"), System] fn WTSStartRemoteControlSessionA(pTargetServerName: *utf8, TargetLogonId: u32, HotkeyVk: u8, HotkeyModifiers: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsconnectsessiona
+[Export("WTSAPI32.dll"), System] fn WTSConnectSessionA(LogonId: u32, TargetLogonId: u32, pPassword: *utf8, bWait: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsconnectsessionw
+[Export("WTSAPI32.dll"), System] fn WTSConnectSessionW(LogonId: u32, TargetLogonId: u32, pPassword: *utf16, bWait: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumerateserversw
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateServersW(pDomainName: *utf16, Reserved: u32, Version: u32, ppServerInfo: **WTS_SERVER_INFOW, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumerateserversa
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateServersA(pDomainName: *utf8, Reserved: u32, Version: u32, ppServerInfo: **WTS_SERVER_INFOA, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenserverw
+[Export("WTSAPI32.dll"), System] fn WTSOpenServerW(pServerName: *utf16) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenservera
+[Export("WTSAPI32.dll"), System] fn WTSOpenServerA(pServerName: *utf8) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenserverexw
+[Export("WTSAPI32.dll"), System] fn WTSOpenServerExW(pServerName: *utf16) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsopenserverexa
+[Export("WTSAPI32.dll"), System] fn WTSOpenServerExA(pServerName: *utf8) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtscloseserver
+[Export("WTSAPI32.dll"), System] fn WTSCloseServer(hServer: Win32.Foundation.HANDLE) void;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumeratesessionsw
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateSessionsW(hServer: Win32.Foundation.HANDLE, Reserved: u32, Version: u32, ppSessionInfo: **WTS_SESSION_INFOW, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumeratesessionsa
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateSessionsA(hServer: Win32.Foundation.HANDLE, Reserved: u32, Version: u32, ppSessionInfo: **WTS_SESSION_INFOA, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumeratesessionsexw
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateSessionsExW(hServer: Win32.Foundation.HANDLE, pLevel: *u32, Filter: u32, ppSessionInfo: **WTS_SESSION_INFO_1W, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumeratesessionsexa
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateSessionsExA(hServer: Win32.Foundation.HANDLE, pLevel: *u32, Filter: u32, ppSessionInfo: **WTS_SESSION_INFO_1A, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumerateprocessesw
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateProcessesW(hServer: Win32.Foundation.HANDLE, Reserved: u32, Version: u32, ppProcessInfo: **WTS_PROCESS_INFOW, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumerateprocessesa
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateProcessesA(hServer: Win32.Foundation.HANDLE, Reserved: u32, Version: u32, ppProcessInfo: **WTS_PROCESS_INFOA, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsterminateprocess
+[Export("WTSAPI32.dll"), System] fn WTSTerminateProcess(hServer: Win32.Foundation.HANDLE, ProcessId: u32, ExitCode: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsquerysessioninformationw
+[Export("WTSAPI32.dll"), System] fn WTSQuerySessionInformationW(hServer: Win32.Foundation.HANDLE, SessionId: u32, WTSInfoClass: WTS_INFO_CLASS, ppBuffer: **utf16, pBytesReturned: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsquerysessioninformationa
+[Export("WTSAPI32.dll"), System] fn WTSQuerySessionInformationA(hServer: Win32.Foundation.HANDLE, SessionId: u32, WTSInfoClass: WTS_INFO_CLASS, ppBuffer: **utf8, pBytesReturned: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsqueryuserconfigw
+[Export("WTSAPI32.dll"), System] fn WTSQueryUserConfigW(pServerName: *utf16, pUserName: *utf16, WTSConfigClass: WTS_CONFIG_CLASS, ppBuffer: **utf16, pBytesReturned: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsqueryuserconfiga
+[Export("WTSAPI32.dll"), System] fn WTSQueryUserConfigA(pServerName: *utf8, pUserName: *utf8, WTSConfigClass: WTS_CONFIG_CLASS, ppBuffer: **utf8, pBytesReturned: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtssetuserconfigw
+[Export("WTSAPI32.dll"), System] fn WTSSetUserConfigW(pServerName: *utf16, pUserName: *utf16, WTSConfigClass: WTS_CONFIG_CLASS, pBuffer: *utf16, DataLength: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtssetuserconfiga
+[Export("WTSAPI32.dll"), System] fn WTSSetUserConfigA(pServerName: *utf8, pUserName: *utf8, WTSConfigClass: WTS_CONFIG_CLASS, pBuffer: *utf8, DataLength: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtssendmessagew
+[Export("WTSAPI32.dll"), System] fn WTSSendMessageW(hServer: Win32.Foundation.HANDLE, SessionId: u32, pTitle: *utf16, TitleLength: u32, pMessage: *utf16, MessageLength: u32, Style: Win32.UI.WindowsAndMessaging.MESSAGEBOX_STYLE, Timeout: u32, pResponse: *Win32.UI.WindowsAndMessaging.MESSAGEBOX_RESULT, bWait: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtssendmessagea
+[Export("WTSAPI32.dll"), System] fn WTSSendMessageA(hServer: Win32.Foundation.HANDLE, SessionId: u32, pTitle: *utf8, TitleLength: u32, pMessage: *utf8, MessageLength: u32, Style: Win32.UI.WindowsAndMessaging.MESSAGEBOX_STYLE, Timeout: u32, pResponse: *Win32.UI.WindowsAndMessaging.MESSAGEBOX_RESULT, bWait: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsdisconnectsession
+[Export("WTSAPI32.dll"), System] fn WTSDisconnectSession(hServer: Win32.Foundation.HANDLE, SessionId: u32, bWait: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtslogoffsession
+[Export("WTSAPI32.dll"), System] fn WTSLogoffSession(hServer: Win32.Foundation.HANDLE, SessionId: u32, bWait: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsshutdownsystem
+[Export("WTSAPI32.dll"), System] fn WTSShutdownSystem(hServer: Win32.Foundation.HANDLE, ShutdownFlag: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtswaitsystemevent
+[Export("WTSAPI32.dll"), System] fn WTSWaitSystemEvent(hServer: Win32.Foundation.HANDLE, EventMask: u32, pEventFlags: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelopen
+[Export("WTSAPI32.dll"), System] fn WTSVirtualChannelOpen(hServer: Win32.Foundation.HANDLE, SessionId: u32, pVirtualName: *utf8) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelopenex
+[Export("WTSAPI32.dll"), System] fn WTSVirtualChannelOpenEx(SessionId: u32, pVirtualName: *utf8, flags: u32) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelclose
+[Export("WTSAPI32.dll"), System] fn WTSVirtualChannelClose(hChannelHandle: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelread
+[Export("WTSAPI32.dll"), System] fn WTSVirtualChannelRead(hChannelHandle: Win32.Foundation.HANDLE, TimeOut: u32, Buffer: *utf8, BufferSize: u32, pBytesRead: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelwrite
+[Export("WTSAPI32.dll"), System] fn WTSVirtualChannelWrite(hChannelHandle: Win32.Foundation.HANDLE, Buffer: *utf8, Length: u32, pBytesWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelpurgeinput
+[Export("WTSAPI32.dll"), System] fn WTSVirtualChannelPurgeInput(hChannelHandle: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelpurgeoutput
+[Export("WTSAPI32.dll"), System] fn WTSVirtualChannelPurgeOutput(hChannelHandle: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsvirtualchannelquery
+[Export("WTSAPI32.dll"), System] fn WTSVirtualChannelQuery(hChannelHandle: Win32.Foundation.HANDLE, param1: WTS_VIRTUAL_CLASS, ppBuffer: **void, pBytesReturned: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsfreememory
+[Export("WTSAPI32.dll"), System] fn WTSFreeMemory(pMemory: *void) void;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsregistersessionnotification
+[Export("WTSAPI32.dll"), System] fn WTSRegisterSessionNotification(hWnd: Win32.Foundation.HWND, dwFlags: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsunregistersessionnotification
+[Export("WTSAPI32.dll"), System] fn WTSUnRegisterSessionNotification(hWnd: Win32.Foundation.HWND) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsregistersessionnotificationex
+[Export("WTSAPI32.dll"), System] fn WTSRegisterSessionNotificationEx(hServer: Win32.Foundation.HANDLE, hWnd: Win32.Foundation.HWND, dwFlags: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsunregistersessionnotificationex
+[Export("WTSAPI32.dll"), System] fn WTSUnRegisterSessionNotificationEx(hServer: Win32.Foundation.HANDLE, hWnd: Win32.Foundation.HWND) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsqueryusertoken
+[Export("WTSAPI32.dll"), System] fn WTSQueryUserToken(SessionId: u32, phToken: *Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsfreememoryexw
+[Export("WTSAPI32.dll"), System] fn WTSFreeMemoryExW(WTSTypeClass: WTS_TYPE_CLASS, pMemory: *void, NumberOfEntries: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsfreememoryexa
+[Export("WTSAPI32.dll"), System] fn WTSFreeMemoryExA(WTSTypeClass: WTS_TYPE_CLASS, pMemory: *void, NumberOfEntries: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumerateprocessesexw
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateProcessesExW(hServer: Win32.Foundation.HANDLE, pLevel: *u32, SessionId: u32, ppProcessInfo: **utf16, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumerateprocessesexa
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateProcessesExA(hServer: Win32.Foundation.HANDLE, pLevel: *u32, SessionId: u32, ppProcessInfo: **utf8, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumeratelistenersw
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateListenersW(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListeners: ?**u16, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenumeratelistenersa
+[Export("WTSAPI32.dll"), System] fn WTSEnumerateListenersA(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListeners: ?**i8, pCount: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsquerylistenerconfigw
+[Export("WTSAPI32.dll"), System] fn WTSQueryListenerConfigW(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListenerName: *utf16, pBuffer: *WTSLISTENERCONFIGW) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsquerylistenerconfiga
+[Export("WTSAPI32.dll"), System] fn WTSQueryListenerConfigA(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListenerName: *utf8, pBuffer: *WTSLISTENERCONFIGA) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtscreatelistenerw
+[Export("WTSAPI32.dll"), System] fn WTSCreateListenerW(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListenerName: *utf16, pBuffer: *WTSLISTENERCONFIGW, flag: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtscreatelistenera
+[Export("WTSAPI32.dll"), System] fn WTSCreateListenerA(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListenerName: *utf8, pBuffer: *WTSLISTENERCONFIGA, flag: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtssetlistenersecurityw
+[Export("WTSAPI32.dll"), System] fn WTSSetListenerSecurityW(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListenerName: *utf16, SecurityInformation: Win32.Security.OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: Win32.Security.PSECURITY_DESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtssetlistenersecuritya
+[Export("WTSAPI32.dll"), System] fn WTSSetListenerSecurityA(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListenerName: *utf8, SecurityInformation: Win32.Security.OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: Win32.Security.PSECURITY_DESCRIPTOR) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetlistenersecurityw
+[Export("WTSAPI32.dll"), System] fn WTSGetListenerSecurityW(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListenerName: *utf16, SecurityInformation: Win32.Security.OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: Win32.Security.PSECURITY_DESCRIPTOR, nLength: u32, lpnLengthNeeded: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetlistenersecuritya
+[Export("WTSAPI32.dll"), System] fn WTSGetListenerSecurityA(hServer: Win32.Foundation.HANDLE, pReserved: *void, Reserved: u32, pListenerName: *utf8, SecurityInformation: Win32.Security.OBJECT_SECURITY_INFORMATION, pSecurityDescriptor: Win32.Security.PSECURITY_DESCRIPTOR, nLength: u32, lpnLengthNeeded: *u32) Win32.Foundation.BOOL;
+[Export("WTSAPI32.dll"), System] fn WTSCloudAuthOpen(activityId: *Guid) WTS_CLOUD_AUTH_HANDLE;
+[Export("WTSAPI32.dll"), System] fn WTSCloudAuthClose(cloudAuthHandle: WTS_CLOUD_AUTH_HANDLE) void;
+[Export("WTSAPI32.dll"), System] fn WTSCloudAuthGetServerNonce(cloudAuthHandle: WTS_CLOUD_AUTH_HANDLE, serverNonce: **utf16) Win32.Foundation.BOOL;
+[Export("WTSAPI32.dll"), System] fn WTSCloudAuthConvertAssertionToSerializedUserCredential(cloudAuthHandle: WTS_CLOUD_AUTH_HANDLE, assertion: cstring, assertionLength: u32, resourceId: osstring, userCredential: **WTS_SERIALIZED_USER_CREDENTIAL) Win32.Foundation.BOOL;
+[Export("WTSAPI32.dll"), System] fn WTSCloudAuthNetworkLogonWithSerializedCredential(cloudAuthHandle: WTS_CLOUD_AUTH_HANDLE, userCredential: *WTS_SERIALIZED_USER_CREDENTIAL, token: *Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+[Export("WTSAPI32.dll"), System] fn WTSCloudAuthDuplicateSerializedUserCredential(userCredential: *WTS_SERIALIZED_USER_CREDENTIAL, duplicatedUserCredential: **WTS_SERIALIZED_USER_CREDENTIAL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsenablechildsessions
+[Export("WTSAPI32.dll"), System] fn WTSEnableChildSessions(bEnable: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsischildsessionsenabled
+[Export("WTSAPI32.dll"), System] fn WTSIsChildSessionsEnabled(pbEnabled: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/nf-wtsapi32-wtsgetchildsessionid
+[Export("WTSAPI32.dll"), System] fn WTSGetChildSessionId(pSessionId: *u32) Win32.Foundation.BOOL;
+[Export("WTSAPI32.dll"), System] fn WTSActiveSessionExists(pbActiveSessionExists: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/wtshintapi/nf-wtshintapi-wtssetrenderhint
+[Export("WTSAPI32.dll"), System] fn WTSSetRenderHint(pRenderHintID: *u64, hwndOwner: Win32.Foundation.HWND, renderHintType: u32, cbHintDataLength: u32, pHintData: ?*u8) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/processthreadsapi/nf-processthreadsapi-processidtosessionid
+[Export("KERNEL32.dll"), System] fn ProcessIdToSessionId(dwProcessId: u32, pSessionId: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-wtsgetactiveconsolesessionid
+[Export("KERNEL32.dll"), System] fn WTSGetActiveConsoleSessionId() u32;
+
+bitfield WTS_SECURITY_FLAGS: u32 {
+    [Bit(0)] WTS_SECURITY_QUERY_INFORMATION: bool,
+    [Bit(1)] WTS_SECURITY_SET_INFORMATION: bool,
+    [Bit(2)] WTS_SECURITY_RESET: bool,
+    [Bit(3)] WTS_SECURITY_VIRTUAL_CHANNELS: bool,
+    [Bit(4)] WTS_SECURITY_REMOTE_CONTROL: bool,
+    [Bit(5)] WTS_SECURITY_LOGON: bool,
+    [Bit(6)] WTS_SECURITY_LOGOFF: bool,
+    [Bit(7)] WTS_SECURITY_MESSAGE: bool,
+    [Bit(8)] WTS_SECURITY_CONNECT: bool,
+    [Bit(9)] WTS_SECURITY_DISCONNECT: bool,
+    const WTS_SECURITY_CURRENT_GUEST_ACCESS: WTS_SECURITY_FLAGS = { WTS_SECURITY_VIRTUAL_CHANNELS: true, WTS_SECURITY_LOGOFF: true },
+    const WTS_SECURITY_USER_ACCESS: WTS_SECURITY_FLAGS = { WTS_SECURITY_QUERY_INFORMATION: true, WTS_SECURITY_VIRTUAL_CHANNELS: true, WTS_SECURITY_LOGOFF: true, WTS_SECURITY_CONNECT: true },
+    const WTS_SECURITY_CURRENT_USER_ACCESS: WTS_SECURITY_FLAGS = { WTS_SECURITY_SET_INFORMATION: true, WTS_SECURITY_RESET: true, WTS_SECURITY_VIRTUAL_CHANNELS: true, WTS_SECURITY_LOGOFF: true, WTS_SECURITY_DISCONNECT: true },
+    const WTS_SECURITY_ALL_ACCESS: WTS_SECURITY_FLAGS = 0xf03bf,
+    const WTS_SECURITY_GUEST_ACCESS: WTS_SECURITY_FLAGS = { WTS_SECURITY_LOGON: true },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/ne-audioengineendpoint-ae_position_flags
+enum AE_POSITION_FLAGS: i32 {
+    POSITION_INVALID = 0,
+    POSITION_DISCONTINUOUS = 1,
+    POSITION_CONTINUOUS = 2,
+    POSITION_QPC_ERROR = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/ns-audioengineendpoint-ae_current_position
+struct AE_CURRENT_POSITION {
+    u64DevicePosition: u64,
+    u64StreamPosition: u64,
+    u64PaddingFrames: u64,
+    hnsQPCPosition: i64,
+    f32FramesPerSecond: f32,
+    Flag: AE_POSITION_FLAGS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nn-audioengineendpoint-iaudioendpoint
+[Iid("30a99515-1527-4451-af9f-00c5f0234daf")]
+trait IAudioEndpoint: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpoint-getframeformat
+    fn GetFrameFormat(ppFormat: **Win32.Media.Audio.WAVEFORMATEX) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpoint-getframesperpacket
+    fn GetFramesPerPacket(pFramesPerPacket: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpoint-getlatency
+    fn GetLatency(pLatency: *i64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpoint-setstreamflags
+    fn SetStreamFlags(streamFlags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpoint-seteventhandle
+    fn SetEventHandle(eventHandle: Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nn-audioengineendpoint-iaudioendpointrt
+[Iid("dfd2005f-a6e5-4d39-a265-939ada9fbb4d")]
+trait IAudioEndpointRT: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpointrt-getcurrentpadding
+    fn GetCurrentPadding(pPadding: *i64, pAeCurrentPosition: *AE_CURRENT_POSITION) void;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpointrt-processingcomplete
+    fn ProcessingComplete() void;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpointrt-setpininactive
+    fn SetPinInactive() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpointrt-setpinactive
+    fn SetPinActive() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nn-audioengineendpoint-iaudioinputendpointrt
+[Iid("8026ab61-92b2-43c1-a1df-5c37ebd08d82")]
+trait IAudioInputEndpointRT: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioinputendpointrt-getinputdatapointer
+    fn GetInputDataPointer(pConnectionProperty: *Win32.Media.Audio.Apo.APO_CONNECTION_PROPERTY, pAeTimeStamp: *AE_CURRENT_POSITION) void;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioinputendpointrt-releaseinputdatapointer
+    fn ReleaseInputDataPointer(u32FrameCount: u32, pDataPointer: usize) void;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioinputendpointrt-pulseendpoint
+    fn PulseEndpoint() void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nn-audioengineendpoint-iaudiooutputendpointrt
+[Iid("8fa906e4-c31c-4e31-932e-19a66385e9aa")]
+trait IAudioOutputEndpointRT: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudiooutputendpointrt-getoutputdatapointer
+    fn GetOutputDataPointer(u32FrameCount: u32, pAeTimeStamp: *AE_CURRENT_POSITION) usize;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudiooutputendpointrt-releaseoutputdatapointer
+    fn ReleaseOutputDataPointer(pConnectionProperty: *Win32.Media.Audio.Apo.APO_CONNECTION_PROPERTY) void;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudiooutputendpointrt-pulseendpoint
+    fn PulseEndpoint() void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nn-audioengineendpoint-iaudiodeviceendpoint
+[Iid("d4952f5a-a0b2-4cc4-8b82-9358488dd8ac")]
+trait IAudioDeviceEndpoint: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudiodeviceendpoint-setbuffer
+    fn SetBuffer(MaxPeriod: i64, u32LatencyCoefficient: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudiodeviceendpoint-getrtcaps
+    fn GetRTCaps(pbIsRTCapable: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudiodeviceendpoint-geteventdrivencapable
+    fn GetEventDrivenCapable(pbisEventCapable: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudiodeviceendpoint-writeexclusivemodeparameterstosharedmemory
+    fn WriteExclusiveModeParametersToSharedMemory(hTargetProcess: usize, hnsPeriod: i64, hnsBufferDuration: i64, u32LatencyCoefficient: u32, pu32SharedMemorySize: *u32, phSharedMemory: *usize) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nn-audioengineendpoint-iaudioendpointcontrol
+[Iid("c684b72a-6df4-4774-bdf9-76b77509b653")]
+trait IAudioEndpointControl: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpointcontrol-start
+    fn Start() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpointcontrol-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioengineendpoint/nf-audioengineendpoint-iaudioendpointcontrol-stop
+    fn Stop() Win32.Foundation.HRESULT;
+}
+
+type WTS_CLOUD_AUTH_HANDLE: isize;
+
+const CLSID_TSUserExInterfaces: Guid = { data1: 0x0910dd01, data2: 0xdf8c, data3: 0x11d1, data4: { 0xae, 0x27, 0x00, 0xc0, 0x4f, 0xa3, 0x58, 0x13 } };
+
+/// https://learn.microsoft.com/windows/win32/api/tsuserex/nn-tsuserex-iadstsuserex
+[Iid("c4930e79-2989-4462-8a60-2fcf2f2955ef")]
+trait IADsTSUserEx: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_terminalservicesprofilepath
+    fn get_TerminalServicesProfilePath(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_terminalservicesprofilepath
+    fn put_TerminalServicesProfilePath(pNewVal: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_terminalserviceshomedirectory
+    fn get_TerminalServicesHomeDirectory(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_terminalserviceshomedirectory
+    fn put_TerminalServicesHomeDirectory(pNewVal: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_terminalserviceshomedrive
+    fn get_TerminalServicesHomeDrive(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_terminalserviceshomedrive
+    fn put_TerminalServicesHomeDrive(pNewVal: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_allowlogon
+    fn get_AllowLogon(pVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_allowlogon
+    fn put_AllowLogon(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_enableremotecontrol
+    fn get_EnableRemoteControl(pVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_enableremotecontrol
+    fn put_EnableRemoteControl(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_maxdisconnectiontime
+    fn get_MaxDisconnectionTime(pVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_maxdisconnectiontime
+    fn put_MaxDisconnectionTime(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_maxconnectiontime
+    fn get_MaxConnectionTime(pVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_maxconnectiontime
+    fn put_MaxConnectionTime(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_maxidletime
+    fn get_MaxIdleTime(pVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_maxidletime
+    fn put_MaxIdleTime(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_reconnectionaction
+    fn get_ReconnectionAction(pNewVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_reconnectionaction
+    fn put_ReconnectionAction(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_brokenconnectionaction
+    fn get_BrokenConnectionAction(pNewVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_brokenconnectionaction
+    fn put_BrokenConnectionAction(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_connectclientdrivesatlogon
+    fn get_ConnectClientDrivesAtLogon(pNewVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_connectclientdrivesatlogon
+    fn put_ConnectClientDrivesAtLogon(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_connectclientprintersatlogon
+    fn get_ConnectClientPrintersAtLogon(pVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_connectclientprintersatlogon
+    fn put_ConnectClientPrintersAtLogon(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_defaulttomainprinter
+    fn get_DefaultToMainPrinter(pVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_defaulttomainprinter
+    fn put_DefaultToMainPrinter(NewVal: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_terminalservicesworkdirectory
+    fn get_TerminalServicesWorkDirectory(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_terminalservicesworkdirectory
+    fn put_TerminalServicesWorkDirectory(pNewVal: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-get_terminalservicesinitialprogram
+    fn get_TerminalServicesInitialProgram(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsuserex/nf-tsuserex-iadstsuserex-put_terminalservicesinitialprogram
+    fn put_TerminalServicesInitialProgram(pNewVal: *utf16) Win32.Foundation.HRESULT;
+}
+
+const CLSID_ADsTSUserEx: Guid = { data1: 0xe2e9cae6, data2: 0x1e7b, data3: 0x4b8e, data4: { 0xba, 0xbd, 0xe9, 0xbf, 0x62, 0x92, 0xac, 0x29 } };
+
+/// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/ne-tsgpolicyengine-aaauthschemes
+enum AAAuthSchemes: i32 {
+    AA_AUTH_MIN = 0,
+    AA_AUTH_BASIC = 1,
+    AA_AUTH_NTLM = 2,
+    AA_AUTH_SC = 3,
+    AA_AUTH_LOGGEDONCREDENTIALS = 4,
+    AA_AUTH_NEGOTIATE = 5,
+    AA_AUTH_ANY = 6,
+    AA_AUTH_COOKIE = 7,
+    AA_AUTH_DIGEST = 8,
+    AA_AUTH_ORGID = 9,
+    AA_AUTH_CONID = 10,
+    AA_AUTH_SSPI_NTLM = 11,
+    AA_AUTH_MAX = 12,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/ne-tsgpolicyengine-aaaccountingdatatype
+enum AAAccountingDataType: i32 {
+    AA_MAIN_SESSION_CREATION = 0,
+    AA_SUB_SESSION_CREATION = 1,
+    AA_SUB_SESSION_CLOSED = 2,
+    AA_MAIN_SESSION_CLOSED = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/ns-tsgpolicyengine-aaaccountingdata
+struct AAAccountingData {
+    userName: ?*utf16,
+    clientName: ?*utf16,
+    authType: AAAuthSchemes,
+    resourceName: ?*utf16,
+    portNumber: i32,
+    protocolName: ?*utf16,
+    numberOfBytesReceived: i32,
+    numberOfBytesTransfered: i32,
+    reasonForDisconnect: ?*utf16,
+    mainSessionId: Guid,
+    subSessionId: i32,
+}
+
+enum SESSION_TIMEOUT_ACTION_TYPE: i32 {
+    SESSION_TIMEOUT_ACTION_DISCONNECT = 0,
+    SESSION_TIMEOUT_ACTION_SILENT_REAUTH = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/ne-tsgpolicyengine-policyattributetype
+enum PolicyAttributeType: i32 {
+    EnableAllRedirections = 0,
+    DisableAllRedirections = 1,
+    DriveRedirectionDisabled = 2,
+    PrinterRedirectionDisabled = 3,
+    PortRedirectionDisabled = 4,
+    ClipboardRedirectionDisabled = 5,
+    PnpRedirectionDisabled = 6,
+    AllowOnlySDRServers = 7,
+}
+
+enum AATrustClassID: i32 {
+    AA_UNTRUSTED = 0,
+    AA_TRUSTEDUSER_UNTRUSTEDCLIENT = 1,
+    AA_TRUSTEDUSER_TRUSTEDCLIENT = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nn-tsgpolicyengine-itsgauthorizeconnectionsink
+[Iid("c27ece33-7781-4318-98ef-1cf2da7b7005")]
+trait ITSGAuthorizeConnectionSink: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nf-tsgpolicyengine-itsgauthorizeconnectionsink-onconnectionauthorized
+    fn OnConnectionAuthorized(hrIn: Win32.Foundation.HRESULT, mainSessionId: Guid, cbSoHResponse: u32, pbSoHResponse: *u8, idleTimeout: u32, sessionTimeout: u32, sessionTimeoutAction: SESSION_TIMEOUT_ACTION_TYPE, trustClass: AATrustClassID, policyAttributes: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nn-tsgpolicyengine-itsgauthorizeresourcesink
+[Iid("feddfcd4-fa12-4435-ae55-7ad1a9779af7")]
+trait ITSGAuthorizeResourceSink: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nf-tsgpolicyengine-itsgauthorizeresourcesink-onchannelauthorized
+    fn OnChannelAuthorized(hrIn: Win32.Foundation.HRESULT, mainSessionId: Guid, subSessionId: i32, allowedResourceNames: **utf16, numAllowedResourceNames: u32, failedResourceNames: **utf16, numFailedResourceNames: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nn-tsgpolicyengine-itsgpolicyengine
+[Iid("8bc24f08-6223-42f4-a5b4-8e37cd135bbd")]
+trait ITSGPolicyEngine: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nf-tsgpolicyengine-itsgpolicyengine-authorizeconnection
+    fn AuthorizeConnection(mainSessionId: Guid, username: *utf16, authType: AAAuthSchemes, clientMachineIP: *utf16, clientMachineName: *utf16, sohData: *u8, numSOHBytes: u32, cookieData: *u8, numCookieBytes: u32, userToken: Win32.Foundation.HANDLE_PTR, pSink: *ITSGAuthorizeConnectionSink) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nf-tsgpolicyengine-itsgpolicyengine-authorizeresource
+    fn AuthorizeResource(mainSessionId: Guid, subSessionId: i32, username: *utf16, resourceNames: **utf16, numResources: u32, alternateResourceNames: **utf16, numAlternateResourceName: u32, portNumber: u32, operation: *utf16, cookie: *u8, numBytesInCookie: u32, pSink: *ITSGAuthorizeResourceSink) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nf-tsgpolicyengine-itsgpolicyengine-refresh
+    fn Refresh() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nf-tsgpolicyengine-itsgpolicyengine-isquarantineenabled
+    fn IsQuarantineEnabled(quarantineEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nn-tsgpolicyengine-itsgaccountingengine
+[Iid("4ce2a0c9-e874-4f1a-86f4-06bbb9115338")]
+trait ITSGAccountingEngine: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsgpolicyengine/nf-tsgpolicyengine-itsgaccountingengine-doaccounting
+    fn DoAccounting(accountingDataType: AAAccountingDataType, accountingData: AAAccountingData) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgauthenticationengine/nn-tsgauthenticationengine-itsgauthenticateusersink
+[Iid("2c3e2e73-a782-47f9-8dfb-77ee1ed27a03")]
+trait ITSGAuthenticateUserSink: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsgauthenticationengine/nf-tsgauthenticationengine-itsgauthenticateusersink-onuserauthenticated
+    fn OnUserAuthenticated(userName: *utf16, userDomain: *utf16, context: usize, userToken: Win32.Foundation.HANDLE_PTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsgauthenticationengine/nf-tsgauthenticationengine-itsgauthenticateusersink-onuserauthenticationfailed
+    fn OnUserAuthenticationFailed(context: usize, genericErrorCode: Win32.Foundation.HRESULT, specificErrorCode: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsgauthenticationengine/nf-tsgauthenticationengine-itsgauthenticateusersink-reauthenticateuser
+    fn ReauthenticateUser(context: usize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsgauthenticationengine/nf-tsgauthenticationengine-itsgauthenticateusersink-disconnectuser
+    fn DisconnectUser(context: usize) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsgauthenticationengine/nn-tsgauthenticationengine-itsgauthenticationengine
+[Iid("9ee3e5bf-04ab-4691-998c-d7f622321a56")]
+trait ITSGAuthenticationEngine: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsgauthenticationengine/nf-tsgauthenticationengine-itsgauthenticationengine-authenticateuser
+    fn AuthenticateUser(mainSessionId: Guid, cookieData: *u8, numCookieBytes: u32, context: usize, pSink: *ITSGAuthenticateUserSink) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsgauthenticationengine/nf-tsgauthenticationengine-itsgauthenticationengine-cancelauthentication
+    fn CancelAuthentication(mainSessionId: Guid, context: usize) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ne-wtsapi32-wts_connectstate_class
+enum WTS_CONNECTSTATE_CLASS: i32 {
+    WTSActive = 0,
+    WTSConnected = 1,
+    WTSConnectQuery = 2,
+    WTSShadow = 3,
+    WTSDisconnected = 4,
+    WTSIdle = 5,
+    WTSListen = 6,
+    WTSReset = 7,
+    WTSDown = 8,
+    WTSInit = 9,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_server_infow
+struct WTS_SERVER_INFOW {
+    pServerName: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_server_infoa
+struct WTS_SERVER_INFOA {
+    pServerName: ?*utf8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_session_infow
+struct WTS_SESSION_INFOW {
+    SessionId: u32,
+    pWinStationName: ?*utf16,
+    State: WTS_CONNECTSTATE_CLASS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_session_infoa
+struct WTS_SESSION_INFOA {
+    SessionId: u32,
+    pWinStationName: ?*utf8,
+    State: WTS_CONNECTSTATE_CLASS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_session_info_1w
+struct WTS_SESSION_INFO_1W {
+    ExecEnvId: u32,
+    State: WTS_CONNECTSTATE_CLASS,
+    SessionId: u32,
+    pSessionName: ?*utf16,
+    pHostName: ?*utf16,
+    pUserName: ?*utf16,
+    pDomainName: ?*utf16,
+    pFarmName: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_session_info_1a
+struct WTS_SESSION_INFO_1A {
+    ExecEnvId: u32,
+    State: WTS_CONNECTSTATE_CLASS,
+    SessionId: u32,
+    pSessionName: ?*utf8,
+    pHostName: ?*utf8,
+    pUserName: ?*utf8,
+    pDomainName: ?*utf8,
+    pFarmName: ?*utf8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_process_infow
+struct WTS_PROCESS_INFOW {
+    SessionId: u32,
+    ProcessId: u32,
+    pProcessName: ?*utf16,
+    pUserSid: Win32.Security.PSID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_process_infoa
+struct WTS_PROCESS_INFOA {
+    SessionId: u32,
+    ProcessId: u32,
+    pProcessName: ?*utf8,
+    pUserSid: Win32.Security.PSID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ne-wtsapi32-wts_info_class
+enum WTS_INFO_CLASS: i32 {
+    WTSInitialProgram = 0,
+    WTSApplicationName = 1,
+    WTSWorkingDirectory = 2,
+    WTSOEMId = 3,
+    WTSSessionId = 4,
+    WTSUserName = 5,
+    WTSWinStationName = 6,
+    WTSDomainName = 7,
+    WTSConnectState = 8,
+    WTSClientBuildNumber = 9,
+    WTSClientName = 10,
+    WTSClientDirectory = 11,
+    WTSClientProductId = 12,
+    WTSClientHardwareId = 13,
+    WTSClientAddress = 14,
+    WTSClientDisplay = 15,
+    WTSClientProtocolType = 16,
+    WTSIdleTime = 17,
+    WTSLogonTime = 18,
+    WTSIncomingBytes = 19,
+    WTSOutgoingBytes = 20,
+    WTSIncomingFrames = 21,
+    WTSOutgoingFrames = 22,
+    WTSClientInfo = 23,
+    WTSSessionInfo = 24,
+    WTSSessionInfoEx = 25,
+    WTSConfigInfo = 26,
+    WTSValidationInfo = 27,
+    WTSSessionAddressV4 = 28,
+    WTSIsRemoteSession = 29,
+    WTSSessionActivityId = 30,
+    WTSCapabilityCheck = 31,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsconfiginfow
+struct WTSCONFIGINFOW {
+    version: u32,
+    fConnectClientDrivesAtLogon: u32,
+    fConnectPrinterAtLogon: u32,
+    fDisablePrinterRedirection: u32,
+    fDisableDefaultMainClientPrinter: u32,
+    ShadowSettings: u32,
+    LogonUserName: [21]utf16,
+    LogonDomain: [18]utf16,
+    WorkDirectory: [261]utf16,
+    InitialProgram: [261]utf16,
+    ApplicationName: [261]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsconfiginfoa
+struct WTSCONFIGINFOA {
+    version: u32,
+    fConnectClientDrivesAtLogon: u32,
+    fConnectPrinterAtLogon: u32,
+    fDisablePrinterRedirection: u32,
+    fDisableDefaultMainClientPrinter: u32,
+    ShadowSettings: u32,
+    LogonUserName: [21]Win32.Foundation.CHAR,
+    LogonDomain: [18]Win32.Foundation.CHAR,
+    WorkDirectory: [261]Win32.Foundation.CHAR,
+    InitialProgram: [261]Win32.Foundation.CHAR,
+    ApplicationName: [261]Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsinfow
+struct WTSINFOW {
+    State: WTS_CONNECTSTATE_CLASS,
+    SessionId: u32,
+    IncomingBytes: u32,
+    OutgoingBytes: u32,
+    IncomingFrames: u32,
+    OutgoingFrames: u32,
+    IncomingCompressedBytes: u32,
+    OutgoingCompressedBytes: u32,
+    WinStationName: [32]utf16,
+    Domain: [17]utf16,
+    UserName: [21]utf16,
+    ConnectTime: i64,
+    DisconnectTime: i64,
+    LastInputTime: i64,
+    LogonTime: i64,
+    CurrentTime: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsinfoa
+struct WTSINFOA {
+    State: WTS_CONNECTSTATE_CLASS,
+    SessionId: u32,
+    IncomingBytes: u32,
+    OutgoingBytes: u32,
+    IncomingFrames: u32,
+    OutgoingFrames: u32,
+    IncomingCompressedBytes: u32,
+    OutgoingCompressedBy: u32,
+    WinStationName: [32]Win32.Foundation.CHAR,
+    Domain: [17]Win32.Foundation.CHAR,
+    UserName: [21]Win32.Foundation.CHAR,
+    ConnectTime: i64,
+    DisconnectTime: i64,
+    LastInputTime: i64,
+    LogonTime: i64,
+    CurrentTime: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsinfoex_level1_w
+struct WTSINFOEX_LEVEL1_W {
+    SessionId: u32,
+    SessionState: WTS_CONNECTSTATE_CLASS,
+    SessionFlags: i32,
+    WinStationName: [33]utf16,
+    UserName: [21]utf16,
+    DomainName: [18]utf16,
+    LogonTime: i64,
+    ConnectTime: i64,
+    DisconnectTime: i64,
+    LastInputTime: i64,
+    CurrentTime: i64,
+    IncomingBytes: u32,
+    OutgoingBytes: u32,
+    IncomingFrames: u32,
+    OutgoingFrames: u32,
+    IncomingCompressedBytes: u32,
+    OutgoingCompressedBytes: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsinfoex_level1_a
+struct WTSINFOEX_LEVEL1_A {
+    SessionId: u32,
+    SessionState: WTS_CONNECTSTATE_CLASS,
+    SessionFlags: i32,
+    WinStationName: [33]Win32.Foundation.CHAR,
+    UserName: [21]Win32.Foundation.CHAR,
+    DomainName: [18]Win32.Foundation.CHAR,
+    LogonTime: i64,
+    ConnectTime: i64,
+    DisconnectTime: i64,
+    LastInputTime: i64,
+    CurrentTime: i64,
+    IncomingBytes: u32,
+    OutgoingBytes: u32,
+    IncomingFrames: u32,
+    OutgoingFrames: u32,
+    IncomingCompressedBytes: u32,
+    OutgoingCompressedBytes: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsinfoex_level_w
+union WTSINFOEX_LEVEL_W {
+    WTSInfoExLevel1: WTSINFOEX_LEVEL1_W,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsinfoex_level_a
+union WTSINFOEX_LEVEL_A {
+    WTSInfoExLevel1: WTSINFOEX_LEVEL1_A,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsinfoexw
+struct WTSINFOEXW {
+    Level: u32,
+    Data: WTSINFOEX_LEVEL_W,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsinfoexa
+struct WTSINFOEXA {
+    Level: u32,
+    Data: WTSINFOEX_LEVEL_A,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsclientw
+struct WTSCLIENTW {
+    ClientName: [21]utf16,
+    Domain: [18]utf16,
+    UserName: [21]utf16,
+    WorkDirectory: [261]utf16,
+    InitialProgram: [261]utf16,
+    EncryptionLevel: u8,
+    ClientAddressFamily: u32,
+    ClientAddress: [31]u16,
+    HRes: u16,
+    VRes: u16,
+    ColorDepth: u16,
+    ClientDirectory: [261]utf16,
+    ClientBuildNumber: u32,
+    ClientHardwareId: u32,
+    ClientProductId: u16,
+    OutBufCountHost: u16,
+    OutBufCountClient: u16,
+    OutBufLength: u16,
+    DeviceId: [261]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsclienta
+struct WTSCLIENTA {
+    ClientName: [21]Win32.Foundation.CHAR,
+    Domain: [18]Win32.Foundation.CHAR,
+    UserName: [21]Win32.Foundation.CHAR,
+    WorkDirectory: [261]Win32.Foundation.CHAR,
+    InitialProgram: [261]Win32.Foundation.CHAR,
+    EncryptionLevel: u8,
+    ClientAddressFamily: u32,
+    ClientAddress: [31]u16,
+    HRes: u16,
+    VRes: u16,
+    ColorDepth: u16,
+    ClientDirectory: [261]Win32.Foundation.CHAR,
+    ClientBuildNumber: u32,
+    ClientHardwareId: u32,
+    ClientProductId: u16,
+    OutBufCountHost: u16,
+    OutBufCountClient: u16,
+    OutBufLength: u16,
+    DeviceId: [261]Win32.Foundation.CHAR,
+}
+
+struct PRODUCT_INFOA {
+    CompanyName: [256]Win32.Foundation.CHAR,
+    ProductID: [4]Win32.Foundation.CHAR,
+}
+
+struct PRODUCT_INFOW {
+    CompanyName: [256]utf16,
+    ProductID: [4]utf16,
+}
+
+struct WTS_VALIDATION_INFORMATIONA {
+    ProductInfo: PRODUCT_INFOA,
+    License: [16384]u8,
+    LicenseLength: u32,
+    HardwareID: [20]u8,
+    HardwareIDLength: u32,
+}
+
+struct WTS_VALIDATION_INFORMATIONW {
+    ProductInfo: PRODUCT_INFOW,
+    License: [16384]u8,
+    LicenseLength: u32,
+    HardwareID: [20]u8,
+    HardwareIDLength: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_client_address
+struct WTS_CLIENT_ADDRESS {
+    AddressFamily: u32,
+    Address: [20]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_client_display
+struct WTS_CLIENT_DISPLAY {
+    HorizontalResolution: u32,
+    VerticalResolution: u32,
+    ColorDepth: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ne-wtsapi32-wts_config_class
+enum WTS_CONFIG_CLASS: i32 {
+    WTSUserConfigInitialProgram = 0,
+    WTSUserConfigWorkingDirectory = 1,
+    WTSUserConfigfInheritInitialProgram = 2,
+    WTSUserConfigfAllowLogonTerminalServer = 3,
+    WTSUserConfigTimeoutSettingsConnections = 4,
+    WTSUserConfigTimeoutSettingsDisconnections = 5,
+    WTSUserConfigTimeoutSettingsIdle = 6,
+    WTSUserConfigfDeviceClientDrives = 7,
+    WTSUserConfigfDeviceClientPrinters = 8,
+    WTSUserConfigfDeviceClientDefaultPrinter = 9,
+    WTSUserConfigBrokenTimeoutSettings = 10,
+    WTSUserConfigReconnectSettings = 11,
+    WTSUserConfigModemCallbackSettings = 12,
+    WTSUserConfigModemCallbackPhoneNumber = 13,
+    WTSUserConfigShadowingSettings = 14,
+    WTSUserConfigTerminalServerProfilePath = 15,
+    WTSUserConfigTerminalServerHomeDir = 16,
+    WTSUserConfigTerminalServerHomeDirDrive = 17,
+    WTSUserConfigfTerminalServerRemoteHomeDir = 18,
+    WTSUserConfigUser = 19,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ne-wtsapi32-wts_config_source
+enum WTS_CONFIG_SOURCE: i32 {
+    WTSUserConfigSourceSAM = 0,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsuserconfiga
+struct WTSUSERCONFIGA {
+    Source: u32,
+    InheritInitialProgram: u32,
+    AllowLogonTerminalServer: u32,
+    TimeoutSettingsConnections: u32,
+    TimeoutSettingsDisconnections: u32,
+    TimeoutSettingsIdle: u32,
+    DeviceClientDrives: u32,
+    DeviceClientPrinters: u32,
+    ClientDefaultPrinter: u32,
+    BrokenTimeoutSettings: u32,
+    ReconnectSettings: u32,
+    ShadowingSettings: u32,
+    TerminalServerRemoteHomeDir: u32,
+    InitialProgram: [261]Win32.Foundation.CHAR,
+    WorkDirectory: [261]Win32.Foundation.CHAR,
+    TerminalServerProfilePath: [261]Win32.Foundation.CHAR,
+    TerminalServerHomeDir: [261]Win32.Foundation.CHAR,
+    TerminalServerHomeDirDrive: [4]Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtsuserconfigw
+struct WTSUSERCONFIGW {
+    Source: u32,
+    InheritInitialProgram: u32,
+    AllowLogonTerminalServer: u32,
+    TimeoutSettingsConnections: u32,
+    TimeoutSettingsDisconnections: u32,
+    TimeoutSettingsIdle: u32,
+    DeviceClientDrives: u32,
+    DeviceClientPrinters: u32,
+    ClientDefaultPrinter: u32,
+    BrokenTimeoutSettings: u32,
+    ReconnectSettings: u32,
+    ShadowingSettings: u32,
+    TerminalServerRemoteHomeDir: u32,
+    InitialProgram: [261]utf16,
+    WorkDirectory: [261]utf16,
+    TerminalServerProfilePath: [261]utf16,
+    TerminalServerHomeDir: [261]utf16,
+    TerminalServerHomeDirDrive: [4]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ne-wtsapi32-wts_virtual_class
+enum WTS_VIRTUAL_CLASS: i32 {
+    WTSVirtualClientData = 0,
+    WTSVirtualFileHandle = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_session_address
+struct WTS_SESSION_ADDRESS {
+    AddressFamily: u32,
+    Address: [20]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_process_info_exw
+struct WTS_PROCESS_INFO_EXW {
+    SessionId: u32,
+    ProcessId: u32,
+    pProcessName: ?*utf16,
+    pUserSid: Win32.Security.PSID,
+    NumberOfThreads: u32,
+    HandleCount: u32,
+    PagefileUsage: u32,
+    PeakPagefileUsage: u32,
+    WorkingSetSize: u32,
+    PeakWorkingSetSize: u32,
+    UserTime: i64,
+    KernelTime: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wts_process_info_exa
+struct WTS_PROCESS_INFO_EXA {
+    SessionId: u32,
+    ProcessId: u32,
+    pProcessName: ?*utf8,
+    pUserSid: Win32.Security.PSID,
+    NumberOfThreads: u32,
+    HandleCount: u32,
+    PagefileUsage: u32,
+    PeakPagefileUsage: u32,
+    WorkingSetSize: u32,
+    PeakWorkingSetSize: u32,
+    UserTime: i64,
+    KernelTime: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ne-wtsapi32-wts_type_class
+enum WTS_TYPE_CLASS: i32 {
+    WTSTypeProcessInfoLevel0 = 0,
+    WTSTypeProcessInfoLevel1 = 1,
+    WTSTypeSessionInfoLevel1 = 2,
+    WTSTypeCloudAuthServerNonce = 3,
+    WTSTypeSerializedUserCredential = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtslistenerconfigw
+struct WTSLISTENERCONFIGW {
+    version: u32,
+    fEnableListener: u32,
+    MaxConnectionCount: u32,
+    fPromptForPassword: u32,
+    fInheritColorDepth: u32,
+    ColorDepth: u32,
+    fInheritBrokenTimeoutSettings: u32,
+    BrokenTimeoutSettings: u32,
+    fDisablePrinterRedirection: u32,
+    fDisableDriveRedirection: u32,
+    fDisableComPortRedirection: u32,
+    fDisableLPTPortRedirection: u32,
+    fDisableClipboardRedirection: u32,
+    fDisableAudioRedirection: u32,
+    fDisablePNPRedirection: u32,
+    fDisableDefaultMainClientPrinter: u32,
+    LanAdapter: u32,
+    PortNumber: u32,
+    fInheritShadowSettings: u32,
+    ShadowSettings: u32,
+    TimeoutSettingsConnection: u32,
+    TimeoutSettingsDisconnection: u32,
+    TimeoutSettingsIdle: u32,
+    SecurityLayer: u32,
+    MinEncryptionLevel: u32,
+    UserAuthentication: u32,
+    Comment: [61]utf16,
+    LogonUserName: [21]utf16,
+    LogonDomain: [18]utf16,
+    WorkDirectory: [261]utf16,
+    InitialProgram: [261]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsapi32/ns-wtsapi32-wtslistenerconfiga
+struct WTSLISTENERCONFIGA {
+    version: u32,
+    fEnableListener: u32,
+    MaxConnectionCount: u32,
+    fPromptForPassword: u32,
+    fInheritColorDepth: u32,
+    ColorDepth: u32,
+    fInheritBrokenTimeoutSettings: u32,
+    BrokenTimeoutSettings: u32,
+    fDisablePrinterRedirection: u32,
+    fDisableDriveRedirection: u32,
+    fDisableComPortRedirection: u32,
+    fDisableLPTPortRedirection: u32,
+    fDisableClipboardRedirection: u32,
+    fDisableAudioRedirection: u32,
+    fDisablePNPRedirection: u32,
+    fDisableDefaultMainClientPrinter: u32,
+    LanAdapter: u32,
+    PortNumber: u32,
+    fInheritShadowSettings: u32,
+    ShadowSettings: u32,
+    TimeoutSettingsConnection: u32,
+    TimeoutSettingsDisconnection: u32,
+    TimeoutSettingsIdle: u32,
+    SecurityLayer: u32,
+    MinEncryptionLevel: u32,
+    UserAuthentication: u32,
+    Comment: [61]Win32.Foundation.CHAR,
+    LogonUserName: [21]Win32.Foundation.CHAR,
+    LogonDomain: [18]Win32.Foundation.CHAR,
+    WorkDirectory: [261]Win32.Foundation.CHAR,
+    InitialProgram: [261]Win32.Foundation.CHAR,
+}
+
+struct WTS_SERIALIZED_USER_CREDENTIAL {
+    SerializationLength: u32,
+    Serialization: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ne-tssbx-wtssbx_machine_drain
+enum WTSSBX_MACHINE_DRAIN: i32 {
+    WTSSBX_MACHINE_DRAIN_UNSPEC = 0,
+    WTSSBX_MACHINE_DRAIN_OFF = 1,
+    WTSSBX_MACHINE_DRAIN_ON = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ne-tssbx-wtssbx_machine_session_mode
+enum WTSSBX_MACHINE_SESSION_MODE: i32 {
+    WTSSBX_MACHINE_SESSION_MODE_UNSPEC = 0,
+    WTSSBX_MACHINE_SESSION_MODE_SINGLE = 1,
+    WTSSBX_MACHINE_SESSION_MODE_MULTIPLE = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ne-tssbx-wtssbx_address_family
+enum WTSSBX_ADDRESS_FAMILY: i32 {
+    WTSSBX_ADDRESS_FAMILY_AF_UNSPEC = 0,
+    WTSSBX_ADDRESS_FAMILY_AF_INET = 1,
+    WTSSBX_ADDRESS_FAMILY_AF_INET6 = 2,
+    WTSSBX_ADDRESS_FAMILY_AF_IPX = 3,
+    WTSSBX_ADDRESS_FAMILY_AF_NETBIOS = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ns-tssbx-wtssbx_ip_address
+struct WTSSBX_IP_ADDRESS {
+    AddressFamily: WTSSBX_ADDRESS_FAMILY,
+    Address: [16]u8,
+    PortNumber: u16,
+    dwScope: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ne-tssbx-wtssbx_machine_state
+enum WTSSBX_MACHINE_STATE: i32 {
+    WTSSBX_MACHINE_STATE_UNSPEC = 0,
+    WTSSBX_MACHINE_STATE_READY = 1,
+    WTSSBX_MACHINE_STATE_SYNCHRONIZING = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ns-tssbx-wtssbx_machine_connect_info
+struct WTSSBX_MACHINE_CONNECT_INFO {
+    wczMachineFQDN: [257]utf16,
+    wczMachineNetBiosName: [17]utf16,
+    dwNumOfIPAddr: u32,
+    IPaddr: [12]WTSSBX_IP_ADDRESS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ns-tssbx-wtssbx_machine_info
+struct WTSSBX_MACHINE_INFO {
+    ClientConnectInfo: WTSSBX_MACHINE_CONNECT_INFO,
+    wczFarmName: [257]utf16,
+    InternalIPAddress: WTSSBX_IP_ADDRESS,
+    dwMaxSessionsLimit: u32,
+    ServerWeight: u32,
+    SingleSessionMode: WTSSBX_MACHINE_SESSION_MODE,
+    InDrain: WTSSBX_MACHINE_DRAIN,
+    MachineState: WTSSBX_MACHINE_STATE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ne-tssbx-wtssbx_session_state
+enum WTSSBX_SESSION_STATE: i32 {
+    WTSSBX_SESSION_STATE_UNSPEC = 0,
+    WTSSBX_SESSION_STATE_ACTIVE = 1,
+    WTSSBX_SESSION_STATE_DISCONNECTED = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ns-tssbx-wtssbx_session_info
+struct WTSSBX_SESSION_INFO {
+    wszUserName: [105]utf16,
+    wszDomainName: [257]utf16,
+    ApplicationType: [257]utf16,
+    dwSessionId: u32,
+    CreateTime: Win32.Foundation.FILETIME,
+    DisconnectTime: Win32.Foundation.FILETIME,
+    SessionState: WTSSBX_SESSION_STATE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/ne-tssbx-wtssbx_notification_type
+enum WTSSBX_NOTIFICATION_TYPE: i32 {
+    WTSSBX_NOTIFICATION_REMOVED = 1,
+    WTSSBX_NOTIFICATION_CHANGED = 2,
+    WTSSBX_NOTIFICATION_ADDED = 4,
+    WTSSBX_NOTIFICATION_RESYNC = 8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tssbx/nn-tssbx-iwtssbplugin
+[Iid("dc44be78-b18d-4399-b210-641bf67a002c")]
+trait IWTSSBPlugin: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tssbx/nf-tssbx-iwtssbplugin-initialize
+    fn Initialize(PluginCapabilities: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tssbx/nf-tssbx-iwtssbplugin-wtssbx_machinechangenotification
+    fn WTSSBX_MachineChangeNotification(NotificationType: WTSSBX_NOTIFICATION_TYPE, MachineId: i32, pMachineInfo: *WTSSBX_MACHINE_INFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tssbx/nf-tssbx-iwtssbplugin-wtssbx_sessionchangenotification
+    fn WTSSBX_SessionChangeNotification(NotificationType: WTSSBX_NOTIFICATION_TYPE, MachineId: i32, NumOfSessions: u32, SessionInfo: *WTSSBX_SESSION_INFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tssbx/nf-tssbx-iwtssbplugin-wtssbx_getmostsuitableserver
+    fn WTSSBX_GetMostSuitableServer(UserName: *utf16, DomainName: *utf16, ApplicationType: *utf16, FarmName: *utf16, pMachineId: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tssbx/nf-tssbx-iwtssbplugin-terminated
+    fn Terminated() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tssbx/nf-tssbx-iwtssbplugin-wtssbx_getuserexternalsession
+    fn WTSSBX_GetUserExternalSession(UserName: *utf16, DomainName: *utf16, ApplicationType: *utf16, RedirectorInternalIP: *WTSSBX_IP_ADDRESS, pSessionId: *u32, pMachineConnectInfo: *WTSSBX_MACHINE_CONNECT_INFO) Win32.Foundation.HRESULT;
+}
+
+[Pack(1)]
+struct CHANNEL_DEF {
+    name: [8]Win32.Foundation.CHAR,
+    options: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pchannel/ns-pchannel-channel_pdu_header
+struct CHANNEL_PDU_HEADER {
+    length: u32,
+    flags: u32,
+}
+
+[System]
+type PCHANNEL_INIT_EVENT_FN = *fn(pInitHandle: *void, event: u32, pData: *void, dataLength: u32) void;
+
+[System]
+type PCHANNEL_OPEN_EVENT_FN = *fn(openHandle: u32, event: u32, pData: *void, dataLength: u32, totalLength: u32, dataFlags: u32) void;
+
+[System]
+type PVIRTUALCHANNELINIT = *fn(ppInitHandle: **void, pChannel: *CHANNEL_DEF, channelCount: i32, versionRequested: u32, pChannelInitEventProc: ?PCHANNEL_INIT_EVENT_FN) u32;
+
+[System]
+type PVIRTUALCHANNELOPEN = *fn(pInitHandle: *void, pOpenHandle: *u32, pChannelName: *utf8, pChannelOpenEventProc: ?PCHANNEL_OPEN_EVENT_FN) u32;
+
+[System]
+type PVIRTUALCHANNELCLOSE = *fn(openHandle: u32) u32;
+
+[System]
+type PVIRTUALCHANNELWRITE = *fn(openHandle: u32, pData: *void, dataLength: u32, pUserData: *void) u32;
+
+/// https://learn.microsoft.com/windows/win32/api/cchannel/ns-cchannel-channel_entry_points
+struct CHANNEL_ENTRY_POINTS {
+    cbSize: u32,
+    protocolVersion: u32,
+    pVirtualChannelInit: ?PVIRTUALCHANNELINIT,
+    pVirtualChannelOpen: ?PVIRTUALCHANNELOPEN,
+    pVirtualChannelClose: ?PVIRTUALCHANNELCLOSE,
+    pVirtualChannelWrite: ?PVIRTUALCHANNELWRITE,
+}
+
+[System]
+type PVIRTUALCHANNELENTRY = *fn(pEntryPoints: *CHANNEL_ENTRY_POINTS) Win32.Foundation.BOOL;
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntimeclientext/nn-workspaceruntimeclientext-iworkspaceclientext
+[Iid("12b952f4-41ca-4f21-a829-a6d07d9a16e5")]
+trait IWorkspaceClientExt: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntimeclientext/nf-workspaceruntimeclientext-iworkspaceclientext-getresourceid
+    fn GetResourceId(bstrWorkspaceId: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntimeclientext/nf-workspaceruntimeclientext-iworkspaceclientext-getresourcedisplayname
+    fn GetResourceDisplayName(bstrWorkspaceDisplayName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntimeclientext/nf-workspaceruntimeclientext-iworkspaceclientext-issuedisconnect
+    fn IssueDisconnect() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspace
+[Iid("b922bbb8-4c55-4fea-8496-beb0b44285e5")]
+trait IWorkspace: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspace-getworkspacenames
+    fn GetWorkspaceNames(psaWkspNames: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspace-startremoteapplication
+    fn StartRemoteApplication(bstrWorkspaceId: *utf16, psaParams: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspace-getprocessid
+    fn GetProcessId(pulProcessId: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspace2
+[Iid("96d8d7cf-783e-4286-834c-ebc0e95f783c")]
+trait IWorkspace2: IWorkspace {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspace2-startremoteapplicationex
+    fn StartRemoteApplicationEx(bstrWorkspaceId: *utf16, bstrRequestingAppId: *utf16, bstrRequestingAppFamilyName: *utf16, bLaunchIntoImmersiveClient: Win32.Foundation.VARIANT_BOOL, bstrImmersiveClientActivationContext: *utf16, psaParams: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspace3
+[Iid("1becbe4a-d654-423b-afeb-be8d532c13c6")]
+trait IWorkspace3: IWorkspace2 {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspace3-getclaimstoken2
+    fn GetClaimsToken2(bstrClaimsHint: *utf16, bstrUserHint: *utf16, claimCookie: u32, hwndCredUiParent: u32, rectCredUiParent: Win32.Foundation.RECT, pbstrAccessToken: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspace3-setclaimstoken
+    fn SetClaimsToken(bstrAccessToken: *utf16, ullAccessTokenExpiration: u64, bstrRefreshToken: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspaceregistration
+[Iid("b922bbb8-4c55-4fea-8496-beb0b44285e6")]
+trait IWorkspaceRegistration: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspaceregistration-addresource
+    fn AddResource(pUnk: *IWorkspaceClientExt, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspaceregistration-removeresource
+    fn RemoveResource(dwCookieConnection: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspaceregistration2
+[Iid("cf59f654-39bb-44d8-94d0-4635728957e9")]
+trait IWorkspaceRegistration2: IWorkspaceRegistration {
+    fn AddResourceEx(pUnk: *IWorkspaceClientExt, bstrEventLogUploadAddress: *utf16, pdwCookie: *u32, correlationId: Guid) Win32.Foundation.HRESULT;
+    fn RemoveResourceEx(dwCookieConnection: u32, correlationId: Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspacescriptable
+[Iid("efea49a2-dda5-429d-8f42-b23b92c4c347")]
+trait IWorkspaceScriptable: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable-disconnectworkspace
+    fn DisconnectWorkspace(bstrWorkspaceId: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable-startworkspace
+    fn StartWorkspace(bstrWorkspaceId: *utf16, bstrUserName: *utf16, bstrPassword: *utf16, bstrWorkspaceParams: *utf16, lTimeout: i32, lFlags: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable-isworkspacecredentialspecified
+    fn IsWorkspaceCredentialSpecified(bstrWorkspaceId: *utf16, bCountUnauthenticatedCredentials: Win32.Foundation.VARIANT_BOOL, pbCredExist: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable-isworkspacessoenabled
+    fn IsWorkspaceSSOEnabled(pbSSOEnabled: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable-clearworkspacecredential
+    fn ClearWorkspaceCredential(bstrWorkspaceId: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable-onauthenticated
+    fn OnAuthenticated(bstrWorkspaceId: *utf16, bstrUserName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable-disconnectworkspacebyfriendlyname
+    fn DisconnectWorkspaceByFriendlyName(bstrWorkspaceFriendlyName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspacescriptable2
+[Iid("efea49a2-dda5-429d-8f42-b33ba2c4c348")]
+trait IWorkspaceScriptable2: IWorkspaceScriptable {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable2-startworkspaceex
+    fn StartWorkspaceEx(bstrWorkspaceId: *utf16, bstrWorkspaceFriendlyName: *utf16, bstrRedirectorName: *utf16, bstrUserName: *utf16, bstrPassword: *utf16, bstrAppContainer: *utf16, bstrWorkspaceParams: *utf16, lTimeout: i32, lFlags: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacescriptable2-resourcedismissed
+    fn ResourceDismissed(bstrWorkspaceId: *utf16, bstrWorkspaceFriendlyName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspacescriptable3
+[Iid("531e6512-2cbf-4bd2-80a5-d90a71636a9a")]
+trait IWorkspaceScriptable3: IWorkspaceScriptable2 {
+    fn StartWorkspaceEx2(bstrWorkspaceId: *utf16, bstrWorkspaceFriendlyName: *utf16, bstrRedirectorName: *utf16, bstrUserName: *utf16, bstrPassword: *utf16, bstrAppContainer: *utf16, bstrWorkspaceParams: *utf16, lTimeout: i32, lFlags: i32, bstrEventLogUploadAddress: *utf16, correlationId: Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nn-workspaceruntime-iworkspacereportmessage
+[Iid("a7c06739-500f-4e8c-99a8-2bd6955899eb")]
+trait IWorkspaceReportMessage: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacereportmessage-registererrorlogmessage
+    fn RegisterErrorLogMessage(bstrMessage: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacereportmessage-iserrormessageregistered
+    fn IsErrorMessageRegistered(bstrWkspId: *utf16, dwErrorType: u32, bstrErrorMessageType: *utf16, dwErrorCode: u32, pfErrorExist: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceruntime/nf-workspaceruntime-iworkspacereportmessage-registererrorevent
+    fn RegisterErrorEvent(bstrWkspId: *utf16, dwErrorType: u32, bstrErrorMessageType: *utf16, dwErrorCode: u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("b922bbb8-4c55-4fea-8496-beb0b44285e9")]
+trait _ITSWkspEvents: Win32.System.Com.IDispatch {
+}
+
+const CLSID_Workspace: Guid = { data1: 0x4f1dfca6, data2: 0x3aad, data3: 0x48e1, data4: { 0x84, 0x06, 0x4b, 0xc2, 0x1a, 0x50, 0x1d, 0x7c } };
+
+/// https://learn.microsoft.com/windows/win32/api/sessdirpublictypes/ne-sessdirpublictypes-tssd_addrv46type
+enum TSSD_AddrV46Type: i32 {
+    TSSD_ADDR_UNDEFINED = 0,
+    TSSD_ADDR_IPv4 = 4,
+    TSSD_ADDR_IPv6 = 6,
+}
+
+enum TSSB_NOTIFICATION_TYPE: i32 {
+    TSSB_NOTIFY_INVALID = 0,
+    TSSB_NOTIFY_TARGET_CHANGE = 1,
+    TSSB_NOTIFY_SESSION_CHANGE = 2,
+    TSSB_NOTIFY_CONNECTION_REQUEST_CHANGE = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sessdirpublictypes/ne-sessdirpublictypes-target_state
+enum TARGET_STATE: i32 {
+    TARGET_UNKNOWN = 1,
+    TARGET_INITIALIZING = 2,
+    TARGET_RUNNING = 3,
+    TARGET_DOWN = 4,
+    TARGET_HIBERNATED = 5,
+    TARGET_CHECKED_OUT = 6,
+    TARGET_STOPPED = 7,
+    TARGET_INVALID = 8,
+    TARGET_STARTING = 9,
+    TARGET_STOPPING = 10,
+    TARGET_MAXSTATE = 11,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sessdirpublictypes/ne-sessdirpublictypes-target_change_type
+enum TARGET_CHANGE_TYPE: i32 {
+    TARGET_CHANGE_UNSPEC = 1,
+    TARGET_EXTERNALIP_CHANGED = 2,
+    TARGET_INTERNALIP_CHANGED = 4,
+    TARGET_JOINED = 8,
+    TARGET_REMOVED = 16,
+    TARGET_STATE_CHANGED = 32,
+    TARGET_IDLE = 64,
+    TARGET_PENDING = 128,
+    TARGET_INUSE = 256,
+    TARGET_PATCH_STATE_CHANGED = 512,
+    TARGET_FARM_MEMBERSHIP_CHANGED = 1024,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sessdirpublictypes/ne-sessdirpublictypes-target_type
+enum TARGET_TYPE: i32 {
+    UNKNOWN = 0,
+    FARM = 1,
+    NONFARM = 2,
+}
+
+enum TARGET_PATCH_STATE: i32 {
+    TARGET_PATCH_UNKNOWN = 0,
+    TARGET_PATCH_NOT_STARTED = 1,
+    TARGET_PATCH_IN_PROGRESS = 2,
+    TARGET_PATCH_COMPLETED = 3,
+    TARGET_PATCH_FAILED = 4,
+}
+
+enum CLIENT_MESSAGE_TYPE: i32 {
+    CLIENT_MESSAGE_CONNECTION_INVALID = 0,
+    CLIENT_MESSAGE_CONNECTION_STATUS = 1,
+    CLIENT_MESSAGE_CONNECTION_ERROR = 2,
+}
+
+enum CONNECTION_CHANGE_NOTIFICATION: i32 {
+    CONNECTION_REQUEST_INVALID = 0,
+    CONNECTION_REQUEST_PENDING = 1,
+    CONNECTION_REQUEST_FAILED = 2,
+    CONNECTION_REQUEST_TIMEDOUT = 3,
+    CONNECTION_REQUEST_SUCCEEDED = 4,
+    CONNECTION_REQUEST_CANCELLED = 5,
+    CONNECTION_REQUEST_LB_COMPLETED = 6,
+    CONNECTION_REQUEST_QUERY_PL_COMPLETED = 7,
+    CONNECTION_REQUEST_ORCH_COMPLETED = 8,
+}
+
+enum RD_FARM_TYPE: i32 {
+    RD_FARM_RDSH = 0,
+    RD_FARM_TEMP_VM = 1,
+    RD_FARM_MANUAL_PERSONAL_VM = 2,
+    RD_FARM_AUTO_PERSONAL_VM = 3,
+    RD_FARM_MANUAL_PERSONAL_RDSH = 4,
+    RD_FARM_AUTO_PERSONAL_RDSH = 5,
+    RD_FARM_TYPE_UNKNOWN = -1,
+}
+
+enum PLUGIN_TYPE: i32 {
+    UNKNOWN_PLUGIN = 0,
+    POLICY_PLUGIN = 1,
+    RESOURCE_PLUGIN = 2,
+    LOAD_BALANCING_PLUGIN = 4,
+    PLACEMENT_PLUGIN = 8,
+    ORCHESTRATION_PLUGIN = 16,
+    PROVISIONING_PLUGIN = 32,
+    TASK_PLUGIN = 64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sessdirpublictypes/ne-sessdirpublictypes-tssession_state
+enum TSSESSION_STATE: i32 {
+    STATE_INVALID = -1,
+    STATE_ACTIVE = 0,
+    STATE_CONNECTED = 1,
+    STATE_CONNECTQUERY = 2,
+    STATE_SHADOW = 3,
+    STATE_DISCONNECTED = 4,
+    STATE_IDLE = 5,
+    STATE_LISTEN = 6,
+    STATE_RESET = 7,
+    STATE_DOWN = 8,
+    STATE_INIT = 9,
+    STATE_MAX = 10,
+}
+
+enum TARGET_OWNER: i32 {
+    OWNER_UNKNOWN = 0,
+    OWNER_MS_TS_PLUGIN = 1,
+    OWNER_MS_VM_PLUGIN = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sessdirpublictypes/ns-sessdirpublictypes-client_display
+struct CLIENT_DISPLAY {
+    HorizontalResolution: u32,
+    VerticalResolution: u32,
+    ColorDepth: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sessdirpublictypes/ns-sessdirpublictypes-tssd_connectionpoint
+struct TSSD_ConnectionPoint {
+    ServerAddressB: [16]u8,
+    AddressType: TSSD_AddrV46Type,
+    PortNumber: u16,
+    AddressScope: u32,
+}
+
+enum VM_NOTIFY_STATUS: i32 {
+    VM_NOTIFY_STATUS_PENDING = 0,
+    VM_NOTIFY_STATUS_IN_PROGRESS = 1,
+    VM_NOTIFY_STATUS_COMPLETE = 2,
+    VM_NOTIFY_STATUS_FAILED = 3,
+    VM_NOTIFY_STATUS_CANCELED = 4,
+}
+
+struct VM_NOTIFY_ENTRY {
+    VmName: [128]utf16,
+    VmHost: [128]utf16,
+}
+
+struct VM_PATCH_INFO {
+    dwNumEntries: u32,
+    pVmNames: ?**utf16,
+}
+
+struct VM_NOTIFY_INFO {
+    dwNumEntries: u32,
+    ppVmEntries: ?**VM_NOTIFY_ENTRY,
+}
+
+enum VM_HOST_NOTIFY_STATUS: i32 {
+    VM_HOST_STATUS_INIT_PENDING = 0,
+    VM_HOST_STATUS_INIT_IN_PROGRESS = 1,
+    VM_HOST_STATUS_INIT_COMPLETE = 2,
+    VM_HOST_STATUS_INIT_FAILED = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sessdirpublictypes/ne-sessdirpublictypes-rdv_task_status
+enum RDV_TASK_STATUS: i32 {
+    RDV_TASK_STATUS_UNKNOWN = 0,
+    RDV_TASK_STATUS_SEARCHING = 1,
+    RDV_TASK_STATUS_DOWNLOADING = 2,
+    RDV_TASK_STATUS_APPLYING = 3,
+    RDV_TASK_STATUS_REBOOTING = 4,
+    RDV_TASK_STATUS_REBOOTED = 5,
+    RDV_TASK_STATUS_SUCCESS = 6,
+    RDV_TASK_STATUS_FAILED = 7,
+    RDV_TASK_STATUS_TIMEOUT = 8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/ne-sbtsv-ts_sb_sort_by
+enum TS_SB_SORT_BY: i32 {
+    TS_SB_SORT_BY_NONE = 0,
+    TS_SB_SORT_BY_NAME = 1,
+    TS_SB_SORT_BY_PROP = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbplugin
+[Iid("48cd7406-caab-465f-a5d6-baa863b9ea4f")]
+trait ITsSbPlugin: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbplugin-initialize
+    fn Initialize(pProvider: *ITsSbProvider, pNotifySink: *ITsSbPluginNotifySink, pPropertySet: *ITsSbPluginPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbplugin-terminate
+    fn Terminate(hr: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbresourceplugin
+[Iid("ea8db42c-98ed-4535-a88b-2a164f35490f")]
+trait ITsSbResourcePlugin: ITsSbPlugin {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbservicenotification
+[Iid("86cb68ae-86e0-4f57-8a64-bb7406bc5550")]
+trait ITsSbServiceNotification: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbservicenotification-notifyservicefailure
+    fn NotifyServiceFailure() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbservicenotification-notifyservicesuccess
+    fn NotifyServiceSuccess() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbloadbalancing
+[Iid("24329274-9eb7-11dc-ae98-f2b456d89593")]
+trait ITsSbLoadBalancing: ITsSbPlugin {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbloadbalancing-getmostsuitabletarget
+    fn GetMostSuitableTarget(pConnection: *ITsSbClientConnection, pLBSink: *ITsSbLoadBalancingNotifySink) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbplacement
+[Iid("daadee5f-6d32-480e-9e36-ddab2329f06d")]
+trait ITsSbPlacement: ITsSbPlugin {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbplacement-queryenvironmentfortarget
+    fn QueryEnvironmentForTarget(pConnection: *ITsSbClientConnection, pPlacementSink: *ITsSbPlacementNotifySink) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssborchestration
+[Iid("64fc1172-9eb7-11dc-8b00-3aba56d89593")]
+trait ITsSbOrchestration: ITsSbPlugin {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssborchestration-preparetargetforconnect
+    fn PrepareTargetForConnect(pConnection: *ITsSbClientConnection, pOrchestrationNotifySink: *ITsSbOrchestrationNotifySink) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbenvironment
+[Iid("8c87f7f7-bf51-4a5c-87bf-8e94fb6e2256")]
+trait ITsSbEnvironment: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbenvironment-get_name
+    fn get_Name(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbenvironment-get_serverweight
+    fn get_ServerWeight(pVal: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbenvironment-get_environmentpropertyset
+    fn get_EnvironmentPropertySet(ppPropertySet: **ITsSbEnvironmentPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbenvironment-put_environmentpropertyset
+    fn put_EnvironmentPropertySet(pVal: *ITsSbEnvironmentPropertySet) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbloadbalanceresult
+[Iid("24fdb7ac-fea6-11dc-9672-9a8956d89593")]
+trait ITsSbLoadBalanceResult: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbloadbalanceresult-get_targetname
+    fn get_TargetName(pVal: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbtarget
+[Iid("16616ecc-272d-411d-b324-126893033856")]
+trait ITsSbTarget: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_targetname
+    fn get_TargetName(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-put_targetname
+    fn put_TargetName(Val: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_farmname
+    fn get_FarmName(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-put_farmname
+    fn put_FarmName(Val: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_targetfqdn
+    fn get_TargetFQDN(TargetFqdnName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-put_targetfqdn
+    fn put_TargetFQDN(Val: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_targetnetbios
+    fn get_TargetNetbios(TargetNetbiosName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-put_targetnetbios
+    fn put_TargetNetbios(Val: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_ipaddresses
+    fn get_IpAddresses(SOCKADDR: *TSSD_ConnectionPoint, numAddresses: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-put_ipaddresses
+    fn put_IpAddresses(SOCKADDR: *TSSD_ConnectionPoint, numAddresses: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_targetstate
+    fn get_TargetState(pState: *TARGET_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-put_targetstate
+    fn put_TargetState(State: TARGET_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_targetpropertyset
+    fn get_TargetPropertySet(ppPropertySet: **ITsSbTargetPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-put_targetpropertyset
+    fn put_TargetPropertySet(pVal: *ITsSbTargetPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_environmentname
+    fn get_EnvironmentName(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-put_environmentname
+    fn put_EnvironmentName(Val: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_numsessions
+    fn get_NumSessions(pNumSessions: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_numpendingconnections
+    fn get_NumPendingConnections(pNumPendingConnections: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtarget-get_targetload
+    fn get_TargetLoad(pTargetLoad: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbsession
+[Iid("d453aac7-b1d8-4c5e-ba34-9afb4c8c5510")]
+trait ITsSbSession: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_sessionid
+    fn get_SessionId(pVal: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_targetname
+    fn get_TargetName(targetName: **utf16) Win32.Foundation.HRESULT;
+    fn put_TargetName(targetName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_username
+    fn get_Username(userName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_domain
+    fn get_Domain(domain: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_state
+    fn get_State(pState: *TSSESSION_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-put_state
+    fn put_State(State: TSSESSION_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_createtime
+    fn get_CreateTime(pTime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-put_createtime
+    fn put_CreateTime(Time: Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_disconnecttime
+    fn get_DisconnectTime(pTime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-put_disconnecttime
+    fn put_DisconnectTime(Time: Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_initialprogram
+    fn get_InitialProgram(app: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-put_initialprogram
+    fn put_InitialProgram(Application: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_clientdisplay
+    fn get_ClientDisplay(pClientDisplay: *CLIENT_DISPLAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-put_clientdisplay
+    fn put_ClientDisplay(pClientDisplay: CLIENT_DISPLAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-get_protocoltype
+    fn get_ProtocolType(pVal: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbsession-put_protocoltype
+    fn put_ProtocolType(Val: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbresourcenotification
+[Iid("65d3e85a-c39b-11dc-b92d-3cd255d89593")]
+trait ITsSbResourceNotification: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcenotification-notifysessionchange
+    fn NotifySessionChange(changeType: TSSESSION_STATE, pSession: *ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcenotification-notifytargetchange
+    fn NotifyTargetChange(TargetChangeType: u32, pTarget: *ITsSbTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcenotification-notifyclientconnectionstatechange
+    fn NotifyClientConnectionStateChange(ChangeType: CONNECTION_CHANGE_NOTIFICATION, pConnection: *ITsSbClientConnection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbresourcenotificationex
+[Iid("a8a47fde-ca91-44d2-b897-3aa28a43b2b7")]
+trait ITsSbResourceNotificationEx: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcenotificationex-notifysessionchangeex
+    fn NotifySessionChangeEx(targetName: *utf16, userName: *utf16, domain: *utf16, sessionId: u32, sessionState: TSSESSION_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcenotificationex-notifytargetchangeex
+    fn NotifyTargetChangeEx(targetName: *utf16, targetChangeType: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcenotificationex-notifyclientconnectionstatechangeex
+    fn NotifyClientConnectionStateChangeEx(userName: *utf16, domain: *utf16, initialProgram: *utf16, poolName: *utf16, targetName: *utf16, connectionChangeType: CONNECTION_CHANGE_NOTIFICATION) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbtaskinfo
+[Iid("523d1083-89be-48dd-99ea-04e82ffa7265")]
+trait ITsSbTaskInfo: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_targetid
+    fn get_TargetId(pName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_starttime
+    fn get_StartTime(pStartTime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_endtime
+    fn get_EndTime(pEndTime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_deadline
+    fn get_Deadline(pDeadline: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_identifier
+    fn get_Identifier(pIdentifier: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_label
+    fn get_Label(pLabel: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_context
+    fn get_Context(pContext: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_plugin
+    fn get_Plugin(pPlugin: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskinfo-get_status
+    fn get_Status(pStatus: *RDV_TASK_STATUS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbtaskplugin
+[Iid("fa22ef0f-8705-41be-93bc-44bdbcf1c9c4")]
+trait ITsSbTaskPlugin: ITsSbPlugin {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskplugin-initializetaskplugin
+    fn InitializeTaskPlugin(pITsSbTaskPluginNotifySink: *ITsSbTaskPluginNotifySink) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskplugin-settaskqueue
+    fn SetTaskQueue(pszHostName: *utf16, SbTaskInfoSize: u32, pITsSbTaskInfo: **ITsSbTaskInfo) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbpropertyset
+[Iid("5c025171-bb1e-4baf-a212-6d5e9774b33b")]
+trait ITsSbPropertySet: Win32.System.Com.StructuredStorage.IPropertyBag {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbpluginpropertyset
+[Iid("95006e34-7eff-4b6c-bb40-49a4fda7cea6")]
+trait ITsSbPluginPropertySet: ITsSbPropertySet {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbclientconnectionpropertyset
+[Iid("e51995b0-46d6-11dd-aa21-cedc55d89593")]
+trait ITsSbClientConnectionPropertySet: ITsSbPropertySet {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbtargetpropertyset
+[Iid("f7bda5d6-994c-4e11-a079-2763b61830ac")]
+trait ITsSbTargetPropertySet: ITsSbPropertySet {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbenvironmentpropertyset
+[Iid("d0d1bf7e-7acf-11dd-a243-e51156d89593")]
+trait ITsSbEnvironmentPropertySet: ITsSbPropertySet {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbbasenotifysink
+[Iid("808a6537-1282-4989-9e09-f43938b71722")]
+trait ITsSbBaseNotifySink: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbbasenotifysink-onerror
+    fn OnError(hrError: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbbasenotifysink-onreportstatus
+    fn OnReportStatus(messageType: CLIENT_MESSAGE_TYPE, messageID: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbpluginnotifysink
+[Iid("44dfe30b-c3be-40f5-bf82-7a95bb795adf")]
+trait ITsSbPluginNotifySink: ITsSbBaseNotifySink {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbpluginnotifysink-oninitialized
+    fn OnInitialized(hr: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbpluginnotifysink-onterminated
+    fn OnTerminated() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbloadbalancingnotifysink
+[Iid("5f8a8297-3244-4e6a-958a-27c822c1e141")]
+trait ITsSbLoadBalancingNotifySink: ITsSbBaseNotifySink {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbloadbalancingnotifysink-ongetmostsuitabletarget
+    fn OnGetMostSuitableTarget(pLBResult: *ITsSbLoadBalanceResult, fIsNewConnection: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbplacementnotifysink
+[Iid("68a0c487-2b4f-46c2-94a1-6ce685183634")]
+trait ITsSbPlacementNotifySink: ITsSbBaseNotifySink {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbplacementnotifysink-onqueryenvironmentcompleted
+    fn OnQueryEnvironmentCompleted(pEnvironment: *ITsSbEnvironment) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssborchestrationnotifysink
+[Iid("36c37d61-926b-442f-bca5-118c6d50dcf2")]
+trait ITsSbOrchestrationNotifySink: ITsSbBaseNotifySink {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssborchestrationnotifysink-onreadytoconnect
+    fn OnReadyToConnect(pTarget: *ITsSbTarget) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbtaskpluginnotifysink
+[Iid("6aaf899e-c2ec-45ee-aa37-45e60895261a")]
+trait ITsSbTaskPluginNotifySink: ITsSbBaseNotifySink {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskpluginnotifysink-onsettasktime
+    fn OnSetTaskTime(szTargetName: *utf16, TaskStartTime: Win32.Foundation.FILETIME, TaskEndTime: Win32.Foundation.FILETIME, TaskDeadline: Win32.Foundation.FILETIME, szTaskLabel: *utf16, szTaskIdentifier: *utf16, szTaskPlugin: *utf16, dwTaskStatus: u32, saContext: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskpluginnotifysink-ondeletetasktime
+    fn OnDeleteTaskTime(szTargetName: *utf16, szTaskIdentifier: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskpluginnotifysink-onupdatetaskstatus
+    fn OnUpdateTaskStatus(szTargetName: *utf16, TaskIdentifier: *utf16, TaskStatus: RDV_TASK_STATUS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbtaskpluginnotifysink-onreporttasks
+    fn OnReportTasks(szHostName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbclientconnection
+[Iid("18857499-ad61-4b1b-b7df-cbcd41fb8338")]
+trait ITsSbClientConnection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_username
+    fn get_UserName(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_domain
+    fn get_Domain(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_initialprogram
+    fn get_InitialProgram(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_loadbalanceresult
+    fn get_LoadBalanceResult(ppVal: **ITsSbLoadBalanceResult) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_farmname
+    fn get_FarmName(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-putcontext
+    fn PutContext(contextId: *utf16, context: Win32.System.Variant.VARIANT, existingContext: ?*Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-getcontext
+    fn GetContext(contextId: *utf16, context: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_environment
+    fn get_Environment(ppEnvironment: **ITsSbEnvironment) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_connectionerror
+    fn get_ConnectionError() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_samuseraccount
+    fn get_SamUserAccount(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_clientconnectionpropertyset
+    fn get_ClientConnectionPropertySet(ppPropertySet: **ITsSbClientConnectionPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_isfirstassignment
+    fn get_IsFirstAssignment(ppVal: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_rdfarmtype
+    fn get_RdFarmType(pRdFarmType: *RD_FARM_TYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-get_usersidstring
+    fn get_UserSidString(pszUserSidString: **i8) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbclientconnection-getdisconnectedsession
+    fn GetDisconnectedSession(ppSession: **ITsSbSession) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbprovider
+[Iid("87a4098f-6d7b-44dd-bc17-8ce44e370d52")]
+trait ITsSbProvider: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-createtargetobject
+    fn CreateTargetObject(TargetName: *utf16, EnvironmentName: *utf16, ppTarget: **ITsSbTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-createloadbalanceresultobject
+    fn CreateLoadBalanceResultObject(TargetName: *utf16, ppLBResult: **ITsSbLoadBalanceResult) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-createsessionobject
+    fn CreateSessionObject(TargetName: *utf16, UserName: *utf16, Domain: *utf16, SessionId: u32, ppSession: **ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-createpluginpropertyset
+    fn CreatePluginPropertySet(ppPropertySet: **ITsSbPluginPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-createtargetpropertysetobject
+    fn CreateTargetPropertySetObject(ppPropertySet: **ITsSbTargetPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-createenvironmentobject
+    fn CreateEnvironmentObject(Name: *utf16, ServerWeight: u32, ppEnvironment: **ITsSbEnvironment) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-getresourcepluginstore
+    fn GetResourcePluginStore(ppStore: **ITsSbResourcePluginStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-getfilterpluginstore
+    fn GetFilterPluginStore(ppStore: **ITsSbFilterPluginStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-registerfornotification
+    fn RegisterForNotification(notificationType: u32, ResourceToMonitor: *utf16, pPluginNotification: *ITsSbResourceNotification) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-unregisterfornotification
+    fn UnRegisterForNotification(notificationType: u32, ResourceToMonitor: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-getinstanceofglobalstore
+    fn GetInstanceOfGlobalStore(ppGlobalStore: **ITsSbGlobalStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovider-createenvironmentpropertysetobject
+    fn CreateEnvironmentPropertySetObject(ppPropertySet: **ITsSbEnvironmentPropertySet) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbresourcepluginstore
+[Iid("5c38f65f-bcf1-4036-a6bf-9e3cccae0b63")]
+trait ITsSbResourcePluginStore: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-querytarget
+    fn QueryTarget(TargetName: *utf16, FarmName: *utf16, ppTarget: **ITsSbTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-querysessionbysessionid
+    fn QuerySessionBySessionId(dwSessionId: u32, TargetName: *utf16, ppSession: **ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-addtargettostore
+    fn AddTargetToStore(pTarget: *ITsSbTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-addsessiontostore
+    fn AddSessionToStore(pSession: *ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-addenvironmenttostore
+    fn AddEnvironmentToStore(pEnvironment: *ITsSbEnvironment) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-removeenvironmentfromstore
+    fn RemoveEnvironmentFromStore(EnvironmentName: *utf16, bIgnoreOwner: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-enumeratefarms
+    fn EnumerateFarms(pdwCount: *u32, pVal: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-queryenvironment
+    fn QueryEnvironment(EnvironmentName: *utf16, ppEnvironment: **ITsSbEnvironment) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-enumerateenvironments
+    fn EnumerateEnvironments(pdwCount: *u32, pVal: ***ITsSbEnvironment) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-savetarget
+    fn SaveTarget(pTarget: *ITsSbTarget, bForceWrite: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-saveenvironment
+    fn SaveEnvironment(pEnvironment: *ITsSbEnvironment, bForceWrite: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-savesession
+    fn SaveSession(pSession: *ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-settargetproperty
+    fn SetTargetProperty(TargetName: *utf16, PropertyName: *utf16, pProperty: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-setenvironmentproperty
+    fn SetEnvironmentProperty(EnvironmentName: *utf16, PropertyName: *utf16, pProperty: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-settargetstate
+    fn SetTargetState(targetName: *utf16, newState: TARGET_STATE, pOldState: *TARGET_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-setsessionstate
+    fn SetSessionState(sbSession: *ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-enumeratetargets
+    fn EnumerateTargets(FarmName: *utf16, EnvName: *utf16, sortByFieldId: TS_SB_SORT_BY, sortyByPropName: *utf16, pdwCount: *u32, pVal: ***ITsSbTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-enumeratesessions
+    fn EnumerateSessions(targetName: *utf16, userName: *utf16, userDomain: *utf16, poolName: *utf16, initialProgram: *utf16, pSessionState: *TSSESSION_STATE, pdwCount: *u32, ppVal: ***ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-getfarmproperty
+    fn GetFarmProperty(farmName: *utf16, propertyName: *utf16, pVarValue: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-deletetarget
+    fn DeleteTarget(targetName: *utf16, hostName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-settargetpropertywithversioncheck
+    fn SetTargetPropertyWithVersionCheck(pTarget: *ITsSbTarget, PropertyName: *utf16, pProperty: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-setenvironmentpropertywithversioncheck
+    fn SetEnvironmentPropertyWithVersionCheck(pEnvironment: *ITsSbEnvironment, PropertyName: *utf16, pProperty: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-acquiretargetlock
+    fn AcquireTargetLock(targetName: *utf16, dwTimeout: u32, ppContext: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-releasetargetlock
+    fn ReleaseTargetLock(pContext: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-testandsetserverstate
+    fn TestAndSetServerState(PoolName: *utf16, ServerFQDN: *utf16, NewState: TARGET_STATE, TestState: TARGET_STATE, pInitState: *TARGET_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-setserverwaitingtostart
+    fn SetServerWaitingToStart(PoolName: *utf16, serverName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-getserverstate
+    fn GetServerState(PoolName: *utf16, ServerFQDN: *utf16, pState: *TARGET_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbresourcepluginstore-setserverdrainmode
+    fn SetServerDrainMode(ServerFQDN: *utf16, DrainMode: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbfilterpluginstore
+[Iid("85b44b0f-ed78-413f-9702-fa6d3b5ee755")]
+trait ITsSbFilterPluginStore: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbfilterpluginstore-saveproperties
+    fn SaveProperties(pPropertySet: *ITsSbPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbfilterpluginstore-enumerateproperties
+    fn EnumerateProperties(ppPropertySet: **ITsSbPropertySet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbfilterpluginstore-deleteproperties
+    fn DeleteProperties(propertyName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbglobalstore
+[Iid("9ab60f7b-bd72-4d9f-8a3a-a0ea5574e635")]
+trait ITsSbGlobalStore: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbglobalstore-querytarget
+    fn QueryTarget(ProviderName: *utf16, TargetName: *utf16, FarmName: *utf16, ppTarget: **ITsSbTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbglobalstore-querysessionbysessionid
+    fn QuerySessionBySessionId(ProviderName: *utf16, dwSessionId: u32, TargetName: *utf16, ppSession: **ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbglobalstore-enumeratefarms
+    fn EnumerateFarms(ProviderName: *utf16, pdwCount: *u32, pVal: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbglobalstore-enumeratetargets
+    fn EnumerateTargets(ProviderName: *utf16, FarmName: *utf16, EnvName: *utf16, pdwCount: *u32, pVal: ***ITsSbTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbglobalstore-enumerateenvironmentsbyprovider
+    fn EnumerateEnvironmentsByProvider(ProviderName: *utf16, pdwCount: *u32, ppVal: ***ITsSbEnvironment) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbglobalstore-enumeratesessions
+    fn EnumerateSessions(ProviderName: *utf16, targetName: *utf16, userName: *utf16, userDomain: *utf16, poolName: *utf16, initialProgram: *utf16, pSessionState: *TSSESSION_STATE, pdwCount: *u32, ppVal: ***ITsSbSession) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbglobalstore-getfarmproperty
+    fn GetFarmProperty(farmName: *utf16, propertyName: *utf16, pVarValue: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbprovisioningpluginnotifysink
+[Iid("aca87a8e-818b-4581-a032-49c3dfb9c701")]
+trait ITsSbProvisioningPluginNotifySink: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioningpluginnotifysink-onjobcreated
+    fn OnJobCreated(pVmNotifyInfo: *VM_NOTIFY_INFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioningpluginnotifysink-onvirtualmachinestatuschanged
+    fn OnVirtualMachineStatusChanged(pVmNotifyEntry: *VM_NOTIFY_ENTRY, VmNotifyStatus: VM_NOTIFY_STATUS, ErrorCode: Win32.Foundation.HRESULT, ErrorDescr: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioningpluginnotifysink-onjobcompleted
+    fn OnJobCompleted(ResultCode: Win32.Foundation.HRESULT, ResultDescription: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioningpluginnotifysink-onjobcancelled
+    fn OnJobCancelled() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioningpluginnotifysink-lockvirtualmachine
+    fn LockVirtualMachine(pVmNotifyEntry: *VM_NOTIFY_ENTRY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioningpluginnotifysink-onvirtualmachinehoststatuschanged
+    fn OnVirtualMachineHostStatusChanged(VmHost: *utf16, VmHostNotifyStatus: VM_HOST_NOTIFY_STATUS, ErrorCode: Win32.Foundation.HRESULT, ErrorDescr: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbprovisioning
+[Iid("2f6f0dbb-9e4f-462b-9c3f-fccc3dcb6232")]
+trait ITsSbProvisioning: ITsSbPlugin {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioning-createvirtualmachines
+    fn CreateVirtualMachines(JobXmlString: *utf16, JobGuid: *utf16, pSink: *ITsSbProvisioningPluginNotifySink) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioning-patchvirtualmachines
+    fn PatchVirtualMachines(JobXmlString: *utf16, JobGuid: *utf16, pSink: *ITsSbProvisioningPluginNotifySink, pVMPatchInfo: *VM_PATCH_INFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioning-deletevirtualmachines
+    fn DeleteVirtualMachines(JobXmlString: *utf16, JobGuid: *utf16, pSink: *ITsSbProvisioningPluginNotifySink) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbprovisioning-canceljob
+    fn CancelJob(JobGuid: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sbtsv/nn-sbtsv-itssbgenericnotifysink
+[Iid("4c4c8c4f-300b-46ad-9164-8468a7e7568c")]
+trait ITsSbGenericNotifySink: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbgenericnotifysink-oncompleted
+    fn OnCompleted(Status: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/sbtsv/nf-sbtsv-itssbgenericnotifysink-getwaittimeout
+    fn GetWaitTimeout(pftTimeout: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tspubplugincom/ns-tspubplugincom-pluginresource
+struct pluginResource {
+    alias: [256]utf16,
+    name: [256]utf16,
+    resourceFileContents: ?*utf16,
+    fileExtension: [256]utf16,
+    resourcePluginType: [256]utf16,
+    isDiscoverable: u8,
+    resourceType: i32,
+    pceIconSize: u32,
+    iconContents: ?*u8,
+    pcePluginBlobSize: u32,
+    blobContents: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tspubplugincom/nn-tspubplugincom-itspubplugin
+[Iid("70c04b05-f347-412b-822f-36c99c54ca45")]
+trait ItsPubPlugin: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugincom/nf-tspubplugincom-itspubplugin-getresourcelist
+    fn GetResourceList(userID: osstring, pceAppListSize: *i32, resourceList: **pluginResource) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugincom/nf-tspubplugincom-itspubplugin-getresource
+    fn GetResource(alias: osstring, flags: i32, resource: *pluginResource) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugincom/nf-tspubplugincom-itspubplugin-getcachelastupdatetime
+    fn GetCacheLastUpdateTime(lastUpdateTime: *u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugincom/nf-tspubplugincom-itspubplugin-get_pluginname
+    fn get_pluginName(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugincom/nf-tspubplugincom-itspubplugin-get_pluginversion
+    fn get_pluginVersion(pVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugincom/nf-tspubplugincom-itspubplugin-resolveresource
+    fn ResolveResource(resourceType: *u32, resourceLocation: *utf16, endPointName: *utf16, userID: *utf16, alias: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/ns-tspubplugin2com-pluginresource2fileassociation
+struct pluginResource2FileAssociation {
+    extName: [256]utf16,
+    primaryHandler: u8,
+    pceIconSize: u32,
+    iconContents: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/ns-tspubplugin2com-pluginresource2
+struct pluginResource2 {
+    resourceV1: pluginResource,
+    pceFileAssocListSize: u32,
+    fileAssocList: ?*pluginResource2FileAssociation,
+    securityDescriptor: ?*utf16,
+    pceFolderListSize: u32,
+    folderList: ?**u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/ne-tspubplugin2com-tspub_plugin_pd_resolution_type
+enum TSPUB_PLUGIN_PD_RESOLUTION_TYPE: i32 {
+    TSPUB_PLUGIN_PD_QUERY_OR_CREATE = 0,
+    TSPUB_PLUGIN_PD_QUERY_EXISTING = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/ne-tspubplugin2com-tspub_plugin_pd_assignment_type
+enum TSPUB_PLUGIN_PD_ASSIGNMENT_TYPE: i32 {
+    TSPUB_PLUGIN_PD_ASSIGNMENT_NEW = 0,
+    TSPUB_PLUGIN_PD_ASSIGNMENT_EXISTING = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/nn-tspubplugin2com-itspubplugin2
+[Iid("fa4ce418-aad7-4ec6-bad1-0a321ba465d5")]
+trait ItsPubPlugin2: ItsPubPlugin {
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/nf-tspubplugin2com-itspubplugin2-getresource2list
+    fn GetResource2List(userID: osstring, pceAppListSize: *i32, resourceList: **pluginResource2) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/nf-tspubplugin2com-itspubplugin2-getresource2
+    fn GetResource2(alias: osstring, flags: i32, resource: *pluginResource2) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/nf-tspubplugin2com-itspubplugin2-resolvepersonaldesktop
+    fn ResolvePersonalDesktop(userId: osstring, poolId: osstring, ePdResolutionType: TSPUB_PLUGIN_PD_RESOLUTION_TYPE, pPdAssignmentType: *TSPUB_PLUGIN_PD_ASSIGNMENT_TYPE, endPointName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tspubplugin2com/nf-tspubplugin2com-itspubplugin2-deletepersonaldesktopassignment
+    fn DeletePersonalDesktopAssignment(userId: osstring, poolId: osstring, endpointName: osstring) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/workspaceax/nn-workspaceax-iworkspacerestyperegistry
+[Iid("1d428c79-6e2e-4351-a361-c0401a03a0ba")]
+trait IWorkspaceResTypeRegistry: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/workspaceax/nf-workspaceax-iworkspacerestyperegistry-addresourcetype
+    fn AddResourceType(fMachineWide: Win32.Foundation.VARIANT_BOOL, bstrFileExtension: *utf16, bstrLauncher: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceax/nf-workspaceax-iworkspacerestyperegistry-deleteresourcetype
+    fn DeleteResourceType(fMachineWide: Win32.Foundation.VARIANT_BOOL, bstrFileExtension: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceax/nf-workspaceax-iworkspacerestyperegistry-getregisteredfileextensions
+    fn GetRegisteredFileExtensions(fMachineWide: Win32.Foundation.VARIANT_BOOL, psaFileExtensions: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceax/nf-workspaceax-iworkspacerestyperegistry-getresourcetypeinfo
+    fn GetResourceTypeInfo(fMachineWide: Win32.Foundation.VARIANT_BOOL, bstrFileExtension: *utf16, pbstrLauncher: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/workspaceax/nf-workspaceax-iworkspacerestyperegistry-modifyresourcetype
+    fn ModifyResourceType(fMachineWide: Win32.Foundation.VARIANT_BOOL, bstrFileExtension: *utf16, bstrLauncher: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtsplugin
+[Iid("a1230201-1439-4e62-a414-190d0ac3d40e")]
+trait IWTSPlugin: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsplugin-initialize
+    fn Initialize(pChannelMgr: *IWTSVirtualChannelManager) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsplugin-connected
+    fn Connected() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsplugin-disconnected
+    fn Disconnected(dwDisconnectCode: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsplugin-terminated
+    fn Terminated() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtslistener
+[Iid("a1230206-9a39-4d58-8674-cdb4dff4e73b")]
+trait IWTSListener: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtslistener-getconfiguration
+    fn GetConfiguration(ppPropertyBag: **Win32.System.Com.StructuredStorage.IPropertyBag) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtslistenercallback
+[Iid("a1230203-d6a7-11d8-b9fd-000bdbd1f198")]
+trait IWTSListenerCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtslistenercallback-onnewchannelconnection
+    fn OnNewChannelConnection(pChannel: *IWTSVirtualChannel, data: ?*utf16, pbAccept: *Win32.Foundation.BOOL, ppCallback: **IWTSVirtualChannelCallback) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtsvirtualchannelcallback
+[Iid("a1230204-d6a7-11d8-b9fd-000bdbd1f198")]
+trait IWTSVirtualChannelCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsvirtualchannelcallback-ondatareceived
+    fn OnDataReceived(cbSize: u32, pBuffer: *u8) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsvirtualchannelcallback-onclose
+    fn OnClose() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtsvirtualchannelmanager
+[Iid("a1230205-d6a7-11d8-b9fd-000bdbd1f198")]
+trait IWTSVirtualChannelManager: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsvirtualchannelmanager-createlistener
+    fn CreateListener(pszChannelName: cstring, uFlags: u32, pListenerCallback: *IWTSListenerCallback, ppListener: **IWTSListener) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtsvirtualchannel
+[Iid("a1230207-d6a7-11d8-b9fd-000bdbd1f198")]
+trait IWTSVirtualChannel: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsvirtualchannel-write
+    fn Write(cbSize: u32, pBuffer: *u8, pReserved: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsvirtualchannel-close
+    fn Close() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtspluginserviceprovider
+[Iid("d3e07363-087c-476c-86a7-dbb15f46ddb4")]
+trait IWTSPluginServiceProvider: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtspluginserviceprovider-getservice
+    fn GetService(ServiceId: Guid, ppunkObject: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/ns-tsvirtualchannels-bitmap_renderer_statistics
+struct BITMAP_RENDERER_STATISTICS {
+    dwFramesDelivered: u32,
+    dwFramesDropped: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtsbitmaprenderer
+[Iid("5b7acc97-f3c9-46f7-8c5b-fa685d3441b1")]
+trait IWTSBitmapRenderer: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsbitmaprenderer-render
+    fn Render(imageFormat: Guid, dwWidth: u32, dwHeight: u32, cbStride: i32, cbImageBuffer: u32, pImageBuffer: *u8) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsbitmaprenderer-getrendererstatistics
+    fn GetRendererStatistics(pStatistics: *BITMAP_RENDERER_STATISTICS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsbitmaprenderer-removemapping
+    fn RemoveMapping() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtsbitmaprenderercallback
+[Iid("d782928e-fe4e-4e77-ae90-9cd0b3e3b353")]
+trait IWTSBitmapRendererCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsbitmaprenderercallback-ontargetsizechanged
+    fn OnTargetSizeChanged(rcNewSize: Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nn-tsvirtualchannels-iwtsbitmaprenderservice
+[Iid("ea326091-05fe-40c1-b49c-3d2ef4626a0e")]
+trait IWTSBitmapRenderService: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/tsvirtualchannels/nf-tsvirtualchannels-iwtsbitmaprenderservice-getmappedrenderer
+    fn GetMappedRenderer(mappingId: u64, pMappedRendererCallback: *IWTSBitmapRendererCallback, ppMappedRenderer: **IWTSBitmapRenderer) Win32.Foundation.HRESULT;
+}
+
+enum RdpSessionType: i32 {
+    Desktop = 0,
+    RemoteApp = 1,
+}
+
+struct WTSWindowInfo {
+    Hwnd: Win32.Foundation.HWND,
+    Height: i32,
+    Width: i32,
+    ViewWidth: i32,
+    ViewHeight: i32,
+    ViewOffsetX: i32,
+    ViewOffsetY: i32,
+    Scale: f32,
+}
+
+[Iid("e8a47fd3-1af6-4d7f-8e15-515ccae1c00c")]
+trait IWTSWindowChangedCallback: Win32.System.Com.IUnknown {
+    fn WindowChanged(windowInfo: *WTSWindowInfo) Win32.Foundation.HRESULT;
+}
+
+[Iid("2a002c7b-0120-4d04-bfb1-3c73110c8581")]
+trait IWTSWindowInfoService: Win32.System.Com.IUnknown {
+    fn GetWindowInfo(remoteHwnd: Win32.Foundation.HWND, windowInfo: *WTSWindowInfo) Win32.Foundation.HRESULT;
+    fn GetRdpClientProcessId(processId: *u32) Win32.Foundation.HRESULT;
+    fn GetRdpSessionType(sessionType: *RdpSessionType) Win32.Foundation.HRESULT;
+    fn SubscribeWindowChanged(remoteHwnd: Win32.Foundation.HWND, windowChanged: *IWTSWindowChangedCallback) Win32.Foundation.HRESULT;
+    fn UnsubscribeWindowChanged(remoteHwnd: Win32.Foundation.HWND, windowChanged: *IWTSWindowChangedCallback) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nn-wrdsgraphicschannels-iwrdsgraphicschannelevents
+[Iid("67f2368c-d674-4fae-66a5-d20628a640d2")]
+trait IWRdsGraphicsChannelEvents: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannelevents-ondatareceived
+    fn OnDataReceived(cbSize: u32, pBuffer: *u8) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannelevents-onclose
+    fn OnClose() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannelevents-onchannelopened
+    fn OnChannelOpened(OpenResult: Win32.Foundation.HRESULT, pOpenContext: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannelevents-ondatasent
+    fn OnDataSent(pWriteContext: *Win32.System.Com.IUnknown, bCancelled: Win32.Foundation.BOOL, pBuffer: *u8, cbBuffer: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannelevents-onmetricsupdate
+    fn OnMetricsUpdate(bandwidth: u32, RTT: u32, lastSentByteIndex: u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nn-wrdsgraphicschannels-iwrdsgraphicschannel
+[Iid("684b7a0b-edff-43ad-d5a2-4a8d5388f401")]
+trait IWRdsGraphicsChannel: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannel-write
+    fn Write(cbSize: u32, pBuffer: *u8, pContext: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannel-close
+    fn Close() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannel-open
+    fn Open(pChannelEvents: *IWRdsGraphicsChannelEvents, pOpenContext: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/ne-wrdsgraphicschannels-wrdsgraphicschanneltype
+enum WRdsGraphicsChannelType: i32 {
+    WRdsGraphicsChannelType_GuaranteedDelivery = 0,
+    WRdsGraphicsChannelType_BestEffortDelivery = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nn-wrdsgraphicschannels-iwrdsgraphicschannelmanager
+[Iid("0fd57159-e83e-476a-a8b9-4a7976e71e18")]
+trait IWRdsGraphicsChannelManager: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wrdsgraphicschannels/nf-wrdsgraphicschannels-iwrdsgraphicschannelmanager-createchannel
+    fn CreateChannel(pszChannelName: *u8, channelType: WRdsGraphicsChannelType, ppVirtualChannel: **IWRdsGraphicsChannel) Win32.Foundation.HRESULT;
+}
+
+[Pack(1)]
+struct RFX_GFX_RECT {
+    left: i32,
+    top: i32,
+    right: i32,
+    bottom: i32,
+}
+
+[Pack(1)]
+struct RFX_GFX_MSG_HEADER {
+    uMSGType: u16,
+    cbSize: u16,
+}
+
+[Pack(1)]
+struct RFX_GFX_MONITOR_INFO {
+    left: i32,
+    top: i32,
+    right: i32,
+    bottom: i32,
+    physicalWidth: u32,
+    physicalHeight: u32,
+    orientation: u32,
+    primary: Win32.Foundation.BOOL,
+}
+
+struct RFX_GFX_MSG_CLIENT_DESKTOP_INFO_REQUEST {
+    channelHdr: RFX_GFX_MSG_HEADER,
+}
+
+[Pack(1)]
+struct RFX_GFX_MSG_CLIENT_DESKTOP_INFO_RESPONSE {
+    channelHdr: RFX_GFX_MSG_HEADER,
+    reserved: u32,
+    monitorCount: u32,
+    MonitorData: [16]RFX_GFX_MONITOR_INFO,
+    clientUniqueId: [32]utf16,
+}
+
+[Pack(1)]
+struct RFX_GFX_MSG_DESKTOP_CONFIG_CHANGE_NOTIFY {
+    channelHdr: RFX_GFX_MSG_HEADER,
+    ulWidth: u32,
+    ulHeight: u32,
+    ulBpp: u32,
+    Reserved: u32,
+}
+
+struct RFX_GFX_MSG_DESKTOP_CONFIG_CHANGE_CONFIRM {
+    channelHdr: RFX_GFX_MSG_HEADER,
+}
+
+[Pack(1)]
+struct RFX_GFX_MSG_DESKTOP_INPUT_RESET {
+    channelHdr: RFX_GFX_MSG_HEADER,
+    ulWidth: u32,
+    ulHeight: u32,
+}
+
+[Pack(1)]
+struct RFX_GFX_MSG_DISCONNECT_NOTIFY {
+    channelHdr: RFX_GFX_MSG_HEADER,
+    DisconnectReason: u32,
+}
+
+struct RFX_GFX_MSG_DESKTOP_RESEND_REQUEST {
+    channelHdr: RFX_GFX_MSG_HEADER,
+    RedrawRect: RFX_GFX_RECT,
+}
+
+struct RFX_GFX_MSG_RDP_DATA {
+    channelHdr: RFX_GFX_MSG_HEADER,
+    rdpData: [1]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_sockaddr
+struct WTS_SOCKADDR {
+    sin_family: u16,
+    u: WTS_SOCKADDR_u,
+}
+
+union WTS_SOCKADDR_u {
+    ipv4: WTS_SOCKADDR_u_ipv4,
+    ipv6: WTS_SOCKADDR_u_ipv6,
+}
+
+struct WTS_SOCKADDR_u_ipv4 {
+    sin_port: u16,
+    IN_ADDR: u32,
+    sin_zero: [8]u8,
+}
+
+struct WTS_SOCKADDR_u_ipv6 {
+    sin6_port: u16,
+    sin6_flowinfo: u32,
+    sin6_addr: [8]u16,
+    sin6_scope_id: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_small_rect
+struct WTS_SMALL_RECT {
+    Left: i16,
+    Top: i16,
+    Right: i16,
+    Bottom: i16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wts_rcm_service_state
+enum WTS_RCM_SERVICE_STATE: i32 {
+    WTS_SERVICE_NONE = 0,
+    WTS_SERVICE_START = 1,
+    WTS_SERVICE_STOP = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wts_rcm_drain_state
+enum WTS_RCM_DRAIN_STATE: i32 {
+    WTS_DRAIN_STATE_NONE = 0,
+    WTS_DRAIN_IN_DRAIN = 1,
+    WTS_DRAIN_NOT_IN_DRAIN = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_service_state
+struct WTS_SERVICE_STATE {
+    RcmServiceState: WTS_RCM_SERVICE_STATE,
+    RcmDrainState: WTS_RCM_DRAIN_STATE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_session_id
+struct WTS_SESSION_ID {
+    SessionUniqueGuid: Guid,
+    SessionId: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_user_credential
+struct WTS_USER_CREDENTIAL {
+    UserName: [256]utf16,
+    Password: [256]utf16,
+    Domain: [256]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_systemtime
+struct WTS_SYSTEMTIME {
+    wYear: u16,
+    wMonth: u16,
+    wDayOfWeek: u16,
+    wDay: u16,
+    wHour: u16,
+    wMinute: u16,
+    wSecond: u16,
+    wMilliseconds: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_time_zone_information
+struct WTS_TIME_ZONE_INFORMATION {
+    Bias: i32,
+    StandardName: [32]utf16,
+    StandardDate: WTS_SYSTEMTIME,
+    StandardBias: i32,
+    DaylightName: [32]utf16,
+    DaylightDate: WTS_SYSTEMTIME,
+    DaylightBias: i32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_dynamic_time_zone_information
+struct WRDS_DYNAMIC_TIME_ZONE_INFORMATION {
+    Bias: i32,
+    StandardName: [32]utf16,
+    StandardDate: WTS_SYSTEMTIME,
+    StandardBias: i32,
+    DaylightName: [32]utf16,
+    DaylightDate: WTS_SYSTEMTIME,
+    DaylightBias: i32,
+    TimeZoneKeyName: [128]utf16,
+    DynamicDaylightTimeDisabled: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_client_data
+struct WTS_CLIENT_DATA {
+    fDisableCtrlAltDel: Win32.Foundation.BOOLEAN,
+    fDoubleClickDetect: Win32.Foundation.BOOLEAN,
+    fEnableWindowsKey: Win32.Foundation.BOOLEAN,
+    fHideTitleBar: Win32.Foundation.BOOLEAN,
+    fInheritAutoLogon: Win32.Foundation.BOOL,
+    fPromptForPassword: Win32.Foundation.BOOLEAN,
+    fUsingSavedCreds: Win32.Foundation.BOOLEAN,
+    Domain: [256]utf16,
+    UserName: [256]utf16,
+    Password: [256]utf16,
+    fPasswordIsScPin: Win32.Foundation.BOOLEAN,
+    fInheritInitialProgram: Win32.Foundation.BOOL,
+    WorkDirectory: [257]utf16,
+    InitialProgram: [257]utf16,
+    fMaximizeShell: Win32.Foundation.BOOLEAN,
+    EncryptionLevel: u8,
+    PerformanceFlags: u32,
+    ProtocolName: [9]utf16,
+    ProtocolType: u16,
+    fInheritColorDepth: Win32.Foundation.BOOL,
+    HRes: u16,
+    VRes: u16,
+    ColorDepth: u16,
+    DisplayDriverName: [9]utf16,
+    DisplayDeviceName: [20]utf16,
+    fMouse: Win32.Foundation.BOOLEAN,
+    KeyboardLayout: u32,
+    KeyboardType: u32,
+    KeyboardSubType: u32,
+    KeyboardFunctionKey: u32,
+    imeFileName: [33]utf16,
+    ActiveInputLocale: u32,
+    fNoAudioPlayback: Win32.Foundation.BOOLEAN,
+    fRemoteConsoleAudio: Win32.Foundation.BOOLEAN,
+    AudioDriverName: [9]utf16,
+    ClientTimeZone: WTS_TIME_ZONE_INFORMATION,
+    ClientName: [21]utf16,
+    SerialNumber: u32,
+    ClientAddressFamily: u32,
+    ClientAddress: [31]utf16,
+    ClientSockAddress: WTS_SOCKADDR,
+    ClientDirectory: [257]utf16,
+    ClientBuildNumber: u32,
+    ClientProductId: u16,
+    OutBufCountHost: u16,
+    OutBufCountClient: u16,
+    OutBufLength: u16,
+    ClientSessionId: u32,
+    ClientDigProductId: [33]utf16,
+    fDisableCpm: Win32.Foundation.BOOLEAN,
+    fDisableCdm: Win32.Foundation.BOOLEAN,
+    fDisableCcm: Win32.Foundation.BOOLEAN,
+    fDisableLPT: Win32.Foundation.BOOLEAN,
+    fDisableClip: Win32.Foundation.BOOLEAN,
+    fDisablePNP: Win32.Foundation.BOOLEAN,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_user_data
+struct WTS_USER_DATA {
+    WorkDirectory: [257]utf16,
+    InitialProgram: [257]utf16,
+    UserTimeZone: WTS_TIME_ZONE_INFORMATION,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_policy_data
+struct WTS_POLICY_DATA {
+    fDisableEncryption: Win32.Foundation.BOOLEAN,
+    fDisableAutoReconnect: Win32.Foundation.BOOLEAN,
+    ColorDepth: u32,
+    MinEncryptionLevel: u8,
+    fDisableCpm: Win32.Foundation.BOOLEAN,
+    fDisableCdm: Win32.Foundation.BOOLEAN,
+    fDisableCcm: Win32.Foundation.BOOLEAN,
+    fDisableLPT: Win32.Foundation.BOOLEAN,
+    fDisableClip: Win32.Foundation.BOOLEAN,
+    fDisablePNPRedir: Win32.Foundation.BOOLEAN,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_protocol_cache
+struct WTS_PROTOCOL_CACHE {
+    CacheReads: u32,
+    CacheHits: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_cache_stats_un
+union WTS_CACHE_STATS_UN {
+    ProtocolCache: [4]WTS_PROTOCOL_CACHE,
+    TShareCacheStats: u32,
+    Reserved: [20]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_cache_stats
+struct WTS_CACHE_STATS {
+    Specific: u32,
+    Data: WTS_CACHE_STATS_UN,
+    ProtocolType: u16,
+    Length: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_protocol_counters
+struct WTS_PROTOCOL_COUNTERS {
+    WdBytes: u32,
+    WdFrames: u32,
+    WaitForOutBuf: u32,
+    Frames: u32,
+    Bytes: u32,
+    CompressedBytes: u32,
+    CompressFlushes: u32,
+    Errors: u32,
+    Timeouts: u32,
+    AsyncFramingError: u32,
+    AsyncOverrunError: u32,
+    AsyncOverflowError: u32,
+    AsyncParityError: u32,
+    TdErrors: u32,
+    ProtocolType: u16,
+    Length: u16,
+    Specific: u16,
+    Reserved: [100]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_protocol_status
+struct WTS_PROTOCOL_STATUS {
+    Output: WTS_PROTOCOL_COUNTERS,
+    Input: WTS_PROTOCOL_COUNTERS,
+    Cache: WTS_CACHE_STATS,
+    AsyncSignal: u32,
+    AsyncSignalMask: u32,
+    Counters: [100]i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_display_ioctl
+struct WTS_DISPLAY_IOCTL {
+    pDisplayIOCtlData: [256]u8,
+    cbDisplayIOCtlData: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wts_logon_error_redirector_response
+enum WTS_LOGON_ERROR_REDIRECTOR_RESPONSE: i32 {
+    WTS_LOGON_ERR_INVALID = 0,
+    WTS_LOGON_ERR_NOT_HANDLED = 1,
+    WTS_LOGON_ERR_HANDLED_SHOW = 2,
+    WTS_LOGON_ERR_HANDLED_DONT_SHOW = 3,
+    WTS_LOGON_ERR_HANDLED_DONT_SHOW_START_OVER = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_property_value
+struct WTS_PROPERTY_VALUE {
+    Type: u16,
+    u: WTS_PROPERTY_VALUE_u,
+}
+
+union WTS_PROPERTY_VALUE_u {
+    ulVal: u32,
+    strVal: WTS_PROPERTY_VALUE_u_strVal,
+    bVal: WTS_PROPERTY_VALUE_u_bVal,
+    guidVal: Guid,
+}
+
+struct WTS_PROPERTY_VALUE_u_strVal {
+    size: u32,
+    pstrVal: ?*utf16,
+}
+
+struct WTS_PROPERTY_VALUE_u_bVal {
+    size: u32,
+    pbVal: ?*utf8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wts_cert_type
+enum WTS_CERT_TYPE: i32 {
+    WTS_CERT_TYPE_INVALID = 0,
+    WTS_CERT_TYPE_PROPRIETORY = 1,
+    WTS_CERT_TYPE_X509 = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wts_license_capabilities
+struct WTS_LICENSE_CAPABILITIES {
+    KeyExchangeAlg: u32,
+    ProtocolVer: u32,
+    fAuthenticateServer: Win32.Foundation.BOOL,
+    CertType: WTS_CERT_TYPE,
+    cbClientName: u32,
+    rgbClientName: [42]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wrds_connection_setting_level
+enum WRDS_CONNECTION_SETTING_LEVEL: i32 {
+    WRDS_CONNECTION_SETTING_LEVEL_INVALID = 0,
+    WRDS_CONNECTION_SETTING_LEVEL_1 = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wrds_listener_setting_level
+enum WRDS_LISTENER_SETTING_LEVEL: i32 {
+    WRDS_LISTENER_SETTING_LEVEL_INVALID = 0,
+    WRDS_LISTENER_SETTING_LEVEL_1 = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wrds_setting_type
+enum WRDS_SETTING_TYPE: i32 {
+    WRDS_SETTING_TYPE_INVALID = 0,
+    WRDS_SETTING_TYPE_MACHINE = 1,
+    WRDS_SETTING_TYPE_USER = 2,
+    WRDS_SETTING_TYPE_SAM = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wrds_setting_status
+enum WRDS_SETTING_STATUS: i32 {
+    WRDS_SETTING_STATUS_NOTAPPLICABLE = -1,
+    WRDS_SETTING_STATUS_DISABLED = 0,
+    WRDS_SETTING_STATUS_ENABLED = 1,
+    WRDS_SETTING_STATUS_NOTCONFIGURED = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ne-wtsdefs-wrds_setting_level
+enum WRDS_SETTING_LEVEL: i32 {
+    WRDS_SETTING_LEVEL_INVALID = 0,
+    WRDS_SETTING_LEVEL_1 = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_listener_settings_1
+struct WRDS_LISTENER_SETTINGS_1 {
+    MaxProtocolListenerConnectionCount: u32,
+    SecurityDescriptorSize: u32,
+    pSecurityDescriptor: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_listener_setting
+union WRDS_LISTENER_SETTING {
+    WRdsListenerSettings1: WRDS_LISTENER_SETTINGS_1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_listener_settings
+struct WRDS_LISTENER_SETTINGS {
+    WRdsListenerSettingLevel: WRDS_LISTENER_SETTING_LEVEL,
+    WRdsListenerSetting: WRDS_LISTENER_SETTING,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_connection_settings_1
+struct WRDS_CONNECTION_SETTINGS_1 {
+    fInheritInitialProgram: Win32.Foundation.BOOLEAN,
+    fInheritColorDepth: Win32.Foundation.BOOLEAN,
+    fHideTitleBar: Win32.Foundation.BOOLEAN,
+    fInheritAutoLogon: Win32.Foundation.BOOLEAN,
+    fMaximizeShell: Win32.Foundation.BOOLEAN,
+    fDisablePNP: Win32.Foundation.BOOLEAN,
+    fPasswordIsScPin: Win32.Foundation.BOOLEAN,
+    fPromptForPassword: Win32.Foundation.BOOLEAN,
+    fDisableCpm: Win32.Foundation.BOOLEAN,
+    fDisableCdm: Win32.Foundation.BOOLEAN,
+    fDisableCcm: Win32.Foundation.BOOLEAN,
+    fDisableLPT: Win32.Foundation.BOOLEAN,
+    fDisableClip: Win32.Foundation.BOOLEAN,
+    fResetBroken: Win32.Foundation.BOOLEAN,
+    fDisableEncryption: Win32.Foundation.BOOLEAN,
+    fDisableAutoReconnect: Win32.Foundation.BOOLEAN,
+    fDisableCtrlAltDel: Win32.Foundation.BOOLEAN,
+    fDoubleClickDetect: Win32.Foundation.BOOLEAN,
+    fEnableWindowsKey: Win32.Foundation.BOOLEAN,
+    fUsingSavedCreds: Win32.Foundation.BOOLEAN,
+    fMouse: Win32.Foundation.BOOLEAN,
+    fNoAudioPlayback: Win32.Foundation.BOOLEAN,
+    fRemoteConsoleAudio: Win32.Foundation.BOOLEAN,
+    EncryptionLevel: u8,
+    ColorDepth: u16,
+    ProtocolType: u16,
+    HRes: u16,
+    VRes: u16,
+    ClientProductId: u16,
+    OutBufCountHost: u16,
+    OutBufCountClient: u16,
+    OutBufLength: u16,
+    KeyboardLayout: u32,
+    MaxConnectionTime: u32,
+    MaxDisconnectionTime: u32,
+    MaxIdleTime: u32,
+    PerformanceFlags: u32,
+    KeyboardType: u32,
+    KeyboardSubType: u32,
+    KeyboardFunctionKey: u32,
+    ActiveInputLocale: u32,
+    SerialNumber: u32,
+    ClientAddressFamily: u32,
+    ClientBuildNumber: u32,
+    ClientSessionId: u32,
+    WorkDirectory: [257]utf16,
+    InitialProgram: [257]utf16,
+    UserName: [256]utf16,
+    Domain: [256]utf16,
+    Password: [256]utf16,
+    ProtocolName: [9]utf16,
+    DisplayDriverName: [9]utf16,
+    DisplayDeviceName: [20]utf16,
+    imeFileName: [33]utf16,
+    AudioDriverName: [9]utf16,
+    ClientName: [21]utf16,
+    ClientAddress: [31]utf16,
+    ClientDirectory: [257]utf16,
+    ClientDigProductId: [33]utf16,
+    ClientSockAddress: WTS_SOCKADDR,
+    ClientTimeZone: WTS_TIME_ZONE_INFORMATION,
+    WRdsListenerSettings: WRDS_LISTENER_SETTINGS,
+    EventLogActivityId: Guid,
+    ContextSize: u32,
+    ContextData: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_settings_1
+struct WRDS_SETTINGS_1 {
+    WRdsDisableClipStatus: WRDS_SETTING_STATUS,
+    WRdsDisableClipValue: u32,
+    WRdsDisableLPTStatus: WRDS_SETTING_STATUS,
+    WRdsDisableLPTValue: u32,
+    WRdsDisableCcmStatus: WRDS_SETTING_STATUS,
+    WRdsDisableCcmValue: u32,
+    WRdsDisableCdmStatus: WRDS_SETTING_STATUS,
+    WRdsDisableCdmValue: u32,
+    WRdsDisableCpmStatus: WRDS_SETTING_STATUS,
+    WRdsDisableCpmValue: u32,
+    WRdsDisablePnpStatus: WRDS_SETTING_STATUS,
+    WRdsDisablePnpValue: u32,
+    WRdsEncryptionLevelStatus: WRDS_SETTING_STATUS,
+    WRdsEncryptionValue: u32,
+    WRdsColorDepthStatus: WRDS_SETTING_STATUS,
+    WRdsColorDepthValue: u32,
+    WRdsDisableAutoReconnecetStatus: WRDS_SETTING_STATUS,
+    WRdsDisableAutoReconnecetValue: u32,
+    WRdsDisableEncryptionStatus: WRDS_SETTING_STATUS,
+    WRdsDisableEncryptionValue: u32,
+    WRdsResetBrokenStatus: WRDS_SETTING_STATUS,
+    WRdsResetBrokenValue: u32,
+    WRdsMaxIdleTimeStatus: WRDS_SETTING_STATUS,
+    WRdsMaxIdleTimeValue: u32,
+    WRdsMaxDisconnectTimeStatus: WRDS_SETTING_STATUS,
+    WRdsMaxDisconnectTimeValue: u32,
+    WRdsMaxConnectTimeStatus: WRDS_SETTING_STATUS,
+    WRdsMaxConnectTimeValue: u32,
+    WRdsKeepAliveStatus: WRDS_SETTING_STATUS,
+    WRdsKeepAliveStartValue: Win32.Foundation.BOOLEAN,
+    WRdsKeepAliveIntervalValue: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_connection_setting
+union WRDS_CONNECTION_SETTING {
+    WRdsConnectionSettings1: WRDS_CONNECTION_SETTINGS_1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_connection_settings
+struct WRDS_CONNECTION_SETTINGS {
+    WRdsConnectionSettingLevel: WRDS_CONNECTION_SETTING_LEVEL,
+    WRdsConnectionSetting: WRDS_CONNECTION_SETTING,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_setting
+union WRDS_SETTING {
+    WRdsSettings1: WRDS_SETTINGS_1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsdefs/ns-wtsdefs-wrds_settings
+struct WRDS_SETTINGS {
+    WRdsSettingType: WRDS_SETTING_TYPE,
+    WRdsSettingLevel: WRDS_SETTING_LEVEL,
+    WRdsSetting: WRDS_SETTING,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocolmanager
+[Iid("f9eaf6cc-ed79-4f01-821d-1f881b9f66cc")]
+trait IWTSProtocolManager: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolmanager-createlistener
+    fn CreateListener(wszListenerName: *utf16, pProtocolListener: **IWTSProtocolListener) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolmanager-notifyservicestatechange
+    fn NotifyServiceStateChange(pTSServiceStateChange: *WTS_SERVICE_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolmanager-notifysessionofservicestart
+    fn NotifySessionOfServiceStart(SessionId: *WTS_SESSION_ID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolmanager-notifysessionofservicestop
+    fn NotifySessionOfServiceStop(SessionId: *WTS_SESSION_ID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolmanager-notifysessionstatechange
+    fn NotifySessionStateChange(SessionId: *WTS_SESSION_ID, EventId: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocollistener
+[Iid("23083765-45f0-4394-8f69-32b2bc0ef4ca")]
+trait IWTSProtocolListener: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollistener-startlisten
+    fn StartListen(pCallback: *IWTSProtocolListenerCallback) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollistener-stoplisten
+    fn StopListen() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocollistenercallback
+[Iid("23083765-1a2d-4de2-97de-4a35f260f0b3")]
+trait IWTSProtocolListenerCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollistenercallback-onconnected
+    fn OnConnected(pConnection: *IWTSProtocolConnection, pCallback: **IWTSProtocolConnectionCallback) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocolconnection
+[Iid("23083765-9095-4648-98bf-ef81c914032d")]
+trait IWTSProtocolConnection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getlogonerrorredirector
+    fn GetLogonErrorRedirector(ppLogonErrorRedir: **IWTSProtocolLogonErrorRedirector) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-sendpolicydata
+    fn SendPolicyData(pPolicyData: *WTS_POLICY_DATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-acceptconnection
+    fn AcceptConnection() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getclientdata
+    fn GetClientData(pClientData: *WTS_CLIENT_DATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getusercredentials
+    fn GetUserCredentials(pUserCreds: *WTS_USER_CREDENTIAL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getlicenseconnection
+    fn GetLicenseConnection(ppLicenseConnection: **IWTSProtocolLicenseConnection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-authenticateclienttosession
+    fn AuthenticateClientToSession(SessionId: *WTS_SESSION_ID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-notifysessionid
+    fn NotifySessionId(SessionId: *WTS_SESSION_ID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getprotocolhandles
+    fn GetProtocolHandles(pKeyboardHandle: *Win32.Foundation.HANDLE_PTR, pMouseHandle: *Win32.Foundation.HANDLE_PTR, pBeepHandle: *Win32.Foundation.HANDLE_PTR, pVideoHandle: *Win32.Foundation.HANDLE_PTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-connectnotify
+    fn ConnectNotify(SessionId: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-isuserallowedtologon
+    fn IsUserAllowedToLogon(SessionId: u32, UserToken: Win32.Foundation.HANDLE_PTR, pDomainName: *utf16, pUserName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-sessionarbitrationenumeration
+    fn SessionArbitrationEnumeration(hUserToken: Win32.Foundation.HANDLE_PTR, bSingleSessionPerUserEnabled: Win32.Foundation.BOOL, pSessionIdArray: *u32, pdwSessionIdentifierCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-logonnotify
+    fn LogonNotify(hClientToken: Win32.Foundation.HANDLE_PTR, wszUserName: *utf16, wszDomainName: *utf16, SessionId: *WTS_SESSION_ID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getuserdata
+    fn GetUserData(pPolicyData: *WTS_POLICY_DATA, pClientData: *WTS_USER_DATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-disconnectnotify
+    fn DisconnectNotify() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-close
+    fn Close() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getprotocolstatus
+    fn GetProtocolStatus(pProtocolStatus: *WTS_PROTOCOL_STATUS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getlastinputtime
+    fn GetLastInputTime(pLastInputTime: *u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-seterrorinfo
+    fn SetErrorInfo(ulError: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-sendbeep
+    fn SendBeep(Frequency: u32, Duration: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-createvirtualchannel
+    fn CreateVirtualChannel(szEndpointName: *utf8, bStatic: Win32.Foundation.BOOL, RequestedPriority: u32, phChannel: *usize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-queryproperty
+    fn QueryProperty(QueryType: Guid, ulNumEntriesIn: u32, ulNumEntriesOut: u32, pPropertyEntriesIn: *WTS_PROPERTY_VALUE, pPropertyEntriesOut: *WTS_PROPERTY_VALUE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnection-getshadowconnection
+    fn GetShadowConnection(ppShadowConnection: **IWTSProtocolShadowConnection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocolconnectioncallback
+[Iid("23083765-75eb-41fe-b4fb-e086242afa0f")]
+trait IWTSProtocolConnectionCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnectioncallback-onready
+    fn OnReady() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnectioncallback-brokenconnection
+    fn BrokenConnection(Reason: u32, Source: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnectioncallback-stopscreenupdates
+    fn StopScreenUpdates() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnectioncallback-redrawwindow
+    fn RedrawWindow(rect: *WTS_SMALL_RECT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolconnectioncallback-displayioctl
+    fn DisplayIOCtl(DisplayIOCtl: *WTS_DISPLAY_IOCTL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocolshadowconnection
+[Iid("ee3b0c14-37fb-456b-bab3-6d6cd51e13bf")]
+trait IWTSProtocolShadowConnection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolshadowconnection-start
+    fn Start(pTargetServerName: *utf16, TargetSessionId: u32, HotKeyVk: u8, HotkeyModifiers: u16, pShadowCallback: *IWTSProtocolShadowCallback) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolshadowconnection-stop
+    fn Stop() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolshadowconnection-dotarget
+    fn DoTarget(pParam1: *u8, Param1Size: u32, pParam2: *u8, Param2Size: u32, pParam3: *u8, Param3Size: u32, pParam4: *u8, Param4Size: u32, pClientName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocolshadowcallback
+[Iid("503a2504-aae5-4ab1-93e0-6d1c4bc6f71a")]
+trait IWTSProtocolShadowCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolshadowcallback-stopshadow
+    fn StopShadow() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocolshadowcallback-invoketargetshadow
+    fn InvokeTargetShadow(pTargetServerName: ?*utf16, TargetSessionId: u32, pParam1: *u8, Param1Size: u32, pParam2: *u8, Param2Size: u32, pParam3: *u8, Param3Size: u32, pParam4: *u8, Param4Size: u32, pClientName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocollicenseconnection
+[Iid("23083765-178c-4079-8e4a-fea6496a4d70")]
+trait IWTSProtocolLicenseConnection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollicenseconnection-requestlicensingcapabilities
+    fn RequestLicensingCapabilities(ppLicenseCapabilities: *WTS_LICENSE_CAPABILITIES, pcbLicenseCapabilities: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollicenseconnection-sendclientlicense
+    fn SendClientLicense(pClientLicense: *u8, cbClientLicense: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollicenseconnection-requestclientlicense
+    fn RequestClientLicense(Reserve1: *u8, Reserve2: u32, ppClientLicense: *u8, pcbClientLicense: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollicenseconnection-protocolcomplete
+    fn ProtocolComplete(ulComplete: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwtsprotocollogonerrorredirector
+[Iid("fd9b61a7-2916-4627-8dee-4328711ad6cb")]
+trait IWTSProtocolLogonErrorRedirector: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollogonerrorredirector-onbeginpainting
+    fn OnBeginPainting() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollogonerrorredirector-redirectstatus
+    fn RedirectStatus(pszMessage: osstring, pResponse: *WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollogonerrorredirector-redirectmessage
+    fn RedirectMessage(pszCaption: osstring, pszMessage: osstring, uType: u32, pResponse: *WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwtsprotocollogonerrorredirector-redirectlogonerror
+    fn RedirectLogonError(ntsStatus: i32, ntsSubstatus: i32, pszCaption: osstring, pszMessage: osstring, uType: u32, pResponse: *WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocolsettings
+[Iid("654a5a6a-2550-47eb-b6f7-ebd637475265")]
+trait IWRdsProtocolSettings: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolsettings-getsettings
+    fn GetSettings(WRdsSettingType: WRDS_SETTING_TYPE, WRdsSettingLevel: WRDS_SETTING_LEVEL, pWRdsSettings: *WRDS_SETTINGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolsettings-mergesettings
+    fn MergeSettings(pWRdsSettings: *WRDS_SETTINGS, WRdsConnectionSettingLevel: WRDS_CONNECTION_SETTING_LEVEL, pWRdsConnectionSettings: *WRDS_CONNECTION_SETTINGS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocolmanager
+[Iid("dc796967-3abb-40cd-a446-105276b58950")]
+trait IWRdsProtocolManager: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolmanager-initialize
+    fn Initialize(pIWRdsSettings: *IWRdsProtocolSettings, pWRdsSettings: *WRDS_SETTINGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolmanager-createlistener
+    fn CreateListener(wszListenerName: *utf16, pProtocolListener: **IWRdsProtocolListener) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolmanager-notifyservicestatechange
+    fn NotifyServiceStateChange(pTSServiceStateChange: *WTS_SERVICE_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolmanager-notifysessionofservicestart
+    fn NotifySessionOfServiceStart(SessionId: *WTS_SESSION_ID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolmanager-notifysessionofservicestop
+    fn NotifySessionOfServiceStop(SessionId: *WTS_SESSION_ID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolmanager-notifysessionstatechange
+    fn NotifySessionStateChange(SessionId: *WTS_SESSION_ID, EventId: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolmanager-notifysettingschange
+    fn NotifySettingsChange(pWRdsSettings: *WRDS_SETTINGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolmanager-uninitialize
+    fn Uninitialize() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocollistener
+[Iid("fcbc131b-c686-451d-a773-e279e230f540")]
+trait IWRdsProtocolListener: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollistener-getsettings
+    fn GetSettings(WRdsListenerSettingLevel: WRDS_LISTENER_SETTING_LEVEL, pWRdsListenerSettings: *WRDS_LISTENER_SETTINGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollistener-startlisten
+    fn StartListen(pCallback: *IWRdsProtocolListenerCallback) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollistener-stoplisten
+    fn StopListen() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocollistenercallback
+[Iid("3ab27e5b-4449-4dc1-b74a-91621d4fe984")]
+trait IWRdsProtocolListenerCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollistenercallback-onconnected
+    fn OnConnected(pConnection: *IWRdsProtocolConnection, pWRdsConnectionSettings: *WRDS_CONNECTION_SETTINGS, pCallback: **IWRdsProtocolConnectionCallback) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocolconnection
+[Iid("324ed94f-fdaf-4ff6-81a8-42abe755830b")]
+trait IWRdsProtocolConnection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getlogonerrorredirector
+    fn GetLogonErrorRedirector(ppLogonErrorRedir: **IWRdsProtocolLogonErrorRedirector) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-acceptconnection
+    fn AcceptConnection() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getclientdata
+    fn GetClientData(pClientData: *WTS_CLIENT_DATA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getclientmonitordata
+    fn GetClientMonitorData(pNumMonitors: *u32, pPrimaryMonitor: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getusercredentials
+    fn GetUserCredentials(pUserCreds: *WTS_USER_CREDENTIAL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getlicenseconnection
+    fn GetLicenseConnection(ppLicenseConnection: **IWRdsProtocolLicenseConnection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-authenticateclienttosession
+    fn AuthenticateClientToSession(SessionId: *WTS_SESSION_ID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-notifysessionid
+    fn NotifySessionId(SessionId: *WTS_SESSION_ID, SessionHandle: Win32.Foundation.HANDLE_PTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getinputhandles
+    fn GetInputHandles(pKeyboardHandle: *Win32.Foundation.HANDLE_PTR, pMouseHandle: *Win32.Foundation.HANDLE_PTR, pBeepHandle: *Win32.Foundation.HANDLE_PTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getvideohandle
+    fn GetVideoHandle(pVideoHandle: *Win32.Foundation.HANDLE_PTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-connectnotify
+    fn ConnectNotify(SessionId: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-isuserallowedtologon
+    fn IsUserAllowedToLogon(SessionId: u32, UserToken: Win32.Foundation.HANDLE_PTR, pDomainName: *utf16, pUserName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-sessionarbitrationenumeration
+    fn SessionArbitrationEnumeration(hUserToken: Win32.Foundation.HANDLE_PTR, bSingleSessionPerUserEnabled: Win32.Foundation.BOOL, pSessionIdArray: *u32, pdwSessionIdentifierCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-logonnotify
+    fn LogonNotify(hClientToken: Win32.Foundation.HANDLE_PTR, wszUserName: *utf16, wszDomainName: *utf16, SessionId: *WTS_SESSION_ID, pWRdsConnectionSettings: *WRDS_CONNECTION_SETTINGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-predisconnect
+    fn PreDisconnect(DisconnectReason: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-disconnectnotify
+    fn DisconnectNotify() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-close
+    fn Close() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getprotocolstatus
+    fn GetProtocolStatus(pProtocolStatus: *WTS_PROTOCOL_STATUS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getlastinputtime
+    fn GetLastInputTime(pLastInputTime: *u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-seterrorinfo
+    fn SetErrorInfo(ulError: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-createvirtualchannel
+    fn CreateVirtualChannel(szEndpointName: *utf8, bStatic: Win32.Foundation.BOOL, RequestedPriority: u32, phChannel: *usize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-queryproperty
+    fn QueryProperty(QueryType: Guid, ulNumEntriesIn: u32, ulNumEntriesOut: u32, pPropertyEntriesIn: *WTS_PROPERTY_VALUE, pPropertyEntriesOut: *WTS_PROPERTY_VALUE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-getshadowconnection
+    fn GetShadowConnection(ppShadowConnection: **IWRdsProtocolShadowConnection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnection-notifycommandprocesscreated
+    fn NotifyCommandProcessCreated(SessionId: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocolconnectioncallback
+[Iid("f1d70332-d070-4ef1-a088-78313536c2d6")]
+trait IWRdsProtocolConnectionCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnectioncallback-onready
+    fn OnReady() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnectioncallback-brokenconnection
+    fn BrokenConnection(Reason: u32, Source: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnectioncallback-stopscreenupdates
+    fn StopScreenUpdates() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnectioncallback-redrawwindow
+    fn RedrawWindow(rect: *WTS_SMALL_RECT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolconnectioncallback-getconnectionid
+    fn GetConnectionId(pConnectionId: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocolshadowconnection
+[Iid("9ae85ce6-cade-4548-8feb-99016597f60a")]
+trait IWRdsProtocolShadowConnection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolshadowconnection-start
+    fn Start(pTargetServerName: *utf16, TargetSessionId: u32, HotKeyVk: u8, HotkeyModifiers: u16, pShadowCallback: *IWRdsProtocolShadowCallback) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolshadowconnection-stop
+    fn Stop() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolshadowconnection-dotarget
+    fn DoTarget(pParam1: *u8, Param1Size: u32, pParam2: *u8, Param2Size: u32, pParam3: *u8, Param3Size: u32, pParam4: *u8, Param4Size: u32, pClientName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocolshadowcallback
+[Iid("e0667ce0-0372-40d6-adb2-a0f3322674d6")]
+trait IWRdsProtocolShadowCallback: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolshadowcallback-stopshadow
+    fn StopShadow() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocolshadowcallback-invoketargetshadow
+    fn InvokeTargetShadow(pTargetServerName: ?*utf16, TargetSessionId: u32, pParam1: *u8, Param1Size: u32, pParam2: *u8, Param2Size: u32, pParam3: *u8, Param3Size: u32, pParam4: *u8, Param4Size: u32, pClientName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocollicenseconnection
+[Iid("1d6a145f-d095-4424-957a-407fae822d84")]
+trait IWRdsProtocolLicenseConnection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollicenseconnection-requestlicensingcapabilities
+    fn RequestLicensingCapabilities(ppLicenseCapabilities: *WTS_LICENSE_CAPABILITIES, pcbLicenseCapabilities: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollicenseconnection-sendclientlicense
+    fn SendClientLicense(pClientLicense: *u8, cbClientLicense: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollicenseconnection-requestclientlicense
+    fn RequestClientLicense(Reserve1: *u8, Reserve2: u32, ppClientLicense: *u8, pcbClientLicense: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollicenseconnection-protocolcomplete
+    fn ProtocolComplete(ulComplete: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsprotocollogonerrorredirector
+[Iid("519fe83b-142a-4120-a3d5-a405d315281a")]
+trait IWRdsProtocolLogonErrorRedirector: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollogonerrorredirector-onbeginpainting
+    fn OnBeginPainting() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollogonerrorredirector-redirectstatus
+    fn RedirectStatus(pszMessage: osstring, pResponse: *WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollogonerrorredirector-redirectmessage
+    fn RedirectMessage(pszCaption: osstring, pszMessage: osstring, uType: u32, pResponse: *WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsprotocollogonerrorredirector-redirectlogonerror
+    fn RedirectLogonError(ntsStatus: i32, ntsSubstatus: i32, pszCaption: osstring, pszMessage: osstring, uType: u32, pResponse: *WTS_LOGON_ERROR_REDIRECTOR_RESPONSE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdswddmiddprops
+[Iid("1382df4d-a289-43d1-a184-144726f9af90")]
+trait IWRdsWddmIddProps: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdswddmiddprops-gethardwareid
+    fn GetHardwareId(pDisplayDriverHardwareId: *utf16, Count: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdswddmiddprops-ondriverload
+    fn OnDriverLoad(SessionId: u32, DriverHandle: Win32.Foundation.HANDLE_PTR) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdswddmiddprops-ondriverunload
+    fn OnDriverUnload(SessionId: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdswddmiddprops-enablewddmidd
+    fn EnableWddmIdd(Enabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+[Iid("60f71b1a-3682-4bc7-997e-4e4f02a08148")]
+trait IWRdsWddmIddProps1: Win32.System.Com.IUnknown {
+    fn GetHardwareId(pDisplayDriverHardwareId: *utf16, Count: u32) Win32.Foundation.HRESULT;
+    fn OnDriverLoad(SessionId: u32, DeviceInstance: osstring) Win32.Foundation.HRESULT;
+    fn OnDriverUnload(SessionId: u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("83fcf5d3-f6f4-ea94-9cd2-32f280e1e510")]
+trait IWRdsProtocolConnectionSettings: Win32.System.Com.IUnknown {
+    fn SetConnectionSetting(PropertyID: Guid, pPropertyEntriesIn: *WTS_PROPERTY_VALUE) Win32.Foundation.HRESULT;
+    fn GetConnectionSetting(PropertyID: Guid, pPropertyEntriesOut: *WTS_PROPERTY_VALUE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nn-wtsprotocol-iwrdsenhancedfastreconnectarbitrator
+[Iid("5718ae9b-47f2-499f-b634-d8175bd51131")]
+trait IWRdsEnhancedFastReconnectArbitrator: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/wtsprotocol/nf-wtsprotocol-iwrdsenhancedfastreconnectarbitrator-getsessionforenhancedfastreconnect
+    fn GetSessionForEnhancedFastReconnect(pSessionIdArray: *i32, dwSessionCount: u32, pResultSessionId: *i32) Win32.Foundation.HRESULT;
+}
+
+[Iid("c2bd9b66-4a76-4701-b6a3-bfafc1482169")]
+trait IWRdsProtocolConnection2: IWRdsProtocolConnection {
+    fn GetSerializedUserCredential(userCredential: **WTS_SERIALIZED_USER_CREDENTIAL) Win32.Foundation.HRESULT;
+}
+
+[Iid("3aa87da3-f60b-4280-b385-f1cc22ad5d9f")]
+trait IWRdsProtocolConnection3_Experimental: IWRdsProtocolConnection2 {
+    fn GetSerializedUserCredentialInteractively(scenarioId: *Guid, usernameHint: osstring, userCredential: **WTS_SERIALIZED_USER_CREDENTIAL) Win32.Foundation.HRESULT;
+}
+
+enum PasswordEncodingType: i32 {
+    PasswordEncodingUTF8 = 0,
+    PasswordEncodingUTF16LE = 1,
+    PasswordEncodingUTF16BE = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nn-rdpappcontainerclient-iremotedesktopclientsettings
+[Iid("48a0f2a7-2713-431f-bbac-6f4558e7d64d")]
+trait IRemoteDesktopClientSettings: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclientsettings-applysettings
+    fn ApplySettings(rdpFileContents: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclientsettings-retrievesettings
+    fn RetrieveSettings(rdpFileContents: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclientsettings-getrdpproperty
+    fn GetRdpProperty(propertyName: *utf16, value: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclientsettings-setrdpproperty
+    fn SetRdpProperty(propertyName: *utf16, value: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/ne-rdpappcontainerclient-remoteactiontype
+enum RemoteActionType: i32 {
+    RemoteActionCharms = 0,
+    RemoteActionAppbar = 1,
+    RemoteActionSnap = 2,
+    RemoteActionStartScreen = 3,
+    RemoteActionAppSwitch = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/ne-rdpappcontainerclient-snapshotencodingtype
+enum SnapshotEncodingType: i32 {
+    SnapshotEncodingDataUri = 0,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/ne-rdpappcontainerclient-snapshotformattype
+enum SnapshotFormatType: i32 {
+    SnapshotFormatPng = 0,
+    SnapshotFormatJpeg = 1,
+    SnapshotFormatBmp = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nn-rdpappcontainerclient-iremotedesktopclientactions
+[Iid("7d54bc4e-1028-45d4-8b0a-b9b6bffba176")]
+trait IRemoteDesktopClientActions: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclientactions-suspendscreenupdates
+    fn SuspendScreenUpdates() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclientactions-resumescreenupdates
+    fn ResumeScreenUpdates() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclientactions-executeremoteaction
+    fn ExecuteRemoteAction(remoteAction: RemoteActionType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclientactions-getsnapshot
+    fn GetSnapshot(snapshotEncoding: SnapshotEncodingType, snapshotFormat: SnapshotFormatType, snapshotWidth: u32, snapshotHeight: u32, snapshotData: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nn-rdpappcontainerclient-iremotedesktopclienttouchpointer
+[Iid("260ec22d-8cbc-44b5-9e88-2a37f6c93ae9")]
+trait IRemoteDesktopClientTouchPointer: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclienttouchpointer-put_enabled
+    fn put_Enabled(enabled: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclienttouchpointer-get_enabled
+    fn get_Enabled(enabled: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclienttouchpointer-put_eventsenabled
+    fn put_EventsEnabled(eventsEnabled: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclienttouchpointer-get_eventsenabled
+    fn get_EventsEnabled(eventsEnabled: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_PointerSpeed(pointerSpeed: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclienttouchpointer-get_pointerspeed
+    fn get_PointerSpeed(pointerSpeed: *u32) Win32.Foundation.HRESULT;
+}
+
+enum KeyCombinationType: i32 {
+    KeyCombinationHome = 0,
+    KeyCombinationLeft = 1,
+    KeyCombinationUp = 2,
+    KeyCombinationRight = 3,
+    KeyCombinationDown = 4,
+    KeyCombinationScroll = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nn-rdpappcontainerclient-iremotedesktopclient
+[Iid("57d25668-625a-4905-be4e-304caa13f89c")]
+trait IRemoteDesktopClient: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-connect
+    fn Connect() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-disconnect
+    fn Disconnect() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-reconnect
+    fn Reconnect(width: u32, height: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-get_settings
+    fn get_Settings(settings: **IRemoteDesktopClientSettings) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-get_actions
+    fn get_Actions(actions: **IRemoteDesktopClientActions) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-get_touchpointer
+    fn get_TouchPointer(touchPointer: **IRemoteDesktopClientTouchPointer) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-deletesavedcredentials
+    fn DeleteSavedCredentials(serverName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-updatesessiondisplaysettings
+    fn UpdateSessionDisplaySettings(width: u32, height: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-attachevent
+    fn attachEvent(eventName: *utf16, callback: ?*Win32.System.Com.IDispatch) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/rdpappcontainerclient/nf-rdpappcontainerclient-iremotedesktopclient-detachevent
+    fn detachEvent(eventName: *utf16, callback: ?*Win32.System.Com.IDispatch) Win32.Foundation.HRESULT;
+}
+
+[Iid("eeaa3d5f-ec63-4d27-af38-e86b1d7292cb")]
+trait IRemoteSystemAdditionalInfoProvider: Win32.System.Com.IUnknown {
+    fn GetAdditionalInfo(deduplicationId: *Win32.System.WinRT.HSTRING, riid: *Guid, mapView: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-wtssession_notification
+struct WTSSESSION_NOTIFICATION {
+    cbSize: u32,
+    dwSessionId: u32,
+}

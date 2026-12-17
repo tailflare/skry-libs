@@ -1,0 +1,7 @@
+{
+  "name": "WebView2",
+  "version": "1.0.4370",
+  "libraries": {
+    "Win32": { "path": "../win32" }
+  }
+}

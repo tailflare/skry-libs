@@ -1,0 +1,14 @@
+//! The WebView2 runtime's own export, so you don't need `WebView2Loader.dll`. Written by hand, as it's not in the SDK.
+
+[Only(windows)] namespace WebView2.Runtime;
+
+/// Finds a loaded library's export by name.
+[Export("kernel32.dll!GetProcAddress"), System]
+fn findSymbol(module: Win32.Foundation.HMODULE, name: cstring) ?*void;
+
+/// `EmbeddedBrowserWebView.dll` in the runtime's folder. Load it first, then use `Runtime.Dll.load(module)`.
+[Loads(findSymbol)]
+namespace Dll {
+    /// Like `CreateCoreWebView2EnvironmentWithOptions`. `runtimeType` 0 is the installed runtime.
+    [System] fn CreateWebViewEnvironmentWithOptionsInternal(checkRunningInstance: Win32.Foundation.BOOL, runtimeType: i32, userDataFolder: ?*utf16, environmentOptions: ?*WebView2.ICoreWebView2EnvironmentOptions, environmentCreatedHandler: ?*WebView2.ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler) Win32.Foundation.HRESULT;
+}

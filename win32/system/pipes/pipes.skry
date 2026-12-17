@@ -1,0 +1,65 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Pipes;
+
+bitfield NAMED_PIPE_MODE: u32 {
+    [Bit(0)] PIPE_NOWAIT: bool,
+    [Bit(1)] PIPE_READMODE_MESSAGE: bool,
+    [Bit(2)] PIPE_TYPE_MESSAGE: bool,
+    [Bit(3)] PIPE_REJECT_REMOTE_CLIENTS: bool,
+    const PIPE_WAIT: NAMED_PIPE_MODE = {  },
+    const PIPE_READMODE_BYTE: NAMED_PIPE_MODE = {  },
+    const PIPE_CLIENT_END: NAMED_PIPE_MODE = {  },
+    const PIPE_SERVER_END: NAMED_PIPE_MODE = { PIPE_NOWAIT: true },
+    const PIPE_TYPE_BYTE: NAMED_PIPE_MODE = {  },
+    const PIPE_ACCEPT_REMOTE_CLIENTS: NAMED_PIPE_MODE = {  },
+}
+
+const PIPE_UNLIMITED_INSTANCES: u32 = 255;
+const NMPWAIT_WAIT_FOREVER: u32 = 4294967295;
+const NMPWAIT_NOWAIT: u32 = 1;
+const NMPWAIT_USE_DEFAULT_WAIT: u32 = 0;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe
+[Export("KERNEL32.dll"), System] fn CreatePipe(hReadPipe: *Win32.Foundation.HANDLE, hWritePipe: *Win32.Foundation.HANDLE, lpPipeAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, nSize: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-connectnamedpipe
+[Export("KERNEL32.dll"), System] fn ConnectNamedPipe(hNamedPipe: Win32.Foundation.HANDLE, lpOverlapped: ?*Win32.System.IO.OVERLAPPED) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-disconnectnamedpipe
+[Export("KERNEL32.dll"), System] fn DisconnectNamedPipe(hNamedPipe: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-setnamedpipehandlestate
+[Export("KERNEL32.dll"), System] fn SetNamedPipeHandleState(hNamedPipe: Win32.Foundation.HANDLE, lpMode: ?*NAMED_PIPE_MODE, lpMaxCollectionCount: ?*u32, lpCollectDataTimeout: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-peeknamedpipe
+[Export("KERNEL32.dll"), System] fn PeekNamedPipe(hNamedPipe: Win32.Foundation.HANDLE, lpBuffer: ?*void, nBufferSize: u32, lpBytesRead: ?*u32, lpTotalBytesAvail: ?*u32, lpBytesLeftThisMessage: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-transactnamedpipe
+[Export("KERNEL32.dll"), System] fn TransactNamedPipe(hNamedPipe: Win32.Foundation.HANDLE, lpInBuffer: ?*void, nInBufferSize: u32, lpOutBuffer: ?*void, nOutBufferSize: u32, lpBytesRead: *u32, lpOverlapped: ?*Win32.System.IO.OVERLAPPED) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-createnamedpipew
+[Export("KERNEL32.dll"), System] fn CreateNamedPipeW(lpName: osstring, dwOpenMode: Win32.Storage.FileSystem.FILE_FLAGS_AND_ATTRIBUTES, dwPipeMode: NAMED_PIPE_MODE, nMaxInstances: u32, nOutBufferSize: u32, nInBufferSize: u32, nDefaultTimeOut: u32, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-waitnamedpipew
+[Export("KERNEL32.dll"), System] fn WaitNamedPipeW(lpNamedPipeName: osstring, nTimeOut: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeclientcomputernamew
+[Export("KERNEL32.dll"), System] fn GetNamedPipeClientComputerNameW(Pipe: Win32.Foundation.HANDLE, ClientComputerName: *utf16, ClientComputerNameLength: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-impersonatenamedpipeclient
+[Export("ADVAPI32.dll"), System] fn ImpersonateNamedPipeClient(hNamedPipe: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipeinfo
+[Export("KERNEL32.dll"), System] fn GetNamedPipeInfo(hNamedPipe: Win32.Foundation.HANDLE, lpFlags: ?*NAMED_PIPE_MODE, lpOutBufferSize: ?*u32, lpInBufferSize: ?*u32, lpMaxInstances: ?*u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-getnamedpipehandlestatew
+[Export("KERNEL32.dll"), System] fn GetNamedPipeHandleStateW(hNamedPipe: Win32.Foundation.HANDLE, lpState: ?*NAMED_PIPE_MODE, lpCurInstances: ?*u32, lpMaxCollectionCount: ?*u32, lpCollectDataTimeout: ?*u32, lpUserName: ?*utf16, nMaxUserNameSize: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/namedpipeapi/nf-namedpipeapi-callnamedpipew
+[Export("KERNEL32.dll"), System] fn CallNamedPipeW(lpNamedPipeName: osstring, lpInBuffer: ?*void, nInBufferSize: u32, lpOutBuffer: ?*void, nOutBufferSize: u32, lpBytesRead: *u32, nTimeOut: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-createnamedpipea
+[Export("KERNEL32.dll"), System] fn CreateNamedPipeA(lpName: cstring, dwOpenMode: Win32.Storage.FileSystem.FILE_FLAGS_AND_ATTRIBUTES, dwPipeMode: NAMED_PIPE_MODE, nMaxInstances: u32, nOutBufferSize: u32, nInBufferSize: u32, nDefaultTimeOut: u32, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipehandlestatea
+[Export("KERNEL32.dll"), System] fn GetNamedPipeHandleStateA(hNamedPipe: Win32.Foundation.HANDLE, lpState: ?*NAMED_PIPE_MODE, lpCurInstances: ?*u32, lpMaxCollectionCount: ?*u32, lpCollectDataTimeout: ?*u32, lpUserName: ?*utf8, nMaxUserNameSize: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-callnamedpipea
+[Export("KERNEL32.dll"), System] fn CallNamedPipeA(lpNamedPipeName: cstring, lpInBuffer: ?*void, nInBufferSize: u32, lpOutBuffer: ?*void, nOutBufferSize: u32, lpBytesRead: *u32, nTimeOut: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-waitnamedpipea
+[Export("KERNEL32.dll"), System] fn WaitNamedPipeA(lpNamedPipeName: cstring, nTimeOut: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientcomputernamea
+[Export("KERNEL32.dll"), System] fn GetNamedPipeClientComputerNameA(Pipe: Win32.Foundation.HANDLE, ClientComputerName: *utf8, ClientComputerNameLength: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientprocessid
+[Export("KERNEL32.dll"), System] fn GetNamedPipeClientProcessId(Pipe: Win32.Foundation.HANDLE, ClientProcessId: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeclientsessionid
+[Export("KERNEL32.dll"), System] fn GetNamedPipeClientSessionId(Pipe: Win32.Foundation.HANDLE, ClientSessionId: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserverprocessid
+[Export("KERNEL32.dll"), System] fn GetNamedPipeServerProcessId(Pipe: Win32.Foundation.HANDLE, ServerProcessId: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winbase/nf-winbase-getnamedpipeserversessionid
+[Export("KERNEL32.dll"), System] fn GetNamedPipeServerSessionId(Pipe: Win32.Foundation.HANDLE, ServerSessionId: *u32) Win32.Foundation.BOOL;

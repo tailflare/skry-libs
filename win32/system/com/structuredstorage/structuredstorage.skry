@@ -1,0 +1,895 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Com.StructuredStorage;
+
+enum PROPSPEC_KIND: u32 {
+    PRSPEC_LPWSTR = 0,
+    PRSPEC_PROPID = 1,
+}
+
+enum STGFMT: u32 {
+    STGFMT_STORAGE = 0,
+    STGFMT_NATIVE = 1,
+    STGFMT_FILE = 3,
+    STGFMT_ANY = 4,
+    STGFMT_DOCFILE = 5,
+    STGFMT_DOCUMENT = 0,
+}
+
+const PROPSETFLAG_DEFAULT: u32 = 0;
+const PROPSETFLAG_NONSIMPLE: u32 = 1;
+const PROPSETFLAG_ANSI: u32 = 2;
+const PROPSETFLAG_UNBUFFERED: u32 = 4;
+const PROPSETFLAG_CASE_SENSITIVE: u32 = 8;
+const PROPSET_BEHAVIOR_CASE_SENSITIVE: u32 = 1;
+const PID_DICTIONARY: u32 = 0;
+const PID_CODEPAGE: u32 = 1;
+const PID_FIRST_USABLE: u32 = 2;
+const PID_FIRST_NAME_DEFAULT: u32 = 4095;
+const PID_LOCALE: u32 = 2147483648;
+const PID_MODIFY_TIME: u32 = 2147483649;
+const PID_SECURITY: u32 = 2147483650;
+const PID_BEHAVIOR: u32 = 2147483651;
+const PID_ILLEGAL: u32 = 4294967295;
+const PID_MIN_READONLY: u32 = 2147483648;
+const PID_MAX_READONLY: u32 = 3221225471;
+const PRSPEC_INVALID: u32 = 4294967295;
+const PROPSETHDR_OSVERSION_UNKNOWN: u32 = 4294967295;
+const PIDDI_THUMBNAIL: i32 = 2;
+const PIDSI_TITLE: i32 = 2;
+const PIDSI_SUBJECT: i32 = 3;
+const PIDSI_AUTHOR: i32 = 4;
+const PIDSI_KEYWORDS: i32 = 5;
+const PIDSI_COMMENTS: i32 = 6;
+const PIDSI_TEMPLATE: i32 = 7;
+const PIDSI_LASTAUTHOR: i32 = 8;
+const PIDSI_REVNUMBER: i32 = 9;
+const PIDSI_EDITTIME: i32 = 10;
+const PIDSI_LASTPRINTED: i32 = 11;
+const PIDSI_CREATE_DTM: i32 = 12;
+const PIDSI_LASTSAVE_DTM: i32 = 13;
+const PIDSI_PAGECOUNT: i32 = 14;
+const PIDSI_WORDCOUNT: i32 = 15;
+const PIDSI_CHARCOUNT: i32 = 16;
+const PIDSI_THUMBNAIL: i32 = 17;
+const PIDSI_APPNAME: i32 = 18;
+const PIDSI_DOC_SECURITY: i32 = 19;
+const PIDDSI_CATEGORY: u32 = 2;
+const PIDDSI_PRESFORMAT: u32 = 3;
+const PIDDSI_BYTECOUNT: u32 = 4;
+const PIDDSI_LINECOUNT: u32 = 5;
+const PIDDSI_PARCOUNT: u32 = 6;
+const PIDDSI_SLIDECOUNT: u32 = 7;
+const PIDDSI_NOTECOUNT: u32 = 8;
+const PIDDSI_HIDDENCOUNT: u32 = 9;
+const PIDDSI_MMCLIPCOUNT: u32 = 10;
+const PIDDSI_SCALE: u32 = 11;
+const PIDDSI_HEADINGPAIR: u32 = 12;
+const PIDDSI_DOCPARTS: u32 = 13;
+const PIDDSI_MANAGER: u32 = 14;
+const PIDDSI_COMPANY: u32 = 15;
+const PIDDSI_LINKSDIRTY: u32 = 16;
+const PIDMSI_EDITOR: i32 = 2;
+const PIDMSI_SUPPLIER: i32 = 3;
+const PIDMSI_SOURCE: i32 = 4;
+const PIDMSI_SEQUENCE_NO: i32 = 5;
+const PIDMSI_PROJECT: i32 = 6;
+const PIDMSI_STATUS: i32 = 7;
+const PIDMSI_OWNER: i32 = 8;
+const PIDMSI_RATING: i32 = 9;
+const PIDMSI_PRODUCTION: i32 = 10;
+const PIDMSI_COPYRIGHT: i32 = 11;
+const CWCSTORAGENAME: u32 = 32;
+const STGOPTIONS_VERSION: u32 = 1;
+const CCH_MAX_PROPSTG_NAME: u32 = 31;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetinstancefromfile
+[Export("OLE32.dll"), System] fn CoGetInstanceFromFile(pServerInfo: ?*Win32.System.Com.COSERVERINFO, pClsid: ?*Guid, punkOuter: ?*Win32.System.Com.IUnknown, dwClsCtx: Win32.System.Com.CLSCTX, grfMode: u32, pwszName: *utf16, dwCount: u32, pResults: *Win32.System.Com.MULTI_QI) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-cogetinstancefromistorage
+[Export("OLE32.dll"), System] fn CoGetInstanceFromIStorage(pServerInfo: ?*Win32.System.Com.COSERVERINFO, pClsid: ?*Guid, punkOuter: ?*Win32.System.Com.IUnknown, dwClsCtx: Win32.System.Com.CLSCTX, pstg: *IStorage, dwCount: u32, pResults: *Win32.System.Com.MULTI_QI) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-stgopenasyncdocfileonifilllockbytes
+[Export("ole32.dll"), System] fn StgOpenAsyncDocfileOnIFillLockBytes(pflb: *IFillLockBytes, grfMode: u32, asyncFlags: u32, ppstgOpen: **IStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-stggetifilllockbytesonilockbytes
+[Export("ole32.dll"), System] fn StgGetIFillLockBytesOnILockBytes(pilb: *ILockBytes, ppflb: **IFillLockBytes) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-stggetifilllockbytesonfile
+[Export("ole32.dll"), System] fn StgGetIFillLockBytesOnFile(pwcsName: osstring, ppflb: **IFillLockBytes) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-stgopenlayoutdocfile
+[Export("dflayout.dll"), System] fn StgOpenLayoutDocfile(pwcsDfName: osstring, grfMode: u32, reserved: u32, ppstgOpen: **IStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-createstreamonhglobal
+[Export("OLE32.dll"), System] fn CreateStreamOnHGlobal(hGlobal: Win32.Foundation.HGLOBAL, fDeleteOnRelease: Win32.Foundation.BOOL, ppstm: **Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-gethglobalfromstream
+[Export("OLE32.dll"), System] fn GetHGlobalFromStream(pstm: *Win32.System.Com.IStream, phglobal: *Win32.Foundation.HGLOBAL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cogetinterfaceandreleasestream
+[Export("OLE32.dll"), System] fn CoGetInterfaceAndReleaseStream(pStm: *Win32.System.Com.IStream, iid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-propvariantcopy
+[Export("OLE32.dll"), System] fn PropVariantCopy(pvarDest: *PROPVARIANT, pvarSrc: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-propvariantclear
+[Export("OLE32.dll"), System] fn PropVariantClear(pvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-freepropvariantarray
+[Export("OLE32.dll"), System] fn FreePropVariantArray(cVariants: u32, rgvars: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgcreatedocfile
+[Export("OLE32.dll"), System] fn StgCreateDocfile(pwcsName: ?osstring, grfMode: Win32.System.Com.STGM, reserved: u32, ppstgOpen: **IStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgcreatedocfileonilockbytes
+[Export("OLE32.dll"), System] fn StgCreateDocfileOnILockBytes(plkbyt: *ILockBytes, grfMode: Win32.System.Com.STGM, reserved: u32, ppstgOpen: **IStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgopenstorage
+[Export("OLE32.dll"), System] fn StgOpenStorage(pwcsName: ?osstring, pstgPriority: ?*IStorage, grfMode: Win32.System.Com.STGM, snbExclude: ?**u16, reserved: u32, ppstgOpen: **IStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgopenstorageonilockbytes
+[Export("OLE32.dll"), System] fn StgOpenStorageOnILockBytes(plkbyt: *ILockBytes, pstgPriority: ?*IStorage, grfMode: Win32.System.Com.STGM, snbExclude: ?**u16, reserved: u32, ppstgOpen: **IStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgisstoragefile
+[Export("OLE32.dll"), System] fn StgIsStorageFile(pwcsName: osstring) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgisstorageilockbytes
+[Export("OLE32.dll"), System] fn StgIsStorageILockBytes(plkbyt: *ILockBytes) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgsettimes
+[Export("OLE32.dll"), System] fn StgSetTimes(lpszName: osstring, pctime: ?*Win32.Foundation.FILETIME, patime: ?*Win32.Foundation.FILETIME, pmtime: ?*Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgcreatestorageex
+[Export("OLE32.dll"), System] fn StgCreateStorageEx(pwcsName: ?osstring, grfMode: Win32.System.Com.STGM, stgfmt: STGFMT, grfAttrs: u32, pStgOptions: ?*STGOPTIONS, pSecurityDescriptor: Win32.Security.PSECURITY_DESCRIPTOR, riid: *Guid, ppObjectOpen: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgopenstorageex
+[Export("OLE32.dll"), System] fn StgOpenStorageEx(pwcsName: osstring, grfMode: Win32.System.Com.STGM, stgfmt: STGFMT, grfAttrs: u32, pStgOptions: ?*STGOPTIONS, pSecurityDescriptor: Win32.Security.PSECURITY_DESCRIPTOR, riid: *Guid, ppObjectOpen: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgcreatepropstg
+[Export("OLE32.dll"), System] fn StgCreatePropStg(pUnk: *Win32.System.Com.IUnknown, fmtid: *Guid, pclsid: *Guid, grfFlags: u32, dwReserved: u32, ppPropStg: **IPropertyStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgopenpropstg
+[Export("OLE32.dll"), System] fn StgOpenPropStg(pUnk: *Win32.System.Com.IUnknown, fmtid: *Guid, grfFlags: u32, dwReserved: u32, ppPropStg: **IPropertyStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-stgcreatepropsetstg
+[Export("OLE32.dll"), System] fn StgCreatePropSetStg(pStorage: *IStorage, dwReserved: u32, ppPropSetStg: **IPropertySetStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-fmtidtopropstgname
+[Export("OLE32.dll"), System] fn FmtIdToPropStgName(pfmtid: *Guid, oszName: *utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-propstgnametofmtid
+[Export("OLE32.dll"), System] fn PropStgNameToFmtId(oszName: osstring, pfmtid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-readclassstg
+[Export("OLE32.dll"), System] fn ReadClassStg(pStg: *IStorage, pclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-writeclassstg
+[Export("OLE32.dll"), System] fn WriteClassStg(pStg: *IStorage, rclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-readclassstm
+[Export("OLE32.dll"), System] fn ReadClassStm(pStm: *Win32.System.Com.IStream, pclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-writeclassstm
+[Export("OLE32.dll"), System] fn WriteClassStm(pStm: *Win32.System.Com.IStream, rclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-gethglobalfromilockbytes
+[Export("OLE32.dll"), System] fn GetHGlobalFromILockBytes(plkbyt: *ILockBytes, phglobal: *Win32.Foundation.HGLOBAL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-createilockbytesonhglobal
+[Export("OLE32.dll"), System] fn CreateILockBytesOnHGlobal(hGlobal: Win32.Foundation.HGLOBAL, fDeleteOnRelease: Win32.Foundation.BOOL, pplkbyt: **ILockBytes) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/coml2api/nf-coml2api-getconvertstg
+[Export("OLE32.dll"), System] fn GetConvertStg(pStg: *IStorage) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propidl/nf-propidl-stgconvertvarianttoproperty
+[Export("ole32.dll"), System] fn StgConvertVariantToProperty(pvar: *PROPVARIANT, CodePage: u16, pprop: ?*SERIALIZEDPROPERTYVALUE, pcb: *u32, pid: u32, fReserved: Win32.Foundation.BOOLEAN, pcIndirect: ?*u32) ?*SERIALIZEDPROPERTYVALUE;
+/// https://learn.microsoft.com/windows/win32/api/propidl/nf-propidl-stgconvertpropertytovariant
+[Export("ole32.dll"), System] fn StgConvertPropertyToVariant(pprop: *SERIALIZEDPROPERTYVALUE, CodePage: u16, pvar: *PROPVARIANT, pma: *IMemoryAllocator) Win32.Foundation.BOOLEAN;
+/// https://learn.microsoft.com/windows/win32/api/propapi/nf-propapi-stgpropertylengthasvariant
+[Export("ole32.dll"), System] fn StgPropertyLengthAsVariant(pProp: *SERIALIZEDPROPERTYVALUE, cbProp: u32, CodePage: u16, bReserved: u8) u32;
+/// https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-writefmtusertypestg
+[Export("OLE32.dll"), System] fn WriteFmtUserTypeStg(pstg: *IStorage, cf: u16, lpszUserType: *utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-readfmtusertypestg
+[Export("OLE32.dll"), System] fn ReadFmtUserTypeStg(pstg: *IStorage, pcf: *u16, lplpszUserType: ?**utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-oleconvertolestreamtoistorage
+[Export("ole32.dll"), System] fn OleConvertOLESTREAMToIStorage(lpolestream: *OLESTREAM, pstg: *IStorage, ptd: *Win32.System.Com.DVTARGETDEVICE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-oleconvertistoragetoolestream
+[Export("ole32.dll"), System] fn OleConvertIStorageToOLESTREAM(pstg: *IStorage, lpolestream: *OLESTREAM) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-setconvertstg
+[Export("OLE32.dll"), System] fn SetConvertStg(pStg: *IStorage, fConvert: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-oleconvertistoragetoolestreamex
+[Export("ole32.dll"), System] fn OleConvertIStorageToOLESTREAMEx(pstg: *IStorage, cfFormat: u16, lWidth: i32, lHeight: i32, dwSize: u32, pmedium: *Win32.System.Com.STGMEDIUM, polestm: *OLESTREAM) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/ole2/nf-ole2-oleconvertolestreamtoistorageex
+[Export("ole32.dll"), System] fn OleConvertOLESTREAMToIStorageEx(polestm: *OLESTREAM, pstg: *IStorage, pcfFormat: *u16, plwWidth: *i32, plHeight: *i32, pdwSize: *u32, pmedium: *Win32.System.Com.STGMEDIUM) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-propvarianttowinrtpropertyvalue
+[Export("PROPSYS.dll"), System] fn PropVariantToWinRTPropertyValue(propvar: *PROPVARIANT, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-winrtpropertyvaluetopropvariant
+[Export("PROPSYS.dll"), System] fn WinRTPropertyValueToPropVariant(punkPropertyValue: ?*Win32.System.Com.IUnknown, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromresource
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromResource(hinst: Win32.Foundation.HINSTANCE, id: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrombuffer
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromBuffer(pv: *void, cb: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromclsid
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromCLSID(clsid: *Guid, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromguidasstring
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromGUIDAsString(guid: *Guid, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromfiletime
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromFileTime(pftIn: *Win32.Foundation.FILETIME, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrompropvariantvectorelem
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromPropVariantVectorElem(propvarIn: *PROPVARIANT, iElem: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantvectorfrompropvariant
+[Export("PROPSYS.dll"), System] fn InitPropVariantVectorFromPropVariant(propvarSingle: *PROPVARIANT, ppropvarVector: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfrombooleanvector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromBooleanVector(prgf: ?*Win32.Foundation.BOOL, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint16vector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromInt16Vector(prgn: ?*i16, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint16vector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromUInt16Vector(prgn: ?*u16, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint32vector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromInt32Vector(prgn: ?*i32, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint32vector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromUInt32Vector(prgn: ?*u32, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromint64vector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromInt64Vector(prgn: ?*i64, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromuint64vector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromUInt64Vector(prgn: ?*u64, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromdoublevector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromDoubleVector(prgn: ?*f64, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromfiletimevector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromFileTimeVector(prgft: ?*Win32.Foundation.FILETIME, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromstringvector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromStringVector(prgsz: ?**utf16, cElems: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-initpropvariantfromstringasvector
+[Export("PROPSYS.dll"), System] fn InitPropVariantFromStringAsVector(psz: ?osstring, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanwithdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToBooleanWithDefault(propvarIn: *PROPVARIANT, fDefault: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16withdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToInt16WithDefault(propvarIn: *PROPVARIANT, iDefault: i16) i16;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16withdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt16WithDefault(propvarIn: *PROPVARIANT, uiDefault: u16) u16;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32withdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToInt32WithDefault(propvarIn: *PROPVARIANT, lDefault: i32) i32;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32withdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt32WithDefault(propvarIn: *PROPVARIANT, ulDefault: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64withdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToInt64WithDefault(propvarIn: *PROPVARIANT, llDefault: i64) i64;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64withdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt64WithDefault(propvarIn: *PROPVARIANT, ullDefault: u64) u64;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublewithdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToDoubleWithDefault(propvarIn: *PROPVARIANT, dblDefault: f64) f64;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringwithdefault
+[Export("PROPSYS.dll"), System] fn PropVariantToStringWithDefault(propvarIn: *PROPVARIANT, pszDefault: ?osstring) ?*utf16;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoboolean
+[Export("PROPSYS.dll"), System] fn PropVariantToBoolean(propvarIn: *PROPVARIANT, pfRet: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16
+[Export("PROPSYS.dll"), System] fn PropVariantToInt16(propvarIn: *PROPVARIANT, piRet: *i16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt16(propvarIn: *PROPVARIANT, puiRet: *u16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32
+[Export("PROPSYS.dll"), System] fn PropVariantToInt32(propvarIn: *PROPVARIANT, plRet: *i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt32(propvarIn: *PROPVARIANT, pulRet: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64
+[Export("PROPSYS.dll"), System] fn PropVariantToInt64(propvarIn: *PROPVARIANT, pllRet: *i64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt64(propvarIn: *PROPVARIANT, pullRet: *u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodouble
+[Export("PROPSYS.dll"), System] fn PropVariantToDouble(propvarIn: *PROPVARIANT, pdblRet: *f64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobuffer
+[Export("PROPSYS.dll"), System] fn PropVariantToBuffer(propvar: *PROPVARIANT, pv: *void, cb: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostring
+[Export("PROPSYS.dll"), System] fn PropVariantToString(propvar: *PROPVARIANT, psz: *utf16, cch: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoguid
+[Export("PROPSYS.dll"), System] fn PropVariantToGUID(propvar: *PROPVARIANT, pguid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringalloc
+[Export("PROPSYS.dll"), System] fn PropVariantToStringAlloc(propvar: *PROPVARIANT, ppszOut: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobstr
+[Export("PROPSYS.dll"), System] fn PropVariantToBSTR(propvar: *PROPVARIANT, pbstrOut: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletime
+[Export("PROPSYS.dll"), System] fn PropVariantToFileTime(propvar: *PROPVARIANT, pstfOut: Win32.System.Variant.PSTIME_FLAGS, pftOut: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetelementcount
+[Export("PROPSYS.dll"), System] fn PropVariantGetElementCount(propvar: *PROPVARIANT) u32;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanvector
+[Export("PROPSYS.dll"), System] fn PropVariantToBooleanVector(propvar: *PROPVARIANT, prgf: *Win32.Foundation.BOOL, crgf: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16vector
+[Export("PROPSYS.dll"), System] fn PropVariantToInt16Vector(propvar: *PROPVARIANT, prgn: *i16, crgn: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16vector
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt16Vector(propvar: *PROPVARIANT, prgn: *u16, crgn: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32vector
+[Export("PROPSYS.dll"), System] fn PropVariantToInt32Vector(propvar: *PROPVARIANT, prgn: *i32, crgn: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32vector
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt32Vector(propvar: *PROPVARIANT, prgn: *u32, crgn: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64vector
+[Export("PROPSYS.dll"), System] fn PropVariantToInt64Vector(propvar: *PROPVARIANT, prgn: *i64, crgn: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64vector
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt64Vector(propvar: *PROPVARIANT, prgn: *u64, crgn: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublevector
+[Export("PROPSYS.dll"), System] fn PropVariantToDoubleVector(propvar: *PROPVARIANT, prgn: *f64, crgn: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletimevector
+[Export("PROPSYS.dll"), System] fn PropVariantToFileTimeVector(propvar: *PROPVARIANT, prgft: *Win32.Foundation.FILETIME, crgft: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringvector
+[Export("PROPSYS.dll"), System] fn PropVariantToStringVector(propvar: *PROPVARIANT, prgsz: **utf16, crgsz: u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttobooleanvectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToBooleanVectorAlloc(propvar: *PROPVARIANT, pprgf: **Win32.Foundation.BOOL, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint16vectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToInt16VectorAlloc(propvar: *PROPVARIANT, pprgn: **i16, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint16vectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt16VectorAlloc(propvar: *PROPVARIANT, pprgn: **u16, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint32vectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToInt32VectorAlloc(propvar: *PROPVARIANT, pprgn: **i32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint32vectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt32VectorAlloc(propvar: *PROPVARIANT, pprgn: **u32, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttoint64vectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToInt64VectorAlloc(propvar: *PROPVARIANT, pprgn: **i64, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttouint64vectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToUInt64VectorAlloc(propvar: *PROPVARIANT, pprgn: **u64, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttodoublevectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToDoubleVectorAlloc(propvar: *PROPVARIANT, pprgn: **f64, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttofiletimevectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToFileTimeVectorAlloc(propvar: *PROPVARIANT, pprgft: **Win32.Foundation.FILETIME, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttostringvectoralloc
+[Export("PROPSYS.dll"), System] fn PropVariantToStringVectorAlloc(propvar: *PROPVARIANT, pprgsz: ***utf16, pcElem: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetbooleanelem
+[Export("PROPSYS.dll"), System] fn PropVariantGetBooleanElem(propvar: *PROPVARIANT, iElem: u32, pfVal: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint16elem
+[Export("PROPSYS.dll"), System] fn PropVariantGetInt16Elem(propvar: *PROPVARIANT, iElem: u32, pnVal: *i16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint16elem
+[Export("PROPSYS.dll"), System] fn PropVariantGetUInt16Elem(propvar: *PROPVARIANT, iElem: u32, pnVal: *u16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint32elem
+[Export("PROPSYS.dll"), System] fn PropVariantGetInt32Elem(propvar: *PROPVARIANT, iElem: u32, pnVal: *i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint32elem
+[Export("PROPSYS.dll"), System] fn PropVariantGetUInt32Elem(propvar: *PROPVARIANT, iElem: u32, pnVal: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetint64elem
+[Export("PROPSYS.dll"), System] fn PropVariantGetInt64Elem(propvar: *PROPVARIANT, iElem: u32, pnVal: *i64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetuint64elem
+[Export("PROPSYS.dll"), System] fn PropVariantGetUInt64Elem(propvar: *PROPVARIANT, iElem: u32, pnVal: *u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetdoubleelem
+[Export("PROPSYS.dll"), System] fn PropVariantGetDoubleElem(propvar: *PROPVARIANT, iElem: u32, pnVal: *f64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetfiletimeelem
+[Export("PROPSYS.dll"), System] fn PropVariantGetFileTimeElem(propvar: *PROPVARIANT, iElem: u32, pftVal: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantgetstringelem
+[Export("PROPSYS.dll"), System] fn PropVariantGetStringElem(propvar: *PROPVARIANT, iElem: u32, ppszVal: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-clearpropvariantarray
+[Export("PROPSYS.dll"), System] fn ClearPropVariantArray(rgPropVar: *PROPVARIANT, cVars: u32) void;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantcompareex
+[Export("PROPSYS.dll"), System] fn PropVariantCompareEx(propvar1: *PROPVARIANT, propvar2: *PROPVARIANT, unit: PROPVAR_COMPARE_UNIT, flags: PROPVAR_COMPARE_FLAGS) i32;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvariantchangetype
+[Export("PROPSYS.dll"), System] fn PropVariantChangeType(ppropvarDest: *PROPVARIANT, propvarSrc: *PROPVARIANT, flags: PROPVAR_CHANGE_FLAGS, vt: Win32.System.Variant.VARENUM) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-propvarianttovariant
+[Export("PROPSYS.dll"), System] fn PropVariantToVariant(pPropVar: *PROPVARIANT, pVar: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-varianttopropvariant
+[Export("PROPSYS.dll"), System] fn VariantToPropVariant(pVar: *Win32.System.Variant.VARIANT, pPropVar: *PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-stgserializepropvariant
+[Export("PROPSYS.dll"), System] fn StgSerializePropVariant(ppropvar: *PROPVARIANT, ppProp: **SERIALIZEDPROPERTYVALUE, pcb: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/nf-propvarutil-stgdeserializepropvariant
+[Export("PROPSYS.dll"), System] fn StgDeserializePropVariant(pprop: *SERIALIZEDPROPERTYVALUE, cbMax: u32, ppropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/wtypes/ne-wtypes-stgmove
+enum STGMOVE: i32 {
+    STGMOVE_MOVE = 0,
+    STGMOVE_COPY = 1,
+    STGMOVE_SHALLOWCOPY = 2,
+}
+
+struct BSTRBLOB {
+    cbSize: u32,
+    pData: ?*u8,
+}
+
+struct CLIPDATA {
+    cbSize: u32,
+    ulClipFmt: i32,
+    pClipData: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ienumstatstg
+[Iid("0000000d-0000-0000-c000-000000000046")]
+trait IEnumSTATSTG: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumstatstg-next
+    fn Next(celt: u32, rgelt: *Win32.System.Com.STATSTG, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumstatstg-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumstatstg-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ienumstatstg-clone
+    fn Clone(ppenum: **IEnumSTATSTG) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ns-objidl-remsnb
+struct RemSNB {
+    ulCntStr: u32,
+    ulCntChar: u32,
+    rgString: [1]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-istorage
+[Iid("0000000b-0000-0000-c000-000000000046")]
+trait IStorage: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-createstream
+    fn CreateStream(pwcsName: osstring, grfMode: Win32.System.Com.STGM, reserved1: u32, reserved2: u32, ppstm: **Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-openstream
+    fn OpenStream(pwcsName: osstring, reserved1: ?*void, grfMode: Win32.System.Com.STGM, reserved2: u32, ppstm: **Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-createstorage
+    fn CreateStorage(pwcsName: osstring, grfMode: Win32.System.Com.STGM, reserved1: u32, reserved2: u32, ppstg: **IStorage) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-openstorage
+    fn OpenStorage(pwcsName: osstring, pstgPriority: *IStorage, grfMode: Win32.System.Com.STGM, snbExclude: **u16, reserved: u32, ppstg: **IStorage) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-copyto
+    fn CopyTo(ciidExclude: u32, rgiidExclude: ?*Guid, snbExclude: ?**u16, pstgDest: *IStorage) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-moveelementto
+    fn MoveElementTo(pwcsName: osstring, pstgDest: *IStorage, pwcsNewName: osstring, grfFlags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-commit
+    fn Commit(grfCommitFlags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-revert
+    fn Revert() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-enumelements
+    fn EnumElements(reserved1: u32, reserved2: ?*void, reserved3: u32, ppenum: **IEnumSTATSTG) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-destroyelement
+    fn DestroyElement(pwcsName: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-renameelement
+    fn RenameElement(pwcsOldName: osstring, pwcsNewName: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-setelementtimes
+    fn SetElementTimes(pwcsName: osstring, pctime: *Win32.Foundation.FILETIME, patime: *Win32.Foundation.FILETIME, pmtime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-setclass
+    fn SetClass(clsid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-setstatebits
+    fn SetStateBits(grfStateBits: u32, grfMask: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-istorage-stat
+    fn Stat(pstatstg: *Win32.System.Com.STATSTG, grfStatFlag: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ipersiststorage
+[Iid("0000010a-0000-0000-c000-000000000046")]
+trait IPersistStorage: Win32.System.Com.IPersist {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststorage-isdirty
+    fn IsDirty() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststorage-initnew
+    fn InitNew(pStg: *IStorage) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststorage-load
+    fn Load(pStg: *IStorage) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststorage-save
+    fn Save(pStgSave: *IStorage, fSameAsLoad: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststorage-savecompleted
+    fn SaveCompleted(pStgNew: *IStorage) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ipersiststorage-handsoffstorage
+    fn HandsOffStorage() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ilockbytes
+[Iid("0000000a-0000-0000-c000-000000000046")]
+trait ILockBytes: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilockbytes-readat
+    fn ReadAt(ulOffset: u64, pv: *void, cb: u32, pcbRead: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilockbytes-writeat
+    fn WriteAt(ulOffset: u64, pv: *void, cb: u32, pcbWritten: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilockbytes-flush
+    fn Flush() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilockbytes-setsize
+    fn SetSize(cb: u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilockbytes-lockregion
+    fn LockRegion(libOffset: u64, cb: u64, dwLockType: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilockbytes-unlockregion
+    fn UnlockRegion(libOffset: u64, cb: u64, dwLockType: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilockbytes-stat
+    fn Stat(pstatstg: *Win32.System.Com.STATSTG, grfStatFlag: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-irootstorage
+[Iid("00000012-0000-0000-c000-000000000046")]
+trait IRootStorage: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-irootstorage-switchtofile
+    fn SwitchToFile(pszFile: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ifilllockbytes
+[Iid("99caf010-415e-11cf-8814-00aa00b569f5")]
+trait IFillLockBytes: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ifilllockbytes-fillappend
+    fn FillAppend(pv: *void, cb: u32, pcbWritten: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ifilllockbytes-fillat
+    fn FillAt(ulOffset: u64, pv: *void, cb: u32, pcbWritten: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ifilllockbytes-setfillsize
+    fn SetFillSize(ulSize: u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ifilllockbytes-terminate
+    fn Terminate(bCanceled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-ilayoutstorage
+[Iid("0e6d4d90-6738-11cf-9608-00aa00680db4")]
+trait ILayoutStorage: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilayoutstorage-layoutscript
+    fn LayoutScript(pStorageLayout: *Win32.System.Com.StorageLayout, nEntries: u32, glfInterleavedFlag: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilayoutstorage-beginmonitor
+    fn BeginMonitor() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilayoutstorage-endmonitor
+    fn EndMonitor() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilayoutstorage-relayoutdocfile
+    fn ReLayoutDocfile(pwcsNewDfName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-ilayoutstorage-relayoutdocfileonilockbytes
+    fn ReLayoutDocfileOnILockBytes(pILockBytes: *ILockBytes) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-idirectwriterlock
+[Iid("0e6d4d92-6738-11cf-9608-00aa00680db4")]
+trait IDirectWriterLock: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idirectwriterlock-waitforwriteaccess
+    fn WaitForWriteAccess(dwTimeout: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idirectwriterlock-releasewriteaccess
+    fn ReleaseWriteAccess() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-idirectwriterlock-havewriteaccess
+    fn HaveWriteAccess() Win32.Foundation.HRESULT;
+}
+
+struct VERSIONEDSTREAM {
+    guidVersion: Guid,
+    pStream: ?*Win32.System.Com.IStream,
+}
+
+struct CAC {
+    cElems: u32,
+    pElems: ?*utf8,
+}
+
+struct CAUB {
+    cElems: u32,
+    pElems: ?*u8,
+}
+
+struct CAI {
+    cElems: u32,
+    pElems: ?*i16,
+}
+
+struct CAUI {
+    cElems: u32,
+    pElems: ?*u16,
+}
+
+struct CAL {
+    cElems: u32,
+    pElems: ?*i32,
+}
+
+struct CAUL {
+    cElems: u32,
+    pElems: ?*u32,
+}
+
+struct CAFLT {
+    cElems: u32,
+    pElems: ?*f32,
+}
+
+struct CADBL {
+    cElems: u32,
+    pElems: ?*f64,
+}
+
+struct CACY {
+    cElems: u32,
+    pElems: ?*Win32.System.Com.CY,
+}
+
+struct CADATE {
+    cElems: u32,
+    pElems: ?*f64,
+}
+
+struct CABSTR {
+    cElems: u32,
+    pElems: ?**utf16,
+}
+
+struct CABSTRBLOB {
+    cElems: u32,
+    pElems: ?*BSTRBLOB,
+}
+
+struct CABOOL {
+    cElems: u32,
+    pElems: ?*Win32.Foundation.VARIANT_BOOL,
+}
+
+struct CASCODE {
+    cElems: u32,
+    pElems: ?*i32,
+}
+
+struct CAPROPVARIANT {
+    cElems: u32,
+    pElems: ?*PROPVARIANT,
+}
+
+struct CAH {
+    cElems: u32,
+    pElems: ?*i64,
+}
+
+struct CAUH {
+    cElems: u32,
+    pElems: ?*u64,
+}
+
+struct CALPSTR {
+    cElems: u32,
+    pElems: ?**utf8,
+}
+
+struct CALPWSTR {
+    cElems: u32,
+    pElems: ?**utf16,
+}
+
+struct CAFILETIME {
+    cElems: u32,
+    pElems: ?*Win32.Foundation.FILETIME,
+}
+
+struct CACLIPDATA {
+    cElems: u32,
+    pElems: ?*CLIPDATA,
+}
+
+struct CACLSID {
+    cElems: u32,
+    pElems: ?*Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-propvariant
+struct PROPVARIANT {
+    Anonymous: PROPVARIANT_Anonymous,
+}
+
+union PROPVARIANT_Anonymous {
+    Anonymous: PROPVARIANT_Anonymous_Anonymous,
+    decVal: Win32.Foundation.DECIMAL,
+}
+
+struct PROPVARIANT_Anonymous_Anonymous {
+    vt: Win32.System.Variant.VARENUM,
+    wReserved1: u16,
+    wReserved2: u16,
+    wReserved3: u16,
+    Anonymous: PROPVARIANT_Anonymous_Anonymous_Anonymous,
+}
+
+union PROPVARIANT_Anonymous_Anonymous_Anonymous {
+    cVal: Win32.Foundation.CHAR,
+    bVal: u8,
+    iVal: i16,
+    uiVal: u16,
+    lVal: i32,
+    ulVal: u32,
+    intVal: i32,
+    uintVal: u32,
+    hVal: i64,
+    uhVal: u64,
+    fltVal: f32,
+    dblVal: f64,
+    boolVal: Win32.Foundation.VARIANT_BOOL,
+    __OBSOLETE__VARIANT_BOOL: Win32.Foundation.VARIANT_BOOL,
+    scode: i32,
+    cyVal: Win32.System.Com.CY,
+    date: f64,
+    filetime: Win32.Foundation.FILETIME,
+    puuid: ?*Guid,
+    pclipdata: ?*CLIPDATA,
+    bstrVal: ?*utf16,
+    bstrblobVal: BSTRBLOB,
+    blob: Win32.System.Com.BLOB,
+    pszVal: ?*utf8,
+    pwszVal: ?*utf16,
+    punkVal: ?*Win32.System.Com.IUnknown,
+    pdispVal: ?*Win32.System.Com.IDispatch,
+    pStream: ?*Win32.System.Com.IStream,
+    pStorage: ?*IStorage,
+    pVersionedStream: ?*VERSIONEDSTREAM,
+    parray: ?*Win32.System.Com.SAFEARRAY,
+    cac: CAC,
+    caub: CAUB,
+    cai: CAI,
+    caui: CAUI,
+    cal: CAL,
+    caul: CAUL,
+    cah: CAH,
+    cauh: CAUH,
+    caflt: CAFLT,
+    cadbl: CADBL,
+    cabool: CABOOL,
+    cascode: CASCODE,
+    cacy: CACY,
+    cadate: CADATE,
+    cafiletime: CAFILETIME,
+    cauuid: CACLSID,
+    caclipdata: CACLIPDATA,
+    cabstr: CABSTR,
+    cabstrblob: CABSTRBLOB,
+    calpstr: CALPSTR,
+    calpwstr: CALPWSTR,
+    capropvar: CAPROPVARIANT,
+    pcVal: ?*utf8,
+    pbVal: ?*u8,
+    piVal: ?*i16,
+    puiVal: ?*u16,
+    plVal: ?*i32,
+    pulVal: ?*u32,
+    pintVal: ?*i32,
+    puintVal: ?*u32,
+    pfltVal: ?*f32,
+    pdblVal: ?*f64,
+    pboolVal: ?*Win32.Foundation.VARIANT_BOOL,
+    pdecVal: ?*Win32.Foundation.DECIMAL,
+    pscode: ?*i32,
+    pcyVal: ?*Win32.System.Com.CY,
+    pdate: ?*f64,
+    pbstrVal: ?**utf16,
+    ppunkVal: ?**Win32.System.Com.IUnknown,
+    ppdispVal: ?**Win32.System.Com.IDispatch,
+    pparray: ?**Win32.System.Com.SAFEARRAY,
+    pvarVal: ?*PROPVARIANT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-propspec
+struct PROPSPEC {
+    ulKind: PROPSPEC_KIND,
+    Anonymous: PROPSPEC_Anonymous,
+}
+
+union PROPSPEC_Anonymous {
+    propid: u32,
+    lpwstr: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-statpropstg
+struct STATPROPSTG {
+    lpwstrName: ?*utf16,
+    propid: u32,
+    vt: Win32.System.Variant.VARENUM,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidlbase/ns-propidlbase-statpropsetstg
+struct STATPROPSETSTG {
+    fmtid: Guid,
+    clsid: Guid,
+    grfFlags: u32,
+    mtime: Win32.Foundation.FILETIME,
+    ctime: Win32.Foundation.FILETIME,
+    atime: Win32.Foundation.FILETIME,
+    dwOSVersion: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidlbase/nn-propidlbase-ipropertystorage
+[Iid("00000138-0000-0000-c000-000000000046")]
+trait IPropertyStorage: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-readmultiple
+    fn ReadMultiple(cpspec: u32, rgpspec: *PROPSPEC, rgpropvar: *PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-writemultiple
+    fn WriteMultiple(cpspec: u32, rgpspec: *PROPSPEC, rgpropvar: *PROPVARIANT, propidNameFirst: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-deletemultiple
+    fn DeleteMultiple(cpspec: u32, rgpspec: *PROPSPEC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-readpropertynames
+    fn ReadPropertyNames(cpropid: u32, rgpropid: *u32, rglpwstrName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-writepropertynames
+    fn WritePropertyNames(cpropid: u32, rgpropid: *u32, rglpwstrName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-deletepropertynames
+    fn DeletePropertyNames(cpropid: u32, rgpropid: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-commit
+    fn Commit(grfCommitFlags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-revert
+    fn Revert() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-enum
+    fn Enum(ppenum: **IEnumSTATPROPSTG) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-settimes
+    fn SetTimes(pctime: *Win32.Foundation.FILETIME, patime: *Win32.Foundation.FILETIME, pmtime: *Win32.Foundation.FILETIME) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-setclass
+    fn SetClass(clsid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ipropertystorage-stat
+    fn Stat(pstatpsstg: *STATPROPSETSTG) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidl/nn-propidl-ipropertysetstorage
+[Iid("0000013a-0000-0000-c000-000000000046")]
+trait IPropertySetStorage: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propidl/nf-propidl-ipropertysetstorage-create
+    fn Create(rfmtid: *Guid, pclsid: *Guid, grfFlags: u32, grfMode: u32, ppprstg: **IPropertyStorage) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidl/nf-propidl-ipropertysetstorage-open
+    fn Open(rfmtid: *Guid, grfMode: u32, ppprstg: **IPropertyStorage) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidl/nf-propidl-ipropertysetstorage-delete
+    fn Delete(rfmtid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidl/nf-propidl-ipropertysetstorage-enum
+    fn Enum(ppenum: **IEnumSTATPROPSETSTG) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidlbase/nn-propidlbase-ienumstatpropstg
+[Iid("00000139-0000-0000-c000-000000000046")]
+trait IEnumSTATPROPSTG: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ienumstatpropstg-next
+    fn Next(celt: u32, rgelt: *STATPROPSTG, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ienumstatpropstg-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ienumstatpropstg-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ienumstatpropstg-clone
+    fn Clone(ppenum: **IEnumSTATPROPSTG) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidlbase/nn-propidlbase-ienumstatpropsetstg
+[Iid("0000013b-0000-0000-c000-000000000046")]
+trait IEnumSTATPROPSETSTG: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ienumstatpropsetstg-next
+    fn Next(celt: u32, rgelt: *STATPROPSETSTG, pceltFetched: ?*u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ienumstatpropsetstg-skip
+    fn Skip(celt: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ienumstatpropsetstg-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propidlbase/nf-propidlbase-ienumstatpropsetstg-clone
+    fn Clone(ppenum: **IEnumSTATPROPSETSTG) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/coml2api/ns-coml2api-stgoptions
+struct STGOPTIONS {
+    usVersion: u16,
+    reserved: u16,
+    ulSectorSize: u32,
+    pwcsTemplateFile: ?osstring,
+}
+
+enum PIDMSI_STATUS_VALUE: i32 {
+    PIDMSI_STATUS_NORMAL = 0,
+    PIDMSI_STATUS_NEW = 1,
+    PIDMSI_STATUS_PRELIM = 2,
+    PIDMSI_STATUS_DRAFT = 3,
+    PIDMSI_STATUS_INPROGRESS = 4,
+    PIDMSI_STATUS_EDIT = 5,
+    PIDMSI_STATUS_REVIEW = 6,
+    PIDMSI_STATUS_PROOF = 7,
+    PIDMSI_STATUS_FINAL = 8,
+    PIDMSI_STATUS_OTHER = 32767,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propidl/ns-propidl-serializedpropertyvalue
+struct SERIALIZEDPROPERTYVALUE {
+    dwType: u32,
+    rgb: [1]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/Stg/imemoryallocator
+[Virtual]
+trait IMemoryAllocator {
+    /// https://learn.microsoft.com/windows/win32/Stg/imemoryallocator-allocate
+    fn Allocate(cbSize: u32) ?*void;
+    /// https://learn.microsoft.com/windows/win32/Stg/imemoryallocator-free
+    fn Free(pv: *void) void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/oaidl/nn-oaidl-ipropertybag
+[Iid("55272a00-42cb-11ce-8135-00aa004bb851")]
+trait IPropertyBag: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-ipropertybag-read
+    fn Read(pszPropName: osstring, pVar: *Win32.System.Variant.VARIANT, pErrorLog: *Win32.System.Com.IErrorLog) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/oaidl/nf-oaidl-ipropertybag-write
+    fn Write(pszPropName: osstring, pVar: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+struct OLESTREAMVTBL {
+    Get: isize,
+    Put: isize,
+}
+
+struct OLESTREAM {
+    lpstbl: ?*OLESTREAMVTBL,
+}
+
+struct PROPBAG2 {
+    dwType: u32,
+    vt: Win32.System.Variant.VARENUM,
+    cfType: u16,
+    dwHint: u32,
+    pstrName: ?*utf16,
+    clsid: Guid,
+}
+
+[Iid("22f55882-280b-11d0-a8a9-00a0c90c2004")]
+trait IPropertyBag2: Win32.System.Com.IUnknown {
+    fn Read(cProperties: u32, pPropBag: *PROPBAG2, pErrLog: *Win32.System.Com.IErrorLog, pvarValue: *Win32.System.Variant.VARIANT, phrError: *Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    fn Write(cProperties: u32, pPropBag: *PROPBAG2, pvarValue: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn CountProperties(pcProperties: *u32) Win32.Foundation.HRESULT;
+    fn GetPropertyInfo(iProperty: u32, cProperties: u32, pPropBag: *PROPBAG2, pcProperties: *u32) Win32.Foundation.HRESULT;
+    fn LoadObject(pstrName: osstring, dwHint: u32, pUnkObject: *Win32.System.Com.IUnknown, pErrLog: *Win32.System.Com.IErrorLog) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propvarutil/ne-propvarutil-propvar_compare_unit
+enum PROPVAR_COMPARE_UNIT: i32 {
+    PVCU_DEFAULT = 0,
+    PVCU_SECOND = 1,
+    PVCU_MINUTE = 2,
+    PVCU_HOUR = 3,
+    PVCU_DAY = 4,
+    PVCU_MONTH = 5,
+    PVCU_YEAR = 6,
+}
+
+bitfield PROPVAR_COMPARE_FLAGS: i32 {
+    [Bit(0)] PVCF_TREATEMPTYASGREATERTHAN: bool,
+    [Bit(1)] PVCF_USESTRCMP: bool,
+    [Bit(2)] PVCF_USESTRCMPC: bool,
+    [Bit(3)] PVCF_USESTRCMPI: bool,
+    [Bit(4)] PVCF_USESTRCMPIC: bool,
+    [Bit(5)] PVCF_DIGITSASNUMBERS_CASESENSITIVE: bool,
+    const PVCF_DEFAULT: PROPVAR_COMPARE_FLAGS = {  },
+}
+
+bitfield PROPVAR_CHANGE_FLAGS: i32 {
+    [Bit(0)] PVCHF_NOVALUEPROP: bool,
+    [Bit(1)] PVCHF_ALPHABOOL: bool,
+    [Bit(2)] PVCHF_NOUSEROVERRIDE: bool,
+    [Bit(3)] PVCHF_LOCALBOOL: bool,
+    [Bit(4)] PVCHF_NOHEXSTRING: bool,
+    const PVCHF_DEFAULT: PROPVAR_CHANGE_FLAGS = {  },
+}

@@ -1,0 +1,6 @@
+//! Property keys. Written by hand, as we don't write the namespaces they're in.
+
+[Only(windows)] namespace Win32.UI.Shell.PropertiesSystem;
+
+/// Which taskbar group a window's in.
+const PKEY_AppUserModel_ID: Win32.Foundation.PROPERTYKEY = { fmtid: { data1: 0x9f4c2855, data2: 0x9f79, data3: 0x4b39, data4: { 0xa8, 0xd0, 0xe1, 0xd4, 0x2d, 0xe1, 0xd5, 0xf3 } }, pid: 5 };

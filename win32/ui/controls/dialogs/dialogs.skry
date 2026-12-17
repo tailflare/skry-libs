@@ -1,0 +1,96 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.UI.Controls.Dialogs;
+
+bitfield OPEN_FILENAME_FLAGS: u32 {
+    [Bit(0)] OFN_READONLY: bool,
+    [Bit(1)] OFN_OVERWRITEPROMPT: bool,
+    [Bit(2)] OFN_HIDEREADONLY: bool,
+    [Bit(3)] OFN_NOCHANGEDIR: bool,
+    [Bit(4)] OFN_SHOWHELP: bool,
+    [Bit(5)] OFN_ENABLEHOOK: bool,
+    [Bit(6)] OFN_ENABLETEMPLATE: bool,
+    [Bit(7)] OFN_ENABLETEMPLATEHANDLE: bool,
+    [Bit(8)] OFN_NOVALIDATE: bool,
+    [Bit(9)] OFN_ALLOWMULTISELECT: bool,
+    [Bit(10)] OFN_EXTENSIONDIFFERENT: bool,
+    [Bit(11)] OFN_PATHMUSTEXIST: bool,
+    [Bit(12)] OFN_FILEMUSTEXIST: bool,
+    [Bit(13)] OFN_CREATEPROMPT: bool,
+    [Bit(14)] OFN_SHAREAWARE: bool,
+    [Bit(15)] OFN_NOREADONLYRETURN: bool,
+    [Bit(16)] OFN_NOTESTFILECREATE: bool,
+    [Bit(17)] OFN_NONETWORKBUTTON: bool,
+    [Bit(18)] OFN_NOLONGNAMES: bool,
+    [Bit(19)] OFN_EXPLORER: bool,
+    [Bit(20)] OFN_NODEREFERENCELINKS: bool,
+    [Bit(21)] OFN_LONGNAMES: bool,
+    [Bit(22)] OFN_ENABLEINCLUDENOTIFY: bool,
+    [Bit(23)] OFN_ENABLESIZING: bool,
+    [Bit(25)] OFN_DONTADDTORECENT: bool,
+    [Bit(28)] OFN_FORCESHOWHIDDEN: bool,
+}
+
+bitfield OPEN_FILENAME_FLAGS_EX: u32 {
+    [Bit(0)] OFN_EX_NOPLACESBAR: bool,
+    const OFN_EX_NONE: OPEN_FILENAME_FLAGS_EX = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilenamea
+[Pack(8, x86: 1)]
+struct OPENFILENAMEA {
+    lStructSize: u32,
+    hwndOwner: Win32.Foundation.HWND,
+    hInstance: Win32.Foundation.HINSTANCE,
+    lpstrFilter: ?cstring,
+    lpstrCustomFilter: ?*utf8,
+    nMaxCustFilter: u32,
+    nFilterIndex: u32,
+    lpstrFile: ?*utf8,
+    nMaxFile: u32,
+    lpstrFileTitle: ?*utf8,
+    nMaxFileTitle: u32,
+    lpstrInitialDir: ?cstring,
+    lpstrTitle: ?cstring,
+    Flags: OPEN_FILENAME_FLAGS,
+    nFileOffset: u16,
+    nFileExtension: u16,
+    lpstrDefExt: ?cstring,
+    lCustData: Win32.Foundation.LPARAM,
+    lpfnHook: ?LPOFNHOOKPROC,
+    lpTemplateName: ?cstring,
+    pvReserved: ?*void,
+    dwReserved: u32,
+    FlagsEx: OPEN_FILENAME_FLAGS_EX,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/commdlg/ns-commdlg-openfilenamew
+[Pack(8, x86: 1)]
+struct OPENFILENAMEW {
+    lStructSize: u32,
+    hwndOwner: Win32.Foundation.HWND,
+    hInstance: Win32.Foundation.HINSTANCE,
+    lpstrFilter: ?osstring,
+    lpstrCustomFilter: ?*utf16,
+    nMaxCustFilter: u32,
+    nFilterIndex: u32,
+    lpstrFile: ?*utf16,
+    nMaxFile: u32,
+    lpstrFileTitle: ?*utf16,
+    nMaxFileTitle: u32,
+    lpstrInitialDir: ?osstring,
+    lpstrTitle: ?osstring,
+    Flags: OPEN_FILENAME_FLAGS,
+    nFileOffset: u16,
+    nFileExtension: u16,
+    lpstrDefExt: ?osstring,
+    lCustData: Win32.Foundation.LPARAM,
+    lpfnHook: ?LPOFNHOOKPROC,
+    lpTemplateName: ?osstring,
+    pvReserved: ?*void,
+    dwReserved: u32,
+    FlagsEx: OPEN_FILENAME_FLAGS_EX,
+}
+
+[System]
+type LPOFNHOOKPROC = *fn(param0: Win32.Foundation.HWND, param1: u32, param2: Win32.Foundation.WPARAM, param3: Win32.Foundation.LPARAM) usize;

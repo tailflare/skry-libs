@@ -1,0 +1,1123 @@
+//! Direct3D 8, x86 only. Written by hand from its docs, as it's not in win32metadata.
+
+[Only(windows-x86)] namespace Win32.Graphics.Direct3D8;
+
+const D3DCLEAR_TARGET: u32 = 1;
+const D3DCLEAR_ZBUFFER: u32 = 2;
+const D3DCLEAR_STENCIL: u32 = 4;
+const D3DCLIPPLANE0: u32 = 1;
+const D3DCLIPPLANE1: u32 = 2;
+const D3DCLIPPLANE2: u32 = 4;
+const D3DCLIPPLANE3: u32 = 8;
+const D3DCLIPPLANE4: u32 = 0x10;
+const D3DCLIPPLANE5: u32 = 0x20;
+const D3DCS_LEFT: u32 = 1;
+const D3DCS_RIGHT: u32 = 2;
+const D3DCS_TOP: u32 = 4;
+const D3DCS_BOTTOM: u32 = 8;
+const D3DCS_FRONT: u32 = 0x10;
+const D3DCS_BACK: u32 = 0x20;
+const D3DCS_PLANE0: u32 = 0x40;
+const D3DCS_PLANE1: u32 = 0x80;
+const D3DCS_PLANE2: u32 = 0x100;
+const D3DCS_PLANE3: u32 = 0x200;
+const D3DCS_PLANE4: u32 = 0x400;
+const D3DCS_PLANE5: u32 = 0x800;
+const D3DCS_ALL: u32 = 0xfff;
+const D3DFVF_TEXTUREFORMAT1: u32 = 3;
+const D3DFVF_TEXTUREFORMAT2: u32 = 0;
+const D3DFVF_TEXTUREFORMAT3: u32 = 1;
+const D3DFVF_TEXTUREFORMAT4: u32 = 2;
+const D3DLOCK_READONLY: u32 = 0x10;
+const D3DLOCK_NOSYSLOCK: u32 = 0x800;
+const D3DLOCK_NOOVERWRITE: u32 = 0x1000;
+const D3DLOCK_DISCARD: u32 = 0x2000;
+const D3DLOCK_NO_DIRTY_UPDATE: u32 = 0x8000;
+const D3DMAXUSERCLIPPLANES: u32 = 0x20;
+const D3DRENDERSTATE_WRAPBIAS: u32 = 0x80;
+const D3DTSS_TCI_PASSTHRU: u32 = 0;
+const D3DTSS_TCI_CAMERASPACENORMAL: u32 = 0x10000;
+const D3DTSS_TCI_CAMERASPACEPOSITION: u32 = 0x20000;
+const D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR: u32 = 0x30000;
+const D3DUSAGE_RENDERTARGET: u32 = 1;
+const D3DUSAGE_DEPTHSTENCIL: u32 = 2;
+const D3DUSAGE_WRITEONLY: u32 = 8;
+const D3DUSAGE_SOFTWAREPROCESSING: u32 = 0x10;
+const D3DUSAGE_DONOTCLIP: u32 = 0x20;
+const D3DUSAGE_POINTS: u32 = 0x40;
+const D3DUSAGE_RTPATCHES: u32 = 0x80;
+const D3DUSAGE_NPATCHES: u32 = 0x100;
+const D3DUSAGE_DYNAMIC: u32 = 0x200;
+const D3DWRAP_U: u32 = 1;
+const D3DWRAP_V: u32 = 2;
+const D3DWRAP_W: u32 = 4;
+const D3DWRAPCOORD_0: u32 = 1;
+const D3DWRAPCOORD_1: u32 = 2;
+const D3DWRAPCOORD_2: u32 = 4;
+const D3DWRAPCOORD_3: u32 = 8;
+const MAX_DEVICE_IDENTIFIER_STRING: u32 = 0x200;
+const D3DFVF_RESERVED0: u32 = 1;
+const D3DFVF_POSITION_MASK: u32 = 0xe;
+const D3DFVF_XYZ: u32 = 2;
+const D3DFVF_XYZRHW: u32 = 4;
+const D3DFVF_XYZB1: u32 = 6;
+const D3DFVF_XYZB2: u32 = 8;
+const D3DFVF_XYZB3: u32 = 0xa;
+const D3DFVF_XYZB4: u32 = 0xc;
+const D3DFVF_XYZB5: u32 = 0xe;
+const D3DFVF_NORMAL: u32 = 0x10;
+const D3DFVF_PSIZE: u32 = 0x20;
+const D3DFVF_DIFFUSE: u32 = 0x40;
+const D3DFVF_SPECULAR: u32 = 0x80;
+const D3DFVF_TEXCOUNT_MASK: u32 = 0xf00;
+const D3DFVF_TEXCOUNT_SHIFT: u32 = 8;
+const D3DFVF_TEX0: u32 = 0;
+const D3DFVF_TEX1: u32 = 0x100;
+const D3DFVF_TEX2: u32 = 0x200;
+const D3DFVF_TEX3: u32 = 0x300;
+const D3DFVF_TEX4: u32 = 0x400;
+const D3DFVF_TEX5: u32 = 0x500;
+const D3DFVF_TEX6: u32 = 0x600;
+const D3DFVF_TEX7: u32 = 0x700;
+const D3DFVF_TEX8: u32 = 0x800;
+const D3DFVF_LASTBETA_UBYTE4: u32 = 0x1000;
+const D3DFVF_RESERVED2: u32 = 0xe000;
+const D3DTA_SELECTMASK: u32 = 0xf;
+const D3DTA_DIFFUSE: u32 = 0;
+const D3DTA_CURRENT: u32 = 1;
+const D3DTA_TEXTURE: u32 = 2;
+const D3DTA_TFACTOR: u32 = 3;
+const D3DTA_SPECULAR: u32 = 4;
+const D3DTA_COMPLEMENT: u32 = 0x10;
+const D3DTA_ALPHAREPLICATE: u32 = 0x20;
+const D3DTA_TEMP: u32 = 5;
+const D3DCOLORWRITEENABLE_RED: u32 = 1;
+const D3DCOLORWRITEENABLE_GREEN: u32 = 2;
+const D3DCOLORWRITEENABLE_BLUE: u32 = 4;
+const D3DCOLORWRITEENABLE_ALPHA: u32 = 8;
+const D3DDEVINFOID_RESOURCEMANAGER: u32 = 5;
+const D3DDEVINFOID_VERTEXSTATS: u32 = 6;
+const D3DVSD_CONSTADDRESSSHIFT: u32 = 0;
+const D3DVSD_EXTINFOSHIFT: u32 = 0;
+const D3DVSD_STREAMNUMBERSHIFT: u32 = 0;
+const D3DVSD_VERTEXREGSHIFT: u32 = 0;
+const D3DVSD_CONSTRSSHIFT: u32 = 0x10;
+const D3DVSD_DATATYPESHIFT: u32 = 0x10;
+const D3DVSD_SKIPCOUNTSHIFT: u32 = 0x10;
+const D3DVSD_VERTEXREGINSHIFT: u32 = 0x14;
+const D3DVSD_EXTCOUNTSHIFT: u32 = 0x18;
+const D3DVSD_CONSTCOUNTSHIFT: u32 = 0x19;
+const D3DVSD_DATALOADTYPESHIFT: u32 = 0x1c;
+const D3DVSD_STREAMTESSSHIFT: u32 = 0x1c;
+const D3DVSD_TOKENTYPESHIFT: u32 = 0x1d;
+const D3DVSD_CONSTADDRESSMASK: u32 = 0x7f;
+const D3DVSD_EXTINFOMASK: u32 = 0xffffff;
+const D3DVSD_STREAMNUMBERMASK: u32 = 0xf;
+const D3DVSD_VERTEXREGMASK: u32 = 0x1f;
+const D3DVSD_CONSTRSMASK: u32 = 0x1fff0000;
+const D3DVSD_DATATYPEMASK: u32 = 0xf0000;
+const D3DVSD_SKIPCOUNTMASK: u32 = 0xf0000;
+const D3DVSD_EXTCOUNTMASK: u32 = 0x1f000000;
+const D3DVSD_VERTEXREGINMASK: u32 = 0xf00000;
+const D3DVSD_CONSTCOUNTMASK: u32 = 0x1e000000;
+const D3DVSD_DATALOADTYPEMASK: u32 = 0x10000000;
+const D3DVSD_STREAMTESSMASK: u32 = 0x10000000;
+const D3DVSD_TOKENTYPEMASK: u32 = 0xe0000000;
+const D3DDP_MAXTEXCOORD: u32 = 8;
+const D3DSI_OPCODE_MASK: u32 = 0xffff;
+const D3DSI_COISSUE: u32 = 0x40000000;
+const D3DSP_WRITEMASK_0: u32 = 0x10000;
+const D3DSP_WRITEMASK_1: u32 = 0x20000;
+const D3DSP_WRITEMASK_2: u32 = 0x40000;
+const D3DSP_WRITEMASK_3: u32 = 0x80000;
+const D3DSP_WRITEMASK_ALL: u32 = 0xf0000;
+const D3DSP_DSTMOD_SHIFT: u32 = 0x14;
+const D3DSP_DSTMOD_MASK: u32 = 0xf00000;
+const D3DSP_DSTSHIFT_SHIFT: u32 = 0x18;
+const D3DSP_DSTSHIFT_MASK: u32 = 0xf000000;
+const D3DSP_REGTYPE_SHIFT: u32 = 0x1c;
+const D3DSP_REGTYPE_MASK: u32 = 0x70000000;
+const D3DVS_ADDRESSMODE_SHIFT: u32 = 0xd;
+const D3DVS_ADDRESSMODE_MASK: u32 = 0x2000;
+const D3DVS_SWIZZLE_SHIFT: u32 = 0x10;
+const D3DVS_SWIZZLE_MASK: u32 = 0xff0000;
+const D3DSP_SWIZZLE_SHIFT: u32 = 0x10;
+const D3DSP_SWIZZLE_MASK: u32 = 0xff0000;
+const D3DVS_X_X: u32 = 0;
+const D3DVS_X_Y: u32 = 0x10000;
+const D3DVS_X_Z: u32 = 0x20000;
+const D3DVS_X_W: u32 = 0x30000;
+const D3DVS_Y_X: u32 = 0;
+const D3DVS_Y_Y: u32 = 0x40000;
+const D3DVS_Y_Z: u32 = 0x80000;
+const D3DVS_Y_W: u32 = 0xc0000;
+const D3DVS_Z_X: u32 = 0;
+const D3DVS_Z_Y: u32 = 0x100000;
+const D3DVS_Z_Z: u32 = 0x200000;
+const D3DVS_Z_W: u32 = 0x300000;
+const D3DVS_W_X: u32 = 0;
+const D3DVS_W_Y: u32 = 0x400000;
+const D3DVS_W_Z: u32 = 0x800000;
+const D3DVS_W_W: u32 = 0xc00000;
+const D3DVS_NOSWIZZLE: u32 = 0xe40000;
+const D3DSP_NOSWIZZLE: u32 = 0xe40000;
+const D3DSP_SRCMOD_SHIFT: u32 = 0x18;
+const D3DSP_SRCMOD_MASK: u32 = 0xf000000;
+const D3DSI_COMMENTSIZE_SHIFT: u32 = 0x10;
+const D3DSI_COMMENTSIZE_MASK: u32 = 0x7fff0000;
+const D3DPRESENT_RATE_DEFAULT: u32 = 0;
+const D3DPRESENT_RATE_UNLIMITED: u32 = 0x7fffffff;
+const D3DPRESENTFLAG_LOCKABLE_BACKBUFFER: u32 = 1;
+const D3DCAPS_READ_SCANLINE: u32 = 0x20000;
+const D3DCURSORCAPS_COLOR: u32 = 1;
+const D3DCURSORCAPS_LOWRES: u32 = 2;
+const D3DDEVCAPS_EXECUTESYSTEMMEMORY: u32 = 0x10;
+const D3DDEVCAPS_EXECUTEVIDEOMEMORY: u32 = 0x20;
+const D3DDEVCAPS_TLVERTEXSYSTEMMEMORY: u32 = 0x40;
+const D3DDEVCAPS_TLVERTEXVIDEOMEMORY: u32 = 0x80;
+const D3DDEVCAPS_TEXTURESYSTEMMEMORY: u32 = 0x100;
+const D3DDEVCAPS_TEXTUREVIDEOMEMORY: u32 = 0x200;
+const D3DDEVCAPS_DRAWPRIMTLVERTEX: u32 = 0x400;
+const D3DDEVCAPS_CANRENDERAFTERFLIP: u32 = 0x800;
+const D3DDEVCAPS_TEXTURENONLOCALVIDMEM: u32 = 0x1000;
+const D3DDEVCAPS_DRAWPRIMITIVES2: u32 = 0x2000;
+const D3DDEVCAPS_SEPARATETEXTUREMEMORIES: u32 = 0x4000;
+const D3DDEVCAPS_DRAWPRIMITIVES2EX: u32 = 0x8000;
+const D3DDEVCAPS_HWTRANSFORMANDLIGHT: u32 = 0x10000;
+const D3DDEVCAPS_CANBLTSYSTONONLOCAL: u32 = 0x20000;
+const D3DDEVCAPS_HWRASTERIZATION: u32 = 0x80000;
+const D3DDEVCAPS_PUREDEVICE: u32 = 0x100000;
+const D3DDEVCAPS_QUINTICRTPATCHES: u32 = 0x200000;
+const D3DDEVCAPS_RTPATCHES: u32 = 0x400000;
+const D3DDEVCAPS_RTPATCHHANDLEZERO: u32 = 0x800000;
+const D3DDEVCAPS_NPATCHES: u32 = 0x1000000;
+const D3DFVFCAPS_TEXCOORDCOUNTMASK: u32 = 0xffff;
+const D3DFVFCAPS_DONOTSTRIPELEMENTS: u32 = 0x80000;
+const D3DFVFCAPS_PSIZE: u32 = 0x100000;
+const D3DLINECAPS_TEXTURE: u32 = 1;
+const D3DLINECAPS_ZTEST: u32 = 2;
+const D3DLINECAPS_BLEND: u32 = 4;
+const D3DLINECAPS_ALPHACMP: u32 = 8;
+const D3DLINECAPS_FOG: u32 = 0x10;
+const D3DPBLENDCAPS_ZERO: u32 = 1;
+const D3DPBLENDCAPS_ONE: u32 = 2;
+const D3DPBLENDCAPS_SRCCOLOR: u32 = 4;
+const D3DPBLENDCAPS_INVSRCCOLOR: u32 = 8;
+const D3DPBLENDCAPS_SRCALPHA: u32 = 0x10;
+const D3DPBLENDCAPS_INVSRCALPHA: u32 = 0x20;
+const D3DPBLENDCAPS_DESTALPHA: u32 = 0x40;
+const D3DPBLENDCAPS_INVDESTALPHA: u32 = 0x80;
+const D3DPBLENDCAPS_DESTCOLOR: u32 = 0x100;
+const D3DPBLENDCAPS_INVDESTCOLOR: u32 = 0x200;
+const D3DPBLENDCAPS_SRCALPHASAT: u32 = 0x400;
+const D3DPBLENDCAPS_BOTHSRCALPHA: u32 = 0x800;
+const D3DPBLENDCAPS_BOTHINVSRCALPHA: u32 = 0x1000;
+const D3DPCMPCAPS_NEVER: u32 = 1;
+const D3DPCMPCAPS_LESS: u32 = 2;
+const D3DPCMPCAPS_EQUAL: u32 = 4;
+const D3DPCMPCAPS_LESSEQUAL: u32 = 8;
+const D3DPCMPCAPS_GREATER: u32 = 0x10;
+const D3DPCMPCAPS_NOTEQUAL: u32 = 0x20;
+const D3DPCMPCAPS_GREATEREQUAL: u32 = 0x40;
+const D3DPCMPCAPS_ALWAYS: u32 = 0x80;
+const D3DPMISCCAPS_MASKZ: u32 = 2;
+const D3DPMISCCAPS_LINEPATTERNREP: u32 = 4;
+const D3DPMISCCAPS_CULLNONE: u32 = 0x10;
+const D3DPMISCCAPS_CULLCW: u32 = 0x20;
+const D3DPMISCCAPS_CULLCCW: u32 = 0x40;
+const D3DPMISCCAPS_COLORWRITEENABLE: u32 = 0x80;
+const D3DPMISCCAPS_CLIPPLANESCALEDPOINTS: u32 = 0x100;
+const D3DPMISCCAPS_CLIPTLVERTS: u32 = 0x200;
+const D3DPMISCCAPS_TSSARGTEMP: u32 = 0x400;
+const D3DPMISCCAPS_BLENDOP: u32 = 0x800;
+const D3DPMISCCAPS_NULLREFERENCE: u32 = 0x1000;
+const D3DPRASTERCAPS_DITHER: u32 = 1;
+const D3DPRASTERCAPS_PAT: u32 = 8;
+const D3DPRASTERCAPS_ZTEST: u32 = 0x10;
+const D3DPRASTERCAPS_FOGVERTEX: u32 = 0x80;
+const D3DPRASTERCAPS_FOGTABLE: u32 = 0x100;
+const D3DPRASTERCAPS_ANTIALIASEDGES: u32 = 0x1000;
+const D3DPRASTERCAPS_MIPMAPLODBIAS: u32 = 0x2000;
+const D3DPRASTERCAPS_ZBIAS: u32 = 0x4000;
+const D3DPRASTERCAPS_ZBUFFERLESSHSR: u32 = 0x8000;
+const D3DPRASTERCAPS_FOGRANGE: u32 = 0x10000;
+const D3DPRASTERCAPS_ANISOTROPY: u32 = 0x20000;
+const D3DPRASTERCAPS_WBUFFER: u32 = 0x40000;
+const D3DPRASTERCAPS_WFOG: u32 = 0x100000;
+const D3DPRASTERCAPS_ZFOG: u32 = 0x200000;
+const D3DPRASTERCAPS_COLORPERSPECTIVE: u32 = 0x400000;
+const D3DPRASTERCAPS_STRETCHBLTMULTISAMPLE: u32 = 0x800000;
+const D3DPRESENT_INTERVAL_DEFAULT: u32 = 0;
+const D3DPRESENT_INTERVAL_ONE: u32 = 1;
+const D3DPRESENT_INTERVAL_TWO: u32 = 2;
+const D3DPRESENT_INTERVAL_THREE: u32 = 4;
+const D3DPRESENT_INTERVAL_FOUR: u32 = 8;
+const D3DPRESENT_INTERVAL_IMMEDIATE: u32 = 0x80000000;
+const D3DPSHADECAPS_COLORGOURAUDRGB: u32 = 8;
+const D3DPSHADECAPS_SPECULARGOURAUDRGB: u32 = 0x200;
+const D3DPSHADECAPS_ALPHAGOURAUDBLEND: u32 = 0x4000;
+const D3DPSHADECAPS_FOGGOURAUD: u32 = 0x80000;
+const D3DPTADDRESSCAPS_WRAP: u32 = 1;
+const D3DPTADDRESSCAPS_MIRROR: u32 = 2;
+const D3DPTADDRESSCAPS_CLAMP: u32 = 4;
+const D3DPTADDRESSCAPS_BORDER: u32 = 8;
+const D3DPTADDRESSCAPS_INDEPENDENTUV: u32 = 0x10;
+const D3DPTADDRESSCAPS_MIRRORONCE: u32 = 0x20;
+const D3DPTEXTURECAPS_PERSPECTIVE: u32 = 1;
+const D3DPTEXTURECAPS_POW2: u32 = 2;
+const D3DPTEXTURECAPS_ALPHA: u32 = 4;
+const D3DPTEXTURECAPS_SQUAREONLY: u32 = 0x20;
+const D3DPTEXTURECAPS_TEXREPEATNOTSCALEDBYSIZE: u32 = 0x40;
+const D3DPTEXTURECAPS_ALPHAPALETTE: u32 = 0x80;
+const D3DPTEXTURECAPS_NONPOW2CONDITIONAL: u32 = 0x100;
+const D3DPTEXTURECAPS_PROJECTED: u32 = 0x400;
+const D3DPTEXTURECAPS_CUBEMAP: u32 = 0x800;
+const D3DPTEXTURECAPS_VOLUMEMAP: u32 = 0x2000;
+const D3DPTEXTURECAPS_MIPMAP: u32 = 0x4000;
+const D3DPTEXTURECAPS_MIPVOLUMEMAP: u32 = 0x8000;
+const D3DPTEXTURECAPS_MIPCUBEMAP: u32 = 0x10000;
+const D3DPTEXTURECAPS_CUBEMAP_POW2: u32 = 0x20000;
+const D3DPTEXTURECAPS_VOLUMEMAP_POW2: u32 = 0x40000;
+const D3DPTFILTERCAPS_MINFPOINT: u32 = 0x100;
+const D3DPTFILTERCAPS_MINFLINEAR: u32 = 0x200;
+const D3DPTFILTERCAPS_MINFANISOTROPIC: u32 = 0x400;
+const D3DPTFILTERCAPS_MIPFPOINT: u32 = 0x10000;
+const D3DPTFILTERCAPS_MIPFLINEAR: u32 = 0x20000;
+const D3DPTFILTERCAPS_MAGFPOINT: u32 = 0x1000000;
+const D3DPTFILTERCAPS_MAGFLINEAR: u32 = 0x2000000;
+const D3DPTFILTERCAPS_MAGFANISOTROPIC: u32 = 0x4000000;
+const D3DPTFILTERCAPS_MAGFAFLATCUBIC: u32 = 0x8000000;
+const D3DPTFILTERCAPS_MAGFGAUSSIANCUBIC: u32 = 0x10000000;
+const D3DSTENCILCAPS_KEEP: u32 = 1;
+const D3DSTENCILCAPS_ZERO: u32 = 2;
+const D3DSTENCILCAPS_REPLACE: u32 = 4;
+const D3DSTENCILCAPS_INCRSAT: u32 = 8;
+const D3DSTENCILCAPS_DECRSAT: u32 = 0x10;
+const D3DSTENCILCAPS_INVERT: u32 = 0x20;
+const D3DSTENCILCAPS_INCR: u32 = 0x40;
+const D3DSTENCILCAPS_DECR: u32 = 0x80;
+const D3DTEXOPCAPS_DISABLE: u32 = 1;
+const D3DTEXOPCAPS_SELECTARG1: u32 = 2;
+const D3DTEXOPCAPS_SELECTARG2: u32 = 4;
+const D3DTEXOPCAPS_MODULATE: u32 = 8;
+const D3DTEXOPCAPS_MODULATE2X: u32 = 0x10;
+const D3DTEXOPCAPS_MODULATE4X: u32 = 0x20;
+const D3DTEXOPCAPS_ADD: u32 = 0x40;
+const D3DTEXOPCAPS_ADDSIGNED: u32 = 0x80;
+const D3DTEXOPCAPS_ADDSIGNED2X: u32 = 0x100;
+const D3DTEXOPCAPS_SUBTRACT: u32 = 0x200;
+const D3DTEXOPCAPS_ADDSMOOTH: u32 = 0x400;
+const D3DTEXOPCAPS_BLENDDIFFUSEALPHA: u32 = 0x800;
+const D3DTEXOPCAPS_BLENDTEXTUREALPHA: u32 = 0x1000;
+const D3DTEXOPCAPS_BLENDFACTORALPHA: u32 = 0x2000;
+const D3DTEXOPCAPS_BLENDTEXTUREALPHAPM: u32 = 0x4000;
+const D3DTEXOPCAPS_BLENDCURRENTALPHA: u32 = 0x8000;
+const D3DTEXOPCAPS_PREMODULATE: u32 = 0x10000;
+const D3DTEXOPCAPS_MODULATEALPHA_ADDCOLOR: u32 = 0x20000;
+const D3DTEXOPCAPS_MODULATECOLOR_ADDALPHA: u32 = 0x40000;
+const D3DTEXOPCAPS_MODULATEINVALPHA_ADDCOLOR: u32 = 0x80000;
+const D3DTEXOPCAPS_MODULATEINVCOLOR_ADDALPHA: u32 = 0x100000;
+const D3DTEXOPCAPS_BUMPENVMAP: u32 = 0x200000;
+const D3DTEXOPCAPS_BUMPENVMAPLUMINANCE: u32 = 0x400000;
+const D3DTEXOPCAPS_DOTPRODUCT3: u32 = 0x800000;
+const D3DTEXOPCAPS_MULTIPLYADD: u32 = 0x1000000;
+const D3DTEXOPCAPS_LERP: u32 = 0x2000000;
+const D3DVTXPCAPS_TEXGEN: u32 = 1;
+const D3DVTXPCAPS_MATERIALSOURCE7: u32 = 2;
+const D3DVTXPCAPS_DIRECTIONALLIGHTS: u32 = 8;
+const D3DVTXPCAPS_POSITIONALLIGHTS: u32 = 0x10;
+const D3DVTXPCAPS_LOCALVIEWER: u32 = 0x20;
+const D3DVTXPCAPS_TWEENING: u32 = 0x40;
+const D3DVTXPCAPS_NO_VSDT_UBYTE4: u32 = 0x80;
+const D3DCAPS3_ALPHA_FULLSCREEN_FLIP_OR_DISCARD: u32 = 0x20;
+const D3DCAPS3_RESERVED: u32 = 0x8000001f;
+const D3DCAPS2_CANCALIBRATEGAMMA: u32 = 0x100000;
+const D3DCAPS2_CANRENDERWINDOWED: u32 = 0x80000;
+const D3DCAPS2_CANMANAGERESOURCE: u32 = 0x10000000;
+const D3DCAPS2_DYNAMICTEXTURES: u32 = 0x20000000;
+const D3DCAPS2_FULLSCREENGAMMA: u32 = 0x20000;
+const D3DCAPS2_NO2DDURING3DSCENE: u32 = 2;
+const D3DCAPS2_RESERVED: u32 = 0x2000000;
+const D3DCREATE_FPU_PRESERVE: u32 = 2;
+const D3DCREATE_MULTITHREADED: u32 = 4;
+const D3DCREATE_PUREDEVICE: u32 = 0x10;
+const D3DCREATE_SOFTWARE_VERTEXPROCESSING: u32 = 0x20;
+const D3DCREATE_HARDWARE_VERTEXPROCESSING: u32 = 0x40;
+const D3DCREATE_MIXED_VERTEXPROCESSING: u32 = 0x80;
+const D3DSPD_IUNKNOWN: u32 = 1;
+const D3D_SDK_VERSION: u32 = 0xdc;
+const D3DADAPTER_DEFAULT: u32 = 0;
+const D3DENUM_NO_WHQL_LEVEL: u32 = 2;
+const D3DERR_WRONGTEXTUREFORMAT: Win32.Foundation.HRESULT = -2005530600;
+const D3DERR_UNSUPPORTEDCOLOROPERATION: Win32.Foundation.HRESULT = -2005530599;
+const D3DERR_UNSUPPORTEDCOLORARG: Win32.Foundation.HRESULT = -2005530598;
+const D3DERR_UNSUPPORTEDALPHAOPERATION: Win32.Foundation.HRESULT = -2005530597;
+const D3DERR_UNSUPPORTEDALPHAARG: Win32.Foundation.HRESULT = -2005530596;
+const D3DERR_TOOMANYOPERATIONS: Win32.Foundation.HRESULT = -2005530595;
+const D3DERR_CONFLICTINGTEXTUREFILTER: Win32.Foundation.HRESULT = -2005530594;
+const D3DERR_UNSUPPORTEDFACTORVALUE: Win32.Foundation.HRESULT = -2005530593;
+const D3DERR_CONFLICTINGRENDERSTATE: Win32.Foundation.HRESULT = -2005530591;
+const D3DERR_UNSUPPORTEDTEXTUREFILTER: Win32.Foundation.HRESULT = -2005530590;
+const D3DERR_CONFLICTINGTEXTUREPALETTE: Win32.Foundation.HRESULT = -2005530586;
+const D3DERR_DRIVERINTERNALERROR: Win32.Foundation.HRESULT = -2005530585;
+const D3DERR_NOTFOUND: Win32.Foundation.HRESULT = -2005530522;
+const D3DERR_MOREDATA: Win32.Foundation.HRESULT = -2005530521;
+const D3DERR_DEVICELOST: Win32.Foundation.HRESULT = -2005530520;
+const D3DERR_DEVICENOTRESET: Win32.Foundation.HRESULT = -2005530519;
+const D3DERR_NOTAVAILABLE: Win32.Foundation.HRESULT = -2005530518;
+const D3DERR_OUTOFVIDEOMEMORY: Win32.Foundation.HRESULT = -2005532292;
+const D3DERR_INVALIDDEVICE: Win32.Foundation.HRESULT = -2005530517;
+const D3DERR_INVALIDCALL: Win32.Foundation.HRESULT = -2005530516;
+const D3DERR_DRIVERINVALIDCALL: Win32.Foundation.HRESULT = -2005530515;
+
+[Export("d3d8.dll"), System] fn Direct3DCreate8(SDKVersion: u32) ?*IDirect3D8;
+
+[Iid("1dd9e8da-1c77-4d40-b0cf-98fefdff9512")]
+trait IDirect3D8: Win32.System.Com.IUnknown {
+    fn RegisterSoftwareDevice(pInitializeFunction: ?*void) Win32.Foundation.HRESULT;
+    fn GetAdapterCount() u32;
+    fn GetAdapterIdentifier(Adapter: u32, Flags: u32, pIdentifier: ?*D3DADAPTER_IDENTIFIER8) Win32.Foundation.HRESULT;
+    fn GetAdapterModeCount(Adapter: u32) u32;
+    fn EnumAdapterModes(Adapter: u32, Mode: u32, pMode: ?*D3DDISPLAYMODE) Win32.Foundation.HRESULT;
+    fn GetAdapterDisplayMode(Adapter: u32, pMode: ?*D3DDISPLAYMODE) Win32.Foundation.HRESULT;
+    fn CheckDeviceType(Adapter: u32, DevType: D3DDEVTYPE, AdapterFormat: D3DFORMAT, BackBufferFormat: D3DFORMAT, bWindowed: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn CheckDeviceFormat(Adapter: u32, DeviceType: D3DDEVTYPE, AdapterFormat: D3DFORMAT, Usage: u32, RType: D3DRESOURCETYPE, CheckFormat: D3DFORMAT) Win32.Foundation.HRESULT;
+    fn CheckDeviceMultiSampleType(Adapter: u32, DeviceType: D3DDEVTYPE, SurfaceFormat: D3DFORMAT, Windowed: Win32.Foundation.BOOL, MultiSampleType: D3DMULTISAMPLE_TYPE) Win32.Foundation.HRESULT;
+    fn CheckDepthStencilMatch(Adapter: u32, DeviceType: D3DDEVTYPE, AdapterFormat: D3DFORMAT, RenderTargetFormat: D3DFORMAT, DepthStencilFormat: D3DFORMAT) Win32.Foundation.HRESULT;
+    fn GetDeviceCaps(Adapter: u32, DeviceType: D3DDEVTYPE, pCaps: ?*D3DCAPS8) Win32.Foundation.HRESULT;
+    fn GetAdapterMonitor(Adapter: u32) Win32.Graphics.Gdi.HMONITOR;
+    fn CreateDevice(Adapter: u32, DeviceType: D3DDEVTYPE, hFocusWindow: Win32.Foundation.HWND, BehaviorFlags: u32, pPresentationParameters: ?*D3DPRESENT_PARAMETERS, ppReturnedDeviceInterface: **IDirect3DDevice8) Win32.Foundation.HRESULT;
+}
+
+[Iid("bd7349f5-14f1-42e4-9c79-972380db40c0")]
+trait IDirect3DVolume8: Win32.System.Com.IUnknown {
+    fn GetDevice(ppDevice: **IDirect3DDevice8) Win32.Foundation.HRESULT;
+    fn SetPrivateData(refguid: *Guid, pData: ?*void, SizeOfData: u32, Flags: u32) Win32.Foundation.HRESULT;
+    fn GetPrivateData(refguid: *Guid, pData: ?*void, pSizeOfData: ?*u32) Win32.Foundation.HRESULT;
+    fn FreePrivateData(refguid: *Guid) Win32.Foundation.HRESULT;
+    fn GetContainer(riid: *Guid, ppContainer: ?*?*void) Win32.Foundation.HRESULT;
+    fn GetDesc(pDesc: ?*D3DVOLUME_DESC) Win32.Foundation.HRESULT;
+    fn LockBox(pLockedVolume: ?*D3DLOCKED_BOX, pBox: ?*D3DBOX, Flags: u32) Win32.Foundation.HRESULT;
+    fn UnlockBox() Win32.Foundation.HRESULT;
+}
+
+[Iid("928c088b-76b9-4c6b-a536-a590853876cd")]
+trait IDirect3DSwapChain8: Win32.System.Com.IUnknown {
+    fn Present(pSourceRect: ?*Win32.Foundation.RECT, pDestRect: ?*Win32.Foundation.RECT, hDestWindowOverride: Win32.Foundation.HWND, pDirtyRegion: ?*Win32.Graphics.Gdi.RGNDATA) Win32.Foundation.HRESULT;
+    fn GetBackBuffer(iBackBuffer: u32, Type: D3DBACKBUFFER_TYPE, ppBackBuffer: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+}
+
+[Iid("b96eebca-b326-4ea5-882f-2ff5bae021dd")]
+trait IDirect3DSurface8: Win32.System.Com.IUnknown {
+    fn GetDevice(ppDevice: **IDirect3DDevice8) Win32.Foundation.HRESULT;
+    fn SetPrivateData(refguid: *Guid, pData: ?*void, SizeOfData: u32, Flags: u32) Win32.Foundation.HRESULT;
+    fn GetPrivateData(refguid: *Guid, pData: ?*void, pSizeOfData: ?*u32) Win32.Foundation.HRESULT;
+    fn FreePrivateData(refguid: *Guid) Win32.Foundation.HRESULT;
+    fn GetContainer(riid: *Guid, ppContainer: ?*?*void) Win32.Foundation.HRESULT;
+    fn GetDesc(pDesc: ?*D3DSURFACE_DESC) Win32.Foundation.HRESULT;
+    fn LockRect(pLockedRect: ?*D3DLOCKED_RECT, pRect: ?*Win32.Foundation.RECT, Flags: u32) Win32.Foundation.HRESULT;
+    fn UnlockRect() Win32.Foundation.HRESULT;
+}
+
+[Iid("1b36bb7b-09b7-410a-b445-7d1430d7b33f")]
+trait IDirect3DResource8: Win32.System.Com.IUnknown {
+    fn GetDevice(ppDevice: **IDirect3DDevice8) Win32.Foundation.HRESULT;
+    fn SetPrivateData(refguid: *Guid, pData: ?*void, SizeOfData: u32, Flags: u32) Win32.Foundation.HRESULT;
+    fn GetPrivateData(refguid: *Guid, pData: ?*void, pSizeOfData: ?*u32) Win32.Foundation.HRESULT;
+    fn FreePrivateData(refguid: *Guid) Win32.Foundation.HRESULT;
+    fn SetPriority(PriorityNew: u32) u32;
+    fn GetPriority() u32;
+    fn PreLoad() void;
+    fn GetType() D3DRESOURCETYPE;
+}
+
+[Iid("8aeeeac7-05f9-44d4-b591-000b0df1cb95")]
+trait IDirect3DVertexBuffer8: IDirect3DResource8 {
+    fn Lock(OffsetToLock: u32, SizeToLock: u32, ppbData: ?*?*u8, Flags: u32) Win32.Foundation.HRESULT;
+    fn Unlock() Win32.Foundation.HRESULT;
+    fn GetDesc(pDesc: ?*D3DVERTEXBUFFER_DESC) Win32.Foundation.HRESULT;
+}
+
+[Iid("0e689c9a-053d-44a0-9d92-db0e3d750f86")]
+trait IDirect3DIndexBuffer8: IDirect3DResource8 {
+    fn Lock(OffsetToLock: u32, SizeToLock: u32, ppbData: ?*?*u8, Flags: u32) Win32.Foundation.HRESULT;
+    fn Unlock() Win32.Foundation.HRESULT;
+    fn GetDesc(pDesc: ?*D3DINDEXBUFFER_DESC) Win32.Foundation.HRESULT;
+}
+
+[Iid("b4211cfa-51b9-4a9f-ab78-db99b2bb678e")]
+trait IDirect3DBaseTexture8: IDirect3DResource8 {
+    fn SetLOD(LODNew: u32) u32;
+    fn GetLOD() u32;
+    fn GetLevelCount() u32;
+}
+
+[Iid("3ee5b968-2aca-4c34-8bb5-7e0c3d19b750")]
+trait IDirect3DCubeTexture8: IDirect3DBaseTexture8 {
+    fn GetLevelDesc(Level: u32, pDesc: ?*D3DSURFACE_DESC) Win32.Foundation.HRESULT;
+    fn GetCubeMapSurface(FaceType: D3DCUBEMAP_FACES, Level: u32, ppCubeMapSurface: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn LockRect(FaceType: D3DCUBEMAP_FACES, Level: u32, pLockedRect: ?*D3DLOCKED_RECT, pRect: ?*Win32.Foundation.RECT, Flags: u32) Win32.Foundation.HRESULT;
+    fn UnlockRect(FaceType: D3DCUBEMAP_FACES, Level: u32) Win32.Foundation.HRESULT;
+    fn AddDirtyRect(FaceType: D3DCUBEMAP_FACES, pDirtyRect: ?*Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+}
+
+[Iid("e4cdd575-2866-4f01-b12e-7eece1ec9358")]
+trait IDirect3DTexture8: IDirect3DBaseTexture8 {
+    fn GetLevelDesc(Level: u32, pDesc: ?*D3DSURFACE_DESC) Win32.Foundation.HRESULT;
+    fn GetSurfaceLevel(Level: u32, ppSurfaceLevel: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn LockRect(Level: u32, pLockedRect: ?*D3DLOCKED_RECT, pRect: ?*Win32.Foundation.RECT, Flags: u32) Win32.Foundation.HRESULT;
+    fn UnlockRect(Level: u32) Win32.Foundation.HRESULT;
+    fn AddDirtyRect(pDirtyRect: ?*Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+}
+
+[Iid("4b8aaafa-140f-42ba-9131-597eafaa2ead")]
+trait IDirect3DVolumeTexture8: IDirect3DBaseTexture8 {
+    fn GetLevelDesc(Level: u32, pDesc: ?*D3DVOLUME_DESC) Win32.Foundation.HRESULT;
+    fn GetVolumeLevel(Level: u32, ppVolumeLevel: **IDirect3DVolume8) Win32.Foundation.HRESULT;
+    fn LockBox(Level: u32, pLockedVolume: ?*D3DLOCKED_BOX, pBox: ?*D3DBOX, Flags: u32) Win32.Foundation.HRESULT;
+    fn UnlockBox(Level: u32) Win32.Foundation.HRESULT;
+    fn AddDirtyBox(pDirtyBox: ?*D3DBOX) Win32.Foundation.HRESULT;
+}
+
+[Iid("7385e5df-8fe8-41d5-86b6-d7b48547b6cf")]
+trait IDirect3DDevice8: Win32.System.Com.IUnknown {
+    fn TestCooperativeLevel() Win32.Foundation.HRESULT;
+    fn GetAvailableTextureMem() u32;
+    fn ResourceManagerDiscardBytes(Bytes: u32) Win32.Foundation.HRESULT;
+    fn GetDirect3D(ppD3D9: **IDirect3D8) Win32.Foundation.HRESULT;
+    fn GetDeviceCaps(pCaps: ?*D3DCAPS8) Win32.Foundation.HRESULT;
+    fn GetDisplayMode(pMode: ?*D3DDISPLAYMODE) Win32.Foundation.HRESULT;
+    fn GetCreationParameters(pParameters: ?*D3DDEVICE_CREATION_PARAMETERS) Win32.Foundation.HRESULT;
+    fn SetCursorProperties(XHotSpot: u32, YHotSpot: u32, pCursorBitmap: ?*IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn SetCursorPosition(X: u32, Y: u32, Flags: u32) void;
+    fn ShowCursor(bShow: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+    fn CreateAdditionalSwapChain(pPresentationParameters: ?*D3DPRESENT_PARAMETERS, pSwapChain: **IDirect3DSwapChain8) Win32.Foundation.HRESULT;
+    fn Reset(pPresentationParameters: ?*D3DPRESENT_PARAMETERS) Win32.Foundation.HRESULT;
+    fn Present(pSourceRect: ?*Win32.Foundation.RECT, pDestRect: ?*Win32.Foundation.RECT, hDestWindowOverride: Win32.Foundation.HWND, pDirtyRegion: ?*Win32.Graphics.Gdi.RGNDATA) Win32.Foundation.HRESULT;
+    fn GetBackBuffer(BackBuffer: u32, Type: D3DBACKBUFFER_TYPE, ppBackBuffer: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn GetRasterStatus(pRasterStatus: ?*D3DRASTER_STATUS) Win32.Foundation.HRESULT;
+    fn SetGammaRamp(Flags: u32, pRamp: ?*D3DGAMMARAMP) void;
+    fn GetGammaRamp(pRamp: ?*D3DGAMMARAMP) void;
+    fn CreateTexture(Width: u32, Height: u32, Levels: u32, Usage: u32, Format: D3DFORMAT, Pool: D3DPOOL, ppTexture: **IDirect3DTexture8) Win32.Foundation.HRESULT;
+    fn CreateVolumeTexture(Width: u32, Height: u32, Depth: u32, Levels: u32, Usage: u32, Format: D3DFORMAT, Pool: D3DPOOL, ppVolumeTexture: **IDirect3DVolumeTexture8) Win32.Foundation.HRESULT;
+    fn CreateCubeTexture(EdgeLength: u32, Levels: u32, Usage: u32, Format: D3DFORMAT, Pool: D3DPOOL, ppCubeTexture: **IDirect3DCubeTexture8) Win32.Foundation.HRESULT;
+    fn CreateVertexBuffer(Length: u32, Usage: u32, FVF: u32, Pool: D3DPOOL, ppVertexBuffer: **IDirect3DVertexBuffer8) Win32.Foundation.HRESULT;
+    fn CreateIndexBuffer(Length: u32, Usage: u32, Format: D3DFORMAT, Pool: D3DPOOL, ppIndexBuffer: **IDirect3DIndexBuffer8) Win32.Foundation.HRESULT;
+    fn CreateRenderTarget(Width: u32, Height: u32, Format: D3DFORMAT, MultiSample: D3DMULTISAMPLE_TYPE, Lockable: Win32.Foundation.BOOL, ppSurface: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn CreateDepthStencilSurface(Width: u32, Height: u32, Format: D3DFORMAT, MultiSample: D3DMULTISAMPLE_TYPE, ppSurface: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn CreateImageSurface(Width: u32, Height: u32, Format: D3DFORMAT, ppSurface: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn CopyRects(pSourceSurface: ?*IDirect3DSurface8, pSourceRectsArray: ?*Win32.Foundation.RECT, cRects: u32, pDestinationSurface: ?*IDirect3DSurface8, pDestPointsArray: ?*Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn UpdateTexture(pSourceTexture: ?*IDirect3DBaseTexture8, pDestinationTexture: ?*IDirect3DBaseTexture8) Win32.Foundation.HRESULT;
+    fn GetFrontBuffer(pDestSurface: ?*IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn SetRenderTarget(RenderTargetIndex: ?*IDirect3DSurface8, pRenderTarget: ?*IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn GetRenderTarget(ppRenderTarget: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn GetDepthStencilSurface(ppZStencilSurface: **IDirect3DSurface8) Win32.Foundation.HRESULT;
+    fn BeginScene() Win32.Foundation.HRESULT;
+    fn EndScene() Win32.Foundation.HRESULT;
+    fn Clear(Count: u32, pRects: ?*D3DRECT, Flags: u32, Color: D3DCOLOR, Z: f32, Stencil: u32) Win32.Foundation.HRESULT;
+    fn SetTransform(State: D3DTRANSFORMSTATETYPE, pMatrix: ?*D3DMATRIX) Win32.Foundation.HRESULT;
+    fn GetTransform(State: D3DTRANSFORMSTATETYPE, pMatrix: ?*D3DMATRIX) Win32.Foundation.HRESULT;
+    fn MultiplyTransform(param0: D3DTRANSFORMSTATETYPE, param1: ?*D3DMATRIX) Win32.Foundation.HRESULT;
+    fn SetViewport(pViewport: ?*D3DVIEWPORT8) Win32.Foundation.HRESULT;
+    fn GetViewport(pViewport: ?*D3DVIEWPORT8) Win32.Foundation.HRESULT;
+    fn SetMaterial(pMaterial: ?*D3DMATERIAL8) Win32.Foundation.HRESULT;
+    fn GetMaterial(pMaterial: ?*D3DMATERIAL8) Win32.Foundation.HRESULT;
+    fn SetLight(Index: u32, param1: ?*D3DLIGHT8) Win32.Foundation.HRESULT;
+    fn GetLight(Index: u32, param1: ?*D3DLIGHT8) Win32.Foundation.HRESULT;
+    fn LightEnable(Index: u32, Enable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetLightEnable(Index: u32, pEnable: ?*Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn SetClipPlane(Index: u32, pPlane: ?*f32) Win32.Foundation.HRESULT;
+    fn GetClipPlane(Index: u32, pPlane: ?*f32) Win32.Foundation.HRESULT;
+    fn SetRenderState(State: D3DRENDERSTATETYPE, Value: u32) Win32.Foundation.HRESULT;
+    fn GetRenderState(State: D3DRENDERSTATETYPE, pValue: ?*u32) Win32.Foundation.HRESULT;
+    fn BeginStateBlock() Win32.Foundation.HRESULT;
+    fn EndStateBlock(ppSB: ?*u32) Win32.Foundation.HRESULT;
+    fn ApplyStateBlock(Token: u32) Win32.Foundation.HRESULT;
+    fn CaptureStateBlock(Token: u32) Win32.Foundation.HRESULT;
+    fn DeleteStateBlock(Token: u32) Win32.Foundation.HRESULT;
+    fn CreateStateBlock(Type: D3DSTATEBLOCKTYPE, ppSB: ?*u32) Win32.Foundation.HRESULT;
+    fn SetClipStatus(pClipStatus: ?*D3DCLIPSTATUS8) Win32.Foundation.HRESULT;
+    fn GetClipStatus(pClipStatus: ?*D3DCLIPSTATUS8) Win32.Foundation.HRESULT;
+    fn GetTexture(Stage: u32, ppTexture: **IDirect3DBaseTexture8) Win32.Foundation.HRESULT;
+    fn SetTexture(Stage: u32, pTexture: ?*IDirect3DBaseTexture8) Win32.Foundation.HRESULT;
+    fn GetTextureStageState(Stage: u32, Type: D3DTEXTURESTAGESTATETYPE, pValue: ?*u32) Win32.Foundation.HRESULT;
+    fn SetTextureStageState(Stage: u32, Type: D3DTEXTURESTAGESTATETYPE, Value: u32) Win32.Foundation.HRESULT;
+    fn ValidateDevice(pNumPasses: ?*u32) Win32.Foundation.HRESULT;
+    fn GetInfo(DevInfoID: u32, pDevInfoStruct: ?*void, DevInfoStructSize: u32) Win32.Foundation.HRESULT;
+    fn SetPaletteEntries(PaletteNumber: u32, pEntries: ?*Win32.Graphics.Gdi.PALETTEENTRY) Win32.Foundation.HRESULT;
+    fn GetPaletteEntries(PaletteNumber: u32, pEntries: ?*Win32.Graphics.Gdi.PALETTEENTRY) Win32.Foundation.HRESULT;
+    fn SetCurrentTexturePalette(PaletteNumber: u32) Win32.Foundation.HRESULT;
+    fn GetCurrentTexturePalette(PaletteNumber: ?*u32) Win32.Foundation.HRESULT;
+    fn DrawPrimitive(PrimitiveType: D3DPRIMITIVETYPE, StartVertex: u32, PrimitiveCount: u32) Win32.Foundation.HRESULT;
+    fn DrawIndexedPrimitive(Type: D3DPRIMITIVETYPE, minIndex: u32, NumVertices: u32, startIndex: u32, primCount: u32) Win32.Foundation.HRESULT;
+    fn DrawPrimitiveUP(PrimitiveType: D3DPRIMITIVETYPE, PrimitiveCount: u32, pVertexStreamZeroData: ?*void, VertexStreamZeroStride: u32) Win32.Foundation.HRESULT;
+    fn DrawIndexedPrimitiveUP(PrimitiveType: D3DPRIMITIVETYPE, MinVertexIndex: u32, NumVertices: u32, PrimitiveCount: u32, pIndexData: ?*void, IndexDataFormat: D3DFORMAT, pVertexStreamZeroData: ?*void, VertexStreamZeroStride: u32) Win32.Foundation.HRESULT;
+    fn ProcessVertices(SrcStartIndex: u32, DestIndex: u32, VertexCount: u32, pDestBuffer: ?*IDirect3DVertexBuffer8, Flags: u32) Win32.Foundation.HRESULT;
+    fn CreateVertexShader(pDeclaration: ?*u32, pFunction: ?*u32, pHandle: ?*u32, Usage: u32) Win32.Foundation.HRESULT;
+    fn SetVertexShader(pShader: u32) Win32.Foundation.HRESULT;
+    fn GetVertexShader(ppShader: ?*u32) Win32.Foundation.HRESULT;
+    fn DeleteVertexShader(Handle: u32) Win32.Foundation.HRESULT;
+    fn SetVertexShaderConstant(Register: u32, pConstantData: ?*void, ConstantCount: u32) Win32.Foundation.HRESULT;
+    fn GetVertexShaderConstant(Register: u32, pConstantData: ?*void, ConstantCount: u32) Win32.Foundation.HRESULT;
+    fn GetVertexShaderDeclaration(Handle: u32, pData: ?*void, pSizeOfData: ?*u32) Win32.Foundation.HRESULT;
+    fn GetVertexShaderFunction(Handle: u32, pData: ?*void, pSizeOfData: ?*u32) Win32.Foundation.HRESULT;
+    fn SetStreamSource(StreamNumber: u32, pStreamData: ?*IDirect3DVertexBuffer8, Stride: u32) Win32.Foundation.HRESULT;
+    fn GetStreamSource(StreamNumber: u32, ppStreamData: **IDirect3DVertexBuffer8, pStride: ?*u32) Win32.Foundation.HRESULT;
+    fn SetIndices(pIndexData: ?*IDirect3DIndexBuffer8, BaseVertexIndex: u32) Win32.Foundation.HRESULT;
+    fn GetIndices(ppIndexData: **IDirect3DIndexBuffer8, pBaseVertexIndex: ?*u32) Win32.Foundation.HRESULT;
+    fn CreatePixelShader(pFunction: ?*u32, ppShader: ?*u32) Win32.Foundation.HRESULT;
+    fn SetPixelShader(pShader: u32) Win32.Foundation.HRESULT;
+    fn GetPixelShader(ppShader: ?*u32) Win32.Foundation.HRESULT;
+    fn DeletePixelShader(Handle: u32) Win32.Foundation.HRESULT;
+    fn SetPixelShaderConstant(Register: u32, pConstantData: ?*void, ConstantCount: u32) Win32.Foundation.HRESULT;
+    fn GetPixelShaderConstant(Register: u32, pConstantData: ?*void, ConstantCount: u32) Win32.Foundation.HRESULT;
+    fn GetPixelShaderFunction(Handle: u32, pData: ?*void, pSizeOfData: ?*u32) Win32.Foundation.HRESULT;
+    fn DrawRectPatch(Handle: u32, pNumSegs: ?*f32, pRectPatchInfo: ?*D3DRECTPATCH_INFO) Win32.Foundation.HRESULT;
+    fn DrawTriPatch(Handle: u32, pNumSegs: ?*f32, pTriPatchInfo: ?*D3DTRIPATCH_INFO) Win32.Foundation.HRESULT;
+    fn DeletePatch(Handle: u32) Win32.Foundation.HRESULT;
+}
+
+[Pack(4)]
+struct D3DADAPTER_IDENTIFIER8 {
+    Driver: [512]u8,
+    Description: [512]u8,
+    DriverVersion: i64,
+    VendorId: u32,
+    DeviceId: u32,
+    SubSysId: u32,
+    Revision: u32,
+    DeviceIdentifier: Guid,
+    WHQLLevel: u32,
+}
+
+type D3DBACKBUFFER_TYPE = Win32.Graphics.Direct3D9.D3DBACKBUFFER_TYPE;
+
+enum D3DBASISTYPE: i32 {
+    D3DBASIS_BEZIER = 0,
+    D3DBASIS_BSPLINE = 1,
+    D3DBASIS_INTERPOLATE = 2,
+}
+
+type D3DBLEND = Win32.Graphics.Direct3D9.D3DBLEND;
+
+type D3DBLENDOP = Win32.Graphics.Direct3D9.D3DBLENDOP;
+
+type D3DBOX = Win32.Graphics.Direct3D9.D3DBOX;
+
+[Pack(4)]
+struct D3DCAPS8 {
+    DeviceType: D3DDEVTYPE,
+    AdapterOrdinal: u32,
+    Caps: u32,
+    Caps2: u32,
+    Caps3: u32,
+    PresentationIntervals: u32,
+    CursorCaps: u32,
+    DevCaps: u32,
+    PrimitiveMiscCaps: u32,
+    RasterCaps: u32,
+    ZCmpCaps: u32,
+    SrcBlendCaps: u32,
+    DestBlendCaps: u32,
+    AlphaCmpCaps: u32,
+    ShadeCaps: u32,
+    TextureCaps: u32,
+    TextureFilterCaps: u32,
+    CubeTextureFilterCaps: u32,
+    VolumeTextureFilterCaps: u32,
+    TextureAddressCaps: u32,
+    VolumeTextureAddressCaps: u32,
+    LineCaps: u32,
+    MaxTextureWidth: u32,
+    MaxTextureHeight: u32,
+    MaxVolumeExtent: u32,
+    MaxTextureRepeat: u32,
+    MaxTextureAspectRatio: u32,
+    MaxAnisotropy: u32,
+    MaxVertexW: f32,
+    GuardBandLeft: f32,
+    GuardBandTop: f32,
+    GuardBandRight: f32,
+    GuardBandBottom: f32,
+    ExtentsAdjust: f32,
+    StencilCaps: u32,
+    FVFCaps: u32,
+    TextureOpCaps: u32,
+    MaxTextureBlendStages: u32,
+    MaxSimultaneousTextures: u32,
+    VertexProcessingCaps: u32,
+    MaxActiveLights: u32,
+    MaxUserClipPlanes: u32,
+    MaxVertexBlendMatrices: u32,
+    MaxVertexBlendMatrixIndex: u32,
+    MaxPointSize: f32,
+    MaxPrimitiveCount: u32,
+    MaxVertexIndex: u32,
+    MaxStreams: u32,
+    MaxStreamStride: u32,
+    VertexShaderVersion: u32,
+    MaxVertexShaderConst: u32,
+    PixelShaderVersion: u32,
+    MaxPixelShaderValue: f32,
+}
+
+type D3DCLIPSTATUS8 = Win32.Graphics.Direct3D9.D3DCLIPSTATUS9;
+
+type D3DCMPFUNC = Win32.Graphics.Direct3D9.D3DCMPFUNC;
+
+type D3DCOLOR = u32;
+
+type D3DCOLORVALUE = Win32.Graphics.Direct3D9.D3DCOLORVALUE;
+
+type D3DCUBEMAP_FACES = Win32.Graphics.Direct3D9.D3DCUBEMAP_FACES;
+
+type D3DCULL = Win32.Graphics.Direct3D9.D3DCULL;
+
+type D3DDEBUGMONITORTOKENS = Win32.Graphics.Direct3D9.D3DDEBUGMONITORTOKENS;
+
+[Pack(4)]
+struct D3DDEVICE_CREATION_PARAMETERS {
+    AdapterOrdinal: u32,
+    DeviceType: D3DDEVTYPE,
+    hFocusWindow: Win32.Foundation.HWND,
+    BehaviorFlags: u32,
+}
+
+type D3DDEVTYPE = Win32.Graphics.Direct3D9.D3DDEVTYPE;
+
+type D3DDISPLAYMODE = Win32.Graphics.Direct3D9.D3DDISPLAYMODE;
+
+type D3DFILLMODE = Win32.Graphics.Direct3D9.D3DFILLMODE;
+
+type D3DFOGMODE = Win32.Graphics.Direct3D9.D3DFOGMODE;
+
+enum D3DFORMAT: i32 {
+    D3DFMT_UNKNOWN = 0,
+    D3DFMT_R8G8B8 = 20,
+    D3DFMT_A8R8G8B8 = 21,
+    D3DFMT_X8R8G8B8 = 22,
+    D3DFMT_R5G6B5 = 23,
+    D3DFMT_X1R5G5B5 = 24,
+    D3DFMT_A1R5G5B5 = 25,
+    D3DFMT_A4R4G4B4 = 26,
+    D3DFMT_R3G3B2 = 27,
+    D3DFMT_A8 = 28,
+    D3DFMT_A8R3G3B2 = 29,
+    D3DFMT_X4R4G4B4 = 30,
+    D3DFMT_A2B10G10R10 = 31,
+    D3DFMT_G16R16 = 34,
+    D3DFMT_A8P8 = 40,
+    D3DFMT_P8 = 41,
+    D3DFMT_L8 = 50,
+    D3DFMT_A8L8 = 51,
+    D3DFMT_A4L4 = 52,
+    D3DFMT_V8U8 = 60,
+    D3DFMT_L6V5U5 = 61,
+    D3DFMT_X8L8V8U8 = 62,
+    D3DFMT_Q8W8V8U8 = 63,
+    D3DFMT_V16U16 = 64,
+    D3DFMT_W11V11U10 = 65,
+    D3DFMT_A2W10V10U10 = 67,
+    D3DFMT_UYVY = 1498831189,
+    D3DFMT_YUY2 = 844715353,
+    D3DFMT_DXT1 = 827611204,
+    D3DFMT_DXT2 = 844388420,
+    D3DFMT_DXT3 = 861165636,
+    D3DFMT_DXT4 = 877942852,
+    D3DFMT_DXT5 = 894720068,
+    D3DFMT_D16_LOCKABLE = 70,
+    D3DFMT_D32 = 71,
+    D3DFMT_D15S1 = 73,
+    D3DFMT_D24S8 = 75,
+    D3DFMT_D16 = 80,
+    D3DFMT_D24X8 = 77,
+    D3DFMT_D24X4S4 = 79,
+    D3DFMT_VERTEXDATA = 100,
+    D3DFMT_INDEX16 = 101,
+    D3DFMT_INDEX32 = 102,
+}
+
+type D3DGAMMARAMP = Win32.Graphics.Direct3D9.D3DGAMMARAMP;
+
+type D3DINDEXBUFFER_DESC = Win32.Graphics.Direct3D9.D3DINDEXBUFFER_DESC;
+
+type D3DLIGHT8 = Win32.Graphics.Direct3D9.D3DLIGHT9;
+
+type D3DLIGHTTYPE = Win32.Graphics.Direct3D9.D3DLIGHTTYPE;
+
+[Pack(4)]
+struct D3DLINEPATTERN {
+    wRepeatFactor: u16,
+    wLinePattern: u16,
+}
+
+[Pack(4)]
+struct D3DLOCKED_BOX {
+    RowPitch: i32,
+    SlicePitch: i32,
+    pBits: ?*void,
+}
+
+[Pack(4)]
+struct D3DLOCKED_RECT {
+    Pitch: i32,
+    pBits: ?*void,
+}
+
+type D3DMATERIAL8 = Win32.Graphics.Direct3D9.D3DMATERIAL9;
+
+type D3DMATERIALCOLORSOURCE = Win32.Graphics.Direct3D9.D3DMATERIALCOLORSOURCE;
+
+type D3DMATRIX = Win32.Graphics.Direct3D.D3DMATRIX;
+
+type D3DMULTISAMPLE_TYPE = Win32.Graphics.Direct3D9.D3DMULTISAMPLE_TYPE;
+
+enum D3DORDERTYPE: i32 {
+    D3DORDER_LINEAR = 1,
+    D3DORDER_QUADRATIC = 2,
+    D3DORDER_CUBIC = 3,
+    D3DORDER_QUINTIC = 5,
+}
+
+type D3DPATCHEDGESTYLE = Win32.Graphics.Direct3D9.D3DPATCHEDGESTYLE;
+
+type D3DPOOL = Win32.Graphics.Direct3D9.D3DPOOL;
+
+[Pack(4)]
+struct D3DPRESENT_PARAMETERS {
+    BackBufferWidth: u32,
+    BackBufferHeight: u32,
+    BackBufferFormat: D3DFORMAT,
+    BackBufferCount: u32,
+    MultiSampleType: D3DMULTISAMPLE_TYPE,
+    SwapEffect: D3DSWAPEFFECT,
+    hDeviceWindow: Win32.Foundation.HWND,
+    Windowed: Win32.Foundation.BOOL,
+    EnableAutoDepthStencil: Win32.Foundation.BOOL,
+    AutoDepthStencilFormat: D3DFORMAT,
+    Flags: u32,
+    FullScreen_RefreshRateInHz: u32,
+    FullScreen_PresentationInterval: u32,
+}
+
+type D3DPRIMITIVETYPE = Win32.Graphics.Direct3D9.D3DPRIMITIVETYPE;
+
+type D3DRANGE = Win32.Graphics.Direct3D9.D3DRANGE;
+
+type D3DRASTER_STATUS = Win32.Graphics.Direct3D9.D3DRASTER_STATUS;
+
+type D3DRECT = Win32.Graphics.Direct3D9.D3DRECT;
+
+[Pack(4)]
+struct D3DRECTPATCH_INFO {
+    StartVertexOffsetWidth: u32,
+    StartVertexOffsetHeight: u32,
+    Width: u32,
+    Height: u32,
+    Stride: u32,
+    Basis: D3DBASISTYPE,
+    Order: D3DORDERTYPE,
+}
+
+enum D3DRENDERSTATETYPE: i32 {
+    D3DRS_ZENABLE = 7,
+    D3DRS_FILLMODE = 8,
+    D3DRS_SHADEMODE = 9,
+    D3DRS_LINEPATTERN = 10,
+    D3DRS_ZWRITEENABLE = 14,
+    D3DRS_ALPHATESTENABLE = 15,
+    D3DRS_LASTPIXEL = 16,
+    D3DRS_SRCBLEND = 19,
+    D3DRS_DESTBLEND = 20,
+    D3DRS_CULLMODE = 22,
+    D3DRS_ZFUNC = 23,
+    D3DRS_ALPHAREF = 24,
+    D3DRS_ALPHAFUNC = 25,
+    D3DRS_DITHERENABLE = 26,
+    D3DRS_ALPHABLENDENABLE = 27,
+    D3DRS_FOGENABLE = 28,
+    D3DRS_SPECULARENABLE = 29,
+    D3DRS_ZVISIBLE = 30,
+    D3DRS_FOGCOLOR = 34,
+    D3DRS_FOGTABLEMODE = 35,
+    D3DRS_FOGSTART = 36,
+    D3DRS_FOGEND = 37,
+    D3DRS_FOGDENSITY = 38,
+    D3DRS_EDGEANTIALIAS = 40,
+    D3DRS_ZBIAS = 47,
+    D3DRS_RANGEFOGENABLE = 48,
+    D3DRS_STENCILENABLE = 52,
+    D3DRS_STENCILFAIL = 53,
+    D3DRS_STENCILZFAIL = 54,
+    D3DRS_STENCILPASS = 55,
+    D3DRS_STENCILFUNC = 56,
+    D3DRS_STENCILREF = 57,
+    D3DRS_STENCILMASK = 58,
+    D3DRS_STENCILWRITEMASK = 59,
+    D3DRS_TEXTUREFACTOR = 60,
+    D3DRS_WRAP0 = 128,
+    D3DRS_WRAP1 = 129,
+    D3DRS_WRAP2 = 130,
+    D3DRS_WRAP3 = 131,
+    D3DRS_WRAP4 = 132,
+    D3DRS_WRAP5 = 133,
+    D3DRS_WRAP6 = 134,
+    D3DRS_WRAP7 = 135,
+    D3DRS_CLIPPING = 136,
+    D3DRS_LIGHTING = 137,
+    D3DRS_AMBIENT = 139,
+    D3DRS_FOGVERTEXMODE = 140,
+    D3DRS_COLORVERTEX = 141,
+    D3DRS_LOCALVIEWER = 142,
+    D3DRS_NORMALIZENORMALS = 143,
+    D3DRS_DIFFUSEMATERIALSOURCE = 145,
+    D3DRS_SPECULARMATERIALSOURCE = 146,
+    D3DRS_AMBIENTMATERIALSOURCE = 147,
+    D3DRS_EMISSIVEMATERIALSOURCE = 148,
+    D3DRS_VERTEXBLEND = 151,
+    D3DRS_CLIPPLANEENABLE = 152,
+    D3DRS_SOFTWAREVERTEXPROCESSING = 153,
+    D3DRS_POINTSIZE = 154,
+    D3DRS_POINTSIZE_MIN = 155,
+    D3DRS_POINTSPRITEENABLE = 156,
+    D3DRS_POINTSCALEENABLE = 157,
+    D3DRS_POINTSCALE_A = 158,
+    D3DRS_POINTSCALE_B = 159,
+    D3DRS_POINTSCALE_C = 160,
+    D3DRS_MULTISAMPLEANTIALIAS = 161,
+    D3DRS_MULTISAMPLEMASK = 162,
+    D3DRS_PATCHEDGESTYLE = 163,
+    D3DRS_PATCHSEGMENTS = 164,
+    D3DRS_DEBUGMONITORTOKEN = 165,
+    D3DRS_POINTSIZE_MAX = 166,
+    D3DRS_INDEXEDVERTEXBLENDENABLE = 167,
+    D3DRS_COLORWRITEENABLE = 168,
+    D3DRS_TWEENFACTOR = 170,
+    D3DRS_BLENDOP = 171,
+    D3DRS_POSITIONORDER = 172,
+    D3DRS_NORMALORDER = 173,
+}
+
+type D3DRESOURCETYPE = Win32.Graphics.Direct3D9.D3DRESOURCETYPE;
+
+type D3DSHADEMODE = Win32.Graphics.Direct3D9.D3DSHADEMODE;
+
+enum D3DSHADER_INSTRUCTION_OPCODE_TYPE: i32 {
+    D3DSIO_NOP = 0,
+    D3DSIO_MOV = 1,
+    D3DSIO_ADD = 2,
+    D3DSIO_SUB = 3,
+    D3DSIO_MAD = 4,
+    D3DSIO_MUL = 5,
+    D3DSIO_RCP = 6,
+    D3DSIO_RSQ = 7,
+    D3DSIO_DP3 = 8,
+    D3DSIO_DP4 = 9,
+    D3DSIO_MIN = 10,
+    D3DSIO_MAX = 11,
+    D3DSIO_SLT = 12,
+    D3DSIO_SGE = 13,
+    D3DSIO_EXP = 14,
+    D3DSIO_LOG = 15,
+    D3DSIO_LIT = 16,
+    D3DSIO_DST = 17,
+    D3DSIO_LRP = 18,
+    D3DSIO_FRC = 19,
+    D3DSIO_M4x4 = 20,
+    D3DSIO_M4x3 = 21,
+    D3DSIO_M3x4 = 22,
+    D3DSIO_M3x3 = 23,
+    D3DSIO_M3x2 = 24,
+    D3DSIO_TEXCOORD = 64,
+    D3DSIO_TEXKILL = 65,
+    D3DSIO_TEX = 66,
+    D3DSIO_TEXBEM = 67,
+    D3DSIO_TEXBEML = 68,
+    D3DSIO_TEXREG2AR = 69,
+    D3DSIO_TEXREG2GB = 70,
+    D3DSIO_TEXM3x2PAD = 71,
+    D3DSIO_TEXM3x2TEX = 72,
+    D3DSIO_TEXM3x3PAD = 73,
+    D3DSIO_TEXM3x3TEX = 74,
+    D3DSIO_TEXM3x3DIFF = 75,
+    D3DSIO_TEXM3x3SPEC = 76,
+    D3DSIO_TEXM3x3VSPEC = 77,
+    D3DSIO_EXPP = 78,
+    D3DSIO_LOGP = 79,
+    D3DSIO_CND = 80,
+    D3DSIO_DEF = 81,
+    D3DSIO_TEXREG2RGB = 82,
+    D3DSIO_TEXDP3TEX = 83,
+    D3DSIO_TEXM3x2DEPTH = 84,
+    D3DSIO_TEXDP3 = 85,
+    D3DSIO_TEXM3x3 = 86,
+    D3DSIO_TEXDEPTH = 87,
+    D3DSIO_CMP = 88,
+    D3DSIO_BEM = 89,
+    D3DSIO_PHASE = 65533,
+    D3DSIO_COMMENT = 65534,
+    D3DSIO_END = 65535,
+}
+
+enum D3DSHADER_PARAM_DSTMOD_TYPE: i32 {
+    D3DSPDM_NONE = 0,
+    D3DSPDM_SATURATE = 1048576,
+}
+
+enum D3DSHADER_PARAM_REGISTER_TYPE: i32 {
+    D3DSPR_TEMP = 0,
+    D3DSPR_INPUT = 268435456,
+    D3DSPR_CONST = 536870912,
+    D3DSPR_ADDR = 805306368,
+    D3DSPR_TEXTURE = 805306368,
+    D3DSPR_RASTOUT = 1073741824,
+    D3DSPR_ATTROUT = 1342177280,
+    D3DSPR_TEXCRDOUT = 1610612736,
+}
+
+type D3DSHADER_PARAM_SRCMOD_TYPE = Win32.Graphics.Direct3D9.D3DSHADER_PARAM_SRCMOD_TYPE;
+
+type D3DSTATEBLOCKTYPE = Win32.Graphics.Direct3D9.D3DSTATEBLOCKTYPE;
+
+type D3DSTENCILOP = Win32.Graphics.Direct3D9.D3DSTENCILOP;
+
+[Pack(4)]
+struct D3DSURFACE_DESC {
+    Format: D3DFORMAT,
+    Type: D3DRESOURCETYPE,
+    Usage: u32,
+    Pool: D3DPOOL,
+    Size: u32,
+    MultiSampleType: D3DMULTISAMPLE_TYPE,
+    Width: u32,
+    Height: u32,
+}
+
+enum D3DSWAPEFFECT: i32 {
+    D3DSWAPEFFECT_DISCARD = 1,
+    D3DSWAPEFFECT_FLIP = 2,
+    D3DSWAPEFFECT_COPY = 3,
+    D3DSWAPEFFECT_COPY_VSYNC = 4,
+}
+
+type D3DTEXTUREADDRESS = Win32.Graphics.Direct3D9.D3DTEXTUREADDRESS;
+
+enum D3DTEXTUREFILTERTYPE: i32 {
+    D3DTEXF_NONE = 0,
+    D3DTEXF_POINT = 1,
+    D3DTEXF_LINEAR = 2,
+    D3DTEXF_ANISOTROPIC = 3,
+    D3DTEXF_FLATCUBIC = 4,
+    D3DTEXF_GAUSSIANCUBIC = 5,
+}
+
+type D3DTEXTUREOP = Win32.Graphics.Direct3D9.D3DTEXTUREOP;
+
+enum D3DTEXTURESTAGESTATETYPE: i32 {
+    D3DTSS_COLOROP = 1,
+    D3DTSS_COLORARG1 = 2,
+    D3DTSS_COLORARG2 = 3,
+    D3DTSS_ALPHAOP = 4,
+    D3DTSS_ALPHAARG1 = 5,
+    D3DTSS_ALPHAARG2 = 6,
+    D3DTSS_BUMPENVMAT00 = 7,
+    D3DTSS_BUMPENVMAT01 = 8,
+    D3DTSS_BUMPENVMAT10 = 9,
+    D3DTSS_BUMPENVMAT11 = 10,
+    D3DTSS_TEXCOORDINDEX = 11,
+    D3DTSS_ADDRESSU = 13,
+    D3DTSS_ADDRESSV = 14,
+    D3DTSS_BORDERCOLOR = 15,
+    D3DTSS_MAGFILTER = 16,
+    D3DTSS_MINFILTER = 17,
+    D3DTSS_MIPFILTER = 18,
+    D3DTSS_MIPMAPLODBIAS = 19,
+    D3DTSS_MAXMIPLEVEL = 20,
+    D3DTSS_MAXANISOTROPY = 21,
+    D3DTSS_BUMPENVLSCALE = 22,
+    D3DTSS_BUMPENVLOFFSET = 23,
+    D3DTSS_TEXTURETRANSFORMFLAGS = 24,
+    D3DTSS_ADDRESSW = 25,
+    D3DTSS_COLORARG0 = 26,
+    D3DTSS_ALPHAARG0 = 27,
+    D3DTSS_RESULTARG = 28,
+}
+
+type D3DTEXTURETRANSFORMFLAGS = Win32.Graphics.Direct3D9.D3DTEXTURETRANSFORMFLAGS;
+
+type D3DTRANSFORMSTATETYPE = Win32.Graphics.Direct3D9.D3DTRANSFORMSTATETYPE;
+
+[Pack(4)]
+struct D3DTRIPATCH_INFO {
+    StartVertexOffset: u32,
+    NumVertices: u32,
+    Basis: D3DBASISTYPE,
+    Order: D3DORDERTYPE,
+}
+
+type D3DVECTOR = Win32.Graphics.Direct3D.D3DVECTOR;
+
+type D3DVERTEXBLENDFLAGS = Win32.Graphics.Direct3D9.D3DVERTEXBLENDFLAGS;
+
+type D3DVERTEXBUFFER_DESC = Win32.Graphics.Direct3D9.D3DVERTEXBUFFER_DESC;
+
+type D3DVIEWPORT8 = Win32.Graphics.Direct3D9.D3DVIEWPORT9;
+
+[Pack(4)]
+struct D3DVOLUME_DESC {
+    Format: D3DFORMAT,
+    Type: D3DRESOURCETYPE,
+    Usage: u32,
+    Pool: D3DPOOL,
+    Size: u32,
+    Width: u32,
+    Height: u32,
+    Depth: u32,
+}
+
+enum D3DVSDE_REGISTER: i32 {
+    D3DVSDE_POSITION = 0,
+    D3DVSDE_BLENDWEIGHT = 1,
+    D3DVSDE_BLENDINDICES = 2,
+    D3DVSDE_NORMAL = 3,
+    D3DVSDE_PSIZE = 4,
+    D3DVSDE_DIFFUSE = 5,
+    D3DVSDE_SPECULAR = 6,
+    D3DVSDE_TEXCOORD0 = 7,
+    D3DVSDE_TEXCOORD1 = 8,
+    D3DVSDE_TEXCOORD2 = 9,
+    D3DVSDE_TEXCOORD3 = 10,
+    D3DVSDE_TEXCOORD4 = 11,
+    D3DVSDE_TEXCOORD5 = 12,
+    D3DVSDE_TEXCOORD6 = 13,
+    D3DVSDE_TEXCOORD7 = 14,
+    D3DVSDE_POSITION2 = 15,
+    D3DVSDE_NORMAL2 = 16,
+}
+
+enum D3DVSDT_TYPE: i32 {
+    D3DVSDT_FLOAT1 = 0,
+    D3DVSDT_FLOAT2 = 1,
+    D3DVSDT_FLOAT3 = 2,
+    D3DVSDT_FLOAT4 = 3,
+    D3DVSDT_D3DCOLOR = 4,
+    D3DVSDT_UBYTE4 = 5,
+    D3DVSDT_SHORT2 = 6,
+    D3DVSDT_SHORT4 = 7,
+}
+
+enum D3DVSD_TOKENTYPE: i32 {
+    D3DVSD_TOKEN_NOP = 0,
+    D3DVSD_TOKEN_STREAM = 1,
+    D3DVSD_TOKEN_STREAMDATA = 2,
+    D3DVSD_TOKEN_TESSELLATOR = 3,
+    D3DVSD_TOKEN_CONSTMEM = 4,
+    D3DVSD_TOKEN_EXT = 5,
+    D3DVSD_TOKEN_END = 7,
+}
+
+type D3DVS_ADDRESSMODE_TYPE = Win32.Graphics.Direct3D9.D3DVS_ADDRESSMODE_TYPE;
+
+type D3DVS_RASTOUT_OFFSETS = Win32.Graphics.Direct3D9.D3DVS_RASTOUT_OFFSETS;
+
+type D3DZBUFFERTYPE = Win32.Graphics.Direct3D9.D3DZBUFFERTYPE;

@@ -1,0 +1,199 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.UI.Input;
+
+enum RAW_INPUT_DATA_COMMAND_FLAGS: u32 {
+    RID_HEADER = 268435461,
+    RID_INPUT = 268435459,
+}
+
+enum RAW_INPUT_DEVICE_INFO_COMMAND: u32 {
+    RIDI_PREPARSEDDATA = 536870917,
+    RIDI_DEVICENAME = 536870919,
+    RIDI_DEVICEINFO = 536870923,
+}
+
+enum RID_DEVICE_INFO_TYPE: u32 {
+    RIM_TYPEMOUSE = 0,
+    RIM_TYPEKEYBOARD = 1,
+    RIM_TYPEHID = 2,
+}
+
+bitfield RAWINPUTDEVICE_FLAGS: u32 {
+    [Bit(0)] RIDEV_REMOVE: bool,
+    [Bit(4)] RIDEV_EXCLUDE: bool,
+    [Bit(5)] RIDEV_PAGEONLY: bool,
+    [Bit(8)] RIDEV_INPUTSINK: bool,
+    [Bit(9)] RIDEV_CAPTUREMOUSE: bool,
+    [Bit(10)] RIDEV_APPKEYS: bool,
+    [Bit(12)] RIDEV_EXINPUTSINK: bool,
+    [Bit(13)] RIDEV_DEVNOTIFY: bool,
+    const RIDEV_NOLEGACY: RAWINPUTDEVICE_FLAGS = { RIDEV_EXCLUDE: true, RIDEV_PAGEONLY: true },
+    const RIDEV_NOHOTKEYS: RAWINPUTDEVICE_FLAGS = { RIDEV_CAPTUREMOUSE: true },
+}
+
+enum MOUSE_STATE: u16 {
+    MOUSE_MOVE_RELATIVE = 0,
+    MOUSE_MOVE_ABSOLUTE = 1,
+    MOUSE_VIRTUAL_DESKTOP = 2,
+    MOUSE_ATTRIBUTES_CHANGED = 4,
+    MOUSE_MOVE_NOCOALESCE = 8,
+}
+
+type HRAWINPUT: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawinputheader
+struct RAWINPUTHEADER {
+    dwType: u32,
+    dwSize: u32,
+    hDevice: Win32.Foundation.HANDLE,
+    wParam: Win32.Foundation.WPARAM,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawmouse
+struct RAWMOUSE {
+    usFlags: MOUSE_STATE,
+    Anonymous: RAWMOUSE_Anonymous,
+    ulRawButtons: u32,
+    lLastX: i32,
+    lLastY: i32,
+    ulExtraInformation: u32,
+}
+
+union RAWMOUSE_Anonymous {
+    ulButtons: u32,
+    Anonymous: RAWMOUSE_Anonymous_Anonymous,
+}
+
+struct RAWMOUSE_Anonymous_Anonymous {
+    usButtonFlags: u16,
+    usButtonData: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawkeyboard
+struct RAWKEYBOARD {
+    MakeCode: u16,
+    Flags: u16,
+    Reserved: u16,
+    VKey: u16,
+    Message: u32,
+    ExtraInformation: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawhid
+struct RAWHID {
+    dwSizeHid: u32,
+    dwCount: u32,
+    bRawData: [1]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawinput
+struct RAWINPUT {
+    header: RAWINPUTHEADER,
+    data: RAWINPUT_data,
+}
+
+union RAWINPUT_data {
+    mouse: RAWMOUSE,
+    keyboard: RAWKEYBOARD,
+    hid: RAWHID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rid_device_info_mouse
+struct RID_DEVICE_INFO_MOUSE {
+    dwId: u32,
+    dwNumberOfButtons: u32,
+    dwSampleRate: u32,
+    fHasHorizontalWheel: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rid_device_info_keyboard
+struct RID_DEVICE_INFO_KEYBOARD {
+    dwType: u32,
+    dwSubType: u32,
+    dwKeyboardMode: u32,
+    dwNumberOfFunctionKeys: u32,
+    dwNumberOfIndicators: u32,
+    dwNumberOfKeysTotal: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rid_device_info_hid
+struct RID_DEVICE_INFO_HID {
+    dwVendorId: u32,
+    dwProductId: u32,
+    dwVersionNumber: u32,
+    usUsagePage: u16,
+    usUsage: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rid_device_info
+struct RID_DEVICE_INFO {
+    cbSize: u32,
+    dwType: RID_DEVICE_INFO_TYPE,
+    Anonymous: RID_DEVICE_INFO_Anonymous,
+}
+
+union RID_DEVICE_INFO_Anonymous {
+    mouse: RID_DEVICE_INFO_MOUSE,
+    keyboard: RID_DEVICE_INFO_KEYBOARD,
+    hid: RID_DEVICE_INFO_HID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawinputdevice
+struct RAWINPUTDEVICE {
+    usUsagePage: u16,
+    usUsage: u16,
+    dwFlags: RAWINPUTDEVICE_FLAGS,
+    hwndTarget: Win32.Foundation.HWND,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-rawinputdevicelist
+struct RAWINPUTDEVICELIST {
+    hDevice: Win32.Foundation.HANDLE,
+    dwType: RID_DEVICE_INFO_TYPE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-input_message_device_type
+enum INPUT_MESSAGE_DEVICE_TYPE: i32 {
+    IMDT_UNAVAILABLE = 0,
+    IMDT_KEYBOARD = 1,
+    IMDT_MOUSE = 2,
+    IMDT_TOUCH = 4,
+    IMDT_PEN = 8,
+    IMDT_TOUCHPAD = 16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-input_message_origin_id
+enum INPUT_MESSAGE_ORIGIN_ID: i32 {
+    IMO_UNAVAILABLE = 0,
+    IMO_HARDWARE = 1,
+    IMO_INJECTED = 2,
+    IMO_SYSTEM = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ns-winuser-input_message_source
+struct INPUT_MESSAGE_SOURCE {
+    deviceType: INPUT_MESSAGE_DEVICE_TYPE,
+    originId: INPUT_MESSAGE_ORIGIN_ID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputdata
+[Export("USER32.dll"), System] fn GetRawInputData(hRawInput: HRAWINPUT, uiCommand: RAW_INPUT_DATA_COMMAND_FLAGS, pData: ?*void, pcbSize: *u32, cbSizeHeader: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputdeviceinfoa
+[Export("USER32.dll"), System] fn GetRawInputDeviceInfoA(hDevice: Win32.Foundation.HANDLE, uiCommand: RAW_INPUT_DEVICE_INFO_COMMAND, pData: ?*void, pcbSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputdeviceinfow
+[Export("USER32.dll"), System] fn GetRawInputDeviceInfoW(hDevice: Win32.Foundation.HANDLE, uiCommand: RAW_INPUT_DEVICE_INFO_COMMAND, pData: ?*void, pcbSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputbuffer
+[Export("USER32.dll"), System] fn GetRawInputBuffer(pData: ?*RAWINPUT, pcbSize: *u32, cbSizeHeader: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-registerrawinputdevices
+[Export("USER32.dll"), System] fn RegisterRawInputDevices(pRawInputDevices: *RAWINPUTDEVICE, uiNumDevices: u32, cbSize: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getregisteredrawinputdevices
+[Export("USER32.dll"), System] fn GetRegisteredRawInputDevices(pRawInputDevices: ?*RAWINPUTDEVICE, puiNumDevices: *u32, cbSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getrawinputdevicelist
+[Export("USER32.dll"), System] fn GetRawInputDeviceList(pRawInputDeviceList: ?*RAWINPUTDEVICELIST, puiNumDevices: *u32, cbSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-defrawinputproc
+[Export("USER32.dll"), System] fn DefRawInputProc(paRawInput: **RAWINPUT, nInput: i32, cbSizeHeader: u32) Win32.Foundation.LRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcurrentinputmessagesource
+[Export("USER32.dll"), System] fn GetCurrentInputMessageSource(inputMessageSource: *INPUT_MESSAGE_SOURCE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getcimssm
+[Export("USER32.dll"), System] fn GetCIMSSM(inputMessageSource: *INPUT_MESSAGE_SOURCE) Win32.Foundation.BOOL;

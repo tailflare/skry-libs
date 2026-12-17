@@ -1,0 +1,3164 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Media.Audio;
+
+[System]
+type LPWAVECALLBACK = *fn(hdrvr: Win32.Media.Multimedia.HDRVR, uMsg: u32, dwUser: usize, dw1: usize, dw2: usize) void;
+
+[System]
+type LPMIDICALLBACK = *fn(hdrvr: Win32.Media.Multimedia.HDRVR, uMsg: u32, dwUser: usize, dw1: usize, dw2: usize) void;
+
+const MIXERCONTROL_CONTROLTYPE_CUSTOM: u32 = 0;
+const MIXERCONTROL_CONTROLTYPE_BOOLEANMETER: u32 = 268500992;
+const MIXERCONTROL_CONTROLTYPE_SIGNEDMETER: u32 = 268566528;
+const MIXERCONTROL_CONTROLTYPE_PEAKMETER: u32 = 268566529;
+const MIXERCONTROL_CONTROLTYPE_UNSIGNEDMETER: u32 = 268632064;
+const MIXERCONTROL_CONTROLTYPE_BOOLEAN: u32 = 536936448;
+const MIXERCONTROL_CONTROLTYPE_ONOFF: u32 = 536936449;
+const MIXERCONTROL_CONTROLTYPE_MUTE: u32 = 536936450;
+const MIXERCONTROL_CONTROLTYPE_MONO: u32 = 536936451;
+const MIXERCONTROL_CONTROLTYPE_LOUDNESS: u32 = 536936452;
+const MIXERCONTROL_CONTROLTYPE_STEREOENH: u32 = 536936453;
+const MIXERCONTROL_CONTROLTYPE_BASS_BOOST: u32 = 536945271;
+const MIXERCONTROL_CONTROLTYPE_BUTTON: u32 = 553713664;
+const MIXERCONTROL_CONTROLTYPE_DECIBELS: u32 = 805568512;
+const MIXERCONTROL_CONTROLTYPE_SIGNED: u32 = 805437440;
+const MIXERCONTROL_CONTROLTYPE_UNSIGNED: u32 = 805502976;
+const MIXERCONTROL_CONTROLTYPE_PERCENT: u32 = 805634048;
+const MIXERCONTROL_CONTROLTYPE_SLIDER: u32 = 1073872896;
+const MIXERCONTROL_CONTROLTYPE_PAN: u32 = 1073872897;
+const MIXERCONTROL_CONTROLTYPE_QSOUNDPAN: u32 = 1073872898;
+const MIXERCONTROL_CONTROLTYPE_FADER: u32 = 1342373888;
+const MIXERCONTROL_CONTROLTYPE_VOLUME: u32 = 1342373889;
+const MIXERCONTROL_CONTROLTYPE_BASS: u32 = 1342373890;
+const MIXERCONTROL_CONTROLTYPE_TREBLE: u32 = 1342373891;
+const MIXERCONTROL_CONTROLTYPE_EQUALIZER: u32 = 1342373892;
+const MIXERCONTROL_CONTROLTYPE_SINGLESELECT: u32 = 1879113728;
+const MIXERCONTROL_CONTROLTYPE_MUX: u32 = 1879113729;
+const MIXERCONTROL_CONTROLTYPE_MULTIPLESELECT: u32 = 1895890944;
+const MIXERCONTROL_CONTROLTYPE_MIXER: u32 = 1895890945;
+const MIXERCONTROL_CONTROLTYPE_MICROTIME: u32 = 1610809344;
+const MIXERCONTROL_CONTROLTYPE_MILLITIME: u32 = 1627586560;
+const WAVE_MAPPER: u32 = 4294967295;
+const ENDPOINT_FORMAT_RESET_MIX_ONLY: u32 = 1;
+const ENDPOINT_HARDWARE_SUPPORT_VOLUME: u32 = 1;
+const ENDPOINT_HARDWARE_SUPPORT_MUTE: u32 = 2;
+const ENDPOINT_HARDWARE_SUPPORT_METER: u32 = 4;
+const AUDIOCLOCK_CHARACTERISTIC_FIXED_FREQ: u32 = 1;
+const AMBISONICS_PARAM_VERSION_1: u32 = 1;
+const AUDCLNT_E_NOT_INITIALIZED: Win32.Foundation.HRESULT = -2004287487;
+const AUDCLNT_E_ALREADY_INITIALIZED: Win32.Foundation.HRESULT = -2004287486;
+const AUDCLNT_E_WRONG_ENDPOINT_TYPE: Win32.Foundation.HRESULT = -2004287485;
+const AUDCLNT_E_DEVICE_INVALIDATED: Win32.Foundation.HRESULT = -2004287484;
+const AUDCLNT_E_NOT_STOPPED: Win32.Foundation.HRESULT = -2004287483;
+const AUDCLNT_E_BUFFER_TOO_LARGE: Win32.Foundation.HRESULT = -2004287482;
+const AUDCLNT_E_OUT_OF_ORDER: Win32.Foundation.HRESULT = -2004287481;
+const AUDCLNT_E_UNSUPPORTED_FORMAT: Win32.Foundation.HRESULT = -2004287480;
+const AUDCLNT_E_INVALID_SIZE: Win32.Foundation.HRESULT = -2004287479;
+const AUDCLNT_E_DEVICE_IN_USE: Win32.Foundation.HRESULT = -2004287478;
+const AUDCLNT_E_BUFFER_OPERATION_PENDING: Win32.Foundation.HRESULT = -2004287477;
+const AUDCLNT_E_THREAD_NOT_REGISTERED: Win32.Foundation.HRESULT = -2004287476;
+const AUDCLNT_E_EXCLUSIVE_MODE_NOT_ALLOWED: Win32.Foundation.HRESULT = -2004287474;
+const AUDCLNT_E_ENDPOINT_CREATE_FAILED: Win32.Foundation.HRESULT = -2004287473;
+const AUDCLNT_E_SERVICE_NOT_RUNNING: Win32.Foundation.HRESULT = -2004287472;
+const AUDCLNT_E_EVENTHANDLE_NOT_EXPECTED: Win32.Foundation.HRESULT = -2004287471;
+const AUDCLNT_E_EXCLUSIVE_MODE_ONLY: Win32.Foundation.HRESULT = -2004287470;
+const AUDCLNT_E_BUFDURATION_PERIOD_NOT_EQUAL: Win32.Foundation.HRESULT = -2004287469;
+const AUDCLNT_E_EVENTHANDLE_NOT_SET: Win32.Foundation.HRESULT = -2004287468;
+const AUDCLNT_E_INCORRECT_BUFFER_SIZE: Win32.Foundation.HRESULT = -2004287467;
+const AUDCLNT_E_BUFFER_SIZE_ERROR: Win32.Foundation.HRESULT = -2004287466;
+const AUDCLNT_E_CPUUSAGE_EXCEEDED: Win32.Foundation.HRESULT = -2004287465;
+const AUDCLNT_E_BUFFER_ERROR: Win32.Foundation.HRESULT = -2004287464;
+const AUDCLNT_E_BUFFER_SIZE_NOT_ALIGNED: Win32.Foundation.HRESULT = -2004287463;
+const AUDCLNT_E_INVALID_DEVICE_PERIOD: Win32.Foundation.HRESULT = -2004287456;
+const AUDCLNT_E_INVALID_STREAM_FLAG: Win32.Foundation.HRESULT = -2004287455;
+const AUDCLNT_E_ENDPOINT_OFFLOAD_NOT_CAPABLE: Win32.Foundation.HRESULT = -2004287454;
+const AUDCLNT_E_OUT_OF_OFFLOAD_RESOURCES: Win32.Foundation.HRESULT = -2004287453;
+const AUDCLNT_E_OFFLOAD_MODE_ONLY: Win32.Foundation.HRESULT = -2004287452;
+const AUDCLNT_E_NONOFFLOAD_MODE_ONLY: Win32.Foundation.HRESULT = -2004287451;
+const AUDCLNT_E_RESOURCES_INVALIDATED: Win32.Foundation.HRESULT = -2004287450;
+const AUDCLNT_E_RAW_MODE_UNSUPPORTED: Win32.Foundation.HRESULT = -2004287449;
+const AUDCLNT_E_ENGINE_PERIODICITY_LOCKED: Win32.Foundation.HRESULT = -2004287448;
+const AUDCLNT_E_ENGINE_FORMAT_LOCKED: Win32.Foundation.HRESULT = -2004287447;
+const AUDCLNT_E_HEADTRACKING_ENABLED: Win32.Foundation.HRESULT = -2004287440;
+const AUDCLNT_E_HEADTRACKING_UNSUPPORTED: Win32.Foundation.HRESULT = -2004287424;
+const AUDCLNT_E_EFFECT_NOT_AVAILABLE: Win32.Foundation.HRESULT = -2004287423;
+const AUDCLNT_E_EFFECT_STATE_READ_ONLY: Win32.Foundation.HRESULT = -2004287422;
+const AUDCLNT_E_POST_VOLUME_LOOPBACK_UNSUPPORTED: Win32.Foundation.HRESULT = -2004287421;
+const AUDCLNT_S_BUFFER_EMPTY: Win32.Foundation.HRESULT = 143196161;
+const AUDCLNT_S_THREAD_ALREADY_REGISTERED: Win32.Foundation.HRESULT = 143196162;
+const AUDCLNT_S_POSITION_STALLED: Win32.Foundation.HRESULT = 143196163;
+const AUDCLNT_STREAMFLAGS_CROSSPROCESS: u32 = 65536;
+const AUDCLNT_STREAMFLAGS_LOOPBACK: u32 = 131072;
+const AUDCLNT_STREAMFLAGS_EVENTCALLBACK: u32 = 262144;
+const AUDCLNT_STREAMFLAGS_NOPERSIST: u32 = 524288;
+const AUDCLNT_STREAMFLAGS_RATEADJUST: u32 = 1048576;
+const AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY: u32 = 134217728;
+const AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM: u32 = 2147483648;
+const AUDCLNT_SESSIONFLAGS_EXPIREWHENUNOWNED: u32 = 268435456;
+const AUDCLNT_SESSIONFLAGS_DISPLAY_HIDE: u32 = 536870912;
+const AUDCLNT_SESSIONFLAGS_DISPLAY_HIDEWHENEXPIRED: u32 = 1073741824;
+const SPTLAUDCLNT_E_DESTROYED: Win32.Foundation.HRESULT = -2004287232;
+const SPTLAUDCLNT_E_OUT_OF_ORDER: Win32.Foundation.HRESULT = -2004287231;
+const SPTLAUDCLNT_E_RESOURCES_INVALIDATED: Win32.Foundation.HRESULT = -2004287230;
+const SPTLAUDCLNT_E_NO_MORE_OBJECTS: Win32.Foundation.HRESULT = -2004287229;
+const SPTLAUDCLNT_E_PROPERTY_NOT_SUPPORTED: Win32.Foundation.HRESULT = -2004287228;
+const SPTLAUDCLNT_E_ERRORS_IN_OBJECT_CALLS: Win32.Foundation.HRESULT = -2004287227;
+const SPTLAUDCLNT_E_METADATA_FORMAT_NOT_SUPPORTED: Win32.Foundation.HRESULT = -2004287226;
+const SPTLAUDCLNT_E_STREAM_NOT_AVAILABLE: Win32.Foundation.HRESULT = -2004287225;
+const SPTLAUDCLNT_E_INVALID_LICENSE: Win32.Foundation.HRESULT = -2004287224;
+const SPTLAUDCLNT_E_STREAM_NOT_STOPPED: Win32.Foundation.HRESULT = -2004287222;
+const SPTLAUDCLNT_E_STATIC_OBJECT_NOT_AVAILABLE: Win32.Foundation.HRESULT = -2004287221;
+const SPTLAUDCLNT_E_OBJECT_ALREADY_ACTIVE: Win32.Foundation.HRESULT = -2004287220;
+const SPTLAUDCLNT_E_INTERNAL: Win32.Foundation.HRESULT = -2004287219;
+const DEVICE_STATEMASK_ALL: u32 = 15;
+const ENDPOINT_SYSFX_ENABLED: u32 = 0;
+const ENDPOINT_SYSFX_DISABLED: u32 = 1;
+const DEVINTERFACE_AUDIO_RENDER: Guid = { data1: 0xe6327cad, data2: 0xdcec, data3: 0x4949, data4: { 0xae, 0x8a, 0x99, 0x1e, 0x97, 0x6a, 0x79, 0xd2 } };
+const DEVINTERFACE_AUDIO_CAPTURE: Guid = { data1: 0x2eef81be, data2: 0x33fa, data3: 0x4800, data4: { 0x96, 0x70, 0x1c, 0xd4, 0x74, 0x97, 0x2c, 0x3f } };
+const DEVINTERFACE_MIDI_OUTPUT: Guid = { data1: 0x6dc23320, data2: 0xab33, data3: 0x4ce4, data4: { 0x80, 0xd4, 0xbb, 0xb3, 0xeb, 0xbf, 0x28, 0x14 } };
+const DEVINTERFACE_MIDI_INPUT: Guid = { data1: 0x504be32c, data2: 0xccf6, data3: 0x4d2c, data4: { 0xb7, 0x3f, 0x6f, 0x8b, 0x37, 0x47, 0xe2, 0x2b } };
+const EVENTCONTEXT_VOLUMESLIDER: Guid = { data1: 0xe2c2e9de, data2: 0x09b1, data3: 0x4b04, data4: { 0x84, 0xe5, 0x07, 0x93, 0x12, 0x25, 0xee, 0x04 } };
+const SPATIAL_AUDIO_STANDARD_COMMANDS_START: u32 = 200;
+const SPATIAL_AUDIO_POSITION: u32 = 200;
+const SPTLAUD_MD_CLNT_E_COMMAND_NOT_FOUND: Win32.Foundation.HRESULT = -2004286976;
+const SPTLAUD_MD_CLNT_E_OBJECT_NOT_INITIALIZED: Win32.Foundation.HRESULT = -2004286975;
+const SPTLAUD_MD_CLNT_E_INVALID_ARGS: Win32.Foundation.HRESULT = -2004286974;
+const SPTLAUD_MD_CLNT_E_METADATA_FORMAT_NOT_FOUND: Win32.Foundation.HRESULT = -2004286973;
+const SPTLAUD_MD_CLNT_E_VALUE_BUFFER_INCORRECT_SIZE: Win32.Foundation.HRESULT = -2004286972;
+const SPTLAUD_MD_CLNT_E_MEMORY_BOUNDS: Win32.Foundation.HRESULT = -2004286971;
+const SPTLAUD_MD_CLNT_E_NO_MORE_COMMANDS: Win32.Foundation.HRESULT = -2004286970;
+const SPTLAUD_MD_CLNT_E_BUFFER_ALREADY_ATTACHED: Win32.Foundation.HRESULT = -2004286969;
+const SPTLAUD_MD_CLNT_E_BUFFER_NOT_ATTACHED: Win32.Foundation.HRESULT = -2004286968;
+const SPTLAUD_MD_CLNT_E_FRAMECOUNT_OUT_OF_RANGE: Win32.Foundation.HRESULT = -2004286967;
+const SPTLAUD_MD_CLNT_E_NO_ITEMS_FOUND: Win32.Foundation.HRESULT = -2004286960;
+const SPTLAUD_MD_CLNT_E_ITEM_COPY_OVERFLOW: Win32.Foundation.HRESULT = -2004286959;
+const SPTLAUD_MD_CLNT_E_NO_ITEMS_OPEN: Win32.Foundation.HRESULT = -2004286958;
+const SPTLAUD_MD_CLNT_E_ITEMS_ALREADY_OPEN: Win32.Foundation.HRESULT = -2004286957;
+const SPTLAUD_MD_CLNT_E_ATTACH_FAILED_INTERNAL_BUFFER: Win32.Foundation.HRESULT = -2004286956;
+const SPTLAUD_MD_CLNT_E_DETACH_FAILED_INTERNAL_BUFFER: Win32.Foundation.HRESULT = -2004286955;
+const SPTLAUD_MD_CLNT_E_NO_BUFFER_ATTACHED: Win32.Foundation.HRESULT = -2004286954;
+const SPTLAUD_MD_CLNT_E_NO_MORE_ITEMS: Win32.Foundation.HRESULT = -2004286953;
+const SPTLAUD_MD_CLNT_E_FRAMEOFFSET_OUT_OF_RANGE: Win32.Foundation.HRESULT = -2004286952;
+const SPTLAUD_MD_CLNT_E_ITEM_MUST_HAVE_COMMANDS: Win32.Foundation.HRESULT = -2004286951;
+const SPTLAUD_MD_CLNT_E_NO_ITEMOFFSET_WRITTEN: Win32.Foundation.HRESULT = -2004286944;
+const SPTLAUD_MD_CLNT_E_NO_ITEMS_WRITTEN: Win32.Foundation.HRESULT = -2004286943;
+const SPTLAUD_MD_CLNT_E_COMMAND_ALREADY_WRITTEN: Win32.Foundation.HRESULT = -2004286942;
+const SPTLAUD_MD_CLNT_E_FORMAT_MISMATCH: Win32.Foundation.HRESULT = -2004286941;
+const SPTLAUD_MD_CLNT_E_BUFFER_STILL_ATTACHED: Win32.Foundation.HRESULT = -2004286940;
+const SPTLAUD_MD_CLNT_E_ITEMS_LOCKED_FOR_WRITING: Win32.Foundation.HRESULT = -2004286939;
+const WAVERR_BADFORMAT: u32 = 32;
+const WAVERR_STILLPLAYING: u32 = 33;
+const WAVERR_UNPREPARED: u32 = 34;
+const WAVERR_SYNC: u32 = 35;
+const WAVERR_LASTERROR: u32 = 35;
+const WHDR_DONE: u32 = 1;
+const WHDR_PREPARED: u32 = 2;
+const WHDR_BEGINLOOP: u32 = 4;
+const WHDR_ENDLOOP: u32 = 8;
+const WHDR_INQUEUE: u32 = 16;
+const WAVECAPS_PITCH: u32 = 1;
+const WAVECAPS_PLAYBACKRATE: u32 = 2;
+const WAVECAPS_VOLUME: u32 = 4;
+const WAVECAPS_LRVOLUME: u32 = 8;
+const WAVECAPS_SYNC: u32 = 16;
+const WAVECAPS_SAMPLEACCURATE: u32 = 32;
+const WAVE_INVALIDFORMAT: u32 = 0;
+const WAVE_FORMAT_1M08: u32 = 1;
+const WAVE_FORMAT_1S08: u32 = 2;
+const WAVE_FORMAT_1M16: u32 = 4;
+const WAVE_FORMAT_1S16: u32 = 8;
+const WAVE_FORMAT_2M08: u32 = 16;
+const WAVE_FORMAT_2S08: u32 = 32;
+const WAVE_FORMAT_2M16: u32 = 64;
+const WAVE_FORMAT_2S16: u32 = 128;
+const WAVE_FORMAT_4M08: u32 = 256;
+const WAVE_FORMAT_4S08: u32 = 512;
+const WAVE_FORMAT_4M16: u32 = 1024;
+const WAVE_FORMAT_4S16: u32 = 2048;
+const WAVE_FORMAT_44M08: u32 = 256;
+const WAVE_FORMAT_44S08: u32 = 512;
+const WAVE_FORMAT_44M16: u32 = 1024;
+const WAVE_FORMAT_44S16: u32 = 2048;
+const WAVE_FORMAT_48M08: u32 = 4096;
+const WAVE_FORMAT_48S08: u32 = 8192;
+const WAVE_FORMAT_48M16: u32 = 16384;
+const WAVE_FORMAT_48S16: u32 = 32768;
+const WAVE_FORMAT_96M08: u32 = 65536;
+const WAVE_FORMAT_96S08: u32 = 131072;
+const WAVE_FORMAT_96M16: u32 = 262144;
+const WAVE_FORMAT_96S16: u32 = 524288;
+const WAVE_FORMAT_PCM: u32 = 1;
+const MIDIERR_UNPREPARED: u32 = 64;
+const MIDIERR_STILLPLAYING: u32 = 65;
+const MIDIERR_NOMAP: u32 = 66;
+const MIDIERR_NOTREADY: u32 = 67;
+const MIDIERR_NODEVICE: u32 = 68;
+const MIDIERR_INVALIDSETUP: u32 = 69;
+const MIDIERR_BADOPENMODE: u32 = 70;
+const MIDIERR_DONT_CONTINUE: u32 = 71;
+const MIDIERR_LASTERROR: u32 = 71;
+const MIDIPATCHSIZE: u32 = 128;
+const MIDI_CACHE_ALL: u32 = 1;
+const MIDI_CACHE_BESTFIT: u32 = 2;
+const MIDI_CACHE_QUERY: u32 = 3;
+const MIDI_UNCACHE: u32 = 4;
+const MOD_MIDIPORT: u32 = 1;
+const MOD_SYNTH: u32 = 2;
+const MOD_SQSYNTH: u32 = 3;
+const MOD_FMSYNTH: u32 = 4;
+const MOD_MAPPER: u32 = 5;
+const MOD_WAVETABLE: u32 = 6;
+const MOD_SWSYNTH: u32 = 7;
+const MIDICAPS_VOLUME: u32 = 1;
+const MIDICAPS_LRVOLUME: u32 = 2;
+const MIDICAPS_CACHE: u32 = 4;
+const MIDICAPS_STREAM: u32 = 8;
+const MHDR_DONE: u32 = 1;
+const MHDR_PREPARED: u32 = 2;
+const MHDR_INQUEUE: u32 = 4;
+const MHDR_ISSTRM: u32 = 8;
+const MEVT_F_SHORT: i32 = 0;
+const MEVT_F_LONG: i32 = -2147483648;
+const MEVT_F_CALLBACK: i32 = 1073741824;
+const MEVT_SHORTMSG: u8 = 0;
+const MEVT_TEMPO: u8 = 1;
+const MEVT_NOP: u8 = 2;
+const MEVT_LONGMSG: u8 = 128;
+const MEVT_COMMENT: u8 = 130;
+const MEVT_VERSION: u8 = 132;
+const MIDISTRM_ERROR: i32 = -2;
+const MIDIPROP_SET: i32 = -2147483648;
+const MIDIPROP_GET: i32 = 1073741824;
+const MIDIPROP_TIMEDIV: i32 = 1;
+const MIDIPROP_TEMPO: i32 = 2;
+const AUXCAPS_CDAUDIO: u32 = 1;
+const AUXCAPS_AUXIN: u32 = 2;
+const AUXCAPS_VOLUME: u32 = 1;
+const AUXCAPS_LRVOLUME: u32 = 2;
+const MIXER_SHORT_NAME_CHARS: u32 = 16;
+const MIXER_LONG_NAME_CHARS: u32 = 64;
+const MIXERR_INVALLINE: u32 = 1024;
+const MIXERR_INVALCONTROL: u32 = 1025;
+const MIXERR_INVALVALUE: u32 = 1026;
+const MIXERR_LASTERROR: u32 = 1026;
+const MIXER_OBJECTF_HANDLE: i32 = -2147483648;
+const MIXER_OBJECTF_MIXER: i32 = 0;
+const MIXER_OBJECTF_WAVEOUT: i32 = 268435456;
+const MIXER_OBJECTF_WAVEIN: i32 = 536870912;
+const MIXER_OBJECTF_MIDIOUT: i32 = 805306368;
+const MIXER_OBJECTF_MIDIIN: i32 = 1073741824;
+const MIXER_OBJECTF_AUX: i32 = 1342177280;
+const MIXERLINE_LINEF_ACTIVE: i32 = 1;
+const MIXERLINE_LINEF_DISCONNECTED: i32 = 32768;
+const MIXERLINE_LINEF_SOURCE: i32 = -2147483648;
+const MIXERLINE_COMPONENTTYPE_DST_FIRST: i32 = 0;
+const MIXERLINE_COMPONENTTYPE_DST_LAST: u32 = 8;
+const MIXERLINE_COMPONENTTYPE_SRC_FIRST: i32 = 4096;
+const MIXERLINE_COMPONENTTYPE_SRC_LAST: u32 = 4106;
+const MIXERLINE_TARGETTYPE_UNDEFINED: u32 = 0;
+const MIXERLINE_TARGETTYPE_WAVEOUT: u32 = 1;
+const MIXERLINE_TARGETTYPE_WAVEIN: u32 = 2;
+const MIXERLINE_TARGETTYPE_MIDIOUT: u32 = 3;
+const MIXERLINE_TARGETTYPE_MIDIIN: u32 = 4;
+const MIXERLINE_TARGETTYPE_AUX: u32 = 5;
+const MIXER_GETLINEINFOF_DESTINATION: i32 = 0;
+const MIXER_GETLINEINFOF_SOURCE: i32 = 1;
+const MIXER_GETLINEINFOF_LINEID: i32 = 2;
+const MIXER_GETLINEINFOF_COMPONENTTYPE: i32 = 3;
+const MIXER_GETLINEINFOF_TARGETTYPE: i32 = 4;
+const MIXER_GETLINEINFOF_QUERYMASK: i32 = 15;
+const MIXERCONTROL_CONTROLF_UNIFORM: i32 = 1;
+const MIXERCONTROL_CONTROLF_MULTIPLE: i32 = 2;
+const MIXERCONTROL_CONTROLF_DISABLED: i32 = -2147483648;
+const MIXERCONTROL_CT_CLASS_MASK: i32 = -268435456;
+const MIXERCONTROL_CT_CLASS_CUSTOM: i32 = 0;
+const MIXERCONTROL_CT_CLASS_METER: i32 = 268435456;
+const MIXERCONTROL_CT_CLASS_SWITCH: i32 = 536870912;
+const MIXERCONTROL_CT_CLASS_NUMBER: i32 = 805306368;
+const MIXERCONTROL_CT_CLASS_SLIDER: i32 = 1073741824;
+const MIXERCONTROL_CT_CLASS_FADER: i32 = 1342177280;
+const MIXERCONTROL_CT_CLASS_TIME: i32 = 1610612736;
+const MIXERCONTROL_CT_CLASS_LIST: i32 = 1879048192;
+const MIXERCONTROL_CT_SUBCLASS_MASK: i32 = 251658240;
+const MIXERCONTROL_CT_SC_SWITCH_BOOLEAN: i32 = 0;
+const MIXERCONTROL_CT_SC_SWITCH_BUTTON: i32 = 16777216;
+const MIXERCONTROL_CT_SC_METER_POLLED: i32 = 0;
+const MIXERCONTROL_CT_SC_TIME_MICROSECS: i32 = 0;
+const MIXERCONTROL_CT_SC_TIME_MILLISECS: i32 = 16777216;
+const MIXERCONTROL_CT_SC_LIST_SINGLE: i32 = 0;
+const MIXERCONTROL_CT_SC_LIST_MULTIPLE: i32 = 16777216;
+const MIXERCONTROL_CT_UNITS_MASK: i32 = 16711680;
+const MIXERCONTROL_CT_UNITS_CUSTOM: i32 = 0;
+const MIXERCONTROL_CT_UNITS_BOOLEAN: i32 = 65536;
+const MIXERCONTROL_CT_UNITS_SIGNED: i32 = 131072;
+const MIXERCONTROL_CT_UNITS_UNSIGNED: i32 = 196608;
+const MIXERCONTROL_CT_UNITS_DECIBELS: i32 = 262144;
+const MIXERCONTROL_CT_UNITS_PERCENT: i32 = 327680;
+const MIXER_GETLINECONTROLSF_ALL: i32 = 0;
+const MIXER_GETLINECONTROLSF_ONEBYID: i32 = 1;
+const MIXER_GETLINECONTROLSF_ONEBYTYPE: i32 = 2;
+const MIXER_GETLINECONTROLSF_QUERYMASK: i32 = 15;
+const MIXER_GETCONTROLDETAILSF_VALUE: i32 = 0;
+const MIXER_GETCONTROLDETAILSF_LISTTEXT: i32 = 1;
+const MIXER_GETCONTROLDETAILSF_QUERYMASK: i32 = 15;
+const MIXER_SETCONTROLDETAILSF_VALUE: i32 = 0;
+const MIXER_SETCONTROLDETAILSF_CUSTOM: i32 = 1;
+const MIXER_SETCONTROLDETAILSF_QUERYMASK: i32 = 15;
+const DRV_MAPPER_PREFERRED_INPUT_GET: u32 = 16384;
+const DRV_MAPPER_PREFERRED_OUTPUT_GET: u32 = 16386;
+const DRVM_MAPPER: u32 = 8192;
+const DRVM_MAPPER_STATUS: u32 = 8192;
+const WIDM_MAPPER_STATUS: u32 = 8192;
+const WAVEIN_MAPPER_STATUS_DEVICE: u32 = 0;
+const WAVEIN_MAPPER_STATUS_MAPPED: u32 = 1;
+const WAVEIN_MAPPER_STATUS_FORMAT: u32 = 2;
+const WODM_MAPPER_STATUS: u32 = 8192;
+const WAVEOUT_MAPPER_STATUS_DEVICE: u32 = 0;
+const WAVEOUT_MAPPER_STATUS_MAPPED: u32 = 1;
+const WAVEOUT_MAPPER_STATUS_FORMAT: u32 = 2;
+const ACMERR_BASE: u32 = 512;
+const ACMERR_NOTPOSSIBLE: u32 = 512;
+const ACMERR_BUSY: u32 = 513;
+const ACMERR_UNPREPARED: u32 = 514;
+const ACMERR_CANCELED: u32 = 515;
+const ACM_METRIC_COUNT_DRIVERS: u32 = 1;
+const ACM_METRIC_COUNT_CODECS: u32 = 2;
+const ACM_METRIC_COUNT_CONVERTERS: u32 = 3;
+const ACM_METRIC_COUNT_FILTERS: u32 = 4;
+const ACM_METRIC_COUNT_DISABLED: u32 = 5;
+const ACM_METRIC_COUNT_HARDWARE: u32 = 6;
+const ACM_METRIC_COUNT_LOCAL_DRIVERS: u32 = 20;
+const ACM_METRIC_COUNT_LOCAL_CODECS: u32 = 21;
+const ACM_METRIC_COUNT_LOCAL_CONVERTERS: u32 = 22;
+const ACM_METRIC_COUNT_LOCAL_FILTERS: u32 = 23;
+const ACM_METRIC_COUNT_LOCAL_DISABLED: u32 = 24;
+const ACM_METRIC_HARDWARE_WAVE_INPUT: u32 = 30;
+const ACM_METRIC_HARDWARE_WAVE_OUTPUT: u32 = 31;
+const ACM_METRIC_MAX_SIZE_FORMAT: u32 = 50;
+const ACM_METRIC_MAX_SIZE_FILTER: u32 = 51;
+const ACM_METRIC_DRIVER_SUPPORT: u32 = 100;
+const ACM_METRIC_DRIVER_PRIORITY: u32 = 101;
+const ACM_DRIVERENUMF_NOLOCAL: i32 = 1073741824;
+const ACM_DRIVERENUMF_DISABLED: i32 = -2147483648;
+const ACM_DRIVERADDF_NAME: i32 = 1;
+const ACM_DRIVERADDF_FUNCTION: i32 = 3;
+const ACM_DRIVERADDF_NOTIFYHWND: i32 = 4;
+const ACM_DRIVERADDF_TYPEMASK: i32 = 7;
+const ACM_DRIVERADDF_LOCAL: i32 = 0;
+const ACM_DRIVERADDF_GLOBAL: i32 = 8;
+const ACMDM_USER: u32 = 16384;
+const ACMDM_RESERVED_LOW: u32 = 24576;
+const ACMDM_RESERVED_HIGH: u32 = 28671;
+const ACMDM_DRIVER_ABOUT: u32 = 24587;
+const ACM_DRIVERPRIORITYF_ENABLE: i32 = 1;
+const ACM_DRIVERPRIORITYF_DISABLE: i32 = 2;
+const ACM_DRIVERPRIORITYF_ABLEMASK: i32 = 3;
+const ACM_DRIVERPRIORITYF_BEGIN: i32 = 65536;
+const ACM_DRIVERPRIORITYF_END: i32 = 131072;
+const ACM_DRIVERPRIORITYF_DEFERMASK: i32 = 196608;
+const ACMDRIVERDETAILS_SHORTNAME_CHARS: u32 = 32;
+const ACMDRIVERDETAILS_LONGNAME_CHARS: u32 = 128;
+const ACMDRIVERDETAILS_COPYRIGHT_CHARS: u32 = 80;
+const ACMDRIVERDETAILS_LICENSING_CHARS: u32 = 128;
+const ACMDRIVERDETAILS_FEATURES_CHARS: u32 = 512;
+const ACMDRIVERDETAILS_SUPPORTF_CODEC: i32 = 1;
+const ACMDRIVERDETAILS_SUPPORTF_CONVERTER: i32 = 2;
+const ACMDRIVERDETAILS_SUPPORTF_FILTER: i32 = 4;
+const ACMDRIVERDETAILS_SUPPORTF_HARDWARE: i32 = 8;
+const ACMDRIVERDETAILS_SUPPORTF_ASYNC: i32 = 16;
+const ACMDRIVERDETAILS_SUPPORTF_LOCAL: i32 = 1073741824;
+const ACMDRIVERDETAILS_SUPPORTF_DISABLED: i32 = -2147483648;
+const ACMFORMATTAGDETAILS_FORMATTAG_CHARS: u32 = 48;
+const ACM_FORMATTAGDETAILSF_INDEX: i32 = 0;
+const ACM_FORMATTAGDETAILSF_FORMATTAG: i32 = 1;
+const ACM_FORMATTAGDETAILSF_LARGESTSIZE: i32 = 2;
+const ACM_FORMATTAGDETAILSF_QUERYMASK: i32 = 15;
+const ACMFORMATDETAILS_FORMAT_CHARS: u32 = 128;
+const ACM_FORMATDETAILSF_INDEX: i32 = 0;
+const ACM_FORMATDETAILSF_FORMAT: i32 = 1;
+const ACM_FORMATDETAILSF_QUERYMASK: i32 = 15;
+const ACM_FORMATENUMF_WFORMATTAG: i32 = 65536;
+const ACM_FORMATENUMF_NCHANNELS: i32 = 131072;
+const ACM_FORMATENUMF_NSAMPLESPERSEC: i32 = 262144;
+const ACM_FORMATENUMF_WBITSPERSAMPLE: i32 = 524288;
+const ACM_FORMATENUMF_CONVERT: i32 = 1048576;
+const ACM_FORMATENUMF_SUGGEST: i32 = 2097152;
+const ACM_FORMATENUMF_HARDWARE: i32 = 4194304;
+const ACM_FORMATENUMF_INPUT: i32 = 8388608;
+const ACM_FORMATENUMF_OUTPUT: i32 = 16777216;
+const ACM_FORMATSUGGESTF_WFORMATTAG: i32 = 65536;
+const ACM_FORMATSUGGESTF_NCHANNELS: i32 = 131072;
+const ACM_FORMATSUGGESTF_NSAMPLESPERSEC: i32 = 262144;
+const ACM_FORMATSUGGESTF_WBITSPERSAMPLE: i32 = 524288;
+const ACM_FORMATSUGGESTF_TYPEMASK: i32 = 16711680;
+const ACMHELPMSGSTRINGA: string = "acmchoose_help";
+const ACMHELPMSGSTRINGW: string = "acmchoose_help";
+const ACMHELPMSGCONTEXTMENUA: string = "acmchoose_contextmenu";
+const ACMHELPMSGCONTEXTMENUW: string = "acmchoose_contextmenu";
+const ACMHELPMSGCONTEXTHELPA: string = "acmchoose_contexthelp";
+const ACMHELPMSGCONTEXTHELPW: string = "acmchoose_contexthelp";
+const ACMHELPMSGSTRING: string = "acmchoose_help";
+const ACMHELPMSGCONTEXTMENU: string = "acmchoose_contextmenu";
+const ACMHELPMSGCONTEXTHELP: string = "acmchoose_contexthelp";
+const MM_ACM_FORMATCHOOSE: u32 = 32768;
+const FORMATCHOOSE_MESSAGE: u32 = 0;
+const FORMATCHOOSE_FORMATTAG_VERIFY: u32 = 0;
+const FORMATCHOOSE_FORMAT_VERIFY: u32 = 1;
+const FORMATCHOOSE_CUSTOM_VERIFY: u32 = 2;
+const ACMFORMATCHOOSE_STYLEF_SHOWHELP: i32 = 4;
+const ACMFORMATCHOOSE_STYLEF_ENABLEHOOK: i32 = 8;
+const ACMFORMATCHOOSE_STYLEF_ENABLETEMPLATE: i32 = 16;
+const ACMFORMATCHOOSE_STYLEF_ENABLETEMPLATEHANDLE: i32 = 32;
+const ACMFORMATCHOOSE_STYLEF_INITTOWFXSTRUCT: i32 = 64;
+const ACMFORMATCHOOSE_STYLEF_CONTEXTHELP: i32 = 128;
+const ACMFILTERTAGDETAILS_FILTERTAG_CHARS: u32 = 48;
+const ACM_FILTERTAGDETAILSF_INDEX: i32 = 0;
+const ACM_FILTERTAGDETAILSF_FILTERTAG: i32 = 1;
+const ACM_FILTERTAGDETAILSF_LARGESTSIZE: i32 = 2;
+const ACM_FILTERTAGDETAILSF_QUERYMASK: i32 = 15;
+const ACMFILTERDETAILS_FILTER_CHARS: u32 = 128;
+const ACM_FILTERDETAILSF_INDEX: i32 = 0;
+const ACM_FILTERDETAILSF_FILTER: i32 = 1;
+const ACM_FILTERDETAILSF_QUERYMASK: i32 = 15;
+const ACM_FILTERENUMF_DWFILTERTAG: i32 = 65536;
+const MM_ACM_FILTERCHOOSE: u32 = 32768;
+const FILTERCHOOSE_MESSAGE: u32 = 0;
+const FILTERCHOOSE_FILTERTAG_VERIFY: u32 = 0;
+const FILTERCHOOSE_FILTER_VERIFY: u32 = 1;
+const FILTERCHOOSE_CUSTOM_VERIFY: u32 = 2;
+const ACMFILTERCHOOSE_STYLEF_SHOWHELP: i32 = 4;
+const ACMFILTERCHOOSE_STYLEF_ENABLEHOOK: i32 = 8;
+const ACMFILTERCHOOSE_STYLEF_ENABLETEMPLATE: i32 = 16;
+const ACMFILTERCHOOSE_STYLEF_ENABLETEMPLATEHANDLE: i32 = 32;
+const ACMFILTERCHOOSE_STYLEF_INITTOFILTERSTRUCT: i32 = 64;
+const ACMFILTERCHOOSE_STYLEF_CONTEXTHELP: i32 = 128;
+const ACMSTREAMHEADER_STATUSF_DONE: i32 = 65536;
+const ACMSTREAMHEADER_STATUSF_PREPARED: i32 = 131072;
+const ACMSTREAMHEADER_STATUSF_INQUEUE: i32 = 1048576;
+const ACM_STREAMOPENF_QUERY: u32 = 1;
+const ACM_STREAMOPENF_ASYNC: u32 = 2;
+const ACM_STREAMOPENF_NONREALTIME: u32 = 4;
+const ACM_STREAMSIZEF_SOURCE: i32 = 0;
+const ACM_STREAMSIZEF_DESTINATION: i32 = 1;
+const ACM_STREAMSIZEF_QUERYMASK: i32 = 15;
+const ACM_STREAMCONVERTF_BLOCKALIGN: u32 = 4;
+const ACM_STREAMCONVERTF_START: u32 = 16;
+const ACM_STREAMCONVERTF_END: u32 = 32;
+const SND_RING: i32 = 1048576;
+const SND_ALIAS_START: u32 = 0;
+const ACMDM_DRIVER_NOTIFY: u32 = 24577;
+const ACMDM_DRIVER_DETAILS: u32 = 24586;
+const ACMDM_HARDWARE_WAVE_CAPS_INPUT: u32 = 24596;
+const ACMDM_HARDWARE_WAVE_CAPS_OUTPUT: u32 = 24597;
+const ACMDM_FORMATTAG_DETAILS: u32 = 24601;
+const ACMDM_FORMAT_DETAILS: u32 = 24602;
+const ACMDM_FORMAT_SUGGEST: u32 = 24603;
+const ACMDM_FILTERTAG_DETAILS: u32 = 24626;
+const ACMDM_FILTER_DETAILS: u32 = 24627;
+const ACMDM_STREAM_OPEN: u32 = 24652;
+const ACMDM_STREAM_CLOSE: u32 = 24653;
+const ACMDM_STREAM_SIZE: u32 = 24654;
+const ACMDM_STREAM_CONVERT: u32 = 24655;
+const ACMDM_STREAM_RESET: u32 = 24656;
+const ACMDM_STREAM_PREPARE: u32 = 24657;
+const ACMDM_STREAM_UNPREPARE: u32 = 24658;
+const ACMDM_STREAM_UPDATE: u32 = 24659;
+/// https://learn.microsoft.com/windows/win32/api/objbase/nf-objbase-coregistermessagefilter
+[Export("OLE32.dll"), System] fn CoRegisterMessageFilter(lpMessageFilter: ?*IMessageFilter, lplpMessageFilter: ?**IMessageFilter) Win32.Foundation.HRESULT;
+[Export("WINMM.dll"), System] fn sndPlaySoundA(pszSound: ?cstring, fuSound: u32) Win32.Foundation.BOOL;
+[Export("WINMM.dll"), System] fn sndPlaySoundW(pszSound: ?osstring, fuSound: u32) Win32.Foundation.BOOL;
+[Export("WINMM.dll"), System] fn PlaySoundA(pszSound: ?cstring, hmod: Win32.Foundation.HMODULE, fdwSound: SND_FLAGS) Win32.Foundation.BOOL;
+[Export("WINMM.dll"), System] fn PlaySoundW(pszSound: ?osstring, hmod: Win32.Foundation.HMODULE, fdwSound: SND_FLAGS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutgetnumdevs
+[Export("WINMM.dll"), System] fn waveOutGetNumDevs() u32;
+[Export("WINMM.dll"), System] fn waveOutGetDevCapsA(uDeviceID: usize, pwoc: *WAVEOUTCAPSA, cbwoc: u32) u32;
+[Export("WINMM.dll"), System] fn waveOutGetDevCapsW(uDeviceID: usize, pwoc: *WAVEOUTCAPSW, cbwoc: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutgetvolume
+[Export("WINMM.dll"), System] fn waveOutGetVolume(hwo: HWAVEOUT, pdwVolume: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutsetvolume
+[Export("WINMM.dll"), System] fn waveOutSetVolume(hwo: HWAVEOUT, dwVolume: u32) u32;
+[Export("WINMM.dll"), System] fn waveOutGetErrorTextA(mmrError: u32, pszText: *utf8, cchText: u32) u32;
+[Export("WINMM.dll"), System] fn waveOutGetErrorTextW(mmrError: u32, pszText: *utf16, cchText: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutopen
+[Export("WINMM.dll"), System] fn waveOutOpen(phwo: ?*HWAVEOUT, uDeviceID: u32, pwfx: *WAVEFORMATEX, dwCallback: usize, dwInstance: usize, fdwOpen: MIDI_WAVE_OPEN_TYPE) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutclose
+[Export("WINMM.dll"), System] fn waveOutClose(hwo: HWAVEOUT) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutprepareheader
+[Export("WINMM.dll"), System] fn waveOutPrepareHeader(hwo: HWAVEOUT, pwh: *WAVEHDR, cbwh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutunprepareheader
+[Export("WINMM.dll"), System] fn waveOutUnprepareHeader(hwo: HWAVEOUT, pwh: *WAVEHDR, cbwh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutwrite
+[Export("WINMM.dll"), System] fn waveOutWrite(hwo: HWAVEOUT, pwh: *WAVEHDR, cbwh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutpause
+[Export("WINMM.dll"), System] fn waveOutPause(hwo: HWAVEOUT) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutrestart
+[Export("WINMM.dll"), System] fn waveOutRestart(hwo: HWAVEOUT) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutreset
+[Export("WINMM.dll"), System] fn waveOutReset(hwo: HWAVEOUT) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutbreakloop
+[Export("WINMM.dll"), System] fn waveOutBreakLoop(hwo: HWAVEOUT) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutgetposition
+[Export("WINMM.dll"), System] fn waveOutGetPosition(hwo: HWAVEOUT, pmmt: *Win32.Media.MMTIME, cbmmt: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutgetpitch
+[Export("WINMM.dll"), System] fn waveOutGetPitch(hwo: HWAVEOUT, pdwPitch: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutsetpitch
+[Export("WINMM.dll"), System] fn waveOutSetPitch(hwo: HWAVEOUT, dwPitch: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutgetplaybackrate
+[Export("WINMM.dll"), System] fn waveOutGetPlaybackRate(hwo: HWAVEOUT, pdwRate: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutsetplaybackrate
+[Export("WINMM.dll"), System] fn waveOutSetPlaybackRate(hwo: HWAVEOUT, dwRate: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutgetid
+[Export("WINMM.dll"), System] fn waveOutGetID(hwo: HWAVEOUT, puDeviceID: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveoutmessage
+[Export("WINMM.dll"), System] fn waveOutMessage(hwo: HWAVEOUT, uMsg: u32, dw1: usize, dw2: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveingetnumdevs
+[Export("WINMM.dll"), System] fn waveInGetNumDevs() u32;
+[Export("WINMM.dll"), System] fn waveInGetDevCapsA(uDeviceID: usize, pwic: *WAVEINCAPSA, cbwic: u32) u32;
+[Export("WINMM.dll"), System] fn waveInGetDevCapsW(uDeviceID: usize, pwic: *WAVEINCAPSW, cbwic: u32) u32;
+[Export("WINMM.dll"), System] fn waveInGetErrorTextA(mmrError: u32, pszText: *utf8, cchText: u32) u32;
+[Export("WINMM.dll"), System] fn waveInGetErrorTextW(mmrError: u32, pszText: *utf16, cchText: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinopen
+[Export("WINMM.dll"), System] fn waveInOpen(phwi: ?*HWAVEIN, uDeviceID: u32, pwfx: *WAVEFORMATEX, dwCallback: usize, dwInstance: usize, fdwOpen: MIDI_WAVE_OPEN_TYPE) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinclose
+[Export("WINMM.dll"), System] fn waveInClose(hwi: HWAVEIN) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinprepareheader
+[Export("WINMM.dll"), System] fn waveInPrepareHeader(hwi: HWAVEIN, pwh: *WAVEHDR, cbwh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinunprepareheader
+[Export("WINMM.dll"), System] fn waveInUnprepareHeader(hwi: HWAVEIN, pwh: *WAVEHDR, cbwh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinaddbuffer
+[Export("WINMM.dll"), System] fn waveInAddBuffer(hwi: HWAVEIN, pwh: *WAVEHDR, cbwh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinstart
+[Export("WINMM.dll"), System] fn waveInStart(hwi: HWAVEIN) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinstop
+[Export("WINMM.dll"), System] fn waveInStop(hwi: HWAVEIN) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinreset
+[Export("WINMM.dll"), System] fn waveInReset(hwi: HWAVEIN) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveingetposition
+[Export("WINMM.dll"), System] fn waveInGetPosition(hwi: HWAVEIN, pmmt: *Win32.Media.MMTIME, cbmmt: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveingetid
+[Export("WINMM.dll"), System] fn waveInGetID(hwi: HWAVEIN, puDeviceID: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-waveinmessage
+[Export("WINMM.dll"), System] fn waveInMessage(hwi: HWAVEIN, uMsg: u32, dw1: usize, dw2: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgetnumdevs
+[Export("WINMM.dll"), System] fn midiOutGetNumDevs() u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midistreamopen
+[Export("WINMM.dll"), System] fn midiStreamOpen(phms: *HMIDISTRM, puDeviceID: *u32, cMidi: u32, dwCallback: usize, dwInstance: usize, fdwOpen: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midistreamclose
+[Export("WINMM.dll"), System] fn midiStreamClose(hms: HMIDISTRM) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midistreamproperty
+[Export("WINMM.dll"), System] fn midiStreamProperty(hms: HMIDISTRM, lppropdata: *u8, dwProperty: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midistreamposition
+[Export("WINMM.dll"), System] fn midiStreamPosition(hms: HMIDISTRM, lpmmt: *Win32.Media.MMTIME, cbmmt: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midistreamout
+[Export("WINMM.dll"), System] fn midiStreamOut(hms: HMIDISTRM, pmh: *MIDIHDR, cbmh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midistreampause
+[Export("WINMM.dll"), System] fn midiStreamPause(hms: HMIDISTRM) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midistreamrestart
+[Export("WINMM.dll"), System] fn midiStreamRestart(hms: HMIDISTRM) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midistreamstop
+[Export("WINMM.dll"), System] fn midiStreamStop(hms: HMIDISTRM) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiconnect
+[Export("WINMM.dll"), System] fn midiConnect(hmi: HMIDI, hmo: HMIDIOUT, pReserved: ?*void) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mididisconnect
+[Export("WINMM.dll"), System] fn midiDisconnect(hmi: HMIDI, hmo: HMIDIOUT, pReserved: ?*void) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgetdevcapsa
+[Export("WINMM.dll"), System] fn midiOutGetDevCapsA(uDeviceID: usize, pmoc: *MIDIOUTCAPSA, cbmoc: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgetdevcapsw
+[Export("WINMM.dll"), System] fn midiOutGetDevCapsW(uDeviceID: usize, pmoc: *MIDIOUTCAPSW, cbmoc: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgetvolume
+[Export("WINMM.dll"), System] fn midiOutGetVolume(hmo: HMIDIOUT, pdwVolume: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutsetvolume
+[Export("WINMM.dll"), System] fn midiOutSetVolume(hmo: HMIDIOUT, dwVolume: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgeterrortexta
+[Export("WINMM.dll"), System] fn midiOutGetErrorTextA(mmrError: u32, pszText: *utf8, cchText: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgeterrortextw
+[Export("WINMM.dll"), System] fn midiOutGetErrorTextW(mmrError: u32, pszText: *utf16, cchText: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutopen
+[Export("WINMM.dll"), System] fn midiOutOpen(phmo: *HMIDIOUT, uDeviceID: u32, dwCallback: usize, dwInstance: usize, fdwOpen: MIDI_WAVE_OPEN_TYPE) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutclose
+[Export("WINMM.dll"), System] fn midiOutClose(hmo: HMIDIOUT) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutprepareheader
+[Export("WINMM.dll"), System] fn midiOutPrepareHeader(hmo: HMIDIOUT, pmh: *MIDIHDR, cbmh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutunprepareheader
+[Export("WINMM.dll"), System] fn midiOutUnprepareHeader(hmo: HMIDIOUT, pmh: *MIDIHDR, cbmh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutshortmsg
+[Export("WINMM.dll"), System] fn midiOutShortMsg(hmo: HMIDIOUT, dwMsg: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutlongmsg
+[Export("WINMM.dll"), System] fn midiOutLongMsg(hmo: HMIDIOUT, pmh: *MIDIHDR, cbmh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutreset
+[Export("WINMM.dll"), System] fn midiOutReset(hmo: HMIDIOUT) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutcachepatches
+[Export("WINMM.dll"), System] fn midiOutCachePatches(hmo: HMIDIOUT, uBank: u32, pwpa: *u16, fuCache: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutcachedrumpatches
+[Export("WINMM.dll"), System] fn midiOutCacheDrumPatches(hmo: HMIDIOUT, uPatch: u32, pwkya: *u16, fuCache: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutgetid
+[Export("WINMM.dll"), System] fn midiOutGetID(hmo: HMIDIOUT, puDeviceID: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midioutmessage
+[Export("WINMM.dll"), System] fn midiOutMessage(hmo: HMIDIOUT, uMsg: u32, dw1: usize, dw2: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingetnumdevs
+[Export("WINMM.dll"), System] fn midiInGetNumDevs() u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingetdevcapsa
+[Export("WINMM.dll"), System] fn midiInGetDevCapsA(uDeviceID: usize, pmic: *MIDIINCAPSA, cbmic: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingetdevcapsw
+[Export("WINMM.dll"), System] fn midiInGetDevCapsW(uDeviceID: usize, pmic: *MIDIINCAPSW, cbmic: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingeterrortexta
+[Export("WINMM.dll"), System] fn midiInGetErrorTextA(mmrError: u32, pszText: *utf8, cchText: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingeterrortextw
+[Export("WINMM.dll"), System] fn midiInGetErrorTextW(mmrError: u32, pszText: *utf16, cchText: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinopen
+[Export("WINMM.dll"), System] fn midiInOpen(phmi: *HMIDIIN, uDeviceID: u32, dwCallback: usize, dwInstance: usize, fdwOpen: MIDI_WAVE_OPEN_TYPE) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinclose
+[Export("WINMM.dll"), System] fn midiInClose(hmi: HMIDIIN) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinprepareheader
+[Export("WINMM.dll"), System] fn midiInPrepareHeader(hmi: HMIDIIN, pmh: *MIDIHDR, cbmh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinunprepareheader
+[Export("WINMM.dll"), System] fn midiInUnprepareHeader(hmi: HMIDIIN, pmh: *MIDIHDR, cbmh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinaddbuffer
+[Export("WINMM.dll"), System] fn midiInAddBuffer(hmi: HMIDIIN, pmh: *MIDIHDR, cbmh: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinstart
+[Export("WINMM.dll"), System] fn midiInStart(hmi: HMIDIIN) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinstop
+[Export("WINMM.dll"), System] fn midiInStop(hmi: HMIDIIN) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinreset
+[Export("WINMM.dll"), System] fn midiInReset(hmi: HMIDIIN) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiingetid
+[Export("WINMM.dll"), System] fn midiInGetID(hmi: HMIDIIN, puDeviceID: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-midiinmessage
+[Export("WINMM.dll"), System] fn midiInMessage(hmi: HMIDIIN, uMsg: u32, dw1: usize, dw2: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxgetnumdevs
+[Export("WINMM.dll"), System] fn auxGetNumDevs() u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxgetdevcapsa
+[Export("WINMM.dll"), System] fn auxGetDevCapsA(uDeviceID: usize, pac: *AUXCAPSA, cbac: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxgetdevcapsw
+[Export("WINMM.dll"), System] fn auxGetDevCapsW(uDeviceID: usize, pac: *AUXCAPSW, cbac: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxsetvolume
+[Export("WINMM.dll"), System] fn auxSetVolume(uDeviceID: u32, dwVolume: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxgetvolume
+[Export("WINMM.dll"), System] fn auxGetVolume(uDeviceID: u32, pdwVolume: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-auxoutmessage
+[Export("WINMM.dll"), System] fn auxOutMessage(uDeviceID: u32, uMsg: u32, dw1: usize, dw2: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetnumdevs
+[Export("WINMM.dll"), System] fn mixerGetNumDevs() u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetdevcapsa
+[Export("WINMM.dll"), System] fn mixerGetDevCapsA(uMxId: usize, pmxcaps: *MIXERCAPSA, cbmxcaps: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetdevcapsw
+[Export("WINMM.dll"), System] fn mixerGetDevCapsW(uMxId: usize, pmxcaps: *MIXERCAPSW, cbmxcaps: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixeropen
+[Export("WINMM.dll"), System] fn mixerOpen(phmx: ?*HMIXER, uMxId: u32, dwCallback: usize, dwInstance: usize, fdwOpen: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixerclose
+[Export("WINMM.dll"), System] fn mixerClose(hmx: HMIXER) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixermessage
+[Export("WINMM.dll"), System] fn mixerMessage(hmx: HMIXER, uMsg: u32, dwParam1: usize, dwParam2: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetlineinfoa
+[Export("WINMM.dll"), System] fn mixerGetLineInfoA(hmxobj: HMIXEROBJ, pmxl: *MIXERLINEA, fdwInfo: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetlineinfow
+[Export("WINMM.dll"), System] fn mixerGetLineInfoW(hmxobj: HMIXEROBJ, pmxl: *MIXERLINEW, fdwInfo: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetid
+[Export("WINMM.dll"), System] fn mixerGetID(hmxobj: HMIXEROBJ, puMxId: *u32, fdwId: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetlinecontrolsa
+[Export("WINMM.dll"), System] fn mixerGetLineControlsA(hmxobj: HMIXEROBJ, pmxlc: *MIXERLINECONTROLSA, fdwControls: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetlinecontrolsw
+[Export("WINMM.dll"), System] fn mixerGetLineControlsW(hmxobj: HMIXEROBJ, pmxlc: *MIXERLINECONTROLSW, fdwControls: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetcontroldetailsa
+[Export("WINMM.dll"), System] fn mixerGetControlDetailsA(hmxobj: HMIXEROBJ, pmxcd: *MIXERCONTROLDETAILS, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixergetcontroldetailsw
+[Export("WINMM.dll"), System] fn mixerGetControlDetailsW(hmxobj: HMIXEROBJ, pmxcd: *MIXERCONTROLDETAILS, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/nf-mmeapi-mixersetcontroldetails
+[Export("WINMM.dll"), System] fn mixerSetControlDetails(hmxobj: HMIXEROBJ, pmxcd: *MIXERCONTROLDETAILS, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-activateaudiointerfaceasync
+[Export("MMDevAPI.dll"), System] fn ActivateAudioInterfaceAsync(deviceInterfacePath: osstring, riid: *Guid, activationParams: ?*Win32.System.Com.StructuredStorage.PROPVARIANT, completionHandler: *IActivateAudioInterfaceCompletionHandler, activationOperation: **IActivateAudioInterfaceAsyncOperation) Win32.Foundation.HRESULT;
+[Export("Windows.Media.MediaControl.dll"), System] fn CreateRenderAudioStateMonitor(audioStateMonitor: **IAudioStateMonitor) Win32.Foundation.HRESULT;
+[Export("Windows.Media.MediaControl.dll"), System] fn CreateRenderAudioStateMonitorForCategory(category: AUDIO_STREAM_CATEGORY, audioStateMonitor: **IAudioStateMonitor) Win32.Foundation.HRESULT;
+[Export("Windows.Media.MediaControl.dll"), System] fn CreateRenderAudioStateMonitorForCategoryAndDeviceRole(category: AUDIO_STREAM_CATEGORY, role: ERole, audioStateMonitor: **IAudioStateMonitor) Win32.Foundation.HRESULT;
+[Export("Windows.Media.MediaControl.dll"), System] fn CreateRenderAudioStateMonitorForCategoryAndDeviceId(category: AUDIO_STREAM_CATEGORY, deviceId: osstring, audioStateMonitor: **IAudioStateMonitor) Win32.Foundation.HRESULT;
+[Export("Windows.Media.MediaControl.dll"), System] fn CreateCaptureAudioStateMonitor(audioStateMonitor: **IAudioStateMonitor) Win32.Foundation.HRESULT;
+[Export("Windows.Media.MediaControl.dll"), System] fn CreateCaptureAudioStateMonitorForCategory(category: AUDIO_STREAM_CATEGORY, audioStateMonitor: **IAudioStateMonitor) Win32.Foundation.HRESULT;
+[Export("Windows.Media.MediaControl.dll"), System] fn CreateCaptureAudioStateMonitorForCategoryAndDeviceRole(category: AUDIO_STREAM_CATEGORY, role: ERole, audioStateMonitor: **IAudioStateMonitor) Win32.Foundation.HRESULT;
+[Export("Windows.Media.MediaControl.dll"), System] fn CreateCaptureAudioStateMonitorForCategoryAndDeviceId(category: AUDIO_STREAM_CATEGORY, deviceId: osstring, audioStateMonitor: **IAudioStateMonitor) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmgetversion
+[Export("MSACM32.dll"), System] fn acmGetVersion() u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmmetrics
+[Export("MSACM32.dll"), System] fn acmMetrics(hao: HACMOBJ, uMetric: u32, pMetric: *void) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverenum
+[Export("MSACM32.dll"), System] fn acmDriverEnum(fnCallback: ?ACMDRIVERENUMCB, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverid
+[Export("MSACM32.dll"), System] fn acmDriverID(hao: HACMOBJ, phadid: *HACMDRIVERID, fdwDriverID: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriveradda
+[Export("MSACM32.dll"), System] fn acmDriverAddA(phadid: *HACMDRIVERID, hinstModule: Win32.Foundation.HINSTANCE, lParam: Win32.Foundation.LPARAM, dwPriority: u32, fdwAdd: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriveraddw
+[Export("MSACM32.dll"), System] fn acmDriverAddW(phadid: *HACMDRIVERID, hinstModule: Win32.Foundation.HINSTANCE, lParam: Win32.Foundation.LPARAM, dwPriority: u32, fdwAdd: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverremove
+[Export("MSACM32.dll"), System] fn acmDriverRemove(hadid: HACMDRIVERID, fdwRemove: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriveropen
+[Export("MSACM32.dll"), System] fn acmDriverOpen(phad: *HACMDRIVER, hadid: HACMDRIVERID, fdwOpen: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverclose
+[Export("MSACM32.dll"), System] fn acmDriverClose(had: HACMDRIVER, fdwClose: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdrivermessage
+[Export("MSACM32.dll"), System] fn acmDriverMessage(had: HACMDRIVER, uMsg: u32, lParam1: Win32.Foundation.LPARAM, lParam2: Win32.Foundation.LPARAM) Win32.Foundation.LRESULT;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverpriority
+[Export("MSACM32.dll"), System] fn acmDriverPriority(hadid: HACMDRIVERID, dwPriority: u32, fdwPriority: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverdetailsa
+[Export("MSACM32.dll"), System] fn acmDriverDetailsA(hadid: HACMDRIVERID, padd: *ACMDRIVERDETAILSA, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmdriverdetailsw
+[Export("MSACM32.dll"), System] fn acmDriverDetailsW(hadid: HACMDRIVERID, padd: *ACMDRIVERDETAILSW, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformattagdetailsa
+[Export("MSACM32.dll"), System] fn acmFormatTagDetailsA(had: HACMDRIVER, paftd: *ACMFORMATTAGDETAILSA, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformattagdetailsw
+[Export("MSACM32.dll"), System] fn acmFormatTagDetailsW(had: HACMDRIVER, paftd: *ACMFORMATTAGDETAILSW, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformattagenuma
+[Export("MSACM32.dll"), System] fn acmFormatTagEnumA(had: HACMDRIVER, paftd: *ACMFORMATTAGDETAILSA, fnCallback: ?ACMFORMATTAGENUMCBA, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformattagenumw
+[Export("MSACM32.dll"), System] fn acmFormatTagEnumW(had: HACMDRIVER, paftd: *ACMFORMATTAGDETAILSW, fnCallback: ?ACMFORMATTAGENUMCBW, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatdetailsa
+[Export("MSACM32.dll"), System] fn acmFormatDetailsA(had: HACMDRIVER, pafd: *ACMFORMATDETAILSA, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatdetailsw
+[Export("MSACM32.dll"), System] fn acmFormatDetailsW(had: HACMDRIVER, pafd: *tACMFORMATDETAILSW, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatenuma
+[Export("MSACM32.dll"), System] fn acmFormatEnumA(had: HACMDRIVER, pafd: *ACMFORMATDETAILSA, fnCallback: ?ACMFORMATENUMCBA, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatenumw
+[Export("MSACM32.dll"), System] fn acmFormatEnumW(had: HACMDRIVER, pafd: *tACMFORMATDETAILSW, fnCallback: ?ACMFORMATENUMCBW, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatsuggest
+[Export("MSACM32.dll"), System] fn acmFormatSuggest(had: HACMDRIVER, pwfxSrc: *WAVEFORMATEX, pwfxDst: *WAVEFORMATEX, cbwfxDst: u32, fdwSuggest: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatchoosea
+[Export("MSACM32.dll"), System] fn acmFormatChooseA(pafmtc: *ACMFORMATCHOOSEA) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmformatchoosew
+[Export("MSACM32.dll"), System] fn acmFormatChooseW(pafmtc: *ACMFORMATCHOOSEW) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfiltertagdetailsa
+[Export("MSACM32.dll"), System] fn acmFilterTagDetailsA(had: HACMDRIVER, paftd: *ACMFILTERTAGDETAILSA, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfiltertagdetailsw
+[Export("MSACM32.dll"), System] fn acmFilterTagDetailsW(had: HACMDRIVER, paftd: *ACMFILTERTAGDETAILSW, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfiltertagenuma
+[Export("MSACM32.dll"), System] fn acmFilterTagEnumA(had: HACMDRIVER, paftd: *ACMFILTERTAGDETAILSA, fnCallback: ?ACMFILTERTAGENUMCBA, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfiltertagenumw
+[Export("MSACM32.dll"), System] fn acmFilterTagEnumW(had: HACMDRIVER, paftd: *ACMFILTERTAGDETAILSW, fnCallback: ?ACMFILTERTAGENUMCBW, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfilterdetailsa
+[Export("MSACM32.dll"), System] fn acmFilterDetailsA(had: HACMDRIVER, pafd: *ACMFILTERDETAILSA, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfilterdetailsw
+[Export("MSACM32.dll"), System] fn acmFilterDetailsW(had: HACMDRIVER, pafd: *ACMFILTERDETAILSW, fdwDetails: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfilterenuma
+[Export("MSACM32.dll"), System] fn acmFilterEnumA(had: HACMDRIVER, pafd: *ACMFILTERDETAILSA, fnCallback: ?ACMFILTERENUMCBA, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfilterenumw
+[Export("MSACM32.dll"), System] fn acmFilterEnumW(had: HACMDRIVER, pafd: *ACMFILTERDETAILSW, fnCallback: ?ACMFILTERENUMCBW, dwInstance: usize, fdwEnum: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfilterchoosea
+[Export("MSACM32.dll"), System] fn acmFilterChooseA(pafltrc: *ACMFILTERCHOOSEA) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmfilterchoosew
+[Export("MSACM32.dll"), System] fn acmFilterChooseW(pafltrc: *ACMFILTERCHOOSEW) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamopen
+[Export("MSACM32.dll"), System] fn acmStreamOpen(phas: *HACMSTREAM, had: HACMDRIVER, pwfxSrc: *WAVEFORMATEX, pwfxDst: *WAVEFORMATEX, pwfltr: *WAVEFILTER, dwCallback: usize, dwInstance: usize, fdwOpen: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamclose
+[Export("MSACM32.dll"), System] fn acmStreamClose(has: HACMSTREAM, fdwClose: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamsize
+[Export("MSACM32.dll"), System] fn acmStreamSize(has: HACMSTREAM, cbInput: u32, pdwOutputBytes: *u32, fdwSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamreset
+[Export("MSACM32.dll"), System] fn acmStreamReset(has: HACMSTREAM, fdwReset: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreammessage
+[Export("MSACM32.dll"), System] fn acmStreamMessage(has: HACMSTREAM, uMsg: u32, lParam1: Win32.Foundation.LPARAM, lParam2: Win32.Foundation.LPARAM) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamconvert
+[Export("MSACM32.dll"), System] fn acmStreamConvert(has: HACMSTREAM, pash: *ACMSTREAMHEADER, fdwConvert: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamprepareheader
+[Export("MSACM32.dll"), System] fn acmStreamPrepareHeader(has: HACMSTREAM, pash: *ACMSTREAMHEADER, fdwPrepare: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/msacm/nf-msacm-acmstreamunprepareheader
+[Export("MSACM32.dll"), System] fn acmStreamUnprepareHeader(has: HACMSTREAM, pash: *ACMSTREAMHEADER, fdwUnprepare: u32) u32;
+
+bitfield MIDI_WAVE_OPEN_TYPE: u32 {
+    [Bit(16)] CALLBACK_WINDOW: bool,
+    [Bit(17)] CALLBACK_TASK: bool,
+    [Bit(0)] WAVE_FORMAT_QUERY: bool,
+    [Bit(1)] WAVE_ALLOWSYNC: bool,
+    [Bit(2)] WAVE_MAPPED: bool,
+    [Bit(3)] WAVE_FORMAT_DIRECT: bool,
+    [Bit(4)] WAVE_MAPPED_DEFAULT_COMMUNICATION_DEVICE: bool,
+    [Bit(5)] MIDI_IO_STATUS: bool,
+    const CALLBACK_TYPEMASK: MIDI_WAVE_OPEN_TYPE = 0x70000,
+    const CALLBACK_NULL: MIDI_WAVE_OPEN_TYPE = {  },
+    const CALLBACK_FUNCTION: MIDI_WAVE_OPEN_TYPE = { CALLBACK_WINDOW: true, CALLBACK_TASK: true },
+    const CALLBACK_THREAD: MIDI_WAVE_OPEN_TYPE = { CALLBACK_TASK: true },
+    const CALLBACK_EVENT: MIDI_WAVE_OPEN_TYPE = 0x50000,
+    const WAVE_FORMAT_DIRECT_QUERY: MIDI_WAVE_OPEN_TYPE = { WAVE_FORMAT_QUERY: true, WAVE_FORMAT_DIRECT: true },
+}
+
+bitfield SND_FLAGS: u32 {
+    [Bit(7)] SND_APPLICATION: bool,
+    [Bit(16)] SND_ALIAS: bool,
+    [Bit(17)] SND_FILENAME: bool,
+    [Bit(0)] SND_ASYNC: bool,
+    [Bit(1)] SND_NODEFAULT: bool,
+    [Bit(3)] SND_LOOP: bool,
+    [Bit(2)] SND_MEMORY: bool,
+    [Bit(4)] SND_NOSTOP: bool,
+    [Bit(13)] SND_NOWAIT: bool,
+    [Bit(6)] SND_PURGE: bool,
+    [Bit(19)] SND_SENTRY: bool,
+    [Bit(21)] SND_SYSTEM: bool,
+    const SND_ALIAS_ID: SND_FLAGS = 0x110000,
+    const SND_RESOURCE: SND_FLAGS = 0x40004,
+    const SND_SYNC: SND_FLAGS = {  },
+}
+
+enum MIXERLINE_COMPONENTTYPE: u32 {
+    MIXERLINE_COMPONENTTYPE_DST_DIGITAL = 1,
+    MIXERLINE_COMPONENTTYPE_DST_HEADPHONES = 5,
+    MIXERLINE_COMPONENTTYPE_DST_LINE = 2,
+    MIXERLINE_COMPONENTTYPE_DST_MONITOR = 3,
+    MIXERLINE_COMPONENTTYPE_DST_SPEAKERS = 4,
+    MIXERLINE_COMPONENTTYPE_DST_TELEPHONE = 6,
+    MIXERLINE_COMPONENTTYPE_DST_UNDEFINED = 0,
+    MIXERLINE_COMPONENTTYPE_DST_VOICEIN = 8,
+    MIXERLINE_COMPONENTTYPE_DST_WAVEIN = 7,
+    MIXERLINE_COMPONENTTYPE_SRC_ANALOG = 4106,
+    MIXERLINE_COMPONENTTYPE_SRC_AUXILIARY = 4105,
+    MIXERLINE_COMPONENTTYPE_SRC_COMPACTDISC = 4101,
+    MIXERLINE_COMPONENTTYPE_SRC_DIGITAL = 4097,
+    MIXERLINE_COMPONENTTYPE_SRC_LINE = 4098,
+    MIXERLINE_COMPONENTTYPE_SRC_MICROPHONE = 4099,
+    MIXERLINE_COMPONENTTYPE_SRC_PCSPEAKER = 4103,
+    MIXERLINE_COMPONENTTYPE_SRC_SYNTHESIZER = 4100,
+    MIXERLINE_COMPONENTTYPE_SRC_TELEPHONE = 4102,
+    MIXERLINE_COMPONENTTYPE_SRC_UNDEFINED = 4096,
+    MIXERLINE_COMPONENTTYPE_SRC_WAVEOUT = 4104,
+}
+
+enum DEVICE_STATE: u32 {
+    DEVICE_STATE_ACTIVE = 1,
+    DEVICE_STATE_DISABLED = 2,
+    DEVICE_STATE_NOTPRESENT = 4,
+    DEVICE_STATE_UNPLUGGED = 8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/endpointvolume/ns-endpointvolume-audio_volume_notification_data
+struct AUDIO_VOLUME_NOTIFICATION_DATA {
+    guidEventContext: Guid,
+    bMuted: Win32.Foundation.BOOL,
+    fMasterVolume: f32,
+    nChannels: u32,
+    afChannelVolumes: [1]f32,
+}
+
+type HMIDI: isize;
+
+type HMIDIIN: isize;
+
+type HMIDIOUT: isize;
+
+type HMIDISTRM: isize;
+
+type HMIXER: isize;
+
+type HMIXEROBJ: isize;
+
+type HWAVE: isize;
+
+type HWAVEOUT: isize;
+
+type HWAVEIN: isize;
+
+type HACMDRIVERID: isize;
+
+type HACMDRIVER: isize;
+
+type HACMSTREAM: isize;
+
+type HACMOBJ: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-imessagefilter
+[Iid("00000016-0000-0000-c000-000000000046")]
+trait IMessageFilter: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imessagefilter-handleincomingcall
+    fn HandleInComingCall(dwCallType: u32, htaskCaller: Win32.Foundation.HTASK, dwTickCount: u32, lpInterfaceInfo: ?*Win32.System.Com.INTERFACEINFO) u32;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imessagefilter-retryrejectedcall
+    fn RetryRejectedCall(htaskCallee: Win32.Foundation.HTASK, dwTickCount: u32, dwRejectType: u32) u32;
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-imessagefilter-messagepending
+    fn MessagePending(htaskCallee: Win32.Foundation.HTASK, dwTickCount: u32, dwPendingType: u32) u32;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmreg/ns-mmreg-waveformatextensible
+[Pack(1)]
+struct WAVEFORMATEXTENSIBLE {
+    Format: WAVEFORMATEX,
+    Samples: WAVEFORMATEXTENSIBLE_Samples,
+    dwChannelMask: u32,
+    SubFormat: Guid,
+}
+
+[Pack(1)]
+union WAVEFORMATEXTENSIBLE_Samples {
+    wValidBitsPerSample: u16,
+    wSamplesPerBlock: u16,
+    wReserved: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmreg/ns-mmreg-wavefilter
+[Pack(1)]
+struct WAVEFILTER {
+    cbStruct: u32,
+    dwFilterTag: u32,
+    fdwFilter: u32,
+    dwReserved: [5]u32,
+}
+
+[Pack(1)]
+struct VOLUMEWAVEFILTER {
+    wfltr: WAVEFILTER,
+    dwVolume: u32,
+}
+
+[Pack(1)]
+struct ECHOWAVEFILTER {
+    wfltr: WAVEFILTER,
+    dwVolume: u32,
+    dwDelay: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/msacm/ns-msacm-acmstreamheader
+[Pack(1)]
+struct ACMSTREAMHEADER {
+    cbStruct: u32,
+    fdwStatus: u32,
+    dwUser: usize,
+    pbSrc: ?*u8,
+    cbSrcLength: u32,
+    cbSrcLengthUsed: u32,
+    dwSrcUser: usize,
+    pbDst: ?*u8,
+    cbDstLength: u32,
+    cbDstLengthUsed: u32,
+    dwDstUser: usize,
+    [Only(x86)] dwReservedDriver: [10]u32,
+    [Only(x64 | arm64)] dwReservedDriver: [15]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-wavehdr
+[Pack(1)]
+struct WAVEHDR {
+    lpData: ?*utf8,
+    dwBufferLength: u32,
+    dwBytesRecorded: u32,
+    dwUser: usize,
+    dwFlags: u32,
+    dwLoops: u32,
+    lpNext: ?*WAVEHDR,
+    reserved: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveoutcapsa
+[Pack(1)]
+struct WAVEOUTCAPSA {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    dwFormats: u32,
+    wChannels: u16,
+    wReserved1: u16,
+    dwSupport: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveoutcapsw
+[Pack(1)]
+struct WAVEOUTCAPSW {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    dwFormats: u32,
+    wChannels: u16,
+    wReserved1: u16,
+    dwSupport: u32,
+}
+
+[Pack(1)]
+struct WAVEOUTCAPS2A {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    dwFormats: u32,
+    wChannels: u16,
+    wReserved1: u16,
+    dwSupport: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+[Pack(1)]
+struct WAVEOUTCAPS2W {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    dwFormats: u32,
+    wChannels: u16,
+    wReserved1: u16,
+    dwSupport: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveincapsa
+[Pack(1)]
+struct WAVEINCAPSA {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    dwFormats: u32,
+    wChannels: u16,
+    wReserved1: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveincapsw
+[Pack(1)]
+struct WAVEINCAPSW {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    dwFormats: u32,
+    wChannels: u16,
+    wReserved1: u16,
+}
+
+[Pack(1)]
+struct WAVEINCAPS2A {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    dwFormats: u32,
+    wChannels: u16,
+    wReserved1: u16,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+[Pack(1)]
+struct WAVEINCAPS2W {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    dwFormats: u32,
+    wChannels: u16,
+    wReserved1: u16,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveformat
+[Pack(1)]
+struct WAVEFORMAT {
+    wFormatTag: u16,
+    nChannels: u16,
+    nSamplesPerSec: u32,
+    nAvgBytesPerSec: u32,
+    nBlockAlign: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-pcmwaveformat
+[Pack(1)]
+struct PCMWAVEFORMAT {
+    wf: WAVEFORMAT,
+    wBitsPerSample: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-waveformatex
+[Pack(1)]
+struct WAVEFORMATEX {
+    wFormatTag: u16,
+    nChannels: u16,
+    nSamplesPerSec: u32,
+    nAvgBytesPerSec: u32,
+    nBlockAlign: u16,
+    wBitsPerSample: u16,
+    cbSize: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midioutcapsa
+[Pack(1)]
+struct MIDIOUTCAPSA {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    wTechnology: u16,
+    wVoices: u16,
+    wNotes: u16,
+    wChannelMask: u16,
+    dwSupport: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midioutcapsw
+[Pack(1)]
+struct MIDIOUTCAPSW {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    wTechnology: u16,
+    wVoices: u16,
+    wNotes: u16,
+    wChannelMask: u16,
+    dwSupport: u32,
+}
+
+[Pack(1)]
+struct MIDIOUTCAPS2A {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    wTechnology: u16,
+    wVoices: u16,
+    wNotes: u16,
+    wChannelMask: u16,
+    dwSupport: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+[Pack(1)]
+struct MIDIOUTCAPS2W {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    wTechnology: u16,
+    wVoices: u16,
+    wNotes: u16,
+    wChannelMask: u16,
+    dwSupport: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midiincapsa
+[Pack(1)]
+struct MIDIINCAPSA {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    dwSupport: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midiincapsw
+[Pack(1)]
+struct MIDIINCAPSW {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    dwSupport: u32,
+}
+
+[Pack(1)]
+struct MIDIINCAPS2A {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    dwSupport: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+[Pack(1)]
+struct MIDIINCAPS2W {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    dwSupport: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midihdr
+[Pack(1)]
+struct MIDIHDR {
+    lpData: ?*utf8,
+    dwBufferLength: u32,
+    dwBytesRecorded: u32,
+    dwUser: usize,
+    dwFlags: u32,
+    lpNext: ?*MIDIHDR,
+    reserved: usize,
+    dwOffset: u32,
+    dwReserved: [8]usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midievent
+[Pack(1)]
+struct MIDIEVENT {
+    dwDeltaTime: u32,
+    dwStreamID: u32,
+    dwEvent: u32,
+    dwParms: [1]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midistrmbuffver
+[Pack(1)]
+struct MIDISTRMBUFFVER {
+    dwVersion: u32,
+    dwMid: u32,
+    dwOEMVersion: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midiproptimediv
+[Pack(1)]
+struct MIDIPROPTIMEDIV {
+    cbStruct: u32,
+    dwTimeDiv: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-midiproptempo
+[Pack(1)]
+struct MIDIPROPTEMPO {
+    cbStruct: u32,
+    dwTempo: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-auxcapsa
+[Pack(1)]
+struct AUXCAPSA {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    wTechnology: u16,
+    wReserved1: u16,
+    dwSupport: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-auxcapsw
+[Pack(1)]
+struct AUXCAPSW {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    wTechnology: u16,
+    wReserved1: u16,
+    dwSupport: u32,
+}
+
+[Pack(1)]
+struct AUXCAPS2A {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    wTechnology: u16,
+    wReserved1: u16,
+    dwSupport: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+[Pack(1)]
+struct AUXCAPS2W {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    wTechnology: u16,
+    wReserved1: u16,
+    dwSupport: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercapsa
+[Pack(1)]
+struct MIXERCAPSA {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    fdwSupport: u32,
+    cDestinations: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercapsw
+[Pack(1)]
+struct MIXERCAPSW {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    fdwSupport: u32,
+    cDestinations: u32,
+}
+
+[Pack(1)]
+struct MIXERCAPS2A {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+    fdwSupport: u32,
+    cDestinations: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+[Pack(1)]
+struct MIXERCAPS2W {
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+    fdwSupport: u32,
+    cDestinations: u32,
+    ManufacturerGuid: Guid,
+    ProductGuid: Guid,
+    NameGuid: Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixerlinea
+[Pack(1)]
+struct MIXERLINEA {
+    cbStruct: u32,
+    dwDestination: u32,
+    dwSource: u32,
+    dwLineID: u32,
+    fdwLine: u32,
+    dwUser: usize,
+    dwComponentType: MIXERLINE_COMPONENTTYPE,
+    cChannels: u32,
+    cConnections: u32,
+    cControls: u32,
+    szShortName: [16]Win32.Foundation.CHAR,
+    szName: [64]Win32.Foundation.CHAR,
+    Target: MIXERLINEA_Target,
+}
+
+[Pack(1)]
+struct MIXERLINEA_Target {
+    dwType: u32,
+    dwDeviceID: u32,
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixerlinew
+[Pack(1)]
+struct MIXERLINEW {
+    cbStruct: u32,
+    dwDestination: u32,
+    dwSource: u32,
+    dwLineID: u32,
+    fdwLine: u32,
+    dwUser: usize,
+    dwComponentType: MIXERLINE_COMPONENTTYPE,
+    cChannels: u32,
+    cConnections: u32,
+    cControls: u32,
+    szShortName: [16]utf16,
+    szName: [64]utf16,
+    Target: MIXERLINEW_Target,
+}
+
+[Pack(1)]
+struct MIXERLINEW_Target {
+    dwType: u32,
+    dwDeviceID: u32,
+    wMid: u16,
+    wPid: u16,
+    vDriverVersion: u32,
+    szPname: [32]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercontrola
+[Pack(1)]
+struct MIXERCONTROLA {
+    cbStruct: u32,
+    dwControlID: u32,
+    dwControlType: u32,
+    fdwControl: u32,
+    cMultipleItems: u32,
+    szShortName: [16]Win32.Foundation.CHAR,
+    szName: [64]Win32.Foundation.CHAR,
+    Bounds: MIXERCONTROLA_Bounds,
+    Metrics: MIXERCONTROLA_Metrics,
+}
+
+[Pack(1)]
+union MIXERCONTROLA_Bounds {
+    Anonymous1: MIXERCONTROLA_Bounds_Anonymous1,
+    Anonymous2: MIXERCONTROLA_Bounds_Anonymous2,
+    dwReserved: [6]u32,
+}
+
+[Pack(1)]
+struct MIXERCONTROLA_Bounds_Anonymous1 {
+    lMinimum: i32,
+    lMaximum: i32,
+}
+
+[Pack(1)]
+struct MIXERCONTROLA_Bounds_Anonymous2 {
+    dwMinimum: u32,
+    dwMaximum: u32,
+}
+
+[Pack(1)]
+union MIXERCONTROLA_Metrics {
+    cSteps: u32,
+    cbCustomData: u32,
+    dwReserved: [6]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercontrolw
+[Pack(1)]
+struct MIXERCONTROLW {
+    cbStruct: u32,
+    dwControlID: u32,
+    dwControlType: u32,
+    fdwControl: u32,
+    cMultipleItems: u32,
+    szShortName: [16]utf16,
+    szName: [64]utf16,
+    Bounds: MIXERCONTROLW_Bounds,
+    Metrics: MIXERCONTROLW_Metrics,
+}
+
+[Pack(1)]
+union MIXERCONTROLW_Bounds {
+    Anonymous1: MIXERCONTROLW_Bounds_Anonymous1,
+    Anonymous2: MIXERCONTROLW_Bounds_Anonymous2,
+    dwReserved: [6]u32,
+}
+
+[Pack(1)]
+struct MIXERCONTROLW_Bounds_Anonymous1 {
+    lMinimum: i32,
+    lMaximum: i32,
+}
+
+[Pack(1)]
+struct MIXERCONTROLW_Bounds_Anonymous2 {
+    dwMinimum: u32,
+    dwMaximum: u32,
+}
+
+[Pack(1)]
+union MIXERCONTROLW_Metrics {
+    cSteps: u32,
+    cbCustomData: u32,
+    dwReserved: [6]u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixerlinecontrolsa
+[Pack(1)]
+struct MIXERLINECONTROLSA {
+    cbStruct: u32,
+    dwLineID: u32,
+    Anonymous: MIXERLINECONTROLSA_Anonymous,
+    cControls: u32,
+    cbmxctrl: u32,
+    pamxctrl: ?*MIXERCONTROLA,
+}
+
+[Pack(1)]
+union MIXERLINECONTROLSA_Anonymous {
+    dwControlID: u32,
+    dwControlType: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixerlinecontrolsw
+[Pack(1)]
+struct MIXERLINECONTROLSW {
+    cbStruct: u32,
+    dwLineID: u32,
+    Anonymous: MIXERLINECONTROLSW_Anonymous,
+    cControls: u32,
+    cbmxctrl: u32,
+    pamxctrl: ?*MIXERCONTROLW,
+}
+
+[Pack(1)]
+union MIXERLINECONTROLSW_Anonymous {
+    dwControlID: u32,
+    dwControlType: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercontroldetails
+[Pack(1)]
+struct MIXERCONTROLDETAILS {
+    cbStruct: u32,
+    dwControlID: u32,
+    cChannels: u32,
+    Anonymous: MIXERCONTROLDETAILS_Anonymous,
+    cbDetails: u32,
+    paDetails: ?*void,
+}
+
+[Pack(1)]
+union MIXERCONTROLDETAILS_Anonymous {
+    hwndOwner: Win32.Foundation.HWND,
+    cMultipleItems: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercontroldetails_listtexta
+[Pack(1)]
+struct MIXERCONTROLDETAILS_LISTTEXTA {
+    dwParam1: u32,
+    dwParam2: u32,
+    szName: [64]Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercontroldetails_listtextw
+[Pack(1)]
+struct MIXERCONTROLDETAILS_LISTTEXTW {
+    dwParam1: u32,
+    dwParam2: u32,
+    szName: [64]utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercontroldetails_boolean
+[Pack(1)]
+struct MIXERCONTROLDETAILS_BOOLEAN {
+    fValue: i32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercontroldetails_signed
+[Pack(1)]
+struct MIXERCONTROLDETAILS_SIGNED {
+    lValue: i32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmeapi/ns-mmeapi-mixercontroldetails_unsigned
+[Pack(1)]
+struct MIXERCONTROLDETAILS_UNSIGNED {
+    dwValue: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiosessiontypes/ne-audiosessiontypes-audclnt_sharemode
+enum AUDCLNT_SHAREMODE: i32 {
+    AUDCLNT_SHAREMODE_SHARED = 0,
+    AUDCLNT_SHAREMODE_EXCLUSIVE = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiosessiontypes/ne-audiosessiontypes-audio_stream_category
+enum AUDIO_STREAM_CATEGORY: i32 {
+    AudioCategory_Other = 0,
+    AudioCategory_ForegroundOnlyMedia = 1,
+    AudioCategory_Communications = 3,
+    AudioCategory_Alerts = 4,
+    AudioCategory_SoundEffects = 5,
+    AudioCategory_GameEffects = 6,
+    AudioCategory_GameMedia = 7,
+    AudioCategory_GameChat = 8,
+    AudioCategory_Speech = 9,
+    AudioCategory_Movie = 10,
+    AudioCategory_Media = 11,
+    AudioCategory_FarFieldSpeech = 12,
+    AudioCategory_UniformSpeech = 13,
+    AudioCategory_VoiceTyping = 14,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiosessiontypes/ne-audiosessiontypes-audiosessionstate
+enum AudioSessionState: i32 {
+    AudioSessionStateInactive = 0,
+    AudioSessionStateActive = 1,
+    AudioSessionStateExpired = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/ne-audioclient-_audclnt_bufferflags
+enum _AUDCLNT_BUFFERFLAGS: i32 {
+    AUDCLNT_BUFFERFLAGS_DATA_DISCONTINUITY = 1,
+    AUDCLNT_BUFFERFLAGS_SILENT = 2,
+    AUDCLNT_BUFFERFLAGS_TIMESTAMP_ERROR = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/ne-audioclient-audclnt_streamoptions
+bitfield AUDCLNT_STREAMOPTIONS: i32 {
+    [Bit(0)] AUDCLNT_STREAMOPTIONS_RAW: bool,
+    [Bit(1)] AUDCLNT_STREAMOPTIONS_MATCH_FORMAT: bool,
+    [Bit(2)] AUDCLNT_STREAMOPTIONS_AMBISONICS: bool,
+    [Bit(3)] AUDCLNT_STREAMOPTIONS_POST_VOLUME_LOOPBACK: bool,
+    const AUDCLNT_STREAMOPTIONS_NONE: AUDCLNT_STREAMOPTIONS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/ns-audioclient-audioclientproperties~r1
+struct AudioClientProperties {
+    cbSize: u32,
+    bIsOffload: Win32.Foundation.BOOL,
+    eCategory: AUDIO_STREAM_CATEGORY,
+    Options: AUDCLNT_STREAMOPTIONS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclient
+[Iid("1cb9ad4c-dbfa-4c32-b178-c2f568a703b2")]
+trait IAudioClient: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-initialize
+    fn Initialize(ShareMode: AUDCLNT_SHAREMODE, StreamFlags: u32, hnsBufferDuration: i64, hnsPeriodicity: i64, pFormat: *WAVEFORMATEX, AudioSessionGuid: ?*Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getbuffersize
+    fn GetBufferSize(pNumBufferFrames: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getstreamlatency
+    fn GetStreamLatency(phnsLatency: *i64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getcurrentpadding
+    fn GetCurrentPadding(pNumPaddingFrames: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-isformatsupported
+    fn IsFormatSupported(ShareMode: AUDCLNT_SHAREMODE, pFormat: *WAVEFORMATEX, ppClosestMatch: ?**WAVEFORMATEX) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getmixformat
+    fn GetMixFormat(ppDeviceFormat: **WAVEFORMATEX) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getdeviceperiod
+    fn GetDevicePeriod(phnsDefaultDevicePeriod: ?*i64, phnsMinimumDevicePeriod: ?*i64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-start
+    fn Start() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-stop
+    fn Stop() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-seteventhandle
+    fn SetEventHandle(eventHandle: Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient-getservice
+    fn GetService(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclient2
+[Iid("726778cd-f60a-4eda-82de-e47610cd78aa")]
+trait IAudioClient2: IAudioClient {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient2-isoffloadcapable
+    fn IsOffloadCapable(Category: AUDIO_STREAM_CATEGORY, pbOffloadCapable: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient2-setclientproperties
+    fn SetClientProperties(pProperties: *AudioClientProperties) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient2-getbuffersizelimits
+    fn GetBufferSizeLimits(pFormat: *WAVEFORMATEX, bEventDriven: Win32.Foundation.BOOL, phnsMinBufferDuration: *i64, phnsMaxBufferDuration: *i64) Win32.Foundation.HRESULT;
+}
+
+struct AudioClient3ActivationParams {
+    tracingContextId: Guid,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclient3
+[Iid("7ed4ee07-8e67-4cd4-8c1a-2b7a5987ad42")]
+trait IAudioClient3: IAudioClient2 {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient3-getsharedmodeengineperiod
+    fn GetSharedModeEnginePeriod(pFormat: *WAVEFORMATEX, pDefaultPeriodInFrames: *u32, pFundamentalPeriodInFrames: *u32, pMinPeriodInFrames: *u32, pMaxPeriodInFrames: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient3-getcurrentsharedmodeengineperiod
+    fn GetCurrentSharedModeEnginePeriod(ppFormat: **WAVEFORMATEX, pCurrentPeriodInFrames: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclient3-initializesharedaudiostream
+    fn InitializeSharedAudioStream(StreamFlags: u32, PeriodInFrames: u32, pFormat: *WAVEFORMATEX, AudioSessionGuid: ?*Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiorenderclient
+[Iid("f294acfc-3146-4483-a7bf-addca7c260e2")]
+trait IAudioRenderClient: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiorenderclient-getbuffer
+    fn GetBuffer(NumFramesRequested: u32, ppData: **u8) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiorenderclient-releasebuffer
+    fn ReleaseBuffer(NumFramesWritten: u32, dwFlags: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiocaptureclient
+[Iid("c8adbd64-e71e-48a0-a4de-185c395cd317")]
+trait IAudioCaptureClient: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-getbuffer
+    fn GetBuffer(ppData: **u8, pNumFramesToRead: *u32, pdwFlags: *u32, pu64DevicePosition: ?*u64, pu64QPCPosition: ?*u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-releasebuffer
+    fn ReleaseBuffer(NumFramesRead: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiocaptureclient-getnextpacketsize
+    fn GetNextPacketSize(pNumFramesInNextPacket: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclock
+[Iid("cd63314f-3fba-4a1b-812c-ef96358728e7")]
+trait IAudioClock: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getfrequency
+    fn GetFrequency(pu64Frequency: *u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getposition
+    fn GetPosition(pu64Position: *u64, pu64QPCPosition: ?*u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock-getcharacteristics
+    fn GetCharacteristics(pdwCharacteristics: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclock2
+[Iid("6f49ff73-6727-49ac-a008-d98cf5e70048")]
+trait IAudioClock2: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclock2-getdeviceposition
+    fn GetDevicePosition(DevicePosition: *u64, QPCPosition: ?*u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclockadjustment
+[Iid("f6e4c0a0-46d9-4fb8-be21-57a3ef2b626c")]
+trait IAudioClockAdjustment: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclockadjustment-setsamplerate
+    fn SetSampleRate(flSampleRate: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-isimpleaudiovolume
+[Iid("87ce5498-68d6-44e5-9215-6da47ef883d8")]
+trait ISimpleAudioVolume: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-setmastervolume
+    fn SetMasterVolume(fLevel: f32, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-getmastervolume
+    fn GetMasterVolume(pfLevel: *f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-setmute
+    fn SetMute(bMute: Win32.Foundation.BOOL, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-isimpleaudiovolume-getmute
+    fn GetMute(pbMute: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/ne-audioclient-audio_ducking_options
+bitfield AUDIO_DUCKING_OPTIONS: i32 {
+    [Bit(0)] AUDIO_DUCKING_OPTIONS_DO_NOT_DUCK_OTHER_STREAMS: bool,
+    const AUDIO_DUCKING_OPTIONS_DEFAULT: AUDIO_DUCKING_OPTIONS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioclientduckingcontrol
+[Iid("c789d381-a28c-4168-b28f-d3a837924dc3")]
+trait IAudioClientDuckingControl: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioclientduckingcontrol-setduckingoptionsforcurrentstream
+    fn SetDuckingOptionsForCurrentStream(options: AUDIO_DUCKING_OPTIONS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioviewmanagerservice
+[Iid("a7a7ef10-1f49-45e0-ad35-612057cc8f74")]
+trait IAudioViewManagerService: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioviewmanagerservice-setaudiostreamwindow
+    fn SetAudioStreamWindow(hwnd: Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/ne-audioclient-audio_effect_state
+enum AUDIO_EFFECT_STATE: i32 {
+    AUDIO_EFFECT_STATE_OFF = 0,
+    AUDIO_EFFECT_STATE_ON = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/ns-audioclient-audio_effect
+struct AUDIO_EFFECT {
+    id: Guid,
+    canSetState: Win32.Foundation.BOOL,
+    state: AUDIO_EFFECT_STATE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioeffectschangednotificationclient
+[Iid("a5ded44f-3c5d-4b2b-bd1e-5dc1ee20bbf6")]
+trait IAudioEffectsChangedNotificationClient: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioeffectschangednotificationclient-onaudioeffectschanged
+    fn OnAudioEffectsChanged() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudioeffectsmanager
+[Iid("4460b3ae-4b44-4527-8676-7548a8acd260")]
+trait IAudioEffectsManager: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioeffectsmanager-registeraudioeffectschangednotificationcallback
+    fn RegisterAudioEffectsChangedNotificationCallback(client: *IAudioEffectsChangedNotificationClient) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioeffectsmanager-unregisteraudioeffectschangednotificationcallback
+    fn UnregisterAudioEffectsChangedNotificationCallback(client: *IAudioEffectsChangedNotificationClient) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioeffectsmanager-getaudioeffects
+    fn GetAudioEffects(effects: **AUDIO_EFFECT, numEffects: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudioeffectsmanager-setaudioeffectstate
+    fn SetAudioEffectState(effectId: Guid, state: AUDIO_EFFECT_STATE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iaudiostreamvolume
+[Iid("93014887-242d-4068-8a15-cf5e93b90fe3")]
+trait IAudioStreamVolume: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiostreamvolume-getchannelcount
+    fn GetChannelCount(pdwCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiostreamvolume-setchannelvolume
+    fn SetChannelVolume(dwIndex: u32, fLevel: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiostreamvolume-getchannelvolume
+    fn GetChannelVolume(dwIndex: u32, pfLevel: *f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiostreamvolume-setallvolumes
+    fn SetAllVolumes(dwCount: u32, pfVolumes: *f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iaudiostreamvolume-getallvolumes
+    fn GetAllVolumes(dwCount: u32, pfVolumes: *f32) Win32.Foundation.HRESULT;
+}
+
+enum AMBISONICS_TYPE: i32 {
+    AMBISONICS_TYPE_FULL3D = 0,
+}
+
+enum AMBISONICS_CHANNEL_ORDERING: i32 {
+    AMBISONICS_CHANNEL_ORDERING_ACN = 0,
+}
+
+enum AMBISONICS_NORMALIZATION: i32 {
+    AMBISONICS_NORMALIZATION_SN3D = 0,
+    AMBISONICS_NORMALIZATION_N3D = 1,
+}
+
+struct AMBISONICS_PARAMS {
+    u32Size: u32,
+    u32Version: u32,
+    u32Type: AMBISONICS_TYPE,
+    u32ChannelOrdering: AMBISONICS_CHANNEL_ORDERING,
+    u32Normalization: AMBISONICS_NORMALIZATION,
+    u32Order: u32,
+    u32NumChannels: u32,
+    pu32ChannelMap: ?*u32,
+}
+
+[Iid("28724c91-df35-4856-9f76-d6a26413f3df")]
+trait IAudioAmbisonicsControl: Win32.System.Com.IUnknown {
+    fn SetData(pAmbisonicsParams: *AMBISONICS_PARAMS, cbAmbisonicsParams: u32) Win32.Foundation.HRESULT;
+    fn SetHeadTracking(bEnableHeadTracking: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetHeadTracking(pbEnableHeadTracking: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn SetRotation(X: f32, Y: f32, Z: f32, W: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-ichannelaudiovolume
+[Iid("1c158861-b533-4b30-b1cf-e853e51c59b8")]
+trait IChannelAudioVolume: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-ichannelaudiovolume-getchannelcount
+    fn GetChannelCount(pdwCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-ichannelaudiovolume-setchannelvolume
+    fn SetChannelVolume(dwIndex: u32, fLevel: f32, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-ichannelaudiovolume-getchannelvolume
+    fn GetChannelVolume(dwIndex: u32, pfLevel: *f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-ichannelaudiovolume-setallvolumes
+    fn SetAllVolumes(dwCount: u32, pfVolumes: *f32, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-ichannelaudiovolume-getallvolumes
+    fn GetAllVolumes(dwCount: u32, pfVolumes: *f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclient/nn-audioclient-iacousticechocancellationcontrol
+[Iid("f4ae25b5-aaa3-437d-b6b3-dbbe2d0e9549")]
+trait IAcousticEchoCancellationControl: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audioclient/nf-audioclient-iacousticechocancellationcontrol-setechocancellationrenderendpoint
+    fn SetEchoCancellationRenderEndpoint(endpointId: osstring) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/ne-spatialaudioclient-audioobjecttype
+bitfield AudioObjectType: i32 {
+    [Bit(0)] AudioObjectType_Dynamic: bool,
+    [Bit(1)] AudioObjectType_FrontLeft: bool,
+    [Bit(2)] AudioObjectType_FrontRight: bool,
+    [Bit(3)] AudioObjectType_FrontCenter: bool,
+    [Bit(4)] AudioObjectType_LowFrequency: bool,
+    [Bit(5)] AudioObjectType_SideLeft: bool,
+    [Bit(6)] AudioObjectType_SideRight: bool,
+    [Bit(7)] AudioObjectType_BackLeft: bool,
+    [Bit(8)] AudioObjectType_BackRight: bool,
+    [Bit(9)] AudioObjectType_TopFrontLeft: bool,
+    [Bit(10)] AudioObjectType_TopFrontRight: bool,
+    [Bit(11)] AudioObjectType_TopBackLeft: bool,
+    [Bit(12)] AudioObjectType_TopBackRight: bool,
+    [Bit(13)] AudioObjectType_BottomFrontLeft: bool,
+    [Bit(14)] AudioObjectType_BottomFrontRight: bool,
+    [Bit(15)] AudioObjectType_BottomBackLeft: bool,
+    [Bit(16)] AudioObjectType_BottomBackRight: bool,
+    [Bit(17)] AudioObjectType_BackCenter: bool,
+    [Bit(18)] AudioObjectType_StereoLeft: bool,
+    [Bit(19)] AudioObjectType_StereoRight: bool,
+    const AudioObjectType_None: AudioObjectType = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/ne-spatialaudioclient-spatial_audio_stream_options
+bitfield SPATIAL_AUDIO_STREAM_OPTIONS: i32 {
+    [Bit(0)] SPATIAL_AUDIO_STREAM_OPTIONS_OFFLOAD: bool,
+    const SPATIAL_AUDIO_STREAM_OPTIONS_NONE: SPATIAL_AUDIO_STREAM_OPTIONS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/ns-spatialaudioclient-spatialaudioobjectrenderstreamactivationparams
+[Pack(1)]
+struct SpatialAudioObjectRenderStreamActivationParams {
+    ObjectFormat: ?*WAVEFORMATEX,
+    StaticObjectTypeMask: AudioObjectType,
+    MinDynamicObjectCount: u32,
+    MaxDynamicObjectCount: u32,
+    Category: AUDIO_STREAM_CATEGORY,
+    EventHandle: Win32.Foundation.HANDLE,
+    NotifyObject: ?*ISpatialAudioObjectRenderStreamNotify,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/ns-spatialaudioclient-spatialaudioobjectrenderstreamactivationparams2
+[Pack(1)]
+struct SpatialAudioObjectRenderStreamActivationParams2 {
+    ObjectFormat: ?*WAVEFORMATEX,
+    StaticObjectTypeMask: AudioObjectType,
+    MinDynamicObjectCount: u32,
+    MaxDynamicObjectCount: u32,
+    Category: AUDIO_STREAM_CATEGORY,
+    EventHandle: Win32.Foundation.HANDLE,
+    NotifyObject: ?*ISpatialAudioObjectRenderStreamNotify,
+    Options: SPATIAL_AUDIO_STREAM_OPTIONS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nn-spatialaudioclient-iaudioformatenumerator
+[Iid("dcdaa858-895a-4a22-a5eb-67bda506096d")]
+trait IAudioFormatEnumerator: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-iaudioformatenumerator-getcount
+    fn GetCount(count: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-iaudioformatenumerator-getformat
+    fn GetFormat(index: u32, format: **WAVEFORMATEX) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nn-spatialaudioclient-ispatialaudioobjectbase
+[Iid("cce0b8f2-8d4d-4efb-a8cf-3d6ecf1c30e0")]
+trait ISpatialAudioObjectBase: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectbase-getbuffer
+    fn GetBuffer(buffer: **u8, bufferLength: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectbase-setendofstream
+    fn SetEndOfStream(frameCount: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectbase-isactive
+    fn IsActive(isActive: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectbase-getaudioobjecttype
+    fn GetAudioObjectType(audioObjectType: *AudioObjectType) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nn-spatialaudioclient-ispatialaudioobject
+[Iid("dde28967-521b-46e5-8f00-bd6f2bc8ab1d")]
+trait ISpatialAudioObject: ISpatialAudioObjectBase {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobject-setposition
+    fn SetPosition(x: f32, y: f32, z: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobject-setvolume
+    fn SetVolume(volume: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nn-spatialaudioclient-ispatialaudioobjectrenderstreambase
+[Iid("feaaf403-c1d8-450d-aa05-e0ccee7502a8")]
+trait ISpatialAudioObjectRenderStreamBase: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstreambase-getavailabledynamicobjectcount
+    fn GetAvailableDynamicObjectCount(value: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstreambase-getservice
+    fn GetService(riid: *Guid, service: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstreambase-start
+    fn Start() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstreambase-stop
+    fn Stop() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstreambase-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstreambase-beginupdatingaudioobjects
+    fn BeginUpdatingAudioObjects(availableDynamicObjectCount: *u32, frameCountPerBuffer: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstreambase-endupdatingaudioobjects
+    fn EndUpdatingAudioObjects() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nn-spatialaudioclient-ispatialaudioobjectrenderstream
+[Iid("bab5f473-b423-477b-85f5-b5a332a04153")]
+trait ISpatialAudioObjectRenderStream: ISpatialAudioObjectRenderStreamBase {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstream-activatespatialaudioobject
+    fn ActivateSpatialAudioObject(type: AudioObjectType, audioObject: **ISpatialAudioObject) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nn-spatialaudioclient-ispatialaudioobjectrenderstreamnotify
+[Iid("dddf83e6-68d7-4c70-883f-a1836afb4a50")]
+trait ISpatialAudioObjectRenderStreamNotify: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioobjectrenderstreamnotify-onavailabledynamicobjectcountchange
+    fn OnAvailableDynamicObjectCountChange(sender: *ISpatialAudioObjectRenderStreamBase, hnsComplianceDeadlineTime: i64, availableDynamicObjectCountChange: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nn-spatialaudioclient-ispatialaudioclient
+[Iid("bbf8e066-aaaa-49be-9a4d-fd2a858ea27f")]
+trait ISpatialAudioClient: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-getstaticobjectposition
+    fn GetStaticObjectPosition(type: AudioObjectType, x: *f32, y: *f32, z: *f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-getnativestaticobjecttypemask
+    fn GetNativeStaticObjectTypeMask(mask: *AudioObjectType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-getmaxdynamicobjectcount
+    fn GetMaxDynamicObjectCount(value: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-getsupportedaudioobjectformatenumerator
+    fn GetSupportedAudioObjectFormatEnumerator(enumerator: **IAudioFormatEnumerator) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-getmaxframecount
+    fn GetMaxFrameCount(objectFormat: *WAVEFORMATEX, frameCountPerBuffer: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-isaudioobjectformatsupported
+    fn IsAudioObjectFormatSupported(objectFormat: *WAVEFORMATEX) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-isspatialaudiostreamavailable
+    fn IsSpatialAudioStreamAvailable(streamUuid: *Guid, auxiliaryInfo: ?*Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient-activatespatialaudiostream
+    fn ActivateSpatialAudioStream(activationParams: *Win32.System.Com.StructuredStorage.PROPVARIANT, riid: *Guid, stream: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nn-spatialaudioclient-ispatialaudioclient2
+[Iid("caabe452-a66a-4bee-a93e-e320463f6a53")]
+trait ISpatialAudioClient2: ISpatialAudioClient {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient2-isoffloadcapable
+    fn IsOffloadCapable(category: AUDIO_STREAM_CATEGORY, isOffloadCapable: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/nf-spatialaudioclient-ispatialaudioclient2-getmaxframecountforcategory
+    fn GetMaxFrameCountForCategory(category: AUDIO_STREAM_CATEGORY, offloadEnabled: Win32.Foundation.BOOL, objectFormat: *WAVEFORMATEX, frameCountPerBuffer: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudioclient/ns-spatialaudioclient-spatialaudioclientactivationparams
+struct SpatialAudioClientActivationParams {
+    tracingContextId: Guid,
+    appId: Guid,
+    majorVersion: i32,
+    minorVersion1: i32,
+    minorVersion2: i32,
+    minorVersion3: i32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ne-spatialaudiohrtf-spatialaudiohrtfdirectivitytype
+enum SpatialAudioHrtfDirectivityType: i32 {
+    SpatialAudioHrtfDirectivity_OmniDirectional = 0,
+    SpatialAudioHrtfDirectivity_Cardioid = 1,
+    SpatialAudioHrtfDirectivity_Cone = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ne-spatialaudiohrtf-spatialaudiohrtfenvironmenttype
+enum SpatialAudioHrtfEnvironmentType: i32 {
+    SpatialAudioHrtfEnvironment_Small = 0,
+    SpatialAudioHrtfEnvironment_Medium = 1,
+    SpatialAudioHrtfEnvironment_Large = 2,
+    SpatialAudioHrtfEnvironment_Outdoors = 3,
+    SpatialAudioHrtfEnvironment_Average = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ne-spatialaudiohrtf-spatialaudiohrtfdistancedecaytype
+enum SpatialAudioHrtfDistanceDecayType: i32 {
+    SpatialAudioHrtfDistanceDecay_NaturalDecay = 0,
+    SpatialAudioHrtfDistanceDecay_CustomDecay = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ns-spatialaudiohrtf-spatialaudiohrtfdirectivity
+[Pack(1)]
+struct SpatialAudioHrtfDirectivity {
+    Type: SpatialAudioHrtfDirectivityType,
+    Scaling: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ns-spatialaudiohrtf-spatialaudiohrtfdirectivitycardioid
+[Pack(1)]
+struct SpatialAudioHrtfDirectivityCardioid {
+    directivity: SpatialAudioHrtfDirectivity,
+    Order: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ns-spatialaudiohrtf-spatialaudiohrtfdirectivitycone
+[Pack(1)]
+struct SpatialAudioHrtfDirectivityCone {
+    directivity: SpatialAudioHrtfDirectivity,
+    InnerAngle: f32,
+    OuterAngle: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ns-spatialaudiohrtf-spatialaudiohrtfdirectivityunion
+union SpatialAudioHrtfDirectivityUnion {
+    Cone: SpatialAudioHrtfDirectivityCone,
+    Cardiod: SpatialAudioHrtfDirectivityCardioid,
+    Omni: SpatialAudioHrtfDirectivity,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ns-spatialaudiohrtf-spatialaudiohrtfdistancedecay
+[Pack(1)]
+struct SpatialAudioHrtfDistanceDecay {
+    Type: SpatialAudioHrtfDistanceDecayType,
+    MaxGain: f32,
+    MinGain: f32,
+    UnityGainDistance: f32,
+    CutoffDistance: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ns-spatialaudiohrtf-spatialaudiohrtfactivationparams
+[Pack(1)]
+struct SpatialAudioHrtfActivationParams {
+    ObjectFormat: ?*WAVEFORMATEX,
+    StaticObjectTypeMask: AudioObjectType,
+    MinDynamicObjectCount: u32,
+    MaxDynamicObjectCount: u32,
+    Category: AUDIO_STREAM_CATEGORY,
+    EventHandle: Win32.Foundation.HANDLE,
+    NotifyObject: ?*ISpatialAudioObjectRenderStreamNotify,
+    DistanceDecay: ?*SpatialAudioHrtfDistanceDecay,
+    Directivity: ?*SpatialAudioHrtfDirectivityUnion,
+    Environment: ?*SpatialAudioHrtfEnvironmentType,
+    Orientation: ?*f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/ns-spatialaudiohrtf-spatialaudiohrtfactivationparams2
+[Pack(1)]
+struct SpatialAudioHrtfActivationParams2 {
+    ObjectFormat: ?*WAVEFORMATEX,
+    StaticObjectTypeMask: AudioObjectType,
+    MinDynamicObjectCount: u32,
+    MaxDynamicObjectCount: u32,
+    Category: AUDIO_STREAM_CATEGORY,
+    EventHandle: Win32.Foundation.HANDLE,
+    NotifyObject: ?*ISpatialAudioObjectRenderStreamNotify,
+    DistanceDecay: ?*SpatialAudioHrtfDistanceDecay,
+    Directivity: ?*SpatialAudioHrtfDirectivityUnion,
+    Environment: ?*SpatialAudioHrtfEnvironmentType,
+    Orientation: ?*f32,
+    Options: SPATIAL_AUDIO_STREAM_OPTIONS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nn-spatialaudiohrtf-ispatialaudioobjectforhrtf
+[Iid("d7436ade-1978-4e14-aba0-555bd8eb83b4")]
+trait ISpatialAudioObjectForHrtf: ISpatialAudioObjectBase {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nf-spatialaudiohrtf-ispatialaudioobjectforhrtf-setposition
+    fn SetPosition(x: f32, y: f32, z: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nf-spatialaudiohrtf-ispatialaudioobjectforhrtf-setgain
+    fn SetGain(gain: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nf-spatialaudiohrtf-ispatialaudioobjectforhrtf-setorientation
+    fn SetOrientation(orientation: **f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nf-spatialaudiohrtf-ispatialaudioobjectforhrtf-setenvironment
+    fn SetEnvironment(environment: SpatialAudioHrtfEnvironmentType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nf-spatialaudiohrtf-ispatialaudioobjectforhrtf-setdistancedecay
+    fn SetDistanceDecay(distanceDecay: *SpatialAudioHrtfDistanceDecay) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nf-spatialaudiohrtf-ispatialaudioobjectforhrtf-setdirectivity
+    fn SetDirectivity(directivity: *SpatialAudioHrtfDirectivityUnion) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nn-spatialaudiohrtf-ispatialaudioobjectrenderstreamforhrtf
+[Iid("e08deef9-5363-406e-9fdc-080ee247bbe0")]
+trait ISpatialAudioObjectRenderStreamForHrtf: ISpatialAudioObjectRenderStreamBase {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiohrtf/nf-spatialaudiohrtf-ispatialaudioobjectrenderstreamforhrtf-activatespatialaudioobjectforhrtf
+    fn ActivateSpatialAudioObjectForHrtf(type: AudioObjectType, audioObject: **ISpatialAudioObjectForHrtf) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/ns-mmdeviceapi-directx_audio_activation_params
+struct DIRECTX_AUDIO_ACTIVATION_PARAMS {
+    cbDirectXAudioActivationParams: u32,
+    guidAudioSession: Guid,
+    dwAudioStreamFlags: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/ne-mmdeviceapi-edataflow
+enum EDataFlow: i32 {
+    eRender = 0,
+    eCapture = 1,
+    eAll = 2,
+    EDataFlow_enum_count = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/ne-mmdeviceapi-erole
+enum ERole: i32 {
+    eConsole = 0,
+    eMultimedia = 1,
+    eCommunications = 2,
+    ERole_enum_count = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/ne-mmdeviceapi-endpointformfactor
+enum EndpointFormFactor: i32 {
+    RemoteNetworkDevice = 0,
+    Speakers = 1,
+    LineLevel = 2,
+    Headphones = 3,
+    Microphone = 4,
+    Headset = 5,
+    Handset = 6,
+    UnknownDigitalPassthrough = 7,
+    SPDIF = 8,
+    DigitalAudioDisplayDevice = 9,
+    UnknownFormFactor = 10,
+    EndpointFormFactor_enum_count = 11,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immnotificationclient
+[Iid("7991eec9-7e89-4d85-8390-6c703cec60c0")]
+trait IMMNotificationClient: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immnotificationclient-ondevicestatechanged
+    fn OnDeviceStateChanged(pwstrDeviceId: osstring, dwNewState: DEVICE_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immnotificationclient-ondeviceadded
+    fn OnDeviceAdded(pwstrDeviceId: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immnotificationclient-ondeviceremoved
+    fn OnDeviceRemoved(pwstrDeviceId: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immnotificationclient-ondefaultdevicechanged
+    fn OnDefaultDeviceChanged(flow: EDataFlow, role: ERole, pwstrDefaultDeviceId: ?osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immnotificationclient-onpropertyvaluechanged
+    fn OnPropertyValueChanged(pwstrDeviceId: osstring, key: Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevice
+[Iid("d666063f-1587-4e43-81f1-b948e807363f")]
+trait IMMDevice: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-activate
+    fn Activate(iid: *Guid, dwClsCtx: Win32.System.Com.CLSCTX, pActivationParams: ?*Win32.System.Com.StructuredStorage.PROPVARIANT, ppInterface: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-openpropertystore
+    fn OpenPropertyStore(stgmAccess: Win32.System.Com.STGM, ppProperties: **Win32.UI.Shell.PropertiesSystem.IPropertyStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-getid
+    fn GetId(ppstrId: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevice-getstate
+    fn GetState(pdwState: *DEVICE_STATE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdevicecollection
+[Iid("0bd7a1be-7a1a-44db-8397-cc5392387b5e")]
+trait IMMDeviceCollection: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevicecollection-getcount
+    fn GetCount(pcDevices: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdevicecollection-item
+    fn Item(nDevice: u32, ppDevice: **IMMDevice) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immendpoint
+[Iid("1be09788-6894-4089-8586-9a2a6c265ac5")]
+trait IMMEndpoint: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immendpoint-getdataflow
+    fn GetDataFlow(pDataFlow: *EDataFlow) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-immdeviceenumerator
+[Iid("a95664d2-9614-4f35-a746-de8db63617e6")]
+trait IMMDeviceEnumerator: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-enumaudioendpoints
+    fn EnumAudioEndpoints(dataFlow: EDataFlow, dwStateMask: DEVICE_STATE, ppDevices: **IMMDeviceCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-getdefaultaudioendpoint
+    fn GetDefaultAudioEndpoint(dataFlow: EDataFlow, role: ERole, ppEndpoint: **IMMDevice) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-getdevice
+    fn GetDevice(pwstrId: osstring, ppDevice: **IMMDevice) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-registerendpointnotificationcallback
+    fn RegisterEndpointNotificationCallback(pClient: *IMMNotificationClient) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-immdeviceenumerator-unregisterendpointnotificationcallback
+    fn UnregisterEndpointNotificationCallback(pClient: *IMMNotificationClient) Win32.Foundation.HRESULT;
+}
+
+[Iid("3b0d0ea4-d0a9-4b0e-935b-09516746fac0")]
+trait IMMDeviceActivator: Win32.System.Com.IUnknown {
+    fn Activate(iid: *Guid, pDevice: *IMMDevice, pActivationParams: ?*Win32.System.Com.StructuredStorage.PROPVARIANT, ppInterface: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-iactivateaudiointerfacecompletionhandler
+[Iid("41d949ab-9862-444a-80f6-c261334da5eb")]
+trait IActivateAudioInterfaceCompletionHandler: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iactivateaudiointerfacecompletionhandler-activatecompleted
+    fn ActivateCompleted(activateOperation: *IActivateAudioInterfaceAsyncOperation) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-iactivateaudiointerfaceasyncoperation
+[Iid("72a22d78-cde4-431d-b8cc-843a71199b6d")]
+trait IActivateAudioInterfaceAsyncOperation: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iactivateaudiointerfaceasyncoperation-getactivateresult
+    fn GetActivateResult(activateResult: *Win32.Foundation.HRESULT, activatedInterface: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/ns-mmdeviceapi-audioextensionparams
+struct AudioExtensionParams {
+    AddPageParam: Win32.Foundation.LPARAM,
+    pEndpoint: ?*IMMDevice,
+    pPnpInterface: ?*IMMDevice,
+    pPnpDevnode: ?*IMMDevice,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/ne-mmdeviceapi-audio_systemeffects_propertystore_type
+enum AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE: i32 {
+    AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE_DEFAULT = 0,
+    AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE_USER = 1,
+    AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE_VOLATILE = 2,
+    AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE_ENUM_COUNT = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-iaudiosystemeffectspropertychangenotificationclient
+[Iid("20049d40-56d5-400e-a2ef-385599feed49")]
+trait IAudioSystemEffectsPropertyChangeNotificationClient: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iaudiosystemeffectspropertychangenotificationclient-onpropertychanged
+    fn OnPropertyChanged(type: AUDIO_SYSTEMEFFECTS_PROPERTYSTORE_TYPE, key: Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nn-mmdeviceapi-iaudiosystemeffectspropertystore
+[Iid("302ae7f9-d7e0-43e4-971b-1f8293613d2a")]
+trait IAudioSystemEffectsPropertyStore: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iaudiosystemeffectspropertystore-opendefaultpropertystore
+    fn OpenDefaultPropertyStore(stgmAccess: u32, propStore: **Win32.UI.Shell.PropertiesSystem.IPropertyStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iaudiosystemeffectspropertystore-openuserpropertystore
+    fn OpenUserPropertyStore(stgmAccess: u32, propStore: **Win32.UI.Shell.PropertiesSystem.IPropertyStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iaudiosystemeffectspropertystore-openvolatilepropertystore
+    fn OpenVolatilePropertyStore(stgmAccess: u32, propStore: **Win32.UI.Shell.PropertiesSystem.IPropertyStore) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iaudiosystemeffectspropertystore-resetuserpropertystore
+    fn ResetUserPropertyStore() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iaudiosystemeffectspropertystore-resetvolatilepropertystore
+    fn ResetVolatilePropertyStore() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iaudiosystemeffectspropertystore-registerpropertychangenotification
+    fn RegisterPropertyChangeNotification(callback: *IAudioSystemEffectsPropertyChangeNotificationClient) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mmdeviceapi/nf-mmdeviceapi-iaudiosystemeffectspropertystore-unregisterpropertychangenotification
+    fn UnregisterPropertyChangeNotification(callback: *IAudioSystemEffectsPropertyChangeNotificationClient) Win32.Foundation.HRESULT;
+}
+
+const CLSID_MMDeviceEnumerator: Guid = { data1: 0xbcde0395, data2: 0xe52f, data3: 0x467c, data4: { 0x8e, 0x3d, 0xc4, 0x57, 0x92, 0x91, 0x69, 0x2e } };
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/ne-devicetopology-dataflow
+enum DataFlow: i32 {
+    In = 0,
+    Out = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/ne-devicetopology-parttype
+enum PartType: i32 {
+    Connector = 0,
+    Subunit = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/ne-devicetopology-connectortype
+enum ConnectorType: i32 {
+    Unknown_Connector = 0,
+    Physical_Internal = 1,
+    Physical_External = 2,
+    Software_IO = 3,
+    Software_Fixed = 4,
+    Network = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iperchanneldblevel
+[Iid("c2f8e001-f205-4bc9-99bc-c13b1e048ccb")]
+trait IPerChannelDbLevel: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iperchanneldblevel-getchannelcount
+    fn GetChannelCount(pcChannels: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iperchanneldblevel-getlevelrange
+    fn GetLevelRange(nChannel: u32, pfMinLevelDB: *f32, pfMaxLevelDB: *f32, pfStepping: *f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iperchanneldblevel-getlevel
+    fn GetLevel(nChannel: u32, pfLevelDB: *f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iperchanneldblevel-setlevel
+    fn SetLevel(nChannel: u32, fLevelDB: f32, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iperchanneldblevel-setleveluniform
+    fn SetLevelUniform(fLevelDB: f32, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iperchanneldblevel-setlevelallchannels
+    fn SetLevelAllChannels(aLevelsDB: *f32, cChannels: u32, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudiovolumelevel
+[Iid("7fb7b48f-531d-44a2-bcb3-5ad5a134b3dc")]
+trait IAudioVolumeLevel: IPerChannelDbLevel {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudiochannelconfig
+[Iid("bb11c46f-ec28-493c-b88a-5db88062ce98")]
+trait IAudioChannelConfig: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudiochannelconfig-setchannelconfig
+    fn SetChannelConfig(dwConfig: u32, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudiochannelconfig-getchannelconfig
+    fn GetChannelConfig(pdwConfig: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudioloudness
+[Iid("7d8b1437-dd53-4350-9c1b-1ee2890bd938")]
+trait IAudioLoudness: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudioloudness-getenabled
+    fn GetEnabled(pbEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudioloudness-setenabled
+    fn SetEnabled(bEnable: Win32.Foundation.BOOL, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudioinputselector
+[Iid("4f03dc02-5e6e-4653-8f72-a030c123d598")]
+trait IAudioInputSelector: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudioinputselector-getselection
+    fn GetSelection(pnIdSelected: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudioinputselector-setselection
+    fn SetSelection(nIdSelect: u32, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudiooutputselector
+[Iid("bb515f69-94a7-429e-8b9c-271b3f11a3ab")]
+trait IAudioOutputSelector: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudiooutputselector-getselection
+    fn GetSelection(pnIdSelected: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudiooutputselector-setselection
+    fn SetSelection(nIdSelect: u32, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudiomute
+[Iid("df45aeea-b74a-4b6b-afad-2366b6aa012e")]
+trait IAudioMute: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudiomute-setmute
+    fn SetMute(bMuted: Win32.Foundation.BOOL, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudiomute-getmute
+    fn GetMute(pbMuted: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudiobass
+[Iid("a2b1a1d9-4db3-425d-a2b2-bd335cb3e2e5")]
+trait IAudioBass: IPerChannelDbLevel {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudiomidrange
+[Iid("5e54b6d7-b44b-40d9-9a9e-e691d9ce6edf")]
+trait IAudioMidrange: IPerChannelDbLevel {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudiotreble
+[Iid("0a717812-694e-4907-b74b-bafa5cfdca7b")]
+trait IAudioTreble: IPerChannelDbLevel {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudioautogaincontrol
+[Iid("85401fd4-6de4-4b9d-9869-2d6753a82f3c")]
+trait IAudioAutoGainControl: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudioautogaincontrol-getenabled
+    fn GetEnabled(pbEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudioautogaincontrol-setenabled
+    fn SetEnabled(bEnable: Win32.Foundation.BOOL, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iaudiopeakmeter
+[Iid("dd79923c-0599-45e0-b8b6-c8df7db6e796")]
+trait IAudioPeakMeter: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudiopeakmeter-getchannelcount
+    fn GetChannelCount(pcChannels: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iaudiopeakmeter-getlevel
+    fn GetLevel(nChannel: u32, pfLevel: *f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-idevicespecificproperty
+[Iid("3b22bcbf-2586-4af0-8583-205d391b807c")]
+trait IDeviceSpecificProperty: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicespecificproperty-gettype
+    fn GetType(pVType: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicespecificproperty-getvalue
+    fn GetValue(pvValue: *void, pcbValue: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicespecificproperty-setvalue
+    fn SetValue(pvValue: *void, cbValue: u32, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicespecificproperty-get4brange
+    fn Get4BRange(plMin: *i32, plMax: *i32, plStepping: *i32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-ipartslist
+[Iid("6daa848c-5eb0-45cc-aea5-998a2cda1ffb")]
+trait IPartsList: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipartslist-getcount
+    fn GetCount(pCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipartslist-getpart
+    fn GetPart(nIndex: u32, ppPart: **IPart) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-ipart
+[Iid("ae2de0e4-5bca-4f2d-aa46-5d13f8fdb3a9")]
+trait IPart: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-getname
+    fn GetName(ppwstrName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-getlocalid
+    fn GetLocalId(pnId: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-getglobalid
+    fn GetGlobalId(ppwstrGlobalId: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-getparttype
+    fn GetPartType(pPartType: *PartType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-getsubtype
+    fn GetSubType(pSubType: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-getcontrolinterfacecount
+    fn GetControlInterfaceCount(pCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-getcontrolinterface
+    fn GetControlInterface(nIndex: u32, ppInterfaceDesc: **IControlInterface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-enumpartsincoming
+    fn EnumPartsIncoming(ppParts: **IPartsList) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-enumpartsoutgoing
+    fn EnumPartsOutgoing(ppParts: **IPartsList) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-gettopologyobject
+    fn GetTopologyObject(ppTopology: **IDeviceTopology) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-activate
+    fn Activate(dwClsContext: u32, refiid: *Guid, ppvObject: ?**void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-registercontrolchangecallback
+    fn RegisterControlChangeCallback(riid: *Guid, pNotify: *IControlChangeNotify) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-ipart-unregistercontrolchangecallback
+    fn UnregisterControlChangeCallback(pNotify: *IControlChangeNotify) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-iconnector
+[Iid("9c2c4058-23f5-41de-877a-df3af236a09e")]
+trait IConnector: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iconnector-gettype
+    fn GetType(pType: *ConnectorType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iconnector-getdataflow
+    fn GetDataFlow(pFlow: *DataFlow) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iconnector-connectto
+    fn ConnectTo(pConnectTo: *IConnector) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iconnector-disconnect
+    fn Disconnect() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iconnector-isconnected
+    fn IsConnected(pbConnected: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iconnector-getconnectedto
+    fn GetConnectedTo(ppConTo: **IConnector) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iconnector-getconnectoridconnectedto
+    fn GetConnectorIdConnectedTo(ppwstrConnectorId: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-iconnector-getdeviceidconnectedto
+    fn GetDeviceIdConnectedTo(ppwstrDeviceId: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-isubunit
+[Iid("82149a85-dba6-4487-86bb-ea8f7fefcc71")]
+trait ISubunit: Win32.System.Com.IUnknown {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-icontrolinterface
+[Iid("45d37c3f-5140-444a-ae24-400789f3cbf3")]
+trait IControlInterface: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-icontrolinterface-getname
+    fn GetName(ppwstrName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-icontrolinterface-getiid
+    fn GetIID(pIID: *Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-icontrolchangenotify
+[Iid("a09513ed-c709-4d21-bd7b-5f34c47f3947")]
+trait IControlChangeNotify: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-icontrolchangenotify-onnotify
+    fn OnNotify(dwSenderProcessId: u32, pguidEventContext: ?*Guid) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/devicetopology/nn-devicetopology-idevicetopology
+[Iid("2a07407e-6497-4a18-9787-32f79bd0d98f")]
+trait IDeviceTopology: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicetopology-getconnectorcount
+    fn GetConnectorCount(pCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicetopology-getconnector
+    fn GetConnector(nIndex: u32, ppConnector: **IConnector) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicetopology-getsubunitcount
+    fn GetSubunitCount(pCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicetopology-getsubunit
+    fn GetSubunit(nIndex: u32, ppSubunit: **ISubunit) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicetopology-getpartbyid
+    fn GetPartById(nId: u32, ppPart: **IPart) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicetopology-getdeviceid
+    fn GetDeviceId(ppwstrDeviceId: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/devicetopology/nf-devicetopology-idevicetopology-getsignalpath
+    fn GetSignalPath(pIPartFrom: *IPart, pIPartTo: *IPart, bRejectMixedPaths: Win32.Foundation.BOOL, ppParts: **IPartsList) Win32.Foundation.HRESULT;
+}
+
+const CLSID_DeviceTopology: Guid = { data1: 0x1df639d0, data2: 0x5ec1, data3: 0x47aa, data4: { 0x93, 0x79, 0x82, 0x8d, 0xc1, 0xaa, 0x8c, 0x59 } };
+
+enum AudioSessionDisconnectReason: i32 {
+    DisconnectReasonDeviceRemoval = 0,
+    DisconnectReasonServerShutdown = 1,
+    DisconnectReasonFormatChanged = 2,
+    DisconnectReasonSessionLogoff = 3,
+    DisconnectReasonSessionDisconnected = 4,
+    DisconnectReasonExclusiveModeOverride = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiopolicy/nn-audiopolicy-iaudiosessionevents
+[Iid("24918acc-64b3-37c1-8ca9-74a66e9957a8")]
+trait IAudioSessionEvents: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionevents-ondisplaynamechanged
+    fn OnDisplayNameChanged(NewDisplayName: osstring, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionevents-oniconpathchanged
+    fn OnIconPathChanged(NewIconPath: osstring, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionevents-onsimplevolumechanged
+    fn OnSimpleVolumeChanged(NewVolume: f32, NewMute: Win32.Foundation.BOOL, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionevents-onchannelvolumechanged
+    fn OnChannelVolumeChanged(ChannelCount: u32, NewChannelVolumeArray: *f32, ChangedChannel: u32, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionevents-ongroupingparamchanged
+    fn OnGroupingParamChanged(NewGroupingParam: *Guid, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionevents-onstatechanged
+    fn OnStateChanged(NewState: AudioSessionState) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionevents-onsessiondisconnected
+    fn OnSessionDisconnected(DisconnectReason: AudioSessionDisconnectReason) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiopolicy/nn-audiopolicy-iaudiosessioncontrol
+[Iid("f4b1a599-7266-4319-a8ca-e70acb11e8cd")]
+trait IAudioSessionControl: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-getstate
+    fn GetState(pRetVal: *AudioSessionState) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-getdisplayname
+    fn GetDisplayName(pRetVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-setdisplayname
+    fn SetDisplayName(Value: osstring, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-geticonpath
+    fn GetIconPath(pRetVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-seticonpath
+    fn SetIconPath(Value: osstring, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-getgroupingparam
+    fn GetGroupingParam(pRetVal: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-setgroupingparam
+    fn SetGroupingParam(Override: *Guid, EventContext: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-registeraudiosessionnotification
+    fn RegisterAudioSessionNotification(NewNotifications: *IAudioSessionEvents) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol-unregisteraudiosessionnotification
+    fn UnregisterAudioSessionNotification(NewNotifications: *IAudioSessionEvents) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiopolicy/nn-audiopolicy-iaudiosessioncontrol2
+[Iid("bfb7ff88-7239-4fc9-8fa2-07c950be9c6d")]
+trait IAudioSessionControl2: IAudioSessionControl {
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol2-getsessionidentifier
+    fn GetSessionIdentifier(pRetVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol2-getsessioninstanceidentifier
+    fn GetSessionInstanceIdentifier(pRetVal: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol2-getprocessid
+    fn GetProcessId(pRetVal: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol2-issystemsoundssession
+    fn IsSystemSoundsSession() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessioncontrol2-setduckingpreference
+    fn SetDuckingPreference(optOut: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiopolicy/nn-audiopolicy-iaudiosessionmanager
+[Iid("bfa971f1-4d5e-40bb-935e-967039bfbee4")]
+trait IAudioSessionManager: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionmanager-getaudiosessioncontrol
+    fn GetAudioSessionControl(AudioSessionGuid: ?*Guid, StreamFlags: u32, SessionControl: **IAudioSessionControl) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionmanager-getsimpleaudiovolume
+    fn GetSimpleAudioVolume(AudioSessionGuid: ?*Guid, StreamFlags: u32, AudioVolume: **ISimpleAudioVolume) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiopolicy/nn-audiopolicy-iaudiovolumeducknotification
+[Iid("c3b284d4-6d39-4359-b3cf-b56ddb3bb39c")]
+trait IAudioVolumeDuckNotification: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiovolumeducknotification-onvolumeducknotification
+    fn OnVolumeDuckNotification(sessionID: osstring, countCommunicationSessions: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiovolumeducknotification-onvolumeunducknotification
+    fn OnVolumeUnduckNotification(sessionID: osstring) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiopolicy/nn-audiopolicy-iaudiosessionnotification
+[Iid("641dd20b-4d41-49cc-aba3-174b9477bb08")]
+trait IAudioSessionNotification: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionnotification-onsessioncreated
+    fn OnSessionCreated(NewSession: *IAudioSessionControl) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiopolicy/nn-audiopolicy-iaudiosessionenumerator
+[Iid("e2f5bb11-0570-40ca-acdd-3aa01277dee8")]
+trait IAudioSessionEnumerator: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionenumerator-getcount
+    fn GetCount(SessionCount: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionenumerator-getsession
+    fn GetSession(SessionCount: i32, Session: **IAudioSessionControl) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audiopolicy/nn-audiopolicy-iaudiosessionmanager2
+[Iid("77aa99a0-1bd6-484f-8bc7-2c654c9a9b6f")]
+trait IAudioSessionManager2: IAudioSessionManager {
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionmanager2-getsessionenumerator
+    fn GetSessionEnumerator(SessionEnum: **IAudioSessionEnumerator) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionmanager2-registersessionnotification
+    fn RegisterSessionNotification(SessionNotification: *IAudioSessionNotification) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionmanager2-unregistersessionnotification
+    fn UnregisterSessionNotification(SessionNotification: *IAudioSessionNotification) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionmanager2-registerducknotification
+    fn RegisterDuckNotification(sessionID: osstring, duckNotification: *IAudioVolumeDuckNotification) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/audiopolicy/nf-audiopolicy-iaudiosessionmanager2-unregisterducknotification
+    fn UnregisterDuckNotification(duckNotification: *IAudioVolumeDuckNotification) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/ne-spatialaudiometadata-spatialaudiometadatawriteroverflowmode
+enum SpatialAudioMetadataWriterOverflowMode: i32 {
+    SpatialAudioMetadataWriterOverflow_Fail = 0,
+    SpatialAudioMetadataWriterOverflow_MergeWithNew = 1,
+    SpatialAudioMetadataWriterOverflow_MergeWithLast = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/ne-spatialaudiometadata-spatialaudiometadatacopymode
+enum SpatialAudioMetadataCopyMode: i32 {
+    SpatialAudioMetadataCopy_Overwrite = 0,
+    SpatialAudioMetadataCopy_Append = 1,
+    SpatialAudioMetadataCopy_AppendMergeWithLast = 2,
+    SpatialAudioMetadataCopy_AppendMergeWithFirst = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/ns-spatialaudiometadata-spatialaudiometadataitemsinfo
+[Pack(1)]
+struct SpatialAudioMetadataItemsInfo {
+    FrameCount: u16,
+    ItemCount: u16,
+    MaxItemCount: u16,
+    MaxValueBufferLength: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/ns-spatialaudiometadata-spatialaudioobjectrenderstreamformetadataactivationparams
+[Pack(1)]
+struct SpatialAudioObjectRenderStreamForMetadataActivationParams {
+    ObjectFormat: ?*WAVEFORMATEX,
+    StaticObjectTypeMask: AudioObjectType,
+    MinDynamicObjectCount: u32,
+    MaxDynamicObjectCount: u32,
+    Category: AUDIO_STREAM_CATEGORY,
+    EventHandle: Win32.Foundation.HANDLE,
+    MetadataFormatId: Guid,
+    MaxMetadataItemCount: u16,
+    MetadataActivationParams: ?*Win32.System.Com.StructuredStorage.PROPVARIANT,
+    NotifyObject: ?*ISpatialAudioObjectRenderStreamNotify,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/ns-spatialaudiometadata-spatialaudioobjectrenderstreamformetadataactivationparams2
+[Pack(1)]
+struct SpatialAudioObjectRenderStreamForMetadataActivationParams2 {
+    ObjectFormat: ?*WAVEFORMATEX,
+    StaticObjectTypeMask: AudioObjectType,
+    MinDynamicObjectCount: u32,
+    MaxDynamicObjectCount: u32,
+    Category: AUDIO_STREAM_CATEGORY,
+    EventHandle: Win32.Foundation.HANDLE,
+    MetadataFormatId: Guid,
+    MaxMetadataItemCount: u32,
+    MetadataActivationParams: ?*Win32.System.Com.StructuredStorage.PROPVARIANT,
+    NotifyObject: ?*ISpatialAudioObjectRenderStreamNotify,
+    Options: SPATIAL_AUDIO_STREAM_OPTIONS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudiometadataitems
+[Iid("bcd7c78f-3098-4f22-b547-a2f25a381269")]
+trait ISpatialAudioMetadataItems: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataitems-getframecount
+    fn GetFrameCount(frameCount: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataitems-getitemcount
+    fn GetItemCount(itemCount: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataitems-getmaxitemcount
+    fn GetMaxItemCount(maxItemCount: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataitems-getmaxvaluebufferlength
+    fn GetMaxValueBufferLength(maxValueBufferLength: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataitems-getinfo
+    fn GetInfo(info: *SpatialAudioMetadataItemsInfo) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudiometadatawriter
+[Iid("1b17ca01-2955-444d-a430-537dc589a844")]
+trait ISpatialAudioMetadataWriter: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatawriter-open
+    fn Open(metadataItems: *ISpatialAudioMetadataItems) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatawriter-writenextitem
+    fn WriteNextItem(frameOffset: u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatawriter-writenextitemcommand
+    fn WriteNextItemCommand(commandID: u8, valueBuffer: ?*void, valueBufferLength: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/CoreAudio/ispatialaudiometadatawriter-close
+    fn Close() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudiometadatareader
+[Iid("b78e86a2-31d9-4c32-94d2-7df40fc7ebec")]
+trait ISpatialAudioMetadataReader: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatareader-open
+    fn Open(metadataItems: *ISpatialAudioMetadataItems) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatareader-readnextitem
+    fn ReadNextItem(commandCount: *u8, frameOffset: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatareader-readnextitemcommand
+    fn ReadNextItemCommand(commandID: *u8, valueBuffer: *void, maxValueBufferLength: u32, valueBufferLength: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatareader-close
+    fn Close() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudiometadatacopier
+[Iid("d224b233-e251-4fd0-9ca2-d5ecf9a68404")]
+trait ISpatialAudioMetadataCopier: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatacopier-open
+    fn Open(metadataItems: *ISpatialAudioMetadataItems) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatacopier-copymetadataforframes
+    fn CopyMetadataForFrames(copyFrameCount: u16, copyMode: SpatialAudioMetadataCopyMode, dstMetadataItems: *ISpatialAudioMetadataItems, itemsCopied: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadatacopier-close
+    fn Close() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudiometadataitemsbuffer
+[Iid("42640a16-e1bd-42d9-9ff6-031ab71a2dba")]
+trait ISpatialAudioMetadataItemsBuffer: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataitemsbuffer-attachtobuffer
+    fn AttachToBuffer(buffer: *u8, bufferLength: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataitemsbuffer-attachtopopulatedbuffer
+    fn AttachToPopulatedBuffer(buffer: *u8, bufferLength: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataitemsbuffer-detachbuffer
+    fn DetachBuffer() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudiometadataclient
+[Iid("777d4a3b-f6ff-4a26-85dc-68d7cdeda1d4")]
+trait ISpatialAudioMetadataClient: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataclient-activatespatialaudiometadataitems
+    fn ActivateSpatialAudioMetadataItems(maxItemCount: u16, frameCount: u16, metadataItemsBuffer: ?**ISpatialAudioMetadataItemsBuffer, metadataItems: **ISpatialAudioMetadataItems) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataclient-getspatialaudiometadataitemsbufferlength
+    fn GetSpatialAudioMetadataItemsBufferLength(maxItemCount: u16, bufferLength: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataclient-activatespatialaudiometadatawriter
+    fn ActivateSpatialAudioMetadataWriter(overflowMode: SpatialAudioMetadataWriterOverflowMode, metadataWriter: **ISpatialAudioMetadataWriter) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataclient-activatespatialaudiometadatacopier
+    fn ActivateSpatialAudioMetadataCopier(metadataCopier: **ISpatialAudioMetadataCopier) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudiometadataclient-activatespatialaudiometadatareader
+    fn ActivateSpatialAudioMetadataReader(metadataReader: **ISpatialAudioMetadataReader) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudioobjectformetadatacommands
+[Iid("0df2c94b-f5f9-472d-af6b-c46e0ac9cd05")]
+trait ISpatialAudioObjectForMetadataCommands: ISpatialAudioObjectBase {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudioobjectformetadatacommands-writenextmetadatacommand
+    fn WriteNextMetadataCommand(commandID: u8, valueBuffer: ?*void, valueBufferLength: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudioobjectformetadataitems
+[Iid("ddea49ff-3bc0-4377-8aad-9fbcfd808566")]
+trait ISpatialAudioObjectForMetadataItems: ISpatialAudioObjectBase {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudioobjectformetadataitems-getspatialaudiometadataitems
+    fn GetSpatialAudioMetadataItems(metadataItems: **ISpatialAudioMetadataItems) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nn-spatialaudiometadata-ispatialaudioobjectrenderstreamformetadata
+[Iid("bbc9c907-48d5-4a2e-a0c7-f7f0d67c1fb1")]
+trait ISpatialAudioObjectRenderStreamForMetadata: ISpatialAudioObjectRenderStreamBase {
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudioobjectrenderstreamformetadata-activatespatialaudioobjectformetadatacommands
+    fn ActivateSpatialAudioObjectForMetadataCommands(type: AudioObjectType, audioObject: **ISpatialAudioObjectForMetadataCommands) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/spatialaudiometadata/nf-spatialaudiometadata-ispatialaudioobjectrenderstreamformetadata-activatespatialaudioobjectformetadataitems
+    fn ActivateSpatialAudioObjectForMetadataItems(type: AudioObjectType, audioObject: **ISpatialAudioObjectForMetadataItems) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclientactivationparams/ne-audioclientactivationparams-process_loopback_mode
+enum PROCESS_LOOPBACK_MODE: i32 {
+    PROCESS_LOOPBACK_MODE_INCLUDE_TARGET_PROCESS_TREE = 0,
+    PROCESS_LOOPBACK_MODE_EXCLUDE_TARGET_PROCESS_TREE = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclientactivationparams/ns-audioclientactivationparams-audioclient_process_loopback_params
+struct AUDIOCLIENT_PROCESS_LOOPBACK_PARAMS {
+    TargetProcessId: u32,
+    ProcessLoopbackMode: PROCESS_LOOPBACK_MODE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclientactivationparams/ne-audioclientactivationparams-audioclient_activation_type
+enum AUDIOCLIENT_ACTIVATION_TYPE: i32 {
+    AUDIOCLIENT_ACTIVATION_TYPE_DEFAULT = 0,
+    AUDIOCLIENT_ACTIVATION_TYPE_PROCESS_LOOPBACK = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioclientactivationparams/ns-audioclientactivationparams-audioclient_activation_params
+struct AUDIOCLIENT_ACTIVATION_PARAMS {
+    ActivationType: AUDIOCLIENT_ACTIVATION_TYPE,
+    Anonymous: AUDIOCLIENT_ACTIVATION_PARAMS_Anonymous,
+}
+
+union AUDIOCLIENT_ACTIVATION_PARAMS_Anonymous {
+    ProcessLoopbackParams: AUDIOCLIENT_PROCESS_LOOPBACK_PARAMS,
+}
+
+[System]
+type PAudioStateMonitorCallback = *fn(audioStateMonitor: *IAudioStateMonitor, context: ?*void) void;
+
+enum AudioStateMonitorSoundLevel: i32 {
+    Muted = 0,
+    Low = 1,
+    Full = 2,
+}
+
+[Iid("63bd8738-e30d-4c77-bf5c-834e87c657e2")]
+trait IAudioStateMonitor: Win32.System.Com.IUnknown {
+    fn RegisterCallback(callback: ?PAudioStateMonitorCallback, context: ?*void, registration: *i64) Win32.Foundation.HRESULT;
+    fn UnregisterCallback(registration: i64) void;
+    fn GetSoundLevel() AudioStateMonitorSoundLevel;
+}
+
+[System]
+type ACMDRIVERENUMCB = *fn(hadid: HACMDRIVERID, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[System]
+type LPACMDRIVERPROC = *fn(param0: usize, param1: HACMDRIVERID, param2: u32, param3: Win32.Foundation.LPARAM, param4: Win32.Foundation.LPARAM) Win32.Foundation.LRESULT;
+
+[Pack(1)]
+struct ACMDRIVERDETAILSA {
+    cbStruct: u32,
+    fccType: u32,
+    fccComp: u32,
+    wMid: u16,
+    wPid: u16,
+    vdwACM: u32,
+    vdwDriver: u32,
+    fdwSupport: u32,
+    cFormatTags: u32,
+    cFilterTags: u32,
+    hicon: Win32.UI.WindowsAndMessaging.HICON,
+    szShortName: [32]Win32.Foundation.CHAR,
+    szLongName: [128]Win32.Foundation.CHAR,
+    szCopyright: [80]Win32.Foundation.CHAR,
+    szLicensing: [128]Win32.Foundation.CHAR,
+    szFeatures: [512]Win32.Foundation.CHAR,
+}
+
+[Pack(1)]
+struct ACMDRIVERDETAILSW {
+    cbStruct: u32,
+    fccType: u32,
+    fccComp: u32,
+    wMid: u16,
+    wPid: u16,
+    vdwACM: u32,
+    vdwDriver: u32,
+    fdwSupport: u32,
+    cFormatTags: u32,
+    cFilterTags: u32,
+    hicon: Win32.UI.WindowsAndMessaging.HICON,
+    szShortName: [32]utf16,
+    szLongName: [128]utf16,
+    szCopyright: [80]utf16,
+    szLicensing: [128]utf16,
+    szFeatures: [512]utf16,
+}
+
+[Pack(1)]
+struct ACMFORMATTAGDETAILSA {
+    cbStruct: u32,
+    dwFormatTagIndex: u32,
+    dwFormatTag: u32,
+    cbFormatSize: u32,
+    fdwSupport: u32,
+    cStandardFormats: u32,
+    szFormatTag: [48]Win32.Foundation.CHAR,
+}
+
+[Pack(1)]
+struct ACMFORMATTAGDETAILSW {
+    cbStruct: u32,
+    dwFormatTagIndex: u32,
+    dwFormatTag: u32,
+    cbFormatSize: u32,
+    fdwSupport: u32,
+    cStandardFormats: u32,
+    szFormatTag: [48]utf16,
+}
+
+[System]
+type ACMFORMATTAGENUMCBA = *fn(hadid: HACMDRIVERID, paftd: *ACMFORMATTAGDETAILSA, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[System]
+type ACMFORMATTAGENUMCBW = *fn(hadid: HACMDRIVERID, paftd: *ACMFORMATTAGDETAILSW, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[Pack(1)]
+struct ACMFORMATDETAILSA {
+    cbStruct: u32,
+    dwFormatIndex: u32,
+    dwFormatTag: u32,
+    fdwSupport: u32,
+    pwfx: ?*WAVEFORMATEX,
+    cbwfx: u32,
+    szFormat: [128]Win32.Foundation.CHAR,
+}
+
+[Pack(1)]
+struct tACMFORMATDETAILSW {
+    cbStruct: u32,
+    dwFormatIndex: u32,
+    dwFormatTag: u32,
+    fdwSupport: u32,
+    pwfx: ?*WAVEFORMATEX,
+    cbwfx: u32,
+    szFormat: [128]utf16,
+}
+
+[System]
+type ACMFORMATENUMCBA = *fn(hadid: HACMDRIVERID, pafd: *ACMFORMATDETAILSA, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[System]
+type ACMFORMATENUMCBW = *fn(hadid: HACMDRIVERID, pafd: *tACMFORMATDETAILSW, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[System]
+type ACMFORMATCHOOSEHOOKPROCA = *fn(hwnd: Win32.Foundation.HWND, uMsg: u32, wParam: Win32.Foundation.WPARAM, lParam: Win32.Foundation.LPARAM) u32;
+
+[System]
+type ACMFORMATCHOOSEHOOKPROCW = *fn(hwnd: Win32.Foundation.HWND, uMsg: u32, wParam: Win32.Foundation.WPARAM, lParam: Win32.Foundation.LPARAM) u32;
+
+[Pack(1)]
+struct ACMFORMATCHOOSEA {
+    cbStruct: u32,
+    fdwStyle: u32,
+    hwndOwner: Win32.Foundation.HWND,
+    pwfx: ?*WAVEFORMATEX,
+    cbwfx: u32,
+    pszTitle: ?cstring,
+    szFormatTag: [48]Win32.Foundation.CHAR,
+    szFormat: [128]Win32.Foundation.CHAR,
+    pszName: ?*utf8,
+    cchName: u32,
+    fdwEnum: u32,
+    pwfxEnum: ?*WAVEFORMATEX,
+    hInstance: Win32.Foundation.HINSTANCE,
+    pszTemplateName: ?cstring,
+    lCustData: Win32.Foundation.LPARAM,
+    pfnHook: ?ACMFORMATCHOOSEHOOKPROCA,
+}
+
+[Pack(1)]
+struct ACMFORMATCHOOSEW {
+    cbStruct: u32,
+    fdwStyle: u32,
+    hwndOwner: Win32.Foundation.HWND,
+    pwfx: ?*WAVEFORMATEX,
+    cbwfx: u32,
+    pszTitle: ?osstring,
+    szFormatTag: [48]utf16,
+    szFormat: [128]utf16,
+    pszName: ?*utf16,
+    cchName: u32,
+    fdwEnum: u32,
+    pwfxEnum: ?*WAVEFORMATEX,
+    hInstance: Win32.Foundation.HINSTANCE,
+    pszTemplateName: ?osstring,
+    lCustData: Win32.Foundation.LPARAM,
+    pfnHook: ?ACMFORMATCHOOSEHOOKPROCW,
+}
+
+[Pack(1)]
+struct ACMFILTERTAGDETAILSA {
+    cbStruct: u32,
+    dwFilterTagIndex: u32,
+    dwFilterTag: u32,
+    cbFilterSize: u32,
+    fdwSupport: u32,
+    cStandardFilters: u32,
+    szFilterTag: [48]Win32.Foundation.CHAR,
+}
+
+[Pack(1)]
+struct ACMFILTERTAGDETAILSW {
+    cbStruct: u32,
+    dwFilterTagIndex: u32,
+    dwFilterTag: u32,
+    cbFilterSize: u32,
+    fdwSupport: u32,
+    cStandardFilters: u32,
+    szFilterTag: [48]utf16,
+}
+
+[System]
+type ACMFILTERTAGENUMCBA = *fn(hadid: HACMDRIVERID, paftd: *ACMFILTERTAGDETAILSA, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[System]
+type ACMFILTERTAGENUMCBW = *fn(hadid: HACMDRIVERID, paftd: *ACMFILTERTAGDETAILSW, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[Pack(1)]
+struct ACMFILTERDETAILSA {
+    cbStruct: u32,
+    dwFilterIndex: u32,
+    dwFilterTag: u32,
+    fdwSupport: u32,
+    pwfltr: ?*WAVEFILTER,
+    cbwfltr: u32,
+    szFilter: [128]Win32.Foundation.CHAR,
+}
+
+[Pack(1)]
+struct ACMFILTERDETAILSW {
+    cbStruct: u32,
+    dwFilterIndex: u32,
+    dwFilterTag: u32,
+    fdwSupport: u32,
+    pwfltr: ?*WAVEFILTER,
+    cbwfltr: u32,
+    szFilter: [128]utf16,
+}
+
+[System]
+type ACMFILTERENUMCBA = *fn(hadid: HACMDRIVERID, pafd: *ACMFILTERDETAILSA, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[System]
+type ACMFILTERENUMCBW = *fn(hadid: HACMDRIVERID, pafd: *ACMFILTERDETAILSW, dwInstance: usize, fdwSupport: u32) Win32.Foundation.BOOL;
+
+[System]
+type ACMFILTERCHOOSEHOOKPROCA = *fn(hwnd: Win32.Foundation.HWND, uMsg: u32, wParam: Win32.Foundation.WPARAM, lParam: Win32.Foundation.LPARAM) u32;
+
+[System]
+type ACMFILTERCHOOSEHOOKPROCW = *fn(hwnd: Win32.Foundation.HWND, uMsg: u32, wParam: Win32.Foundation.WPARAM, lParam: Win32.Foundation.LPARAM) u32;
+
+[Pack(1)]
+struct ACMFILTERCHOOSEA {
+    cbStruct: u32,
+    fdwStyle: u32,
+    hwndOwner: Win32.Foundation.HWND,
+    pwfltr: ?*WAVEFILTER,
+    cbwfltr: u32,
+    pszTitle: ?cstring,
+    szFilterTag: [48]Win32.Foundation.CHAR,
+    szFilter: [128]Win32.Foundation.CHAR,
+    pszName: ?*utf8,
+    cchName: u32,
+    fdwEnum: u32,
+    pwfltrEnum: ?*WAVEFILTER,
+    hInstance: Win32.Foundation.HINSTANCE,
+    pszTemplateName: ?cstring,
+    lCustData: Win32.Foundation.LPARAM,
+    pfnHook: ?ACMFILTERCHOOSEHOOKPROCA,
+}
+
+[Pack(1)]
+struct ACMFILTERCHOOSEW {
+    cbStruct: u32,
+    fdwStyle: u32,
+    hwndOwner: Win32.Foundation.HWND,
+    pwfltr: ?*WAVEFILTER,
+    cbwfltr: u32,
+    pszTitle: ?osstring,
+    szFilterTag: [48]utf16,
+    szFilter: [128]utf16,
+    pszName: ?*utf16,
+    cchName: u32,
+    fdwEnum: u32,
+    pwfltrEnum: ?*WAVEFILTER,
+    hInstance: Win32.Foundation.HINSTANCE,
+    pszTemplateName: ?osstring,
+    lCustData: Win32.Foundation.LPARAM,
+    pfnHook: ?ACMFILTERCHOOSEHOOKPROCW,
+}
+
+[Pack(1)]
+struct ACMDRVOPENDESCA {
+    cbStruct: u32,
+    fccType: u32,
+    fccComp: u32,
+    dwVersion: u32,
+    dwFlags: u32,
+    dwError: u32,
+    pszSectionName: ?cstring,
+    pszAliasName: ?cstring,
+    dnDevNode: u32,
+}
+
+[Pack(1)]
+struct ACMDRVOPENDESCW {
+    cbStruct: u32,
+    fccType: u32,
+    fccComp: u32,
+    dwVersion: u32,
+    dwFlags: u32,
+    dwError: u32,
+    pszSectionName: ?osstring,
+    pszAliasName: ?osstring,
+    dnDevNode: u32,
+}
+
+[Pack(1)]
+struct ACMDRVSTREAMINSTANCE {
+    cbStruct: u32,
+    pwfxSrc: ?*WAVEFORMATEX,
+    pwfxDst: ?*WAVEFORMATEX,
+    pwfltr: ?*WAVEFILTER,
+    dwCallback: usize,
+    dwInstance: usize,
+    fdwOpen: u32,
+    fdwDriver: u32,
+    dwDriver: usize,
+    has: HACMSTREAM,
+}
+
+[Pack(1)]
+struct ACMDRVSTREAMHEADER {
+    cbStruct: u32,
+    fdwStatus: u32,
+    dwUser: usize,
+    pbSrc: ?*u8,
+    cbSrcLength: u32,
+    cbSrcLengthUsed: u32,
+    dwSrcUser: usize,
+    pbDst: ?*u8,
+    cbDstLength: u32,
+    cbDstLengthUsed: u32,
+    dwDstUser: usize,
+    fdwConvert: u32,
+    padshNext: ?*ACMDRVSTREAMHEADER,
+    fdwDriver: u32,
+    dwDriver: usize,
+    fdwPrepared: u32,
+    dwPrepared: usize,
+    pbPreparedSrc: ?*u8,
+    cbPreparedSrcLength: u32,
+    pbPreparedDst: ?*u8,
+    cbPreparedDstLength: u32,
+}
+
+[Pack(1)]
+struct ACMDRVSTREAMSIZE {
+    cbStruct: u32,
+    fdwSize: u32,
+    cbSrcLength: u32,
+    cbDstLength: u32,
+}
+
+[Pack(1)]
+struct ACMDRVFORMATSUGGEST {
+    cbStruct: u32,
+    fdwSuggest: u32,
+    pwfxSrc: ?*WAVEFORMATEX,
+    cbwfxSrc: u32,
+    pwfxDst: ?*WAVEFORMATEX,
+    cbwfxDst: u32,
+}

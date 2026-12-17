@@ -1,0 +1,12 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.UI.Input.Pointer;
+
+type HSYNTHETICPOINTERDEVICE: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-pointer_feedback_mode
+enum POINTER_FEEDBACK_MODE: i32 {
+    POINTER_FEEDBACK_DEFAULT = 1,
+    POINTER_FEEDBACK_INDIRECT = 2,
+    POINTER_FEEDBACK_NONE = 3,
+}

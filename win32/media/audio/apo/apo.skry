@@ -1,0 +1,18 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Media.Audio.Apo;
+
+/// https://learn.microsoft.com/windows/win32/api/audioapotypes/ne-audioapotypes-apo_buffer_flags
+enum APO_BUFFER_FLAGS: i32 {
+    BUFFER_INVALID = 0,
+    BUFFER_VALID = 1,
+    BUFFER_SILENT = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/audioapotypes/ns-audioapotypes-apo_connection_property
+struct APO_CONNECTION_PROPERTY {
+    pBuffer: usize,
+    u32ValidFrameCount: u32,
+    u32BufferFlags: APO_BUFFER_FLAGS,
+    u32Signature: u32,
+}

@@ -1,0 +1,2306 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Performance;
+
+enum PERF_DETAIL: u32 {
+    PERF_DETAIL_NOVICE = 100,
+    PERF_DETAIL_ADVANCED = 200,
+    PERF_DETAIL_EXPERT = 300,
+    PERF_DETAIL_WIZARD = 400,
+}
+
+enum REAL_TIME_DATA_SOURCE_ID_FLAGS: u32 {
+    DATA_SOURCE_REGISTRY = 1,
+    DATA_SOURCE_WBEM = 4,
+}
+
+enum PDH_PATH_FLAGS: u32 {
+    PDH_PATH_WBEM_RESULT = 1,
+    PDH_PATH_WBEM_INPUT = 2,
+    PDH_PATH_WBEM_NONE = 0,
+}
+
+enum PDH_FMT: u32 {
+    PDH_FMT_DOUBLE = 512,
+    PDH_FMT_LARGE = 1024,
+    PDH_FMT_LONG = 256,
+}
+
+enum PDH_LOG_TYPE: u32 {
+    PDH_LOG_TYPE_UNDEFINED = 0,
+    PDH_LOG_TYPE_CSV = 1,
+    PDH_LOG_TYPE_SQL = 7,
+    PDH_LOG_TYPE_TSV = 2,
+    PDH_LOG_TYPE_BINARY = 8,
+    PDH_LOG_TYPE_PERFMON = 6,
+}
+
+enum PDH_LOG: u32 {
+    PDH_LOG_READ_ACCESS = 65536,
+    PDH_LOG_WRITE_ACCESS = 131072,
+    PDH_LOG_UPDATE_ACCESS = 262144,
+}
+
+enum PDH_SELECT_DATA_SOURCE_FLAGS: u32 {
+    PDH_FLAGS_FILE_BROWSER_ONLY = 1,
+    PDH_FLAGS_NONE = 0,
+}
+
+enum PDH_DLL_VERSION: u32 {
+    PDH_CVERSION_WIN50 = 1280,
+    PDH_VERSION = 1283,
+}
+
+enum PERF_COUNTER_AGGREGATE_FUNC: u32 {
+    PERF_AGGREGATE_UNDEFINED = 0,
+    PERF_AGGREGATE_TOTAL = 1,
+    PERF_AGGREGATE_AVG = 2,
+    PERF_AGGREGATE_MIN = 3,
+    PERF_AGGREGATE_MAX = 4,
+}
+
+const MAX_COUNTER_PATH: u32 = 256;
+const PDH_MAX_COUNTER_NAME: u32 = 1024;
+const PDH_MAX_INSTANCE_NAME: u32 = 1024;
+const PDH_MAX_COUNTER_PATH: u32 = 2048;
+const PDH_MAX_DATASOURCE_PATH: u32 = 1024;
+const H_WBEM_DATASOURCE: i32 = -1;
+const PDH_MAX_SCALE: i32 = 7;
+const PDH_MIN_SCALE: i32 = -7;
+const PDH_NOEXPANDCOUNTERS: u32 = 1;
+const PDH_NOEXPANDINSTANCES: u32 = 2;
+const PDH_REFRESHCOUNTERS: u32 = 4;
+const PDH_LOG_TYPE_RETIRED_BIN: u32 = 3;
+const PDH_LOG_TYPE_TRACE_KERNEL: u32 = 4;
+const PDH_LOG_TYPE_TRACE_GENERIC: u32 = 5;
+const PERF_PROVIDER_USER_MODE: u32 = 0;
+const PERF_PROVIDER_KERNEL_MODE: u32 = 1;
+const PERF_PROVIDER_DRIVER: u32 = 2;
+const PERF_COUNTERSET_FLAG_MULTIPLE: u32 = 2;
+const PERF_COUNTERSET_FLAG_AGGREGATE: u32 = 4;
+const PERF_COUNTERSET_FLAG_HISTORY: u32 = 8;
+const PERF_COUNTERSET_FLAG_INSTANCE: u32 = 16;
+const PERF_COUNTERSET_SINGLE_INSTANCE: u32 = 0;
+const PERF_COUNTERSET_MULTI_INSTANCES: u32 = 2;
+const PERF_COUNTERSET_SINGLE_AGGREGATE: u32 = 4;
+const PERF_ATTRIB_BY_REFERENCE: u64 = 1;
+const PERF_ATTRIB_NO_DISPLAYABLE: u64 = 2;
+const PERF_ATTRIB_NO_GROUP_SEPARATOR: u64 = 4;
+const PERF_ATTRIB_DISPLAY_AS_REAL: u64 = 8;
+const PERF_ATTRIB_DISPLAY_AS_HEX: u64 = 16;
+const PERF_WILDCARD_COUNTER: u32 = 4294967295;
+const PERF_WILDCARD_INSTANCE: string = "*";
+const PERF_AGGREGATE_INSTANCE: string = "_Total";
+const PERF_MAX_INSTANCE_NAME: u32 = 1024;
+const PERF_ADD_COUNTER: u32 = 1;
+const PERF_REMOVE_COUNTER: u32 = 2;
+const PERF_ENUM_INSTANCES: u32 = 3;
+const PERF_COLLECT_START: u32 = 5;
+const PERF_COLLECT_END: u32 = 6;
+const PERF_FILTER: u32 = 9;
+const PERF_DATA_VERSION: u32 = 1;
+const PERF_DATA_REVISION: u32 = 1;
+const PERF_NO_INSTANCES: i32 = -1;
+const PERF_METADATA_MULTIPLE_INSTANCES: i32 = -2;
+const PERF_METADATA_NO_INSTANCES: i32 = -3;
+const PERF_SIZE_DWORD: u32 = 0;
+const PERF_SIZE_LARGE: u32 = 256;
+const PERF_SIZE_ZERO: u32 = 512;
+const PERF_SIZE_VARIABLE_LEN: u32 = 768;
+const PERF_TYPE_NUMBER: u32 = 0;
+const PERF_TYPE_COUNTER: u32 = 1024;
+const PERF_TYPE_TEXT: u32 = 2048;
+const PERF_TYPE_ZERO: u32 = 3072;
+const PERF_NUMBER_HEX: u32 = 0;
+const PERF_NUMBER_DECIMAL: u32 = 65536;
+const PERF_NUMBER_DEC_1000: u32 = 131072;
+const PERF_COUNTER_VALUE: u32 = 0;
+const PERF_COUNTER_RATE: u32 = 65536;
+const PERF_COUNTER_FRACTION: u32 = 131072;
+const PERF_COUNTER_BASE: u32 = 196608;
+const PERF_COUNTER_ELAPSED: u32 = 262144;
+const PERF_COUNTER_QUEUELEN: u32 = 327680;
+const PERF_COUNTER_HISTOGRAM: u32 = 393216;
+const PERF_COUNTER_PRECISION: u32 = 458752;
+const PERF_TEXT_UNICODE: u32 = 0;
+const PERF_TEXT_ASCII: u32 = 65536;
+const PERF_TIMER_TICK: u32 = 0;
+const PERF_TIMER_100NS: u32 = 1048576;
+const PERF_OBJECT_TIMER: u32 = 2097152;
+const PERF_DELTA_COUNTER: u32 = 4194304;
+const PERF_DELTA_BASE: u32 = 8388608;
+const PERF_INVERSE_COUNTER: u32 = 16777216;
+const PERF_MULTI_COUNTER: u32 = 33554432;
+const PERF_DISPLAY_NO_SUFFIX: u32 = 0;
+const PERF_DISPLAY_PER_SEC: u32 = 268435456;
+const PERF_DISPLAY_PERCENT: u32 = 536870912;
+const PERF_DISPLAY_SECONDS: u32 = 805306368;
+const PERF_DISPLAY_NOSHOW: u32 = 1073741824;
+const PERF_COUNTER_HISTOGRAM_TYPE: u32 = 2147483648;
+const PERF_NO_UNIQUE_ID: i32 = -1;
+const MAX_PERF_OBJECTS_IN_QUERY_FUNCTION: i32 = 64;
+const WINPERF_LOG_NONE: u32 = 0;
+const WINPERF_LOG_USER: u32 = 1;
+const WINPERF_LOG_DEBUG: u32 = 2;
+const WINPERF_LOG_VERBOSE: u32 = 3;
+const DIID_DICounterItem: Guid = { data1: 0xc08c4ff2, data2: 0x0e2e, data3: 0x11cf, data4: { 0x94, 0x2c, 0x00, 0x80, 0x29, 0x00, 0x43, 0x47 } };
+const DIID_DILogFileItem: Guid = { data1: 0x8d093ffc, data2: 0xf777, data3: 0x4917, data4: { 0x82, 0xd1, 0x83, 0x3f, 0xbc, 0x54, 0xc5, 0x8f } };
+const DIID_DISystemMonitor: Guid = { data1: 0x13d73d81, data2: 0xc32e, data3: 0x11cf, data4: { 0x93, 0x98, 0x00, 0xaa, 0x00, 0xa3, 0xdd, 0xea } };
+const DIID_DISystemMonitorInternal: Guid = { data1: 0x194eb242, data2: 0xc32c, data3: 0x11cf, data4: { 0x93, 0x98, 0x00, 0xaa, 0x00, 0xa3, 0xdd, 0xea } };
+const DIID_DISystemMonitorEvents: Guid = { data1: 0x84979930, data2: 0x4ab3, data3: 0x11cf, data4: { 0x94, 0x3a, 0x00, 0x80, 0x29, 0x00, 0x43, 0x47 } };
+const PDH_CSTATUS_VALID_DATA: u32 = 0;
+const PDH_CSTATUS_NEW_DATA: u32 = 1;
+const PDH_CSTATUS_NO_MACHINE: u32 = 2147485648;
+const PDH_CSTATUS_NO_INSTANCE: u32 = 2147485649;
+const PDH_MORE_DATA: u32 = 2147485650;
+const PDH_CSTATUS_ITEM_NOT_VALIDATED: u32 = 2147485651;
+const PDH_RETRY: u32 = 2147485652;
+const PDH_NO_DATA: u32 = 2147485653;
+const PDH_CALC_NEGATIVE_DENOMINATOR: u32 = 2147485654;
+const PDH_CALC_NEGATIVE_TIMEBASE: u32 = 2147485655;
+const PDH_CALC_NEGATIVE_VALUE: u32 = 2147485656;
+const PDH_DIALOG_CANCELLED: u32 = 2147485657;
+const PDH_END_OF_LOG_FILE: u32 = 2147485658;
+const PDH_ASYNC_QUERY_TIMEOUT: u32 = 2147485659;
+const PDH_CANNOT_SET_DEFAULT_REALTIME_DATASOURCE: u32 = 2147485660;
+const PDH_UNABLE_MAP_NAME_FILES: u32 = 2147486677;
+const PDH_PLA_VALIDATION_WARNING: u32 = 2147486707;
+const PDH_CSTATUS_NO_OBJECT: u32 = 3221228472;
+const PDH_CSTATUS_NO_COUNTER: u32 = 3221228473;
+const PDH_CSTATUS_INVALID_DATA: u32 = 3221228474;
+const PDH_MEMORY_ALLOCATION_FAILURE: u32 = 3221228475;
+const PDH_INVALID_HANDLE: u32 = 3221228476;
+const PDH_INVALID_ARGUMENT: u32 = 3221228477;
+const PDH_FUNCTION_NOT_FOUND: u32 = 3221228478;
+const PDH_CSTATUS_NO_COUNTERNAME: u32 = 3221228479;
+const PDH_CSTATUS_BAD_COUNTERNAME: u32 = 3221228480;
+const PDH_INVALID_BUFFER: u32 = 3221228481;
+const PDH_INSUFFICIENT_BUFFER: u32 = 3221228482;
+const PDH_CANNOT_CONNECT_MACHINE: u32 = 3221228483;
+const PDH_INVALID_PATH: u32 = 3221228484;
+const PDH_INVALID_INSTANCE: u32 = 3221228485;
+const PDH_INVALID_DATA: u32 = 3221228486;
+const PDH_NO_DIALOG_DATA: u32 = 3221228487;
+const PDH_CANNOT_READ_NAME_STRINGS: u32 = 3221228488;
+const PDH_LOG_FILE_CREATE_ERROR: u32 = 3221228489;
+const PDH_LOG_FILE_OPEN_ERROR: u32 = 3221228490;
+const PDH_LOG_TYPE_NOT_FOUND: u32 = 3221228491;
+const PDH_NO_MORE_DATA: u32 = 3221228492;
+const PDH_ENTRY_NOT_IN_LOG_FILE: u32 = 3221228493;
+const PDH_DATA_SOURCE_IS_LOG_FILE: u32 = 3221228494;
+const PDH_DATA_SOURCE_IS_REAL_TIME: u32 = 3221228495;
+const PDH_UNABLE_READ_LOG_HEADER: u32 = 3221228496;
+const PDH_FILE_NOT_FOUND: u32 = 3221228497;
+const PDH_FILE_ALREADY_EXISTS: u32 = 3221228498;
+const PDH_NOT_IMPLEMENTED: u32 = 3221228499;
+const PDH_STRING_NOT_FOUND: u32 = 3221228500;
+const PDH_UNKNOWN_LOG_FORMAT: u32 = 3221228502;
+const PDH_UNKNOWN_LOGSVC_COMMAND: u32 = 3221228503;
+const PDH_LOGSVC_QUERY_NOT_FOUND: u32 = 3221228504;
+const PDH_LOGSVC_NOT_OPENED: u32 = 3221228505;
+const PDH_WBEM_ERROR: u32 = 3221228506;
+const PDH_ACCESS_DENIED: u32 = 3221228507;
+const PDH_LOG_FILE_TOO_SMALL: u32 = 3221228508;
+const PDH_INVALID_DATASOURCE: u32 = 3221228509;
+const PDH_INVALID_SQLDB: u32 = 3221228510;
+const PDH_NO_COUNTERS: u32 = 3221228511;
+const PDH_SQL_ALLOC_FAILED: u32 = 3221228512;
+const PDH_SQL_ALLOCCON_FAILED: u32 = 3221228513;
+const PDH_SQL_EXEC_DIRECT_FAILED: u32 = 3221228514;
+const PDH_SQL_FETCH_FAILED: u32 = 3221228515;
+const PDH_SQL_ROWCOUNT_FAILED: u32 = 3221228516;
+const PDH_SQL_MORE_RESULTS_FAILED: u32 = 3221228517;
+const PDH_SQL_CONNECT_FAILED: u32 = 3221228518;
+const PDH_SQL_BIND_FAILED: u32 = 3221228519;
+const PDH_CANNOT_CONNECT_WMI_SERVER: u32 = 3221228520;
+const PDH_PLA_COLLECTION_ALREADY_RUNNING: u32 = 3221228521;
+const PDH_PLA_ERROR_SCHEDULE_OVERLAP: u32 = 3221228522;
+const PDH_PLA_COLLECTION_NOT_FOUND: u32 = 3221228523;
+const PDH_PLA_ERROR_SCHEDULE_ELAPSED: u32 = 3221228524;
+const PDH_PLA_ERROR_NOSTART: u32 = 3221228525;
+const PDH_PLA_ERROR_ALREADY_EXISTS: u32 = 3221228526;
+const PDH_PLA_ERROR_TYPE_MISMATCH: u32 = 3221228527;
+const PDH_PLA_ERROR_FILEPATH: u32 = 3221228528;
+const PDH_PLA_SERVICE_ERROR: u32 = 3221228529;
+const PDH_PLA_VALIDATION_ERROR: u32 = 3221228530;
+const PDH_PLA_ERROR_NAME_TOO_LONG: u32 = 3221228532;
+const PDH_INVALID_SQL_LOG_FORMAT: u32 = 3221228533;
+const PDH_COUNTER_ALREADY_IN_QUERY: u32 = 3221228534;
+const PDH_BINARY_LOG_CORRUPT: u32 = 3221228535;
+const PDH_LOG_SAMPLE_TOO_SMALL: u32 = 3221228536;
+const PDH_OS_LATER_VERSION: u32 = 3221228537;
+const PDH_OS_EARLIER_VERSION: u32 = 3221228538;
+const PDH_INCORRECT_APPEND_TIME: u32 = 3221228539;
+const PDH_UNMATCHED_APPEND_COUNTER: u32 = 3221228540;
+const PDH_SQL_ALTER_DETAIL_FAILED: u32 = 3221228541;
+const PDH_QUERY_PERF_DATA_TIMEOUT: u32 = 3221228542;
+const PLA_CAPABILITY_LOCAL: u32 = 268435456;
+const PLA_CAPABILITY_V1_SVC: u32 = 1;
+const PLA_CAPABILITY_V1_SESSION: u32 = 2;
+const PLA_CAPABILITY_V1_SYSTEM: u32 = 4;
+const PLA_CAPABILITY_LEGACY_SESSION: u32 = 8;
+const PLA_CAPABILITY_LEGACY_SVC: u32 = 16;
+const PLA_CAPABILITY_AUTOLOGGER: u32 = 32;
+const PLAL_ALERT_CMD_LINE_SINGLE: u32 = 256;
+const PLAL_ALERT_CMD_LINE_A_NAME: u32 = 512;
+const PLAL_ALERT_CMD_LINE_C_NAME: u32 = 1024;
+const PLAL_ALERT_CMD_LINE_D_TIME: u32 = 2048;
+const PLAL_ALERT_CMD_LINE_L_VAL: u32 = 4096;
+const PLAL_ALERT_CMD_LINE_M_VAL: u32 = 8192;
+const PLAL_ALERT_CMD_LINE_U_TEXT: u32 = 16384;
+const PLAL_ALERT_CMD_LINE_MASK: u32 = 32512;
+const S_PDH: Guid = { data1: 0x04d66358, data2: 0xc4a1, data3: 0x419b, data4: { 0x80, 0x23, 0x23, 0xb7, 0x39, 0x02, 0xde, 0x2c } };
+const LIBID_SystemMonitor: Guid = { data1: 0x1b773e42, data2: 0x2509, data3: 0x11cf, data4: { 0x94, 0x2f, 0x00, 0x80, 0x29, 0x00, 0x43, 0x47 } };
+/// https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter
+[Export("KERNEL32.dll"), System] fn QueryPerformanceCounter(lpPerformanceCount: *i64) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/profileapi/nf-profileapi-queryperformancefrequency
+[Export("KERNEL32.dll"), System] fn QueryPerformanceFrequency(lpFrequency: *i64) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdllw
+[Export("loadperf.dll"), System] fn InstallPerfDllW(szComputerName: ?osstring, lpIniFile: osstring, dwFlags: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-installperfdlla
+[Export("loadperf.dll"), System] fn InstallPerfDllA(szComputerName: ?cstring, lpIniFile: cstring, dwFlags: usize) u32;
+/// https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsa
+[Export("loadperf.dll"), System] fn LoadPerfCounterTextStringsA(lpCommandLine: *utf8, bQuietModeArg: Win32.Foundation.BOOL) u32;
+/// https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-loadperfcountertextstringsw
+[Export("loadperf.dll"), System] fn LoadPerfCounterTextStringsW(lpCommandLine: *utf16, bQuietModeArg: Win32.Foundation.BOOL) u32;
+/// https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsw
+[Export("loadperf.dll"), System] fn UnloadPerfCounterTextStringsW(lpCommandLine: *utf16, bQuietModeArg: Win32.Foundation.BOOL) u32;
+/// https://learn.microsoft.com/windows/win32/api/loadperf/nf-loadperf-unloadperfcountertextstringsa
+[Export("loadperf.dll"), System] fn UnloadPerfCounterTextStringsA(lpCommandLine: *utf8, bQuietModeArg: Win32.Foundation.BOOL) u32;
+[Export("loadperf.dll"), System] fn UpdatePerfNameFilesA(szNewCtrFilePath: cstring, szNewHlpFilePath: ?cstring, szLanguageID: *utf8, dwModes: usize) u32;
+[Export("loadperf.dll"), System] fn UpdatePerfNameFilesW(szNewCtrFilePath: osstring, szNewHlpFilePath: ?osstring, szLanguageID: *utf16, dwModes: usize) u32;
+[Export("loadperf.dll"), System] fn SetServiceAsTrustedA(szReserved: ?cstring, szServiceName: cstring) u32;
+[Export("loadperf.dll"), System] fn SetServiceAsTrustedW(szReserved: ?osstring, szServiceName: osstring) u32;
+[Export("loadperf.dll"), System] fn BackupPerfRegistryToFileW(szFileName: osstring, szCommentString: ?osstring) u32;
+[Export("loadperf.dll"), System] fn RestorePerfRegistryFromFileW(szFileName: ?osstring, szLangId: ?osstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstartprovider
+[Export("ADVAPI32.dll"), System] fn PerfStartProvider(ProviderGuid: *Guid, ControlCallback: ?PERFLIBREQUEST, phProvider: *Win32.Foundation.HANDLE) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstartproviderex
+[Export("ADVAPI32.dll"), System] fn PerfStartProviderEx(ProviderGuid: *Guid, ProviderContext: ?*PERF_PROVIDER_CONTEXT, Provider: *Win32.Foundation.HANDLE) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfstopprovider
+[Export("ADVAPI32.dll"), System] fn PerfStopProvider(ProviderHandle: Win32.Foundation.HANDLE) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetcountersetinfo
+[Export("ADVAPI32.dll"), System] fn PerfSetCounterSetInfo(ProviderHandle: Win32.Foundation.HANDLE, Template: *PERF_COUNTERSET_INFO, TemplateSize: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfcreateinstance
+[Export("ADVAPI32.dll"), System] fn PerfCreateInstance(ProviderHandle: Win32.Foundation.HANDLE, CounterSetGuid: *Guid, Name: osstring, Id: u32) ?*PERF_COUNTERSET_INSTANCE;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdeleteinstance
+[Export("ADVAPI32.dll"), System] fn PerfDeleteInstance(Provider: Win32.Foundation.HANDLE, InstanceBlock: *PERF_COUNTERSET_INSTANCE) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfqueryinstance
+[Export("ADVAPI32.dll"), System] fn PerfQueryInstance(ProviderHandle: Win32.Foundation.HANDLE, CounterSetGuid: *Guid, Name: osstring, Id: u32) ?*PERF_COUNTERSET_INSTANCE;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetcounterrefvalue
+[Export("ADVAPI32.dll"), System] fn PerfSetCounterRefValue(Provider: Win32.Foundation.HANDLE, Instance: *PERF_COUNTERSET_INSTANCE, CounterId: u32, Address: *void) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetulongcountervalue
+[Export("ADVAPI32.dll"), System] fn PerfSetULongCounterValue(Provider: Win32.Foundation.HANDLE, Instance: *PERF_COUNTERSET_INSTANCE, CounterId: u32, Value: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfsetulonglongcountervalue
+[Export("ADVAPI32.dll"), System] fn PerfSetULongLongCounterValue(Provider: Win32.Foundation.HANDLE, Instance: *PERF_COUNTERSET_INSTANCE, CounterId: u32, Value: u64) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfincrementulongcountervalue
+[Export("ADVAPI32.dll"), System] fn PerfIncrementULongCounterValue(Provider: Win32.Foundation.HANDLE, Instance: *PERF_COUNTERSET_INSTANCE, CounterId: u32, Value: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfincrementulonglongcountervalue
+[Export("ADVAPI32.dll"), System] fn PerfIncrementULongLongCounterValue(Provider: Win32.Foundation.HANDLE, Instance: *PERF_COUNTERSET_INSTANCE, CounterId: u32, Value: u64) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdecrementulongcountervalue
+[Export("ADVAPI32.dll"), System] fn PerfDecrementULongCounterValue(Provider: Win32.Foundation.HANDLE, Instance: *PERF_COUNTERSET_INSTANCE, CounterId: u32, Value: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdecrementulonglongcountervalue
+[Export("ADVAPI32.dll"), System] fn PerfDecrementULongLongCounterValue(Provider: Win32.Foundation.HANDLE, Instance: *PERF_COUNTERSET_INSTANCE, CounterId: u32, Value: u64) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfenumeratecounterset
+[Export("ADVAPI32.dll"), System] fn PerfEnumerateCounterSet(szMachine: ?osstring, pCounterSetIds: ?*Guid, cCounterSetIds: u32, pcCounterSetIdsActual: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfenumeratecountersetinstances
+[Export("ADVAPI32.dll"), System] fn PerfEnumerateCounterSetInstances(szMachine: ?osstring, pCounterSetId: *Guid, pInstances: ?*PERF_INSTANCE_HEADER, cbInstances: u32, pcbInstancesActual: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfquerycountersetregistrationinfo
+[Export("ADVAPI32.dll"), System] fn PerfQueryCounterSetRegistrationInfo(szMachine: ?osstring, pCounterSetId: *Guid, requestCode: PerfRegInfoType, requestLangId: u32, pbRegInfo: ?*u8, cbRegInfo: u32, pcbRegInfoActual: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfopenqueryhandle
+[Export("ADVAPI32.dll"), System] fn PerfOpenQueryHandle(szMachine: ?osstring, phQuery: *Win32.Foundation.HANDLE) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfclosequeryhandle
+[Export("ADVAPI32.dll"), System] fn PerfCloseQueryHandle(hQuery: Win32.Foundation.HANDLE) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfquerycounterinfo
+[Export("ADVAPI32.dll"), System] fn PerfQueryCounterInfo(hQuery: Win32.Foundation.HANDLE, pCounters: ?*PERF_COUNTER_IDENTIFIER, cbCounters: u32, pcbCountersActual: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfquerycounterdata
+[Export("ADVAPI32.dll"), System] fn PerfQueryCounterData(hQuery: Win32.Foundation.HANDLE, pCounterBlock: ?*PERF_DATA_HEADER, cbCounterBlock: u32, pcbCounterBlockActual: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfaddcounters
+[Export("ADVAPI32.dll"), System] fn PerfAddCounters(hQuery: Win32.Foundation.HANDLE, pCounters: *PERF_COUNTER_IDENTIFIER, cbCounters: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/perflib/nf-perflib-perfdeletecounters
+[Export("ADVAPI32.dll"), System] fn PerfDeleteCounters(hQuery: Win32.Foundation.HANDLE, pCounters: *PERF_COUNTER_IDENTIFIER, cbCounters: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdllversion
+[Export("pdh.dll"), System] fn PdhGetDllVersion(lpdwVersion: ?*PDH_DLL_VERSION) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenqueryw
+[Export("pdh.dll"), System] fn PdhOpenQueryW(szDataSource: ?osstring, dwUserData: usize, phQuery: *PDH_HQUERY) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenquerya
+[Export("pdh.dll"), System] fn PdhOpenQueryA(szDataSource: ?cstring, dwUserData: usize, phQuery: *PDH_HQUERY) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddcounterw
+[Export("pdh.dll"), System] fn PdhAddCounterW(hQuery: PDH_HQUERY, szFullCounterPath: osstring, dwUserData: usize, phCounter: *PDH_HCOUNTER) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddcountera
+[Export("pdh.dll"), System] fn PdhAddCounterA(hQuery: PDH_HQUERY, szFullCounterPath: cstring, dwUserData: usize, phCounter: *PDH_HCOUNTER) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddenglishcounterw
+[Export("pdh.dll"), System] fn PdhAddEnglishCounterW(hQuery: PDH_HQUERY, szFullCounterPath: osstring, dwUserData: usize, phCounter: *PDH_HCOUNTER) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhaddenglishcountera
+[Export("pdh.dll"), System] fn PdhAddEnglishCounterA(hQuery: PDH_HQUERY, szFullCounterPath: cstring, dwUserData: usize, phCounter: *PDH_HCOUNTER) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhcollectquerydatawithtime
+[Export("pdh.dll"), System] fn PdhCollectQueryDataWithTime(hQuery: PDH_HQUERY, pllTimeStamp: *i64) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhvalidatepathexw
+[Export("pdh.dll"), System] fn PdhValidatePathExW(hDataSource: PDH_HLOG, szFullPathBuffer: osstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhvalidatepathexa
+[Export("pdh.dll"), System] fn PdhValidatePathExA(hDataSource: PDH_HLOG, szFullPathBuffer: cstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhremovecounter
+[Export("pdh.dll"), System] fn PdhRemoveCounter(hCounter: PDH_HCOUNTER) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhcollectquerydata
+[Export("pdh.dll"), System] fn PdhCollectQueryData(hQuery: PDH_HQUERY) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhclosequery
+[Export("pdh.dll"), System] fn PdhCloseQuery(hQuery: PDH_HQUERY) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetformattedcountervalue
+[Export("pdh.dll"), System] fn PdhGetFormattedCounterValue(hCounter: PDH_HCOUNTER, dwFormat: PDH_FMT, lpdwType: ?*u32, pValue: *PDH_FMT_COUNTERVALUE) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetformattedcounterarraya
+[Export("pdh.dll"), System] fn PdhGetFormattedCounterArrayA(hCounter: PDH_HCOUNTER, dwFormat: PDH_FMT, lpdwBufferSize: *u32, lpdwItemCount: *u32, ItemBuffer: ?*PDH_FMT_COUNTERVALUE_ITEM_A) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetformattedcounterarrayw
+[Export("pdh.dll"), System] fn PdhGetFormattedCounterArrayW(hCounter: PDH_HCOUNTER, dwFormat: PDH_FMT, lpdwBufferSize: *u32, lpdwItemCount: *u32, ItemBuffer: ?*PDH_FMT_COUNTERVALUE_ITEM_W) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetrawcountervalue
+[Export("pdh.dll"), System] fn PdhGetRawCounterValue(hCounter: PDH_HCOUNTER, lpdwType: ?*u32, pValue: *PDH_RAW_COUNTER) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetrawcounterarraya
+[Export("pdh.dll"), System] fn PdhGetRawCounterArrayA(hCounter: PDH_HCOUNTER, lpdwBufferSize: *u32, lpdwItemCount: *u32, ItemBuffer: ?*PDH_RAW_COUNTER_ITEM_A) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetrawcounterarrayw
+[Export("pdh.dll"), System] fn PdhGetRawCounterArrayW(hCounter: PDH_HCOUNTER, lpdwBufferSize: *u32, lpdwItemCount: *u32, ItemBuffer: ?*PDH_RAW_COUNTER_ITEM_W) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhcalculatecounterfromrawvalue
+[Export("pdh.dll"), System] fn PdhCalculateCounterFromRawValue(hCounter: PDH_HCOUNTER, dwFormat: PDH_FMT, rawValue1: *PDH_RAW_COUNTER, rawValue2: *PDH_RAW_COUNTER, fmtValue: *PDH_FMT_COUNTERVALUE) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhcomputecounterstatistics
+[Export("pdh.dll"), System] fn PdhComputeCounterStatistics(hCounter: PDH_HCOUNTER, dwFormat: PDH_FMT, dwFirstEntry: u32, dwNumEntries: u32, lpRawValueArray: *PDH_RAW_COUNTER, data: *PDH_STATISTICS) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetcounterinfow
+[Export("pdh.dll"), System] fn PdhGetCounterInfoW(hCounter: PDH_HCOUNTER, bRetrieveExplainText: Win32.Foundation.BOOLEAN, pdwBufferSize: *u32, lpBuffer: ?*PDH_COUNTER_INFO_W) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetcounterinfoa
+[Export("pdh.dll"), System] fn PdhGetCounterInfoA(hCounter: PDH_HCOUNTER, bRetrieveExplainText: Win32.Foundation.BOOLEAN, pdwBufferSize: *u32, lpBuffer: ?*PDH_COUNTER_INFO_A) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhsetcounterscalefactor
+[Export("pdh.dll"), System] fn PdhSetCounterScaleFactor(hCounter: PDH_HCOUNTER, lFactor: i32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhconnectmachinew
+[Export("pdh.dll"), System] fn PdhConnectMachineW(szMachineName: ?osstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhconnectmachinea
+[Export("pdh.dll"), System] fn PdhConnectMachineA(szMachineName: ?cstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenummachinesw
+[Export("pdh.dll"), System] fn PdhEnumMachinesW(szDataSource: ?osstring, mszMachineList: ?*utf16, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenummachinesa
+[Export("pdh.dll"), System] fn PdhEnumMachinesA(szDataSource: ?cstring, mszMachineList: ?*utf8, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumobjectsw
+[Export("pdh.dll"), System] fn PdhEnumObjectsW(szDataSource: ?osstring, szMachineName: ?osstring, mszObjectList: ?*utf16, pcchBufferSize: *u32, dwDetailLevel: PERF_DETAIL, bRefresh: Win32.Foundation.BOOL) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumobjectsa
+[Export("pdh.dll"), System] fn PdhEnumObjectsA(szDataSource: ?cstring, szMachineName: ?cstring, mszObjectList: ?*utf8, pcchBufferSize: *u32, dwDetailLevel: PERF_DETAIL, bRefresh: Win32.Foundation.BOOL) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumobjectitemsw
+[Export("pdh.dll"), System] fn PdhEnumObjectItemsW(szDataSource: ?osstring, szMachineName: ?osstring, szObjectName: osstring, mszCounterList: ?*utf16, pcchCounterListLength: *u32, mszInstanceList: ?*utf16, pcchInstanceListLength: *u32, dwDetailLevel: PERF_DETAIL, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumobjectitemsa
+[Export("pdh.dll"), System] fn PdhEnumObjectItemsA(szDataSource: ?cstring, szMachineName: ?cstring, szObjectName: cstring, mszCounterList: ?*utf8, pcchCounterListLength: *u32, mszInstanceList: ?*utf8, pcchInstanceListLength: *u32, dwDetailLevel: PERF_DETAIL, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhmakecounterpathw
+[Export("pdh.dll"), System] fn PdhMakeCounterPathW(pCounterPathElements: *PDH_COUNTER_PATH_ELEMENTS_W, szFullPathBuffer: ?*utf16, pcchBufferSize: *u32, dwFlags: PDH_PATH_FLAGS) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhmakecounterpatha
+[Export("pdh.dll"), System] fn PdhMakeCounterPathA(pCounterPathElements: *PDH_COUNTER_PATH_ELEMENTS_A, szFullPathBuffer: ?*utf8, pcchBufferSize: *u32, dwFlags: PDH_PATH_FLAGS) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhparsecounterpathw
+[Export("pdh.dll"), System] fn PdhParseCounterPathW(szFullPathBuffer: osstring, pCounterPathElements: ?*PDH_COUNTER_PATH_ELEMENTS_W, pdwBufferSize: *u32, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhparsecounterpatha
+[Export("pdh.dll"), System] fn PdhParseCounterPathA(szFullPathBuffer: cstring, pCounterPathElements: ?*PDH_COUNTER_PATH_ELEMENTS_A, pdwBufferSize: *u32, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhparseinstancenamew
+[Export("pdh.dll"), System] fn PdhParseInstanceNameW(szInstanceString: osstring, szInstanceName: ?*utf16, pcchInstanceNameLength: *u32, szParentName: ?*utf16, pcchParentNameLength: *u32, lpIndex: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhparseinstancenamea
+[Export("pdh.dll"), System] fn PdhParseInstanceNameA(szInstanceString: cstring, szInstanceName: ?*utf8, pcchInstanceNameLength: *u32, szParentName: ?*utf8, pcchParentNameLength: *u32, lpIndex: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhvalidatepathw
+[Export("pdh.dll"), System] fn PdhValidatePathW(szFullPathBuffer: osstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhvalidatepatha
+[Export("pdh.dll"), System] fn PdhValidatePathA(szFullPathBuffer: cstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdefaultperfobjectw
+[Export("pdh.dll"), System] fn PdhGetDefaultPerfObjectW(szDataSource: ?osstring, szMachineName: ?osstring, szDefaultObjectName: ?*utf16, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdefaultperfobjecta
+[Export("pdh.dll"), System] fn PdhGetDefaultPerfObjectA(szDataSource: ?cstring, szMachineName: ?cstring, szDefaultObjectName: ?*utf8, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdefaultperfcounterw
+[Export("pdh.dll"), System] fn PdhGetDefaultPerfCounterW(szDataSource: ?osstring, szMachineName: ?osstring, szObjectName: osstring, szDefaultCounterName: ?*utf16, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdefaultperfcountera
+[Export("pdh.dll"), System] fn PdhGetDefaultPerfCounterA(szDataSource: ?cstring, szMachineName: ?cstring, szObjectName: cstring, szDefaultCounterName: ?*utf8, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhbrowsecountersw
+[Export("pdh.dll"), System] fn PdhBrowseCountersW(pBrowseDlgData: *PDH_BROWSE_DLG_CONFIG_W) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhbrowsecountersa
+[Export("pdh.dll"), System] fn PdhBrowseCountersA(pBrowseDlgData: *PDH_BROWSE_DLG_CONFIG_A) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhexpandcounterpathw
+[Export("pdh.dll"), System] fn PdhExpandCounterPathW(szWildCardPath: osstring, mszExpandedPathList: ?*utf16, pcchPathListLength: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhexpandcounterpatha
+[Export("pdh.dll"), System] fn PdhExpandCounterPathA(szWildCardPath: cstring, mszExpandedPathList: ?*utf8, pcchPathListLength: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfnamebyindexw
+[Export("pdh.dll"), System] fn PdhLookupPerfNameByIndexW(szMachineName: ?osstring, dwNameIndex: u32, szNameBuffer: ?*utf16, pcchNameBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfnamebyindexa
+[Export("pdh.dll"), System] fn PdhLookupPerfNameByIndexA(szMachineName: ?cstring, dwNameIndex: u32, szNameBuffer: ?*utf8, pcchNameBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfindexbynamew
+[Export("pdh.dll"), System] fn PdhLookupPerfIndexByNameW(szMachineName: ?osstring, szNameBuffer: osstring, pdwIndex: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhlookupperfindexbynamea
+[Export("pdh.dll"), System] fn PdhLookupPerfIndexByNameA(szMachineName: ?cstring, szNameBuffer: cstring, pdwIndex: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhexpandwildcardpatha
+[Export("pdh.dll"), System] fn PdhExpandWildCardPathA(szDataSource: ?cstring, szWildCardPath: cstring, mszExpandedPathList: ?*utf8, pcchPathListLength: *u32, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhexpandwildcardpathw
+[Export("pdh.dll"), System] fn PdhExpandWildCardPathW(szDataSource: ?osstring, szWildCardPath: osstring, mszExpandedPathList: ?*utf16, pcchPathListLength: *u32, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenlogw
+[Export("pdh.dll"), System] fn PdhOpenLogW(szLogFileName: osstring, dwAccessFlags: PDH_LOG, lpdwLogType: *PDH_LOG_TYPE, hQuery: PDH_HQUERY, dwMaxSize: u32, szUserCaption: ?osstring, phLog: *PDH_HLOG) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenloga
+[Export("pdh.dll"), System] fn PdhOpenLogA(szLogFileName: cstring, dwAccessFlags: PDH_LOG, lpdwLogType: *PDH_LOG_TYPE, hQuery: PDH_HQUERY, dwMaxSize: u32, szUserCaption: ?cstring, phLog: *PDH_HLOG) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhupdatelogw
+[Export("pdh.dll"), System] fn PdhUpdateLogW(hLog: PDH_HLOG, szUserString: ?osstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhupdateloga
+[Export("pdh.dll"), System] fn PdhUpdateLogA(hLog: PDH_HLOG, szUserString: ?cstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhupdatelogfilecatalog
+[Export("pdh.dll"), System] fn PdhUpdateLogFileCatalog(hLog: PDH_HLOG) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetlogfilesize
+[Export("pdh.dll"), System] fn PdhGetLogFileSize(hLog: PDH_HLOG, llSize: *i64) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhcloselog
+[Export("pdh.dll"), System] fn PdhCloseLog(hLog: PDH_HLOG, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhselectdatasourcew
+[Export("pdh.dll"), System] fn PdhSelectDataSourceW(hWndOwner: Win32.Foundation.HWND, dwFlags: PDH_SELECT_DATA_SOURCE_FLAGS, szDataSource: *utf16, pcchBufferLength: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhselectdatasourcea
+[Export("pdh.dll"), System] fn PdhSelectDataSourceA(hWndOwner: Win32.Foundation.HWND, dwFlags: PDH_SELECT_DATA_SOURCE_FLAGS, szDataSource: *utf8, pcchBufferLength: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhisrealtimequery
+[Export("pdh.dll"), System] fn PdhIsRealTimeQuery(hQuery: PDH_HQUERY) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhsetquerytimerange
+[Export("pdh.dll"), System] fn PdhSetQueryTimeRange(hQuery: PDH_HQUERY, pInfo: *PDH_TIME_INFO) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdatasourcetimerangew
+[Export("pdh.dll"), System] fn PdhGetDataSourceTimeRangeW(szDataSource: ?osstring, pdwNumEntries: *u32, pInfo: *PDH_TIME_INFO, pdwBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdatasourcetimerangea
+[Export("pdh.dll"), System] fn PdhGetDataSourceTimeRangeA(szDataSource: ?cstring, pdwNumEntries: *u32, pInfo: *PDH_TIME_INFO, pdwBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhcollectquerydataex
+[Export("pdh.dll"), System] fn PdhCollectQueryDataEx(hQuery: PDH_HQUERY, dwIntervalTime: u32, hNewDataEvent: Win32.Foundation.HANDLE) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhformatfromrawvalue
+[Export("pdh.dll"), System] fn PdhFormatFromRawValue(dwCounterType: u32, dwFormat: PDH_FMT, pTimeBase: ?*i64, pRawValue1: *PDH_RAW_COUNTER, pRawValue2: *PDH_RAW_COUNTER, pFmtValue: *PDH_FMT_COUNTERVALUE) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetcountertimebase
+[Export("pdh.dll"), System] fn PdhGetCounterTimeBase(hCounter: PDH_HCOUNTER, pTimeBase: *i64) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhreadrawlogrecord
+[Export("pdh.dll"), System] fn PdhReadRawLogRecord(hLog: PDH_HLOG, ftRecord: Win32.Foundation.FILETIME, pRawLogRecord: ?*PDH_RAW_LOG_RECORD, pdwBufferLength: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhsetdefaultrealtimedatasource
+[Export("pdh.dll"), System] fn PdhSetDefaultRealTimeDataSource(dwDataSourceId: REAL_TIME_DATA_SOURCE_ID_FLAGS) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhbindinputdatasourcew
+[Export("pdh.dll"), System] fn PdhBindInputDataSourceW(phDataSource: *PDH_HLOG, LogFileNameList: ?osstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhbindinputdatasourcea
+[Export("pdh.dll"), System] fn PdhBindInputDataSourceA(phDataSource: *PDH_HLOG, LogFileNameList: ?cstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhopenqueryh
+[Export("pdh.dll"), System] fn PdhOpenQueryH(hDataSource: PDH_HLOG, dwUserData: usize, phQuery: *PDH_HQUERY) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenummachineshw
+[Export("pdh.dll"), System] fn PdhEnumMachinesHW(hDataSource: PDH_HLOG, mszMachineList: ?*utf16, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenummachinesha
+[Export("pdh.dll"), System] fn PdhEnumMachinesHA(hDataSource: PDH_HLOG, mszMachineList: ?*utf8, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumobjectshw
+[Export("pdh.dll"), System] fn PdhEnumObjectsHW(hDataSource: PDH_HLOG, szMachineName: ?osstring, mszObjectList: ?*utf16, pcchBufferSize: *u32, dwDetailLevel: PERF_DETAIL, bRefresh: Win32.Foundation.BOOL) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumobjectsha
+[Export("pdh.dll"), System] fn PdhEnumObjectsHA(hDataSource: PDH_HLOG, szMachineName: ?cstring, mszObjectList: ?*utf8, pcchBufferSize: *u32, dwDetailLevel: PERF_DETAIL, bRefresh: Win32.Foundation.BOOL) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumobjectitemshw
+[Export("pdh.dll"), System] fn PdhEnumObjectItemsHW(hDataSource: PDH_HLOG, szMachineName: ?osstring, szObjectName: osstring, mszCounterList: ?*utf16, pcchCounterListLength: *u32, mszInstanceList: ?*utf16, pcchInstanceListLength: *u32, dwDetailLevel: PERF_DETAIL, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumobjectitemsha
+[Export("pdh.dll"), System] fn PdhEnumObjectItemsHA(hDataSource: PDH_HLOG, szMachineName: ?cstring, szObjectName: cstring, mszCounterList: ?*utf8, pcchCounterListLength: *u32, mszInstanceList: ?*utf8, pcchInstanceListLength: *u32, dwDetailLevel: PERF_DETAIL, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhexpandwildcardpathhw
+[Export("pdh.dll"), System] fn PdhExpandWildCardPathHW(hDataSource: PDH_HLOG, szWildCardPath: osstring, mszExpandedPathList: ?*utf16, pcchPathListLength: *u32, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhexpandwildcardpathha
+[Export("pdh.dll"), System] fn PdhExpandWildCardPathHA(hDataSource: PDH_HLOG, szWildCardPath: cstring, mszExpandedPathList: ?*utf8, pcchPathListLength: *u32, dwFlags: u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdatasourcetimerangeh
+[Export("pdh.dll"), System] fn PdhGetDataSourceTimeRangeH(hDataSource: PDH_HLOG, pdwNumEntries: *u32, pInfo: *PDH_TIME_INFO, pdwBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdefaultperfobjecthw
+[Export("pdh.dll"), System] fn PdhGetDefaultPerfObjectHW(hDataSource: PDH_HLOG, szMachineName: ?osstring, szDefaultObjectName: ?*utf16, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdefaultperfobjectha
+[Export("pdh.dll"), System] fn PdhGetDefaultPerfObjectHA(hDataSource: PDH_HLOG, szMachineName: ?cstring, szDefaultObjectName: ?*utf8, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdefaultperfcounterhw
+[Export("pdh.dll"), System] fn PdhGetDefaultPerfCounterHW(hDataSource: PDH_HLOG, szMachineName: ?osstring, szObjectName: osstring, szDefaultCounterName: ?*utf16, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhgetdefaultperfcounterha
+[Export("pdh.dll"), System] fn PdhGetDefaultPerfCounterHA(hDataSource: PDH_HLOG, szMachineName: ?cstring, szObjectName: cstring, szDefaultCounterName: ?*utf8, pcchBufferSize: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhbrowsecountershw
+[Export("pdh.dll"), System] fn PdhBrowseCountersHW(pBrowseDlgData: *PDH_BROWSE_DLG_CONFIG_HW) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhbrowsecountersha
+[Export("pdh.dll"), System] fn PdhBrowseCountersHA(pBrowseDlgData: *PDH_BROWSE_DLG_CONFIG_HA) u32;
+[Export("pdh.dll"), System] fn PdhVerifySQLDBW(szDataSource: osstring) u32;
+[Export("pdh.dll"), System] fn PdhVerifySQLDBA(szDataSource: cstring) u32;
+[Export("pdh.dll"), System] fn PdhCreateSQLTablesW(szDataSource: osstring) u32;
+[Export("pdh.dll"), System] fn PdhCreateSQLTablesA(szDataSource: cstring) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumlogsetnamesw
+[Export("pdh.dll"), System] fn PdhEnumLogSetNamesW(szDataSource: osstring, mszDataSetNameList: ?*utf16, pcchBufferLength: *u32) u32;
+/// https://learn.microsoft.com/windows/win32/api/pdh/nf-pdh-pdhenumlogsetnamesa
+[Export("pdh.dll"), System] fn PdhEnumLogSetNamesA(szDataSource: cstring, mszDataSetNameList: ?*utf8, pcchBufferLength: *u32) u32;
+[Export("pdh.dll"), System] fn PdhGetLogSetGUID(hLog: PDH_HLOG, pGuid: ?*Guid, pRunId: ?*i32) u32;
+[Export("pdh.dll"), System] fn PdhSetLogSetRunID(hLog: PDH_HLOG, RunId: i32) u32;
+
+type PDH_HLOG: isize;
+
+type PDH_HQUERY: isize;
+
+type PDH_HCOUNTER: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-datacollectortype
+enum DataCollectorType: i32 {
+    plaPerformanceCounter = 0,
+    plaTrace = 1,
+    plaConfiguration = 2,
+    plaAlert = 3,
+    plaApiTrace = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-fileformat
+enum FileFormat: i32 {
+    plaCommaSeparated = 0,
+    plaTabSeparated = 1,
+    plaSql = 2,
+    plaBinary = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-autopathformat
+enum AutoPathFormat: i32 {
+    plaNone = 0,
+    plaPattern = 1,
+    plaComputer = 2,
+    plaMonthDayHour = 256,
+    plaSerialNumber = 512,
+    plaYearDayOfYear = 1024,
+    plaYearMonth = 2048,
+    plaYearMonthDay = 4096,
+    plaYearMonthDayHour = 8192,
+    plaMonthDayHourMinute = 16384,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-datacollectorsetstatus
+enum DataCollectorSetStatus: i32 {
+    plaStopped = 0,
+    plaRunning = 1,
+    plaCompiling = 2,
+    plaPending = 3,
+    plaUndefined = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-clocktype
+enum ClockType: i32 {
+    plaTimeStamp = 0,
+    plaPerformance = 1,
+    plaSystem = 2,
+    plaCycle = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-streammode
+enum StreamMode: i32 {
+    plaFile = 1,
+    plaRealTime = 2,
+    plaBoth = 3,
+    plaBuffering = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-commitmode
+enum CommitMode: i32 {
+    plaCreateNew = 1,
+    plaModify = 2,
+    plaCreateOrModify = 3,
+    plaUpdateRunningInstance = 16,
+    plaFlushTrace = 32,
+    plaValidateOnly = 4096,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-valuemaptype
+enum ValueMapType: i32 {
+    plaIndex = 1,
+    plaFlag = 2,
+    plaFlagArray = 3,
+    plaValidation = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-weekdays
+enum WeekDays: i32 {
+    plaRunOnce = 0,
+    plaSunday = 1,
+    plaMonday = 2,
+    plaTuesday = 4,
+    plaWednesday = 8,
+    plaThursday = 16,
+    plaFriday = 32,
+    plaSaturday = 64,
+    plaEveryday = 127,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-resourcepolicy
+enum ResourcePolicy: i32 {
+    plaDeleteLargest = 0,
+    plaDeleteOldest = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-datamanagersteps
+enum DataManagerSteps: i32 {
+    plaCreateReport = 1,
+    plaRunRules = 2,
+    plaCreateHtml = 4,
+    plaFolderActions = 8,
+    plaResourceFreeing = 16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/ne-pla-folderactionsteps
+enum FolderActionSteps: i32 {
+    plaCreateCab = 1,
+    plaDeleteData = 2,
+    plaSendCab = 4,
+    plaDeleteCab = 8,
+    plaDeleteReport = 16,
+}
+
+[System]
+type PLA_CABEXTRACT_CALLBACK = *fn(FileName: osstring, Context: *void) void;
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-idatacollectorset
+[Iid("03837520-098b-11d8-9414-505054503030")]
+trait IDataCollectorSet: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_datacollectors
+    fn get_DataCollectors(collectors: **IDataCollectorCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_duration
+    fn get_Duration(seconds: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_duration
+    fn put_Duration(seconds: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_description
+    fn get_Description(description: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_description
+    fn put_Description(description: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_descriptionunresolved
+    fn get_DescriptionUnresolved(Descr: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_displayname
+    fn get_DisplayName(DisplayName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_displayname
+    fn put_DisplayName(DisplayName: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_displaynameunresolved
+    fn get_DisplayNameUnresolved(name: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_keywords
+    fn get_Keywords(keywords: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_keywords
+    fn put_Keywords(keywords: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_latestoutputlocation
+    fn get_LatestOutputLocation(path: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_latestoutputlocation
+    fn put_LatestOutputLocation(path: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_name
+    fn get_Name(name: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_outputlocation
+    fn get_OutputLocation(path: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_rootpath
+    fn get_RootPath(folder: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_rootpath
+    fn put_RootPath(folder: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_segment
+    fn get_Segment(segment: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_segment
+    fn put_Segment(segment: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_segmentmaxduration
+    fn get_SegmentMaxDuration(seconds: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_segmentmaxduration
+    fn put_SegmentMaxDuration(seconds: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_segmentmaxsize
+    fn get_SegmentMaxSize(size: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_segmentmaxsize
+    fn put_SegmentMaxSize(size: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_serialnumber
+    fn get_SerialNumber(index: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_serialnumber
+    fn put_SerialNumber(index: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_server
+    fn get_Server(server: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_status
+    fn get_Status(status: *DataCollectorSetStatus) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_subdirectory
+    fn get_Subdirectory(folder: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_subdirectory
+    fn put_Subdirectory(folder: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_subdirectoryformat
+    fn get_SubdirectoryFormat(format: *AutoPathFormat) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_subdirectoryformat
+    fn put_SubdirectoryFormat(format: AutoPathFormat) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_subdirectoryformatpattern
+    fn get_SubdirectoryFormatPattern(pattern: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_subdirectoryformatpattern
+    fn put_SubdirectoryFormatPattern(pattern: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_task
+    fn get_Task(task: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_task
+    fn put_Task(task: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_taskrunasself
+    fn get_TaskRunAsSelf(RunAsSelf: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_taskrunasself
+    fn put_TaskRunAsSelf(RunAsSelf: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_taskarguments
+    fn get_TaskArguments(task: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_taskarguments
+    fn put_TaskArguments(task: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_taskusertextarguments
+    fn get_TaskUserTextArguments(UserText: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_taskusertextarguments
+    fn put_TaskUserTextArguments(UserText: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_schedules
+    fn get_Schedules(ppSchedules: **IScheduleCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_schedulesenabled
+    fn get_SchedulesEnabled(enabled: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_schedulesenabled
+    fn put_SchedulesEnabled(enabled: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_useraccount
+    fn get_UserAccount(user: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_xml
+    fn get_Xml(xml: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_security
+    fn get_Security(pbstrSecurity: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_security
+    fn put_Security(bstrSecurity: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_stoponcompletion
+    fn get_StopOnCompletion(Stop: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-put_stoponcompletion
+    fn put_StopOnCompletion(Stop: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-get_datamanager
+    fn get_DataManager(DataManager: **IDataManager) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-setcredentials
+    fn SetCredentials(user: *utf16, password: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-query
+    fn Query(name: *utf16, server: ?*utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-commit
+    fn Commit(name: *utf16, server: ?*utf16, mode: CommitMode, validation: **IValueMap) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-delete
+    fn Delete() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-start
+    fn Start(Synchronous: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-stop
+    fn Stop(Synchronous: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-setxml
+    fn SetXml(xml: *utf16, validation: **IValueMap) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-setvalue
+    fn SetValue(key: *utf16, value: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorset-getvalue
+    fn GetValue(key: *utf16, value: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-idatamanager
+[Iid("03837541-098b-11d8-9414-505054503030")]
+trait IDataManager: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_enabled
+    fn get_Enabled(pfEnabled: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_enabled
+    fn put_Enabled(fEnabled: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_checkbeforerunning
+    fn get_CheckBeforeRunning(pfCheck: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_checkbeforerunning
+    fn put_CheckBeforeRunning(fCheck: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_minfreedisk
+    fn get_MinFreeDisk(MinFreeDisk: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_minfreedisk
+    fn put_MinFreeDisk(MinFreeDisk: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_maxsize
+    fn get_MaxSize(pulMaxSize: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_maxsize
+    fn put_MaxSize(ulMaxSize: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_maxfoldercount
+    fn get_MaxFolderCount(pulMaxFolderCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_maxfoldercount
+    fn put_MaxFolderCount(ulMaxFolderCount: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_resourcepolicy
+    fn get_ResourcePolicy(pPolicy: *ResourcePolicy) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_resourcepolicy
+    fn put_ResourcePolicy(Policy: ResourcePolicy) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_folderactions
+    fn get_FolderActions(Actions: **IFolderActionCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_reportschema
+    fn get_ReportSchema(ReportSchema: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_reportschema
+    fn put_ReportSchema(ReportSchema: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_reportfilename
+    fn get_ReportFileName(pbstrFilename: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_reportfilename
+    fn put_ReportFileName(pbstrFilename: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_ruletargetfilename
+    fn get_RuleTargetFileName(Filename: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_ruletargetfilename
+    fn put_RuleTargetFileName(Filename: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_eventsfilename
+    fn get_EventsFileName(pbstrFilename: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_eventsfilename
+    fn put_EventsFileName(pbstrFilename: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-get_rules
+    fn get_Rules(pbstrXml: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-put_rules
+    fn put_Rules(bstrXml: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-run
+    fn Run(Steps: DataManagerSteps, bstrFolder: *utf16, Errors: **IValueMap) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatamanager-extract
+    fn Extract(CabFilename: *utf16, DestinationPath: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-ifolderaction
+[Iid("03837543-098b-11d8-9414-505054503030")]
+trait IFolderAction: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderaction-get_age
+    fn get_Age(pulAge: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderaction-put_age
+    fn put_Age(ulAge: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderaction-get_size
+    fn get_Size(pulAge: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderaction-put_size
+    fn put_Size(ulAge: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderaction-get_actions
+    fn get_Actions(Steps: *FolderActionSteps) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderaction-put_actions
+    fn put_Actions(Steps: FolderActionSteps) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderaction-get_sendcabto
+    fn get_SendCabTo(pbstrDestination: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderaction-put_sendcabto
+    fn put_SendCabTo(bstrDestination: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-ifolderactioncollection
+[Iid("03837544-098b-11d8-9414-505054503030")]
+trait IFolderActionCollection: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderactioncollection-get_count
+    fn get_Count(Count: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderactioncollection-get_item
+    fn get_Item(Index: Win32.System.Variant.VARIANT, Action: **IFolderAction) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderactioncollection-get__newenum
+    fn get__NewEnum(Enum: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderactioncollection-add
+    fn Add(Action: ?*IFolderAction) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderactioncollection-remove
+    fn Remove(Index: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderactioncollection-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderactioncollection-addrange
+    fn AddRange(Actions: ?*IFolderActionCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ifolderactioncollection-createfolderaction
+    fn CreateFolderAction(FolderAction: **IFolderAction) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-idatacollector
+[Iid("038374ff-098b-11d8-9414-505054503030")]
+trait IDataCollector: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_datacollectorset
+    fn get_DataCollectorSet(group: **IDataCollectorSet) Win32.Foundation.HRESULT;
+    fn put_DataCollectorSet(group: ?*IDataCollectorSet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_datacollectortype
+    fn get_DataCollectorType(type: *DataCollectorType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_filename
+    fn get_FileName(name: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-put_filename
+    fn put_FileName(name: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_filenameformat
+    fn get_FileNameFormat(format: *AutoPathFormat) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-put_filenameformat
+    fn put_FileNameFormat(format: AutoPathFormat) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_filenameformatpattern
+    fn get_FileNameFormatPattern(pattern: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-put_filenameformatpattern
+    fn put_FileNameFormatPattern(pattern: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_latestoutputlocation
+    fn get_LatestOutputLocation(path: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-put_latestoutputlocation
+    fn put_LatestOutputLocation(path: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_logappend
+    fn get_LogAppend(append: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-put_logappend
+    fn put_LogAppend(append: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_logcircular
+    fn get_LogCircular(circular: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-put_logcircular
+    fn put_LogCircular(circular: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_logoverwrite
+    fn get_LogOverwrite(overwrite: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-put_logoverwrite
+    fn put_LogOverwrite(overwrite: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_name
+    fn get_Name(name: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-put_name
+    fn put_Name(name: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_outputlocation
+    fn get_OutputLocation(path: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_index
+    fn get_Index(index: *i32) Win32.Foundation.HRESULT;
+    fn put_Index(index: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-get_xml
+    fn get_Xml(Xml: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollector-setxml
+    fn SetXml(Xml: *utf16, Validation: **IValueMap) Win32.Foundation.HRESULT;
+    fn CreateOutputLocation(Latest: Win32.Foundation.VARIANT_BOOL, Location: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-iperformancecounterdatacollector
+[Iid("03837506-098b-11d8-9414-505054503030")]
+trait IPerformanceCounterDataCollector: IDataCollector {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-get_datasourcename
+    fn get_DataSourceName(dsn: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-put_datasourcename
+    fn put_DataSourceName(dsn: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-get_performancecounters
+    fn get_PerformanceCounters(counters: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-put_performancecounters
+    fn put_PerformanceCounters(counters: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-get_logfileformat
+    fn get_LogFileFormat(format: *FileFormat) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-put_logfileformat
+    fn put_LogFileFormat(format: FileFormat) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-get_sampleinterval
+    fn get_SampleInterval(interval: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-put_sampleinterval
+    fn put_SampleInterval(interval: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-get_segmentmaxrecords
+    fn get_SegmentMaxRecords(records: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iperformancecounterdatacollector-put_segmentmaxrecords
+    fn put_SegmentMaxRecords(records: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-itracedatacollector
+[Iid("0383750b-098b-11d8-9414-505054503030")]
+trait ITraceDataCollector: IDataCollector {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_buffersize
+    fn get_BufferSize(size: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_buffersize
+    fn put_BufferSize(size: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_bufferslost
+    fn get_BuffersLost(buffers: *u32) Win32.Foundation.HRESULT;
+    fn put_BuffersLost(buffers: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_bufferswritten
+    fn get_BuffersWritten(buffers: *u32) Win32.Foundation.HRESULT;
+    fn put_BuffersWritten(buffers: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_clocktype
+    fn get_ClockType(clock: *ClockType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_clocktype
+    fn put_ClockType(clock: ClockType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_eventslost
+    fn get_EventsLost(events: *u32) Win32.Foundation.HRESULT;
+    fn put_EventsLost(events: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_extendedmodes
+    fn get_ExtendedModes(mode: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_extendedmodes
+    fn put_ExtendedModes(mode: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_flushtimer
+    fn get_FlushTimer(seconds: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_flushtimer
+    fn put_FlushTimer(seconds: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_freebuffers
+    fn get_FreeBuffers(buffers: *u32) Win32.Foundation.HRESULT;
+    fn put_FreeBuffers(buffers: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_guid
+    fn get_Guid(guid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_guid
+    fn put_Guid(guid: Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_iskerneltrace
+    fn get_IsKernelTrace(kernel: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_maximumbuffers
+    fn get_MaximumBuffers(buffers: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_maximumbuffers
+    fn put_MaximumBuffers(buffers: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_minimumbuffers
+    fn get_MinimumBuffers(buffers: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_minimumbuffers
+    fn put_MinimumBuffers(buffers: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_numberofbuffers
+    fn get_NumberOfBuffers(buffers: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_numberofbuffers
+    fn put_NumberOfBuffers(buffers: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_preallocatefile
+    fn get_PreallocateFile(allocate: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_preallocatefile
+    fn put_PreallocateFile(allocate: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_processmode
+    fn get_ProcessMode(process: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_processmode
+    fn put_ProcessMode(process: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_realtimebufferslost
+    fn get_RealTimeBuffersLost(buffers: *u32) Win32.Foundation.HRESULT;
+    fn put_RealTimeBuffersLost(buffers: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_sessionid
+    fn get_SessionId(id: *u64) Win32.Foundation.HRESULT;
+    fn put_SessionId(id: u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_sessionname
+    fn get_SessionName(name: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_sessionname
+    fn put_SessionName(name: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_sessionthreadid
+    fn get_SessionThreadId(tid: *u32) Win32.Foundation.HRESULT;
+    fn put_SessionThreadId(tid: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_streammode
+    fn get_StreamMode(mode: *StreamMode) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-put_streammode
+    fn put_StreamMode(mode: StreamMode) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedatacollector-get_tracedataproviders
+    fn get_TraceDataProviders(providers: **ITraceDataProviderCollection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-iconfigurationdatacollector
+[Iid("03837514-098b-11d8-9414-505054503030")]
+trait IConfigurationDataCollector: IDataCollector {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_filemaxcount
+    fn get_FileMaxCount(count: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_filemaxcount
+    fn put_FileMaxCount(count: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_filemaxrecursivedepth
+    fn get_FileMaxRecursiveDepth(depth: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_filemaxrecursivedepth
+    fn put_FileMaxRecursiveDepth(depth: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_filemaxtotalsize
+    fn get_FileMaxTotalSize(size: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_filemaxtotalsize
+    fn put_FileMaxTotalSize(size: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_files
+    fn get_Files(Files: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_files
+    fn put_Files(Files: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_managementqueries
+    fn get_ManagementQueries(Queries: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_managementqueries
+    fn put_ManagementQueries(Queries: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_querynetworkadapters
+    fn get_QueryNetworkAdapters(network: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_querynetworkadapters
+    fn put_QueryNetworkAdapters(network: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_registrykeys
+    fn get_RegistryKeys(query: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_registrykeys
+    fn put_RegistryKeys(query: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_registrymaxrecursivedepth
+    fn get_RegistryMaxRecursiveDepth(depth: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_registrymaxrecursivedepth
+    fn put_RegistryMaxRecursiveDepth(depth: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-get_systemstatefile
+    fn get_SystemStateFile(FileName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iconfigurationdatacollector-put_systemstatefile
+    fn put_SystemStateFile(FileName: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-ialertdatacollector
+[Iid("03837516-098b-11d8-9414-505054503030")]
+trait IAlertDataCollector: IDataCollector {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-get_alertthresholds
+    fn get_AlertThresholds(alerts: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-put_alertthresholds
+    fn put_AlertThresholds(alerts: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-get_eventlog
+    fn get_EventLog(log: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-put_eventlog
+    fn put_EventLog(log: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-get_sampleinterval
+    fn get_SampleInterval(interval: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-put_sampleinterval
+    fn put_SampleInterval(interval: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-get_task
+    fn get_Task(task: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-put_task
+    fn put_Task(task: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-get_taskrunasself
+    fn get_TaskRunAsSelf(RunAsSelf: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-put_taskrunasself
+    fn put_TaskRunAsSelf(RunAsSelf: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-get_taskarguments
+    fn get_TaskArguments(task: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-put_taskarguments
+    fn put_TaskArguments(task: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-get_taskusertextarguments
+    fn get_TaskUserTextArguments(task: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-put_taskusertextarguments
+    fn put_TaskUserTextArguments(task: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-get_triggerdatacollectorset
+    fn get_TriggerDataCollectorSet(name: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ialertdatacollector-put_triggerdatacollectorset
+    fn put_TriggerDataCollectorSet(name: *utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-iapitracingdatacollector
+[Iid("0383751a-098b-11d8-9414-505054503030")]
+trait IApiTracingDataCollector: IDataCollector {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-get_logapinamesonly
+    fn get_LogApiNamesOnly(logapinames: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-put_logapinamesonly
+    fn put_LogApiNamesOnly(logapinames: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-get_logapisrecursively
+    fn get_LogApisRecursively(logrecursively: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-put_logapisrecursively
+    fn put_LogApisRecursively(logrecursively: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-get_exepath
+    fn get_ExePath(exepath: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-put_exepath
+    fn put_ExePath(exepath: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-get_logfilepath
+    fn get_LogFilePath(logfilepath: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-put_logfilepath
+    fn put_LogFilePath(logfilepath: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-get_includemodules
+    fn get_IncludeModules(includemodules: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-put_includemodules
+    fn put_IncludeModules(includemodules: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-get_includeapis
+    fn get_IncludeApis(includeapis: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-put_includeapis
+    fn put_IncludeApis(includeapis: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-get_excludeapis
+    fn get_ExcludeApis(excludeapis: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-iapitracingdatacollector-put_excludeapis
+    fn put_ExcludeApis(excludeapis: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-idatacollectorcollection
+[Iid("03837502-098b-11d8-9414-505054503030")]
+trait IDataCollectorCollection: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-get_count
+    fn get_Count(retVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-get_item
+    fn get_Item(index: Win32.System.Variant.VARIANT, collector: **IDataCollector) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-get__newenum
+    fn get__NewEnum(retVal: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-add
+    fn Add(collector: ?*IDataCollector) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-remove
+    fn Remove(collector: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-addrange
+    fn AddRange(collectors: ?*IDataCollectorCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-createdatacollectorfromxml
+    fn CreateDataCollectorFromXml(bstrXml: *utf16, pValidation: **IValueMap, pCollector: **IDataCollector) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorcollection-createdatacollector
+    fn CreateDataCollector(Type: DataCollectorType, Collector: **IDataCollector) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-idatacollectorsetcollection
+[Iid("03837524-098b-11d8-9414-505054503030")]
+trait IDataCollectorSetCollection: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorsetcollection-get_count
+    fn get_Count(retVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorsetcollection-get_item
+    fn get_Item(index: Win32.System.Variant.VARIANT, set: **IDataCollectorSet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorsetcollection-get__newenum
+    fn get__NewEnum(retVal: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorsetcollection-add
+    fn Add(set: ?*IDataCollectorSet) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorsetcollection-remove
+    fn Remove(set: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorsetcollection-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorsetcollection-addrange
+    fn AddRange(sets: ?*IDataCollectorSetCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-idatacollectorsetcollection-getdatacollectorsets
+    fn GetDataCollectorSets(server: ?*utf16, filter: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-itracedataprovider
+[Iid("03837512-098b-11d8-9414-505054503030")]
+trait ITraceDataProvider: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_displayname
+    fn get_DisplayName(name: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-put_displayname
+    fn put_DisplayName(name: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_guid
+    fn get_Guid(guid: *Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-put_guid
+    fn put_Guid(guid: Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_level
+    fn get_Level(ppLevel: **IValueMap) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_keywordsany
+    fn get_KeywordsAny(ppKeywords: **IValueMap) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_keywordsall
+    fn get_KeywordsAll(ppKeywords: **IValueMap) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_properties
+    fn get_Properties(ppProperties: **IValueMap) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_filterenabled
+    fn get_FilterEnabled(FilterEnabled: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-put_filterenabled
+    fn put_FilterEnabled(FilterEnabled: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_filtertype
+    fn get_FilterType(pulType: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-put_filtertype
+    fn put_FilterType(ulType: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-get_filterdata
+    fn get_FilterData(ppData: **Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-put_filterdata
+    fn put_FilterData(pData: *Win32.System.Com.SAFEARRAY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-query
+    fn Query(bstrName: *utf16, bstrServer: ?*utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-resolve
+    fn Resolve(pFrom: ?*Win32.System.Com.IDispatch) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-setsecurity
+    fn SetSecurity(Sddl: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-getsecurity
+    fn GetSecurity(SecurityInfo: u32, Sddl: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovider-getregisteredprocesses
+    fn GetRegisteredProcesses(Processes: **IValueMap) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-itracedataprovidercollection
+[Iid("03837510-098b-11d8-9414-505054503030")]
+trait ITraceDataProviderCollection: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-get_count
+    fn get_Count(retVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-get_item
+    fn get_Item(index: Win32.System.Variant.VARIANT, ppProvider: **ITraceDataProvider) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-get__newenum
+    fn get__NewEnum(retVal: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-add
+    fn Add(pProvider: ?*ITraceDataProvider) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-remove
+    fn Remove(vProvider: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-addrange
+    fn AddRange(providers: ?*ITraceDataProviderCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-createtracedataprovider
+    fn CreateTraceDataProvider(Provider: **ITraceDataProvider) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-gettracedataproviders
+    fn GetTraceDataProviders(server: ?*utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-itracedataprovidercollection-gettracedataprovidersbyprocess
+    fn GetTraceDataProvidersByProcess(Server: ?*utf16, Pid: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-ischedule
+[Iid("0383753a-098b-11d8-9414-505054503030")]
+trait ISchedule: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedule-get_startdate
+    fn get_StartDate(start: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedule-put_startdate
+    fn put_StartDate(start: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedule-get_enddate
+    fn get_EndDate(end: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedule-put_enddate
+    fn put_EndDate(end: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedule-get_starttime
+    fn get_StartTime(start: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedule-put_starttime
+    fn put_StartTime(start: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedule-get_days
+    fn get_Days(days: *WeekDays) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedule-put_days
+    fn put_Days(days: WeekDays) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-ischedulecollection
+[Iid("0383753d-098b-11d8-9414-505054503030")]
+trait IScheduleCollection: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedulecollection-get_count
+    fn get_Count(retVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedulecollection-get_item
+    fn get_Item(index: Win32.System.Variant.VARIANT, ppSchedule: **ISchedule) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedulecollection-get__newenum
+    fn get__NewEnum(ienum: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedulecollection-add
+    fn Add(pSchedule: ?*ISchedule) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedulecollection-remove
+    fn Remove(vSchedule: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedulecollection-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedulecollection-addrange
+    fn AddRange(pSchedules: ?*IScheduleCollection) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ischedulecollection-createschedule
+    fn CreateSchedule(Schedule: **ISchedule) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-ivaluemapitem
+[Iid("03837533-098b-11d8-9414-505054503030")]
+trait IValueMapItem: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-get_description
+    fn get_Description(description: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-put_description
+    fn put_Description(description: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-get_enabled
+    fn get_Enabled(enabled: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-put_enabled
+    fn put_Enabled(enabled: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-get_key
+    fn get_Key(key: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-put_key
+    fn put_Key(key: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-get_value
+    fn get_Value(Value: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-put_value
+    fn put_Value(Value: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-get_valuemaptype
+    fn get_ValueMapType(type: *ValueMapType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemapitem-put_valuemaptype
+    fn put_ValueMapType(type: ValueMapType) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pla/nn-pla-ivaluemap
+[Iid("03837534-098b-11d8-9414-505054503030")]
+trait IValueMap: Win32.System.Com.IDispatch {
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-get_count
+    fn get_Count(retVal: *i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-get_item
+    fn get_Item(index: Win32.System.Variant.VARIANT, value: **IValueMapItem) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-get__newenum
+    fn get__NewEnum(retVal: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-get_description
+    fn get_Description(description: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-put_description
+    fn put_Description(description: *utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-get_value
+    fn get_Value(Value: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-put_value
+    fn put_Value(Value: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-get_valuemaptype
+    fn get_ValueMapType(type: *ValueMapType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-put_valuemaptype
+    fn put_ValueMapType(type: ValueMapType) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-add
+    fn Add(value: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-remove
+    fn Remove(value: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-clear
+    fn Clear() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-addrange
+    fn AddRange(map: ?*IValueMap) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/pla/nf-pla-ivaluemap-createvaluemapitem
+    fn CreateValueMapItem(Item: **IValueMapItem) Win32.Foundation.HRESULT;
+}
+
+const CLSID_DataCollectorSet: Guid = { data1: 0x03837521, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_TraceSession: Guid = { data1: 0x0383751c, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_TraceSessionCollection: Guid = { data1: 0x03837530, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_TraceDataProvider: Guid = { data1: 0x03837513, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_TraceDataProviderCollection: Guid = { data1: 0x03837511, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_DataCollectorSetCollection: Guid = { data1: 0x03837525, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_LegacyDataCollectorSet: Guid = { data1: 0x03837526, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_LegacyDataCollectorSetCollection: Guid = { data1: 0x03837527, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_LegacyTraceSession: Guid = { data1: 0x03837528, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_LegacyTraceSessionCollection: Guid = { data1: 0x03837529, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_ServerDataCollectorSet: Guid = { data1: 0x03837531, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_ServerDataCollectorSetCollection: Guid = { data1: 0x03837532, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_SystemDataCollectorSet: Guid = { data1: 0x03837546, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_SystemDataCollectorSetCollection: Guid = { data1: 0x03837547, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_BootTraceSession: Guid = { data1: 0x03837538, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+const CLSID_BootTraceSessionCollection: Guid = { data1: 0x03837539, data2: 0x098b, data3: 0x11d8, data4: { 0x94, 0x14, 0x50, 0x50, 0x54, 0x50, 0x30, 0x30 } };
+
+/// https://learn.microsoft.com/windows/win32/api/winperf/ns-winperf-perf_object_type
+struct PERF_OBJECT_TYPE {
+    TotalByteLength: u32,
+    DefinitionLength: u32,
+    HeaderLength: u32,
+    ObjectNameTitleIndex: u32,
+    [Only(x86)] ObjectNameTitle: ?*utf16,
+    [Only(x64 | arm64)] ObjectNameTitle: u32,
+    ObjectHelpTitleIndex: u32,
+    [Only(x86)] ObjectHelpTitle: ?*utf16,
+    [Only(x64 | arm64)] ObjectHelpTitle: u32,
+    DetailLevel: u32,
+    NumCounters: u32,
+    DefaultCounter: i32,
+    NumInstances: i32,
+    CodePage: u32,
+    PerfTime: i64,
+    PerfFreq: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winperf/ns-winperf-perf_counter_definition
+struct PERF_COUNTER_DEFINITION {
+    ByteLength: u32,
+    CounterNameTitleIndex: u32,
+    [Only(x86)] CounterNameTitle: ?*utf16,
+    [Only(x64 | arm64)] CounterNameTitle: u32,
+    CounterHelpTitleIndex: u32,
+    [Only(x86)] CounterHelpTitle: ?*utf16,
+    [Only(x64 | arm64)] CounterHelpTitle: u32,
+    DefaultScale: i32,
+    DetailLevel: u32,
+    CounterType: u32,
+    CounterSize: u32,
+    CounterOffset: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counterset_info
+struct PERF_COUNTERSET_INFO {
+    CounterSetGuid: Guid,
+    ProviderGuid: Guid,
+    NumCounters: u32,
+    InstanceType: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counter_info
+struct PERF_COUNTER_INFO {
+    CounterId: u32,
+    Type: u32,
+    Attrib: u64,
+    Size: u32,
+    DetailLevel: u32,
+    Scale: i32,
+    Offset: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counterset_instance
+struct PERF_COUNTERSET_INSTANCE {
+    CounterSetGuid: Guid,
+    dwSize: u32,
+    InstanceId: u32,
+    InstanceNameOffset: u32,
+    InstanceNameSize: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counter_identity
+struct PERF_COUNTER_IDENTITY {
+    CounterSetGuid: Guid,
+    BufferSize: u32,
+    CounterId: u32,
+    InstanceId: u32,
+    MachineOffset: u32,
+    NameOffset: u32,
+    Reserved: u32,
+}
+
+[System]
+type PERFLIBREQUEST = *fn(RequestCode: u32, Buffer: *void, BufferSize: u32) u32;
+
+[System]
+type PERF_MEM_ALLOC = *fn(AllocSize: usize, pContext: *void) ?*void;
+
+[System]
+type PERF_MEM_FREE = *fn(pBuffer: *void, pContext: *void) void;
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_provider_context
+struct PERF_PROVIDER_CONTEXT {
+    ContextSize: u32,
+    Reserved: u32,
+    ControlCallback: ?PERFLIBREQUEST,
+    MemAllocRoutine: ?PERF_MEM_ALLOC,
+    MemFreeRoutine: ?PERF_MEM_FREE,
+    pMemContext: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_instance_header
+struct PERF_INSTANCE_HEADER {
+    Size: u32,
+    InstanceId: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ne-perflib-perfreginfotype
+enum PerfRegInfoType: i32 {
+    PERF_REG_COUNTERSET_STRUCT = 1,
+    PERF_REG_COUNTER_STRUCT = 2,
+    PERF_REG_COUNTERSET_NAME_STRING = 3,
+    PERF_REG_COUNTERSET_HELP_STRING = 4,
+    PERF_REG_COUNTER_NAME_STRINGS = 5,
+    PERF_REG_COUNTER_HELP_STRINGS = 6,
+    PERF_REG_PROVIDER_NAME = 7,
+    PERF_REG_PROVIDER_GUID = 8,
+    PERF_REG_COUNTERSET_ENGLISH_NAME = 9,
+    PERF_REG_COUNTER_ENGLISH_NAMES = 10,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counterset_reg_info
+struct PERF_COUNTERSET_REG_INFO {
+    CounterSetGuid: Guid,
+    CounterSetType: u32,
+    DetailLevel: u32,
+    NumCounters: u32,
+    InstanceType: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counter_reg_info
+struct PERF_COUNTER_REG_INFO {
+    CounterId: u32,
+    Type: u32,
+    Attrib: u64,
+    DetailLevel: u32,
+    DefaultScale: i32,
+    BaseCounterId: u32,
+    PerfTimeId: u32,
+    PerfFreqId: u32,
+    MultiId: u32,
+    AggregateFunc: PERF_COUNTER_AGGREGATE_FUNC,
+    Reserved: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_string_buffer_header
+struct PERF_STRING_BUFFER_HEADER {
+    dwSize: u32,
+    dwCounters: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_string_counter_header
+struct PERF_STRING_COUNTER_HEADER {
+    dwCounterId: u32,
+    dwOffset: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counter_identifier
+struct PERF_COUNTER_IDENTIFIER {
+    CounterSetGuid: Guid,
+    Status: u32,
+    Size: u32,
+    CounterId: u32,
+    InstanceId: u32,
+    Index: u32,
+    Reserved: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_data_header
+struct PERF_DATA_HEADER {
+    dwTotalSize: u32,
+    dwNumCounters: u32,
+    PerfTimeStamp: i64,
+    PerfTime100NSec: i64,
+    PerfFreq: i64,
+    SystemTime: Win32.Foundation.SYSTEMTIME,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ne-perflib-perfcounterdatatype
+enum PerfCounterDataType: i32 {
+    PERF_ERROR_RETURN = 0,
+    PERF_SINGLE_COUNTER = 1,
+    PERF_MULTIPLE_COUNTERS = 2,
+    PERF_MULTIPLE_INSTANCES = 4,
+    PERF_COUNTERSET = 6,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counter_header
+struct PERF_COUNTER_HEADER {
+    dwStatus: u32,
+    dwType: PerfCounterDataType,
+    dwSize: u32,
+    Reserved: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_multi_instances
+struct PERF_MULTI_INSTANCES {
+    dwTotalSize: u32,
+    dwInstances: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_multi_counters
+struct PERF_MULTI_COUNTERS {
+    dwSize: u32,
+    dwCounters: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/perflib/ns-perflib-perf_counter_data
+struct PERF_COUNTER_DATA {
+    dwDataSize: u32,
+    dwSize: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winperf/ns-winperf-perf_data_block
+struct PERF_DATA_BLOCK {
+    Signature: [4]utf16,
+    LittleEndian: u32,
+    Version: u32,
+    Revision: u32,
+    TotalByteLength: u32,
+    HeaderLength: u32,
+    NumObjectTypes: u32,
+    DefaultObject: i32,
+    SystemTime: Win32.Foundation.SYSTEMTIME,
+    PerfTime: i64,
+    PerfFreq: i64,
+    PerfTime100nSec: i64,
+    SystemNameLength: u32,
+    SystemNameOffset: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winperf/ns-winperf-perf_instance_definition
+struct PERF_INSTANCE_DEFINITION {
+    ByteLength: u32,
+    ParentObjectTitleIndex: u32,
+    ParentObjectInstance: u32,
+    UniqueID: i32,
+    NameOffset: u32,
+    NameLength: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winperf/ns-winperf-perf_counter_block
+struct PERF_COUNTER_BLOCK {
+    ByteLength: u32,
+}
+
+[System]
+type PM_OPEN_PROC = *fn(pContext: ?*utf16) u32;
+
+[System]
+type PM_COLLECT_PROC = *fn(pValueName: ?*utf16, ppData: **void, pcbTotalBytes: *u32, pNumObjectTypes: *u32) u32;
+
+[System]
+type PM_CLOSE_PROC = *fn() u32;
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_raw_counter
+struct PDH_RAW_COUNTER {
+    CStatus: u32,
+    TimeStamp: Win32.Foundation.FILETIME,
+    FirstValue: i64,
+    SecondValue: i64,
+    MultiCount: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_raw_counter_item_a
+struct PDH_RAW_COUNTER_ITEM_A {
+    szName: ?*utf8,
+    RawValue: PDH_RAW_COUNTER,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_raw_counter_item_w
+struct PDH_RAW_COUNTER_ITEM_W {
+    szName: ?*utf16,
+    RawValue: PDH_RAW_COUNTER,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_fmt_countervalue
+struct PDH_FMT_COUNTERVALUE {
+    CStatus: u32,
+    Anonymous: PDH_FMT_COUNTERVALUE_Anonymous,
+}
+
+union PDH_FMT_COUNTERVALUE_Anonymous {
+    longValue: i32,
+    doubleValue: f64,
+    largeValue: i64,
+    AnsiStringValue: ?cstring,
+    WideStringValue: ?osstring,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_fmt_countervalue_item_a
+struct PDH_FMT_COUNTERVALUE_ITEM_A {
+    szName: ?*utf8,
+    FmtValue: PDH_FMT_COUNTERVALUE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_fmt_countervalue_item_w
+struct PDH_FMT_COUNTERVALUE_ITEM_W {
+    szName: ?*utf16,
+    FmtValue: PDH_FMT_COUNTERVALUE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_statistics
+struct PDH_STATISTICS {
+    dwFormat: u32,
+    count: u32,
+    min: PDH_FMT_COUNTERVALUE,
+    max: PDH_FMT_COUNTERVALUE,
+    mean: PDH_FMT_COUNTERVALUE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_counter_path_elements_a
+struct PDH_COUNTER_PATH_ELEMENTS_A {
+    szMachineName: ?*utf8,
+    szObjectName: ?*utf8,
+    szInstanceName: ?*utf8,
+    szParentInstance: ?*utf8,
+    dwInstanceIndex: u32,
+    szCounterName: ?*utf8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_counter_path_elements_w
+struct PDH_COUNTER_PATH_ELEMENTS_W {
+    szMachineName: ?*utf16,
+    szObjectName: ?*utf16,
+    szInstanceName: ?*utf16,
+    szParentInstance: ?*utf16,
+    dwInstanceIndex: u32,
+    szCounterName: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_data_item_path_elements_a
+struct PDH_DATA_ITEM_PATH_ELEMENTS_A {
+    szMachineName: ?*utf8,
+    ObjectGUID: Guid,
+    dwItemId: u32,
+    szInstanceName: ?*utf8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_data_item_path_elements_w
+struct PDH_DATA_ITEM_PATH_ELEMENTS_W {
+    szMachineName: ?*utf16,
+    ObjectGUID: Guid,
+    dwItemId: u32,
+    szInstanceName: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_counter_info_a
+struct PDH_COUNTER_INFO_A {
+    dwLength: u32,
+    dwType: u32,
+    CVersion: u32,
+    CStatus: u32,
+    lScale: i32,
+    lDefaultScale: i32,
+    dwUserData: usize,
+    dwQueryUserData: usize,
+    szFullPath: ?*utf8,
+    Anonymous: PDH_COUNTER_INFO_A_Anonymous,
+    szExplainText: ?*utf8,
+    DataBuffer: [1]u32,
+}
+
+union PDH_COUNTER_INFO_A_Anonymous {
+    DataItemPath: PDH_DATA_ITEM_PATH_ELEMENTS_A,
+    CounterPath: PDH_COUNTER_PATH_ELEMENTS_A,
+    Anonymous: PDH_COUNTER_INFO_A_Anonymous_Anonymous,
+}
+
+struct PDH_COUNTER_INFO_A_Anonymous_Anonymous {
+    szMachineName: ?*utf8,
+    szObjectName: ?*utf8,
+    szInstanceName: ?*utf8,
+    szParentInstance: ?*utf8,
+    dwInstanceIndex: u32,
+    szCounterName: ?*utf8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_counter_info_w
+struct PDH_COUNTER_INFO_W {
+    dwLength: u32,
+    dwType: u32,
+    CVersion: u32,
+    CStatus: u32,
+    lScale: i32,
+    lDefaultScale: i32,
+    dwUserData: usize,
+    dwQueryUserData: usize,
+    szFullPath: ?*utf16,
+    Anonymous: PDH_COUNTER_INFO_W_Anonymous,
+    szExplainText: ?*utf16,
+    DataBuffer: [1]u32,
+}
+
+union PDH_COUNTER_INFO_W_Anonymous {
+    DataItemPath: PDH_DATA_ITEM_PATH_ELEMENTS_W,
+    CounterPath: PDH_COUNTER_PATH_ELEMENTS_W,
+    Anonymous: PDH_COUNTER_INFO_W_Anonymous_Anonymous,
+}
+
+struct PDH_COUNTER_INFO_W_Anonymous_Anonymous {
+    szMachineName: ?*utf16,
+    szObjectName: ?*utf16,
+    szInstanceName: ?*utf16,
+    szParentInstance: ?*utf16,
+    dwInstanceIndex: u32,
+    szCounterName: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_time_info
+struct PDH_TIME_INFO {
+    StartTime: i64,
+    EndTime: i64,
+    SampleCount: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_raw_log_record
+struct PDH_RAW_LOG_RECORD {
+    dwStructureSize: u32,
+    dwRecordType: PDH_LOG_TYPE,
+    dwItems: u32,
+    RawBytes: [1]u8,
+}
+
+struct PDH_LOG_SERVICE_QUERY_INFO_A {
+    dwSize: u32,
+    dwFlags: u32,
+    dwLogQuota: u32,
+    szLogFileCaption: ?*utf8,
+    szDefaultDir: ?*utf8,
+    szBaseFileName: ?*utf8,
+    dwFileType: u32,
+    dwReserved: u32,
+    Anonymous: PDH_LOG_SERVICE_QUERY_INFO_A_Anonymous,
+}
+
+union PDH_LOG_SERVICE_QUERY_INFO_A_Anonymous {
+    Anonymous1: PDH_LOG_SERVICE_QUERY_INFO_A_Anonymous_Anonymous1,
+    Anonymous2: PDH_LOG_SERVICE_QUERY_INFO_A_Anonymous_Anonymous2,
+}
+
+struct PDH_LOG_SERVICE_QUERY_INFO_A_Anonymous_Anonymous1 {
+    PdlAutoNameInterval: u32,
+    PdlAutoNameUnits: u32,
+    PdlCommandFilename: ?*utf8,
+    PdlCounterList: ?*utf8,
+    PdlAutoNameFormat: u32,
+    PdlSampleInterval: u32,
+    PdlLogStartTime: Win32.Foundation.FILETIME,
+    PdlLogEndTime: Win32.Foundation.FILETIME,
+}
+
+struct PDH_LOG_SERVICE_QUERY_INFO_A_Anonymous_Anonymous2 {
+    TlNumberOfBuffers: u32,
+    TlMinimumBuffers: u32,
+    TlMaximumBuffers: u32,
+    TlFreeBuffers: u32,
+    TlBufferSize: u32,
+    TlEventsLost: u32,
+    TlLoggerThreadId: u32,
+    TlBuffersWritten: u32,
+    TlLogHandle: u32,
+    TlLogFileName: ?*utf8,
+}
+
+struct PDH_LOG_SERVICE_QUERY_INFO_W {
+    dwSize: u32,
+    dwFlags: u32,
+    dwLogQuota: u32,
+    szLogFileCaption: ?*utf16,
+    szDefaultDir: ?*utf16,
+    szBaseFileName: ?*utf16,
+    dwFileType: u32,
+    dwReserved: u32,
+    Anonymous: PDH_LOG_SERVICE_QUERY_INFO_W_Anonymous,
+}
+
+union PDH_LOG_SERVICE_QUERY_INFO_W_Anonymous {
+    Anonymous1: PDH_LOG_SERVICE_QUERY_INFO_W_Anonymous_Anonymous1,
+    Anonymous2: PDH_LOG_SERVICE_QUERY_INFO_W_Anonymous_Anonymous2,
+}
+
+struct PDH_LOG_SERVICE_QUERY_INFO_W_Anonymous_Anonymous1 {
+    PdlAutoNameInterval: u32,
+    PdlAutoNameUnits: u32,
+    PdlCommandFilename: ?*utf16,
+    PdlCounterList: ?*utf16,
+    PdlAutoNameFormat: u32,
+    PdlSampleInterval: u32,
+    PdlLogStartTime: Win32.Foundation.FILETIME,
+    PdlLogEndTime: Win32.Foundation.FILETIME,
+}
+
+struct PDH_LOG_SERVICE_QUERY_INFO_W_Anonymous_Anonymous2 {
+    TlNumberOfBuffers: u32,
+    TlMinimumBuffers: u32,
+    TlMaximumBuffers: u32,
+    TlFreeBuffers: u32,
+    TlBufferSize: u32,
+    TlEventsLost: u32,
+    TlLoggerThreadId: u32,
+    TlBuffersWritten: u32,
+    TlLogHandle: u32,
+    TlLogFileName: ?*utf16,
+}
+
+[System]
+type CounterPathCallBack = *fn(param0: usize) i32;
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_browse_dlg_config_hw
+struct PDH_BROWSE_DLG_CONFIG_HW {
+    _bitfield: bitfield: u32 { [Bit(0)] bIncludeInstanceIndex: u32: 1, [Bit(1)] bSingleCounterPerAdd: u32: 1, [Bit(2)] bSingleCounterPerDialog: u32: 1, [Bit(3)] bLocalCountersOnly: u32: 1, [Bit(4)] bWildCardInstances: u32: 1, [Bit(5)] bHideDetailBox: u32: 1, [Bit(6)] bInitializePath: u32: 1, [Bit(7)] bDisableMachineSelection: u32: 1, [Bit(8)] bIncludeCostlyObjects: u32: 1, [Bit(9)] bShowObjectBrowser: u32: 1, [Bit(10)] bReserved: u32: 22 },
+    hWndOwner: Win32.Foundation.HWND,
+    hDataSource: PDH_HLOG,
+    szReturnPathBuffer: ?*utf16,
+    cchReturnPathLength: u32,
+    pCallBack: ?CounterPathCallBack,
+    dwCallBackArg: usize,
+    CallBackStatus: i32,
+    dwDefaultDetailLevel: PERF_DETAIL,
+    szDialogBoxCaption: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_browse_dlg_config_ha
+struct PDH_BROWSE_DLG_CONFIG_HA {
+    _bitfield: bitfield: u32 { [Bit(0)] bIncludeInstanceIndex: u32: 1, [Bit(1)] bSingleCounterPerAdd: u32: 1, [Bit(2)] bSingleCounterPerDialog: u32: 1, [Bit(3)] bLocalCountersOnly: u32: 1, [Bit(4)] bWildCardInstances: u32: 1, [Bit(5)] bHideDetailBox: u32: 1, [Bit(6)] bInitializePath: u32: 1, [Bit(7)] bDisableMachineSelection: u32: 1, [Bit(8)] bIncludeCostlyObjects: u32: 1, [Bit(9)] bShowObjectBrowser: u32: 1, [Bit(10)] bReserved: u32: 22 },
+    hWndOwner: Win32.Foundation.HWND,
+    hDataSource: PDH_HLOG,
+    szReturnPathBuffer: ?*utf8,
+    cchReturnPathLength: u32,
+    pCallBack: ?CounterPathCallBack,
+    dwCallBackArg: usize,
+    CallBackStatus: i32,
+    dwDefaultDetailLevel: PERF_DETAIL,
+    szDialogBoxCaption: ?*utf8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_browse_dlg_config_w
+struct PDH_BROWSE_DLG_CONFIG_W {
+    _bitfield: bitfield: u32 { [Bit(0)] bIncludeInstanceIndex: u32: 1, [Bit(1)] bSingleCounterPerAdd: u32: 1, [Bit(2)] bSingleCounterPerDialog: u32: 1, [Bit(3)] bLocalCountersOnly: u32: 1, [Bit(4)] bWildCardInstances: u32: 1, [Bit(5)] bHideDetailBox: u32: 1, [Bit(6)] bInitializePath: u32: 1, [Bit(7)] bDisableMachineSelection: u32: 1, [Bit(8)] bIncludeCostlyObjects: u32: 1, [Bit(9)] bShowObjectBrowser: u32: 1, [Bit(10)] bReserved: u32: 22 },
+    hWndOwner: Win32.Foundation.HWND,
+    szDataSource: ?*utf16,
+    szReturnPathBuffer: ?*utf16,
+    cchReturnPathLength: u32,
+    pCallBack: ?CounterPathCallBack,
+    dwCallBackArg: usize,
+    CallBackStatus: i32,
+    dwDefaultDetailLevel: PERF_DETAIL,
+    szDialogBoxCaption: ?*utf16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/pdh/ns-pdh-pdh_browse_dlg_config_a
+struct PDH_BROWSE_DLG_CONFIG_A {
+    _bitfield: bitfield: u32 { [Bit(0)] bIncludeInstanceIndex: u32: 1, [Bit(1)] bSingleCounterPerAdd: u32: 1, [Bit(2)] bSingleCounterPerDialog: u32: 1, [Bit(3)] bLocalCountersOnly: u32: 1, [Bit(4)] bWildCardInstances: u32: 1, [Bit(5)] bHideDetailBox: u32: 1, [Bit(6)] bInitializePath: u32: 1, [Bit(7)] bDisableMachineSelection: u32: 1, [Bit(8)] bIncludeCostlyObjects: u32: 1, [Bit(9)] bShowObjectBrowser: u32: 1, [Bit(10)] bReserved: u32: 22 },
+    hWndOwner: Win32.Foundation.HWND,
+    szDataSource: ?*utf8,
+    szReturnPathBuffer: ?*utf8,
+    cchReturnPathLength: u32,
+    pCallBack: ?CounterPathCallBack,
+    dwCallBackArg: usize,
+    CallBackStatus: i32,
+    dwDefaultDetailLevel: PERF_DETAIL,
+    szDialogBoxCaption: ?*utf8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/isysmon/ne-isysmon-displaytypeconstants
+enum DisplayTypeConstants: i32 {
+    sysmonLineGraph = 1,
+    sysmonHistogram = 2,
+    sysmonReport = 3,
+    sysmonChartArea = 4,
+    sysmonChartStackedArea = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/isysmon/ne-isysmon-reportvaluetypeconstants
+enum ReportValueTypeConstants: i32 {
+    sysmonDefaultValue = 0,
+    sysmonCurrentValue = 1,
+    sysmonAverage = 2,
+    sysmonMinimum = 3,
+    sysmonMaximum = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/isysmon/ne-isysmon-datasourcetypeconstants
+enum DataSourceTypeConstants: i32 {
+    sysmonNullDataSource = -1,
+    sysmonCurrentActivity = 1,
+    sysmonLogFiles = 2,
+    sysmonSqlLog = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/isysmon/ne-isysmon-sysmonfiletype
+enum SysmonFileType: i32 {
+    sysmonFileHtml = 1,
+    sysmonFileReport = 2,
+    sysmonFileCsv = 3,
+    sysmonFileTsv = 4,
+    sysmonFileBlg = 5,
+    sysmonFileRetiredBlg = 6,
+    sysmonFileGif = 7,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/isysmon/ne-isysmon-sysmondatatype
+enum SysmonDataType: i32 {
+    sysmonDataAvg = 1,
+    sysmonDataMin = 2,
+    sysmonDataMax = 3,
+    sysmonDataTime = 4,
+    sysmonDataCount = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/isysmon/ne-isysmon-sysmonbatchreason
+enum SysmonBatchReason: i32 {
+    sysmonBatchNone = 0,
+    sysmonBatchAddFiles = 1,
+    sysmonBatchAddCounters = 2,
+    sysmonBatchAddFilesAutoCounters = 3,
+}
+
+[Iid("771a9520-ee28-11ce-941e-008029004347")]
+trait ICounterItem: Win32.System.Com.IUnknown {
+    fn get_Value(pdblValue: *f64) Win32.Foundation.HRESULT;
+    fn put_Color(Color: u32) Win32.Foundation.HRESULT;
+    fn get_Color(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_Width(iWidth: i32) Win32.Foundation.HRESULT;
+    fn get_Width(piValue: *i32) Win32.Foundation.HRESULT;
+    fn put_LineStyle(iLineStyle: i32) Win32.Foundation.HRESULT;
+    fn get_LineStyle(piValue: *i32) Win32.Foundation.HRESULT;
+    fn put_ScaleFactor(iScale: i32) Win32.Foundation.HRESULT;
+    fn get_ScaleFactor(piValue: *i32) Win32.Foundation.HRESULT;
+    fn get_Path(pstrValue: **utf16) Win32.Foundation.HRESULT;
+    fn GetValue(Value: *f64, Status: *i32) Win32.Foundation.HRESULT;
+    fn GetStatistics(Max: *f64, Min: *f64, Avg: *f64, Status: *i32) Win32.Foundation.HRESULT;
+}
+
+[Iid("eefcd4e1-ea1c-4435-b7f4-e341ba03b4f9")]
+trait ICounterItem2: ICounterItem {
+    fn put_Selected(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_Selected(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_Visible(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_Visible(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn GetDataAt(iIndex: i32, iWhich: SysmonDataType, pVariant: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+[Iid("de1a6b74-9182-4c41-8e2c-24c2cd30ee83")]
+trait _ICounterItemUnion: Win32.System.Com.IUnknown {
+    fn get_Value(pdblValue: *f64) Win32.Foundation.HRESULT;
+    fn put_Color(Color: u32) Win32.Foundation.HRESULT;
+    fn get_Color(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_Width(iWidth: i32) Win32.Foundation.HRESULT;
+    fn get_Width(piValue: *i32) Win32.Foundation.HRESULT;
+    fn put_LineStyle(iLineStyle: i32) Win32.Foundation.HRESULT;
+    fn get_LineStyle(piValue: *i32) Win32.Foundation.HRESULT;
+    fn put_ScaleFactor(iScale: i32) Win32.Foundation.HRESULT;
+    fn get_ScaleFactor(piValue: *i32) Win32.Foundation.HRESULT;
+    fn get_Path(pstrValue: **utf16) Win32.Foundation.HRESULT;
+    fn GetValue(Value: *f64, Status: *i32) Win32.Foundation.HRESULT;
+    fn GetStatistics(Max: *f64, Min: *f64, Avg: *f64, Status: *i32) Win32.Foundation.HRESULT;
+    fn put_Selected(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_Selected(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_Visible(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_Visible(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn GetDataAt(iIndex: i32, iWhich: SysmonDataType, pVariant: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+[Iid("c08c4ff2-0e2e-11cf-942c-008029004347")]
+trait DICounterItem: Win32.System.Com.IDispatch {
+}
+
+[Iid("79167962-28fc-11cf-942f-008029004347")]
+trait ICounters: Win32.System.Com.IDispatch {
+    fn get_Count(pLong: *i32) Win32.Foundation.HRESULT;
+    fn get__NewEnum(ppIunk: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn get_Item(index: Win32.System.Variant.VARIANT, ppI: **DICounterItem) Win32.Foundation.HRESULT;
+    fn Add(pathname: *utf16, ppI: **DICounterItem) Win32.Foundation.HRESULT;
+    fn Remove(index: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+[Iid("d6b518dd-05c7-418a-89e6-4f9ce8c6841e")]
+trait ILogFileItem: Win32.System.Com.IUnknown {
+    fn get_Path(pstrValue: **utf16) Win32.Foundation.HRESULT;
+}
+
+[Iid("8d093ffc-f777-4917-82d1-833fbc54c58f")]
+trait DILogFileItem: Win32.System.Com.IDispatch {
+}
+
+[Iid("6a2a97e6-6851-41ea-87ad-2a8225335865")]
+trait ILogFiles: Win32.System.Com.IDispatch {
+    fn get_Count(pLong: *i32) Win32.Foundation.HRESULT;
+    fn get__NewEnum(ppIunk: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn get_Item(index: Win32.System.Variant.VARIANT, ppI: **DILogFileItem) Win32.Foundation.HRESULT;
+    fn Add(pathname: *utf16, ppI: **DILogFileItem) Win32.Foundation.HRESULT;
+    fn Remove(index: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+[Iid("194eb241-c32c-11cf-9398-00aa00a3ddea")]
+trait ISystemMonitor: Win32.System.Com.IUnknown {
+    fn get_Appearance(iAppearance: *i32) Win32.Foundation.HRESULT;
+    fn put_Appearance(iAppearance: i32) Win32.Foundation.HRESULT;
+    fn get_BackColor(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_BackColor(Color: u32) Win32.Foundation.HRESULT;
+    fn get_BorderStyle(iBorderStyle: *i32) Win32.Foundation.HRESULT;
+    fn put_BorderStyle(iBorderStyle: i32) Win32.Foundation.HRESULT;
+    fn get_ForeColor(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_ForeColor(Color: u32) Win32.Foundation.HRESULT;
+    fn get_Font(ppFont: **Win32.System.Ole.IFontDisp) Win32.Foundation.HRESULT;
+    fn putref_Font(pFont: ?*Win32.System.Ole.IFontDisp) Win32.Foundation.HRESULT;
+    fn get_Counters(ppICounters: **ICounters) Win32.Foundation.HRESULT;
+    fn put_ShowVerticalGrid(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowVerticalGrid(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowHorizontalGrid(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowHorizontalGrid(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowLegend(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowLegend(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowScaleLabels(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowScaleLabels(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowValueBar(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowValueBar(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_MaximumScale(iValue: i32) Win32.Foundation.HRESULT;
+    fn get_MaximumScale(piValue: *i32) Win32.Foundation.HRESULT;
+    fn put_MinimumScale(iValue: i32) Win32.Foundation.HRESULT;
+    fn get_MinimumScale(piValue: *i32) Win32.Foundation.HRESULT;
+    fn put_UpdateInterval(fValue: f32) Win32.Foundation.HRESULT;
+    fn get_UpdateInterval(pfValue: *f32) Win32.Foundation.HRESULT;
+    fn put_DisplayType(eDisplayType: DisplayTypeConstants) Win32.Foundation.HRESULT;
+    fn get_DisplayType(peDisplayType: *DisplayTypeConstants) Win32.Foundation.HRESULT;
+    fn put_ManualUpdate(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ManualUpdate(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_GraphTitle(bsTitle: *utf16) Win32.Foundation.HRESULT;
+    fn get_GraphTitle(pbsTitle: **utf16) Win32.Foundation.HRESULT;
+    fn put_YAxisLabel(bsTitle: *utf16) Win32.Foundation.HRESULT;
+    fn get_YAxisLabel(pbsTitle: **utf16) Win32.Foundation.HRESULT;
+    fn CollectSample() Win32.Foundation.HRESULT;
+    fn UpdateGraph() Win32.Foundation.HRESULT;
+    fn BrowseCounters() Win32.Foundation.HRESULT;
+    fn DisplayProperties() Win32.Foundation.HRESULT;
+    fn Counter(iIndex: i32, ppICounter: **ICounterItem) Win32.Foundation.HRESULT;
+    fn AddCounter(bsPath: *utf16, ppICounter: **ICounterItem) Win32.Foundation.HRESULT;
+    fn DeleteCounter(pCtr: ?*ICounterItem) Win32.Foundation.HRESULT;
+    fn get_BackColorCtl(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_BackColorCtl(Color: u32) Win32.Foundation.HRESULT;
+    fn put_LogFileName(bsFileName: *utf16) Win32.Foundation.HRESULT;
+    fn get_LogFileName(bsFileName: **utf16) Win32.Foundation.HRESULT;
+    fn put_LogViewStart(StartTime: f64) Win32.Foundation.HRESULT;
+    fn get_LogViewStart(StartTime: *f64) Win32.Foundation.HRESULT;
+    fn put_LogViewStop(StopTime: f64) Win32.Foundation.HRESULT;
+    fn get_LogViewStop(StopTime: *f64) Win32.Foundation.HRESULT;
+    fn get_GridColor(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_GridColor(Color: u32) Win32.Foundation.HRESULT;
+    fn get_TimeBarColor(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_TimeBarColor(Color: u32) Win32.Foundation.HRESULT;
+    fn get_Highlight(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_Highlight(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowToolbar(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowToolbar(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn Paste() Win32.Foundation.HRESULT;
+    fn Copy() Win32.Foundation.HRESULT;
+    fn Reset() Win32.Foundation.HRESULT;
+    fn put_ReadOnly(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ReadOnly(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ReportValueType(eReportValueType: ReportValueTypeConstants) Win32.Foundation.HRESULT;
+    fn get_ReportValueType(peReportValueType: *ReportValueTypeConstants) Win32.Foundation.HRESULT;
+    fn put_MonitorDuplicateInstances(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_MonitorDuplicateInstances(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_DisplayFilter(iValue: i32) Win32.Foundation.HRESULT;
+    fn get_DisplayFilter(piValue: *i32) Win32.Foundation.HRESULT;
+    fn get_LogFiles(ppILogFiles: **ILogFiles) Win32.Foundation.HRESULT;
+    fn put_DataSourceType(eDataSourceType: DataSourceTypeConstants) Win32.Foundation.HRESULT;
+    fn get_DataSourceType(peDataSourceType: *DataSourceTypeConstants) Win32.Foundation.HRESULT;
+    fn put_SqlDsnName(bsSqlDsnName: *utf16) Win32.Foundation.HRESULT;
+    fn get_SqlDsnName(bsSqlDsnName: **utf16) Win32.Foundation.HRESULT;
+    fn put_SqlLogSetName(bsSqlLogSetName: *utf16) Win32.Foundation.HRESULT;
+    fn get_SqlLogSetName(bsSqlLogSetName: **utf16) Win32.Foundation.HRESULT;
+}
+
+[Iid("08e3206a-5fd2-4fde-a8a5-8cb3b63d2677")]
+trait ISystemMonitor2: ISystemMonitor {
+    fn put_EnableDigitGrouping(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_EnableDigitGrouping(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_EnableToolTips(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_EnableToolTips(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowTimeAxisLabels(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowTimeAxisLabels(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ChartScroll(bScroll: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ChartScroll(pbScroll: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_DataPointCount(iNewCount: i32) Win32.Foundation.HRESULT;
+    fn get_DataPointCount(piDataPointCount: *i32) Win32.Foundation.HRESULT;
+    fn ScaleToFit(bSelectedCountersOnly: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn SaveAs(bstrFileName: *utf16, eSysmonFileType: SysmonFileType) Win32.Foundation.HRESULT;
+    fn Relog(bstrFileName: *utf16, eSysmonFileType: SysmonFileType, iFilter: i32) Win32.Foundation.HRESULT;
+    fn ClearData() Win32.Foundation.HRESULT;
+    fn get_LogSourceStartTime(pDate: *f64) Win32.Foundation.HRESULT;
+    fn get_LogSourceStopTime(pDate: *f64) Win32.Foundation.HRESULT;
+    fn SetLogViewRange(StartTime: f64, StopTime: f64) Win32.Foundation.HRESULT;
+    fn GetLogViewRange(StartTime: *f64, StopTime: *f64) Win32.Foundation.HRESULT;
+    fn BatchingLock(fLock: Win32.Foundation.VARIANT_BOOL, eBatchReason: SysmonBatchReason) Win32.Foundation.HRESULT;
+    fn LoadSettings(bstrSettingFileName: *utf16) Win32.Foundation.HRESULT;
+}
+
+[Iid("c8a77338-265f-4de5-aa25-c7da1ce5a8f4")]
+trait _ISystemMonitorUnion: Win32.System.Com.IUnknown {
+    fn get_Appearance(iAppearance: *i32) Win32.Foundation.HRESULT;
+    fn put_Appearance(iAppearance: i32) Win32.Foundation.HRESULT;
+    fn get_BackColor(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_BackColor(Color: u32) Win32.Foundation.HRESULT;
+    fn get_BorderStyle(iBorderStyle: *i32) Win32.Foundation.HRESULT;
+    fn put_BorderStyle(iBorderStyle: i32) Win32.Foundation.HRESULT;
+    fn get_ForeColor(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_ForeColor(Color: u32) Win32.Foundation.HRESULT;
+    fn get_Font(ppFont: **Win32.System.Ole.IFontDisp) Win32.Foundation.HRESULT;
+    fn putref_Font(pFont: ?*Win32.System.Ole.IFontDisp) Win32.Foundation.HRESULT;
+    fn get_Counters(ppICounters: **ICounters) Win32.Foundation.HRESULT;
+    fn put_ShowVerticalGrid(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowVerticalGrid(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowHorizontalGrid(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowHorizontalGrid(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowLegend(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowLegend(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowScaleLabels(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowScaleLabels(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowValueBar(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowValueBar(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_MaximumScale(iValue: i32) Win32.Foundation.HRESULT;
+    fn get_MaximumScale(piValue: *i32) Win32.Foundation.HRESULT;
+    fn put_MinimumScale(iValue: i32) Win32.Foundation.HRESULT;
+    fn get_MinimumScale(piValue: *i32) Win32.Foundation.HRESULT;
+    fn put_UpdateInterval(fValue: f32) Win32.Foundation.HRESULT;
+    fn get_UpdateInterval(pfValue: *f32) Win32.Foundation.HRESULT;
+    fn put_DisplayType(eDisplayType: DisplayTypeConstants) Win32.Foundation.HRESULT;
+    fn get_DisplayType(peDisplayType: *DisplayTypeConstants) Win32.Foundation.HRESULT;
+    fn put_ManualUpdate(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ManualUpdate(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_GraphTitle(bsTitle: *utf16) Win32.Foundation.HRESULT;
+    fn get_GraphTitle(pbsTitle: **utf16) Win32.Foundation.HRESULT;
+    fn put_YAxisLabel(bsTitle: *utf16) Win32.Foundation.HRESULT;
+    fn get_YAxisLabel(pbsTitle: **utf16) Win32.Foundation.HRESULT;
+    fn CollectSample() Win32.Foundation.HRESULT;
+    fn UpdateGraph() Win32.Foundation.HRESULT;
+    fn BrowseCounters() Win32.Foundation.HRESULT;
+    fn DisplayProperties() Win32.Foundation.HRESULT;
+    fn Counter(iIndex: i32, ppICounter: **ICounterItem) Win32.Foundation.HRESULT;
+    fn AddCounter(bsPath: *utf16, ppICounter: **ICounterItem) Win32.Foundation.HRESULT;
+    fn DeleteCounter(pCtr: ?*ICounterItem) Win32.Foundation.HRESULT;
+    fn get_BackColorCtl(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_BackColorCtl(Color: u32) Win32.Foundation.HRESULT;
+    fn put_LogFileName(bsFileName: *utf16) Win32.Foundation.HRESULT;
+    fn get_LogFileName(bsFileName: **utf16) Win32.Foundation.HRESULT;
+    fn put_LogViewStart(StartTime: f64) Win32.Foundation.HRESULT;
+    fn get_LogViewStart(StartTime: *f64) Win32.Foundation.HRESULT;
+    fn put_LogViewStop(StopTime: f64) Win32.Foundation.HRESULT;
+    fn get_LogViewStop(StopTime: *f64) Win32.Foundation.HRESULT;
+    fn get_GridColor(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_GridColor(Color: u32) Win32.Foundation.HRESULT;
+    fn get_TimeBarColor(pColor: *u32) Win32.Foundation.HRESULT;
+    fn put_TimeBarColor(Color: u32) Win32.Foundation.HRESULT;
+    fn get_Highlight(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_Highlight(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowToolbar(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowToolbar(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn Paste() Win32.Foundation.HRESULT;
+    fn Copy() Win32.Foundation.HRESULT;
+    fn Reset() Win32.Foundation.HRESULT;
+    fn put_ReadOnly(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ReadOnly(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ReportValueType(eReportValueType: ReportValueTypeConstants) Win32.Foundation.HRESULT;
+    fn get_ReportValueType(peReportValueType: *ReportValueTypeConstants) Win32.Foundation.HRESULT;
+    fn put_MonitorDuplicateInstances(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_MonitorDuplicateInstances(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_DisplayFilter(iValue: i32) Win32.Foundation.HRESULT;
+    fn get_DisplayFilter(piValue: *i32) Win32.Foundation.HRESULT;
+    fn get_LogFiles(ppILogFiles: **ILogFiles) Win32.Foundation.HRESULT;
+    fn put_DataSourceType(eDataSourceType: DataSourceTypeConstants) Win32.Foundation.HRESULT;
+    fn get_DataSourceType(peDataSourceType: *DataSourceTypeConstants) Win32.Foundation.HRESULT;
+    fn put_SqlDsnName(bsSqlDsnName: *utf16) Win32.Foundation.HRESULT;
+    fn get_SqlDsnName(bsSqlDsnName: **utf16) Win32.Foundation.HRESULT;
+    fn put_SqlLogSetName(bsSqlLogSetName: *utf16) Win32.Foundation.HRESULT;
+    fn get_SqlLogSetName(bsSqlLogSetName: **utf16) Win32.Foundation.HRESULT;
+    fn put_EnableDigitGrouping(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_EnableDigitGrouping(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_EnableToolTips(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_EnableToolTips(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ShowTimeAxisLabels(bState: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ShowTimeAxisLabels(pbState: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_ChartScroll(bScroll: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ChartScroll(pbScroll: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_DataPointCount(iNewCount: i32) Win32.Foundation.HRESULT;
+    fn get_DataPointCount(piDataPointCount: *i32) Win32.Foundation.HRESULT;
+    fn ScaleToFit(bSelectedCountersOnly: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn SaveAs(bstrFileName: *utf16, eSysmonFileType: SysmonFileType) Win32.Foundation.HRESULT;
+    fn Relog(bstrFileName: *utf16, eSysmonFileType: SysmonFileType, iFilter: i32) Win32.Foundation.HRESULT;
+    fn ClearData() Win32.Foundation.HRESULT;
+    fn get_LogSourceStartTime(pDate: *f64) Win32.Foundation.HRESULT;
+    fn get_LogSourceStopTime(pDate: *f64) Win32.Foundation.HRESULT;
+    fn SetLogViewRange(StartTime: f64, StopTime: f64) Win32.Foundation.HRESULT;
+    fn GetLogViewRange(StartTime: *f64, StopTime: *f64) Win32.Foundation.HRESULT;
+    fn BatchingLock(fLock: Win32.Foundation.VARIANT_BOOL, eBatchReason: SysmonBatchReason) Win32.Foundation.HRESULT;
+    fn LoadSettings(bstrSettingFileName: *utf16) Win32.Foundation.HRESULT;
+}
+
+[Iid("13d73d81-c32e-11cf-9398-00aa00a3ddea")]
+trait DISystemMonitor: Win32.System.Com.IDispatch {
+}
+
+[Iid("194eb242-c32c-11cf-9398-00aa00a3ddea")]
+trait DISystemMonitorInternal: Win32.System.Com.IDispatch {
+}
+
+[Iid("ee660ea0-4abd-11cf-943a-008029004347")]
+trait ISystemMonitorEvents: Win32.System.Com.IUnknown {
+    fn OnCounterSelected(Index: i32) void;
+    fn OnCounterAdded(Index: i32) void;
+    fn OnCounterDeleted(Index: i32) void;
+    fn OnSampleCollected() void;
+    fn OnDblClick(Index: i32) void;
+}
+
+[Iid("84979930-4ab3-11cf-943a-008029004347")]
+trait DISystemMonitorEvents: Win32.System.Com.IDispatch {
+}
+
+/// https://learn.microsoft.com/windows/win32/SysMon/systemmonitor
+const CLSID_SystemMonitor: Guid = { data1: 0xc4d2d8e0, data2: 0xd1dd, data3: 0x11ce, data4: { 0x94, 0x0f, 0x00, 0x80, 0x29, 0x00, 0x43, 0x47 } };
+
+/// https://learn.microsoft.com/windows/win32/SysMon/counteritem
+const CLSID_CounterItem: Guid = { data1: 0xc4d2d8e0, data2: 0xd1dd, data3: 0x11ce, data4: { 0x94, 0x0f, 0x00, 0x80, 0x29, 0x00, 0x43, 0x48 } };
+
+/// https://learn.microsoft.com/windows/win32/SysMon/counters
+const CLSID_Counters: Guid = { data1: 0xb2b066d2, data2: 0x2aac, data3: 0x11cf, data4: { 0x94, 0x2f, 0x00, 0x80, 0x29, 0x00, 0x43, 0x47 } };
+
+/// https://learn.microsoft.com/windows/win32/SysMon/logfileitem
+const CLSID_LogFileItem: Guid = { data1: 0x16ec5be8, data2: 0xdf93, data3: 0x4237, data4: { 0x94, 0xe4, 0x9e, 0xe9, 0x18, 0x11, 0x1d, 0x71 } };
+
+/// https://learn.microsoft.com/windows/win32/SysMon/logfiles
+const CLSID_LogFiles: Guid = { data1: 0x2735d9fd, data2: 0xf6b9, data3: 0x4f19, data4: { 0xa5, 0xd9, 0xe2, 0xd0, 0x68, 0x58, 0x4b, 0xc5 } };
+
+const CLSID_CounterItem2: Guid = { data1: 0x43196c62, data2: 0xc31f, data3: 0x4ce3, data4: { 0xa0, 0x2e, 0x79, 0xef, 0xe0, 0xf6, 0xa5, 0x25 } };
+
+const CLSID_SystemMonitor2: Guid = { data1: 0x7f30578c, data2: 0x5f38, data3: 0x4612, data4: { 0xac, 0xfe, 0x6e, 0xd0, 0x4c, 0x7b, 0x7a, 0xf8 } };
+
+const CLSID_AppearPropPage: Guid = { data1: 0xe49741e9, data2: 0x93a8, data3: 0x4ab1, data4: { 0x8e, 0x96, 0xbf, 0x44, 0x82, 0x28, 0x2e, 0x9c } };
+
+const CLSID_GeneralPropPage: Guid = { data1: 0xc3e5d3d2, data2: 0x1a03, data3: 0x11cf, data4: { 0x94, 0x2d, 0x00, 0x80, 0x29, 0x00, 0x43, 0x47 } };
+
+const CLSID_GraphPropPage: Guid = { data1: 0xc3e5d3d3, data2: 0x1a03, data3: 0x11cf, data4: { 0x94, 0x2d, 0x00, 0x80, 0x29, 0x00, 0x43, 0x47 } };
+
+const CLSID_SourcePropPage: Guid = { data1: 0x0cf32aa1, data2: 0x7571, data3: 0x11d0, data4: { 0x93, 0xc4, 0x00, 0xaa, 0x00, 0xa3, 0xdd, 0xea } };
+
+const CLSID_CounterPropPage: Guid = { data1: 0xcf948561, data2: 0xede8, data3: 0x11ce, data4: { 0x94, 0x1e, 0x00, 0x80, 0x29, 0x00, 0x43, 0x47 } };

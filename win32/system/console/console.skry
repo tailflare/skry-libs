@@ -1,0 +1,602 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Console;
+
+bitfield CONSOLE_MODE: u32 {
+    [Bit(0)] ENABLE_PROCESSED_INPUT: bool,
+    [Bit(1)] ENABLE_LINE_INPUT: bool,
+    [Bit(2)] ENABLE_ECHO_INPUT: bool,
+    [Bit(3)] ENABLE_WINDOW_INPUT: bool,
+    [Bit(4)] ENABLE_MOUSE_INPUT: bool,
+    [Bit(5)] ENABLE_INSERT_MODE: bool,
+    [Bit(6)] ENABLE_QUICK_EDIT_MODE: bool,
+    [Bit(7)] ENABLE_EXTENDED_FLAGS: bool,
+    [Bit(8)] ENABLE_AUTO_POSITION: bool,
+    [Bit(9)] ENABLE_VIRTUAL_TERMINAL_INPUT: bool,
+    const ENABLE_PROCESSED_OUTPUT: CONSOLE_MODE = { ENABLE_PROCESSED_INPUT: true },
+    const ENABLE_WRAP_AT_EOL_OUTPUT: CONSOLE_MODE = { ENABLE_LINE_INPUT: true },
+    const ENABLE_VIRTUAL_TERMINAL_PROCESSING: CONSOLE_MODE = { ENABLE_ECHO_INPUT: true },
+    const DISABLE_NEWLINE_AUTO_RETURN: CONSOLE_MODE = { ENABLE_WINDOW_INPUT: true },
+    const ENABLE_LVB_GRID_WORLDWIDE: CONSOLE_MODE = { ENABLE_MOUSE_INPUT: true },
+}
+
+enum STD_HANDLE: u32 {
+    STD_INPUT_HANDLE = 4294967286,
+    STD_OUTPUT_HANDLE = 4294967285,
+    STD_ERROR_HANDLE = 4294967284,
+}
+
+bitfield CONSOLE_CHARACTER_ATTRIBUTES: u16 {
+    [Bit(0)] FOREGROUND_BLUE: bool,
+    [Bit(1)] FOREGROUND_GREEN: bool,
+    [Bit(2)] FOREGROUND_RED: bool,
+    [Bit(3)] FOREGROUND_INTENSITY: bool,
+    [Bit(4)] BACKGROUND_BLUE: bool,
+    [Bit(5)] BACKGROUND_GREEN: bool,
+    [Bit(6)] BACKGROUND_RED: bool,
+    [Bit(7)] BACKGROUND_INTENSITY: bool,
+    [Bit(8)] COMMON_LVB_LEADING_BYTE: bool,
+    [Bit(9)] COMMON_LVB_TRAILING_BYTE: bool,
+    [Bit(10)] COMMON_LVB_GRID_HORIZONTAL: bool,
+    [Bit(11)] COMMON_LVB_GRID_LVERTICAL: bool,
+    [Bit(12)] COMMON_LVB_GRID_RVERTICAL: bool,
+    [Bit(14)] COMMON_LVB_REVERSE_VIDEO: bool,
+    [Bit(15)] COMMON_LVB_UNDERSCORE: bool,
+    const COMMON_LVB_SBCSDBCS: CONSOLE_CHARACTER_ATTRIBUTES = { COMMON_LVB_LEADING_BYTE: true, COMMON_LVB_TRAILING_BYTE: true },
+}
+
+const CONSOLE_TEXTMODE_BUFFER: u32 = 1;
+const CONSOLE_SELECTION_INVERTED: u32 = 16;
+const VDM_HIDE_WINDOW: u32 = 1;
+const VDM_IS_ICONIC: u32 = 2;
+const VDM_CLIENT_RECT: u32 = 3;
+const VDM_CLIENT_TO_SCREEN: u32 = 4;
+const VDM_SCREEN_TO_CLIENT: u32 = 5;
+const VDM_IS_HIDDEN: u32 = 6;
+const VDM_FULLSCREEN_NOPAINT: u32 = 7;
+const VDM_SET_VIDEO_MODE: u32 = 8;
+const CONSOLE_UNREGISTER_VDM: u32 = 0;
+const CONSOLE_REGISTER_VDM: u32 = 1;
+const CONSOLE_REGISTER_WOW: u32 = 2;
+const CONSOLE_NOSHORTCUTKEY: u32 = 0;
+const CONSOLE_ALTTAB: u32 = 1;
+const CONSOLE_ALTESC: u32 = 2;
+const CONSOLE_ALTSPACE: u32 = 4;
+const CONSOLE_ALTENTER: u32 = 8;
+const CONSOLE_ALTPRTSC: u32 = 16;
+const CONSOLE_PRTSC: u32 = 32;
+const CONSOLE_CTRLESC: u32 = 64;
+const CONSOLE_MODIFIER_SHIFT: u32 = 3;
+const CONSOLE_MODIFIER_CONTROL: u32 = 4;
+const CONSOLE_MODIFIER_ALT: u32 = 8;
+const CHAR_TYPE_SBCS: u32 = 0;
+const CHAR_TYPE_LEADING: u32 = 2;
+const CHAR_TYPE_TRAILING: u32 = 3;
+const CONSOLE_HANDLE_SIGNATURE: u32 = 3;
+const CONSOLE_HANDLE_NEVERSET: u32 = 268435456;
+const CONSOLE_INPUT_STRING: string = "CONIN$";
+const CONSOLE_OUTPUT_STRING: string = "CONOUT$";
+const CONSOLE_GENERIC: string = "CON";
+const PID_CONSOLE_FORCEV2: u32 = 1;
+const PID_CONSOLE_WRAPTEXT: u32 = 2;
+const PID_CONSOLE_FILTERONPASTE: u32 = 3;
+const PID_CONSOLE_CTRLKEYSDISABLED: u32 = 4;
+const PID_CONSOLE_LINESELECTION: u32 = 5;
+const PID_CONSOLE_WINDOWTRANSPARENCY: u32 = 6;
+const PID_CONSOLE_WINDOWMAXIMIZED: u32 = 7;
+const PID_CONSOLE_CURSOR_TYPE: u32 = 8;
+const PID_CONSOLE_CURSOR_COLOR: u32 = 9;
+const PID_CONSOLE_INTERCEPT_COPY_PASTE: u32 = 10;
+const PID_CONSOLE_DEFAULTFOREGROUND: u32 = 11;
+const PID_CONSOLE_DEFAULTBACKGROUND: u32 = 12;
+const PID_CONSOLE_TERMINALSCROLLING: u32 = 13;
+const ATTACH_PARENT_PROCESS: u32 = 4294967295;
+const CTRL_C_EVENT: u32 = 0;
+const CTRL_BREAK_EVENT: u32 = 1;
+const CTRL_CLOSE_EVENT: u32 = 2;
+const CTRL_LOGOFF_EVENT: u32 = 5;
+const CTRL_SHUTDOWN_EVENT: u32 = 6;
+const PSEUDOCONSOLE_INHERIT_CURSOR: u32 = 1;
+const CONSOLE_NO_SELECTION: u32 = 0;
+const CONSOLE_SELECTION_IN_PROGRESS: u32 = 1;
+const CONSOLE_SELECTION_NOT_EMPTY: u32 = 2;
+const CONSOLE_MOUSE_SELECTION: u32 = 4;
+const CONSOLE_MOUSE_DOWN: u32 = 8;
+const HISTORY_NO_DUP_FLAG: u32 = 1;
+const CONSOLE_FULLSCREEN: u32 = 1;
+const CONSOLE_FULLSCREEN_HARDWARE: u32 = 2;
+const CONSOLE_FULLSCREEN_MODE: u32 = 1;
+const CONSOLE_WINDOWED_MODE: u32 = 2;
+const RIGHT_ALT_PRESSED: u32 = 1;
+const LEFT_ALT_PRESSED: u32 = 2;
+const RIGHT_CTRL_PRESSED: u32 = 4;
+const LEFT_CTRL_PRESSED: u32 = 8;
+const SHIFT_PRESSED: u32 = 16;
+const NUMLOCK_ON: u32 = 32;
+const SCROLLLOCK_ON: u32 = 64;
+const CAPSLOCK_ON: u32 = 128;
+const ENHANCED_KEY: u32 = 256;
+const NLS_DBCSCHAR: u32 = 65536;
+const NLS_ALPHANUMERIC: u32 = 0;
+const NLS_KATAKANA: u32 = 131072;
+const NLS_HIRAGANA: u32 = 262144;
+const NLS_ROMAN: u32 = 4194304;
+const NLS_IME_CONVERSION: u32 = 8388608;
+const ALTNUMPAD_BIT: u32 = 67108864;
+const NLS_IME_DISABLE: u32 = 536870912;
+const FROM_LEFT_1ST_BUTTON_PRESSED: u32 = 1;
+const RIGHTMOST_BUTTON_PRESSED: u32 = 2;
+const FROM_LEFT_2ND_BUTTON_PRESSED: u32 = 4;
+const FROM_LEFT_3RD_BUTTON_PRESSED: u32 = 8;
+const FROM_LEFT_4TH_BUTTON_PRESSED: u32 = 16;
+const MOUSE_MOVED: u32 = 1;
+const DOUBLE_CLICK: u32 = 2;
+const MOUSE_WHEELED: u32 = 4;
+const MOUSE_HWHEELED: u32 = 8;
+const KEY_EVENT: u32 = 1;
+const MOUSE_EVENT: u32 = 2;
+const WINDOW_BUFFER_SIZE_EVENT: u32 = 4;
+const MENU_EVENT: u32 = 8;
+const FOCUS_EVENT: u32 = 16;
+/// https://learn.microsoft.com/windows/console/allocconsole
+[Export("KERNEL32.dll"), System] fn AllocConsole() Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn AllocConsoleWithOptions(options: ?*ALLOC_CONSOLE_OPTIONS, result: ?*ALLOC_CONSOLE_RESULT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/console/freeconsole
+[Export("KERNEL32.dll"), System] fn FreeConsole() Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/attachconsole
+[Export("KERNEL32.dll"), System] fn AttachConsole(dwProcessId: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsolecp
+[Export("KERNEL32.dll"), System] fn GetConsoleCP() u32;
+/// https://learn.microsoft.com/windows/console/getconsoleoutputcp
+[Export("KERNEL32.dll"), System] fn GetConsoleOutputCP() u32;
+/// https://learn.microsoft.com/windows/console/getconsolemode
+[Export("KERNEL32.dll"), System] fn GetConsoleMode(hConsoleHandle: Win32.Foundation.HANDLE, lpMode: *CONSOLE_MODE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolemode
+[Export("KERNEL32.dll"), System] fn SetConsoleMode(hConsoleHandle: Win32.Foundation.HANDLE, dwMode: CONSOLE_MODE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getnumberofconsoleinputevents
+[Export("KERNEL32.dll"), System] fn GetNumberOfConsoleInputEvents(hConsoleInput: Win32.Foundation.HANDLE, lpNumberOfEvents: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleinput
+[Export("KERNEL32.dll"), System] fn ReadConsoleInputA(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsRead: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleinput
+[Export("KERNEL32.dll"), System] fn ReadConsoleInputW(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsRead: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/peekconsoleinput
+[Export("KERNEL32.dll"), System] fn PeekConsoleInputA(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsRead: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/peekconsoleinput
+[Export("KERNEL32.dll"), System] fn PeekConsoleInputW(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsRead: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsole
+[Export("KERNEL32.dll"), System] fn ReadConsoleA(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *void, nNumberOfCharsToRead: u32, lpNumberOfCharsRead: *u32, pInputControl: ?*CONSOLE_READCONSOLE_CONTROL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsole
+[Export("KERNEL32.dll"), System] fn ReadConsoleW(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *void, nNumberOfCharsToRead: u32, lpNumberOfCharsRead: *u32, pInputControl: ?*CONSOLE_READCONSOLE_CONTROL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsole
+[Export("KERNEL32.dll"), System] fn WriteConsoleA(hConsoleOutput: Win32.Foundation.HANDLE, lpBuffer: cstring, nNumberOfCharsToWrite: u32, lpNumberOfCharsWritten: ?*u32, lpReserved: ?*void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsole
+[Export("KERNEL32.dll"), System] fn WriteConsoleW(hConsoleOutput: Win32.Foundation.HANDLE, lpBuffer: osstring, nNumberOfCharsToWrite: u32, lpNumberOfCharsWritten: ?*u32, lpReserved: ?*void) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolectrlhandler
+[Export("KERNEL32.dll"), System] fn SetConsoleCtrlHandler(HandlerRoutine: ?PHANDLER_ROUTINE, Add: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/createpseudoconsole
+[Export("KERNEL32.dll"), System] fn CreatePseudoConsole(size: COORD, hInput: Win32.Foundation.HANDLE, hOutput: Win32.Foundation.HANDLE, dwFlags: u32, phPC: *HPCON) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/console/resizepseudoconsole
+[Export("KERNEL32.dll"), System] fn ResizePseudoConsole(hPC: HPCON, size: COORD) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/console/closepseudoconsole
+[Export("KERNEL32.dll"), System] fn ClosePseudoConsole(hPC: HPCON) void;
+[Export("KERNEL32.dll"), System] fn ReleasePseudoConsole(hPC: HPCON) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/console/fillconsoleoutputcharacter
+[Export("KERNEL32.dll"), System] fn FillConsoleOutputCharacterA(hConsoleOutput: Win32.Foundation.HANDLE, cCharacter: Win32.Foundation.CHAR, nLength: u32, dwWriteCoord: COORD, lpNumberOfCharsWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/fillconsoleoutputcharacter
+[Export("KERNEL32.dll"), System] fn FillConsoleOutputCharacterW(hConsoleOutput: Win32.Foundation.HANDLE, cCharacter: utf16, nLength: u32, dwWriteCoord: COORD, lpNumberOfCharsWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/fillconsoleoutputattribute
+[Export("KERNEL32.dll"), System] fn FillConsoleOutputAttribute(hConsoleOutput: Win32.Foundation.HANDLE, wAttribute: u16, nLength: u32, dwWriteCoord: COORD, lpNumberOfAttrsWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/generateconsolectrlevent
+[Export("KERNEL32.dll"), System] fn GenerateConsoleCtrlEvent(dwCtrlEvent: u32, dwProcessGroupId: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/createconsolescreenbuffer
+[Export("KERNEL32.dll"), System] fn CreateConsoleScreenBuffer(dwDesiredAccess: u32, dwShareMode: u32, lpSecurityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, dwFlags: u32, lpScreenBufferData: ?*void) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/console/setconsoleactivescreenbuffer
+[Export("KERNEL32.dll"), System] fn SetConsoleActiveScreenBuffer(hConsoleOutput: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/flushconsoleinputbuffer
+[Export("KERNEL32.dll"), System] fn FlushConsoleInputBuffer(hConsoleInput: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolecp
+[Export("KERNEL32.dll"), System] fn SetConsoleCP(wCodePageID: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsoleoutputcp
+[Export("KERNEL32.dll"), System] fn SetConsoleOutputCP(wCodePageID: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsolecursorinfo
+[Export("KERNEL32.dll"), System] fn GetConsoleCursorInfo(hConsoleOutput: Win32.Foundation.HANDLE, lpConsoleCursorInfo: *CONSOLE_CURSOR_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolecursorinfo
+[Export("KERNEL32.dll"), System] fn SetConsoleCursorInfo(hConsoleOutput: Win32.Foundation.HANDLE, lpConsoleCursorInfo: *CONSOLE_CURSOR_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsolescreenbufferinfo
+[Export("KERNEL32.dll"), System] fn GetConsoleScreenBufferInfo(hConsoleOutput: Win32.Foundation.HANDLE, lpConsoleScreenBufferInfo: *CONSOLE_SCREEN_BUFFER_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsolescreenbufferinfoex
+[Export("KERNEL32.dll"), System] fn GetConsoleScreenBufferInfoEx(hConsoleOutput: Win32.Foundation.HANDLE, lpConsoleScreenBufferInfoEx: *CONSOLE_SCREEN_BUFFER_INFOEX) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolescreenbufferinfoex
+[Export("KERNEL32.dll"), System] fn SetConsoleScreenBufferInfoEx(hConsoleOutput: Win32.Foundation.HANDLE, lpConsoleScreenBufferInfoEx: *CONSOLE_SCREEN_BUFFER_INFOEX) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolescreenbuffersize
+[Export("KERNEL32.dll"), System] fn SetConsoleScreenBufferSize(hConsoleOutput: Win32.Foundation.HANDLE, dwSize: COORD) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolecursorposition
+[Export("KERNEL32.dll"), System] fn SetConsoleCursorPosition(hConsoleOutput: Win32.Foundation.HANDLE, dwCursorPosition: COORD) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getlargestconsolewindowsize
+[Export("KERNEL32.dll"), System] fn GetLargestConsoleWindowSize(hConsoleOutput: Win32.Foundation.HANDLE) COORD;
+/// https://learn.microsoft.com/windows/console/setconsoletextattribute
+[Export("KERNEL32.dll"), System] fn SetConsoleTextAttribute(hConsoleOutput: Win32.Foundation.HANDLE, wAttributes: CONSOLE_CHARACTER_ATTRIBUTES) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolewindowinfo
+[Export("KERNEL32.dll"), System] fn SetConsoleWindowInfo(hConsoleOutput: Win32.Foundation.HANDLE, bAbsolute: Win32.Foundation.BOOL, lpConsoleWindow: *SMALL_RECT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsoleoutputcharacter
+[Export("KERNEL32.dll"), System] fn WriteConsoleOutputCharacterA(hConsoleOutput: Win32.Foundation.HANDLE, lpCharacter: cstring, nLength: u32, dwWriteCoord: COORD, lpNumberOfCharsWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsoleoutputcharacter
+[Export("KERNEL32.dll"), System] fn WriteConsoleOutputCharacterW(hConsoleOutput: Win32.Foundation.HANDLE, lpCharacter: osstring, nLength: u32, dwWriteCoord: COORD, lpNumberOfCharsWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsoleoutputattribute
+[Export("KERNEL32.dll"), System] fn WriteConsoleOutputAttribute(hConsoleOutput: Win32.Foundation.HANDLE, lpAttribute: *u16, nLength: u32, dwWriteCoord: COORD, lpNumberOfAttrsWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleoutputcharacter
+[Export("KERNEL32.dll"), System] fn ReadConsoleOutputCharacterA(hConsoleOutput: Win32.Foundation.HANDLE, lpCharacter: *utf8, nLength: u32, dwReadCoord: COORD, lpNumberOfCharsRead: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleoutputcharacter
+[Export("KERNEL32.dll"), System] fn ReadConsoleOutputCharacterW(hConsoleOutput: Win32.Foundation.HANDLE, lpCharacter: *utf16, nLength: u32, dwReadCoord: COORD, lpNumberOfCharsRead: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleoutputattribute
+[Export("KERNEL32.dll"), System] fn ReadConsoleOutputAttribute(hConsoleOutput: Win32.Foundation.HANDLE, lpAttribute: *u16, nLength: u32, dwReadCoord: COORD, lpNumberOfAttrsRead: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsoleinput
+[Export("KERNEL32.dll"), System] fn WriteConsoleInputA(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsoleinput
+[Export("KERNEL32.dll"), System] fn WriteConsoleInputW(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsWritten: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/scrollconsolescreenbuffer
+[Export("KERNEL32.dll"), System] fn ScrollConsoleScreenBufferA(hConsoleOutput: Win32.Foundation.HANDLE, lpScrollRectangle: *SMALL_RECT, lpClipRectangle: ?*SMALL_RECT, dwDestinationOrigin: COORD, lpFill: *CHAR_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/scrollconsolescreenbuffer
+[Export("KERNEL32.dll"), System] fn ScrollConsoleScreenBufferW(hConsoleOutput: Win32.Foundation.HANDLE, lpScrollRectangle: *SMALL_RECT, lpClipRectangle: ?*SMALL_RECT, dwDestinationOrigin: COORD, lpFill: *CHAR_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsoleoutput
+[Export("KERNEL32.dll"), System] fn WriteConsoleOutputA(hConsoleOutput: Win32.Foundation.HANDLE, lpBuffer: *CHAR_INFO, dwBufferSize: COORD, dwBufferCoord: COORD, lpWriteRegion: *SMALL_RECT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/writeconsoleoutput
+[Export("KERNEL32.dll"), System] fn WriteConsoleOutputW(hConsoleOutput: Win32.Foundation.HANDLE, lpBuffer: *CHAR_INFO, dwBufferSize: COORD, dwBufferCoord: COORD, lpWriteRegion: *SMALL_RECT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleoutput
+[Export("KERNEL32.dll"), System] fn ReadConsoleOutputA(hConsoleOutput: Win32.Foundation.HANDLE, lpBuffer: *CHAR_INFO, dwBufferSize: COORD, dwBufferCoord: COORD, lpReadRegion: *SMALL_RECT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleoutput
+[Export("KERNEL32.dll"), System] fn ReadConsoleOutputW(hConsoleOutput: Win32.Foundation.HANDLE, lpBuffer: *CHAR_INFO, dwBufferSize: COORD, dwBufferCoord: COORD, lpReadRegion: *SMALL_RECT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsoletitle
+[Export("KERNEL32.dll"), System] fn GetConsoleTitleA(lpConsoleTitle: *utf8, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/console/getconsoletitle
+[Export("KERNEL32.dll"), System] fn GetConsoleTitleW(lpConsoleTitle: *utf16, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/console/getconsoleoriginaltitle
+[Export("KERNEL32.dll"), System] fn GetConsoleOriginalTitleA(lpConsoleTitle: *utf8, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/console/getconsoleoriginaltitle
+[Export("KERNEL32.dll"), System] fn GetConsoleOriginalTitleW(lpConsoleTitle: *utf16, nSize: u32) u32;
+/// https://learn.microsoft.com/windows/console/setconsoletitle
+[Export("KERNEL32.dll"), System] fn SetConsoleTitleA(lpConsoleTitle: cstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsoletitle
+[Export("KERNEL32.dll"), System] fn SetConsoleTitleW(lpConsoleTitle: osstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getnumberofconsolemousebuttons
+[Export("KERNEL32.dll"), System] fn GetNumberOfConsoleMouseButtons(lpNumberOfMouseButtons: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsolefontsize
+[Export("KERNEL32.dll"), System] fn GetConsoleFontSize(hConsoleOutput: Win32.Foundation.HANDLE, nFont: u32) COORD;
+/// https://learn.microsoft.com/windows/console/getcurrentconsolefont
+[Export("KERNEL32.dll"), System] fn GetCurrentConsoleFont(hConsoleOutput: Win32.Foundation.HANDLE, bMaximumWindow: Win32.Foundation.BOOL, lpConsoleCurrentFont: *CONSOLE_FONT_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getcurrentconsolefontex
+[Export("KERNEL32.dll"), System] fn GetCurrentConsoleFontEx(hConsoleOutput: Win32.Foundation.HANDLE, bMaximumWindow: Win32.Foundation.BOOL, lpConsoleCurrentFontEx: *CONSOLE_FONT_INFOEX) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setcurrentconsolefontex
+[Export("KERNEL32.dll"), System] fn SetCurrentConsoleFontEx(hConsoleOutput: Win32.Foundation.HANDLE, bMaximumWindow: Win32.Foundation.BOOL, lpConsoleCurrentFontEx: *CONSOLE_FONT_INFOEX) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsoleselectioninfo
+[Export("KERNEL32.dll"), System] fn GetConsoleSelectionInfo(lpConsoleSelectionInfo: *CONSOLE_SELECTION_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsolehistoryinfo
+[Export("KERNEL32.dll"), System] fn GetConsoleHistoryInfo(lpConsoleHistoryInfo: *CONSOLE_HISTORY_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsolehistoryinfo
+[Export("KERNEL32.dll"), System] fn SetConsoleHistoryInfo(lpConsoleHistoryInfo: *CONSOLE_HISTORY_INFO) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsoledisplaymode
+[Export("KERNEL32.dll"), System] fn GetConsoleDisplayMode(lpModeFlags: *u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/setconsoledisplaymode
+[Export("KERNEL32.dll"), System] fn SetConsoleDisplayMode(hConsoleOutput: Win32.Foundation.HANDLE, dwFlags: u32, lpNewScreenBufferDimensions: ?*COORD) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsolewindow
+[Export("KERNEL32.dll"), System] fn GetConsoleWindow() Win32.Foundation.HWND;
+/// https://learn.microsoft.com/windows/console/addconsolealias
+[Export("KERNEL32.dll"), System] fn AddConsoleAliasA(Source: *utf8, Target: *utf8, ExeName: *utf8) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/addconsolealias
+[Export("KERNEL32.dll"), System] fn AddConsoleAliasW(Source: *utf16, Target: *utf16, ExeName: *utf16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/getconsolealias
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasA(Source: *utf8, TargetBuffer: *utf8, TargetBufferLength: u32, ExeName: *utf8) u32;
+/// https://learn.microsoft.com/windows/console/getconsolealias
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasW(Source: *utf16, TargetBuffer: *utf16, TargetBufferLength: u32, ExeName: *utf16) u32;
+/// https://learn.microsoft.com/windows/console/getconsolealiaseslength
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasesLengthA(ExeName: *utf8) u32;
+/// https://learn.microsoft.com/windows/console/getconsolealiaseslength
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasesLengthW(ExeName: *utf16) u32;
+/// https://learn.microsoft.com/windows/console/getconsolealiasexeslength
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasExesLengthA() u32;
+/// https://learn.microsoft.com/windows/console/getconsolealiasexeslength
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasExesLengthW() u32;
+/// https://learn.microsoft.com/windows/console/getconsolealiases
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasesA(AliasBuffer: *utf8, AliasBufferLength: u32, ExeName: *utf8) u32;
+/// https://learn.microsoft.com/windows/console/getconsolealiases
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasesW(AliasBuffer: *utf16, AliasBufferLength: u32, ExeName: *utf16) u32;
+/// https://learn.microsoft.com/windows/console/getconsolealiasexes
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasExesA(ExeNameBuffer: *utf8, ExeNameBufferLength: u32) u32;
+/// https://learn.microsoft.com/windows/console/getconsolealiasexes
+[Export("KERNEL32.dll"), System] fn GetConsoleAliasExesW(ExeNameBuffer: *utf16, ExeNameBufferLength: u32) u32;
+[Export("KERNEL32.dll"), System] fn ExpungeConsoleCommandHistoryA(ExeName: *utf8) void;
+[Export("KERNEL32.dll"), System] fn ExpungeConsoleCommandHistoryW(ExeName: *utf16) void;
+[Export("KERNEL32.dll"), System] fn SetConsoleNumberOfCommandsA(Number: u32, ExeName: *utf8) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleNumberOfCommandsW(Number: u32, ExeName: *utf16) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn GetConsoleCommandHistoryLengthA(ExeName: *utf8) u32;
+[Export("KERNEL32.dll"), System] fn GetConsoleCommandHistoryLengthW(ExeName: *utf16) u32;
+[Export("KERNEL32.dll"), System] fn GetConsoleCommandHistoryA(Commands: *utf8, CommandBufferLength: u32, ExeName: *utf8) u32;
+[Export("KERNEL32.dll"), System] fn GetConsoleCommandHistoryW(Commands: *utf16, CommandBufferLength: u32, ExeName: *utf16) u32;
+/// https://learn.microsoft.com/windows/console/getconsoleprocesslist
+[Export("KERNEL32.dll"), System] fn GetConsoleProcessList(lpdwProcessList: *u32, dwProcessCount: u32) u32;
+[Export("user32.dll"), System] fn GetConsoleKeyboardLayoutNameA(pszLayout: *utf8) Win32.Foundation.BOOL;
+[Export("user32.dll"), System] fn GetConsoleKeyboardLayoutNameW(pszLayout: *utf16) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn InvalidateConsoleDIBits(hConsoleOutput: Win32.Foundation.HANDLE, lpRect: *SMALL_RECT) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetLastConsoleEventActive() void;
+[Export("KERNEL32.dll"), System] fn VDMConsoleOperation(iFunction: u32, lpData: ?*void) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleIcon(hIcon: Win32.UI.WindowsAndMessaging.HICON) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleFont(hConsoleOutput: Win32.Foundation.HANDLE, nFont: u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn GetConsoleFontInfo(hConsoleOutput: Win32.Foundation.HANDLE, bMaximumWindow: Win32.Foundation.BOOL, nLength: u32, lpConsoleFontInfo: *CONSOLE_FONT_INFO) u32;
+[Export("KERNEL32.dll"), System] fn GetNumberOfConsoleFonts() u32;
+[Export("KERNEL32.dll"), System] fn SetConsoleCursor(hConsoleOutput: Win32.Foundation.HANDLE, hCursor: Win32.UI.WindowsAndMessaging.HCURSOR) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn ShowConsoleCursor(hConsoleOutput: Win32.Foundation.HANDLE, bShow: Win32.Foundation.BOOL) i32;
+[Export("KERNEL32.dll"), System] fn ConsoleMenuControl(hConsoleOutput: Win32.Foundation.HANDLE, dwCommandIdLow: u32, dwCommandIdHigh: u32) Win32.UI.WindowsAndMessaging.HMENU;
+[Export("KERNEL32.dll"), System] fn SetConsolePalette(hConsoleOutput: Win32.Foundation.HANDLE, hPalette: Win32.Graphics.Gdi.HPALETTE, dwUsage: u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn RegisterConsoleVDM(dwRegisterFlags: u32, hStartHardwareEvent: Win32.Foundation.HANDLE, hEndHardwareEvent: Win32.Foundation.HANDLE, hErrorhardwareEvent: Win32.Foundation.HANDLE, Reserved: u32, lpStateLength: *u32, lpState: **void, VDMBufferSize: COORD, lpVDMBuffer: **void) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn GetConsoleHardwareState(hConsoleOutput: Win32.Foundation.HANDLE, lpResolution: *COORD, lpFontSize: *COORD) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleHardwareState(hConsoleOutput: Win32.Foundation.HANDLE, dwResolution: COORD, dwFontSize: COORD) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleKeyShortcuts(bSet: Win32.Foundation.BOOL, bReserveKeys: u8, lpAppKeys: *APPKEY, dwNumAppKeys: u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleMenuClose(bEnable: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn GetConsoleInputExeNameA(nBufferLength: u32, lpBuffer: *utf8) u32;
+[Export("KERNEL32.dll"), System] fn GetConsoleInputExeNameW(nBufferLength: u32, lpBuffer: *utf16) u32;
+[Export("KERNEL32.dll"), System] fn SetConsoleInputExeNameA(lpExeName: *utf8) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleInputExeNameW(lpExeName: *utf16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleinputex
+[Export("KERNEL32.dll"), System] fn ReadConsoleInputExA(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsRead: *u32, wFlags: u16) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/console/readconsoleinputex
+[Export("KERNEL32.dll"), System] fn ReadConsoleInputExW(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsRead: *u32, wFlags: u16) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn WriteConsoleInputVDMA(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsWritten: *u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn WriteConsoleInputVDMW(hConsoleInput: Win32.Foundation.HANDLE, lpBuffer: *INPUT_RECORD, nLength: u32, lpNumberOfEventsWritten: *u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn GetConsoleNlsMode(hConsole: Win32.Foundation.HANDLE, lpdwNlsMode: *u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleNlsMode(hConsole: Win32.Foundation.HANDLE, fdwNlsMode: u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn GetConsoleCharType(hConsole: Win32.Foundation.HANDLE, coordCheck: COORD, pdwType: *u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleLocalEUDC(hConsoleHandle: Win32.Foundation.HANDLE, wCodePoint: u16, cFontSize: COORD, lpSB: *utf8) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleCursorMode(hConsoleHandle: Win32.Foundation.HANDLE, Blink: Win32.Foundation.BOOL, DBEnable: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn GetConsoleCursorMode(hConsoleHandle: Win32.Foundation.HANDLE, pbBlink: *Win32.Foundation.BOOL, pbDBEnable: *Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn RegisterConsoleOS2(fOs2Register: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn SetConsoleOS2OemFormat(fOs2OemFormat: Win32.Foundation.BOOL) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn RegisterConsoleIME(hWndConsoleIME: Win32.Foundation.HWND, lpdwConsoleThreadId: ?*u32) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn UnregisterConsoleIME() Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn OpenConsoleW(lpConsoleDevice: *utf16, dwDesiredAccess: u32, bInheritHandle: Win32.Foundation.BOOL, dwShareMode: u32) Win32.Foundation.HANDLE;
+[Export("KERNEL32.dll"), System] fn DuplicateConsoleHandle(hSourceHandle: Win32.Foundation.HANDLE, dwDesiredAccess: u32, bInheritHandle: Win32.Foundation.BOOL, dwOptions: u32) Win32.Foundation.HANDLE;
+[Export("KERNEL32.dll"), System] fn CloseConsoleHandle(hConsole: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn VerifyConsoleIoHandle(hIoHandle: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+[Export("KERNEL32.dll"), System] fn GetConsoleInputWaitHandle() Win32.Foundation.HANDLE;
+[Export("USER32.dll"), System] fn ConsoleControl(Command: CONSOLECONTROL, ConsoleInformation: *void, ConsoleInformationLength: u32) Win32.Foundation.NTSTATUS;
+/// https://learn.microsoft.com/windows/console/getstdhandle
+[Export("KERNEL32.dll"), System] fn GetStdHandle(nStdHandle: STD_HANDLE) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/console/setstdhandle
+[Export("KERNEL32.dll"), System] fn SetStdHandle(nStdHandle: STD_HANDLE, hHandle: Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/processenv/nf-processenv-setstdhandleex
+[Export("KERNEL32.dll"), System] fn SetStdHandleEx(nStdHandle: STD_HANDLE, hHandle: Win32.Foundation.HANDLE, phPrevValue: ?*Win32.Foundation.HANDLE) Win32.Foundation.BOOL;
+
+type HPCON: isize;
+
+/// https://learn.microsoft.com/windows/console/coord-str
+struct COORD {
+    X: i16,
+    Y: i16,
+}
+
+/// https://learn.microsoft.com/windows/console/small-rect-str
+struct SMALL_RECT {
+    Left: i16,
+    Top: i16,
+    Right: i16,
+    Bottom: i16,
+}
+
+/// https://learn.microsoft.com/windows/console/key-event-record-str
+struct KEY_EVENT_RECORD {
+    bKeyDown: Win32.Foundation.BOOL,
+    wRepeatCount: u16,
+    wVirtualKeyCode: u16,
+    wVirtualScanCode: u16,
+    uChar: KEY_EVENT_RECORD_uChar,
+    dwControlKeyState: u32,
+}
+
+union KEY_EVENT_RECORD_uChar {
+    UnicodeChar: utf16,
+    AsciiChar: Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/console/mouse-event-record-str
+struct MOUSE_EVENT_RECORD {
+    dwMousePosition: COORD,
+    dwButtonState: u32,
+    dwControlKeyState: u32,
+    dwEventFlags: u32,
+}
+
+/// https://learn.microsoft.com/windows/console/window-buffer-size-record-str
+struct WINDOW_BUFFER_SIZE_RECORD {
+    dwSize: COORD,
+}
+
+/// https://learn.microsoft.com/windows/console/menu-event-record-str
+struct MENU_EVENT_RECORD {
+    dwCommandId: u32,
+}
+
+/// https://learn.microsoft.com/windows/console/focus-event-record-str
+struct FOCUS_EVENT_RECORD {
+    bSetFocus: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/console/input-record-str
+struct INPUT_RECORD {
+    EventType: u16,
+    Event: INPUT_RECORD_Event,
+}
+
+union INPUT_RECORD_Event {
+    KeyEvent: KEY_EVENT_RECORD,
+    MouseEvent: MOUSE_EVENT_RECORD,
+    WindowBufferSizeEvent: WINDOW_BUFFER_SIZE_RECORD,
+    MenuEvent: MENU_EVENT_RECORD,
+    FocusEvent: FOCUS_EVENT_RECORD,
+}
+
+/// https://learn.microsoft.com/windows/console/char-info-str
+struct CHAR_INFO {
+    Char: CHAR_INFO_Char,
+    Attributes: u16,
+}
+
+union CHAR_INFO_Char {
+    UnicodeChar: utf16,
+    AsciiChar: Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/console/console-font-info-str
+struct CONSOLE_FONT_INFO {
+    nFont: u32,
+    dwFontSize: COORD,
+}
+
+enum ALLOC_CONSOLE_MODE: i32 {
+    ALLOC_CONSOLE_MODE_DEFAULT = 0,
+    ALLOC_CONSOLE_MODE_NEW_WINDOW = 1,
+    ALLOC_CONSOLE_MODE_NO_WINDOW = 2,
+}
+
+struct ALLOC_CONSOLE_OPTIONS {
+    mode: ALLOC_CONSOLE_MODE,
+    useShowWindow: Win32.Foundation.BOOL,
+    showWindow: u16,
+}
+
+enum ALLOC_CONSOLE_RESULT: i32 {
+    ALLOC_CONSOLE_RESULT_NO_CONSOLE = 0,
+    ALLOC_CONSOLE_RESULT_NEW_CONSOLE = 1,
+    ALLOC_CONSOLE_RESULT_EXISTING_CONSOLE = 2,
+}
+
+/// https://learn.microsoft.com/windows/console/console-readconsole-control
+struct CONSOLE_READCONSOLE_CONTROL {
+    nLength: u32,
+    nInitialChars: u32,
+    dwCtrlWakeupMask: u32,
+    dwControlKeyState: u32,
+}
+
+[System]
+type PHANDLER_ROUTINE = *fn(CtrlType: u32) Win32.Foundation.BOOL;
+
+/// https://learn.microsoft.com/windows/console/console-cursor-info-str
+struct CONSOLE_CURSOR_INFO {
+    dwSize: u32,
+    bVisible: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/console/console-screen-buffer-info-str
+struct CONSOLE_SCREEN_BUFFER_INFO {
+    dwSize: COORD,
+    dwCursorPosition: COORD,
+    wAttributes: CONSOLE_CHARACTER_ATTRIBUTES,
+    srWindow: SMALL_RECT,
+    dwMaximumWindowSize: COORD,
+}
+
+/// https://learn.microsoft.com/windows/console/console-screen-buffer-infoex
+struct CONSOLE_SCREEN_BUFFER_INFOEX {
+    cbSize: u32,
+    dwSize: COORD,
+    dwCursorPosition: COORD,
+    wAttributes: CONSOLE_CHARACTER_ATTRIBUTES,
+    srWindow: SMALL_RECT,
+    dwMaximumWindowSize: COORD,
+    wPopupAttributes: u16,
+    bFullscreenSupported: Win32.Foundation.BOOL,
+    ColorTable: [16]Win32.Foundation.COLORREF,
+}
+
+/// https://learn.microsoft.com/windows/console/console-font-infoex
+struct CONSOLE_FONT_INFOEX {
+    cbSize: u32,
+    nFont: u32,
+    dwFontSize: COORD,
+    FontFamily: u32,
+    FontWeight: u32,
+    FaceName: [32]utf16,
+}
+
+/// https://learn.microsoft.com/windows/console/console-selection-info-str
+struct CONSOLE_SELECTION_INFO {
+    dwFlags: u32,
+    dwSelectionAnchor: COORD,
+    srSelection: SMALL_RECT,
+}
+
+/// https://learn.microsoft.com/windows/console/console-history-info
+struct CONSOLE_HISTORY_INFO {
+    cbSize: u32,
+    HistoryBufferSize: u32,
+    NumberOfHistoryBuffers: u32,
+    dwFlags: u32,
+}
+
+struct CONSOLE_GRAPHICS_BUFFER_INFO {
+    dwBitMapInfoLength: u32,
+    lpBitMapInfo: ?*Win32.Graphics.Gdi.BITMAPINFO,
+    dwUsage: u32,
+    hMutex: Win32.Foundation.HANDLE,
+    lpBitMap: ?*void,
+}
+
+struct APPKEY {
+    Modifier: u16,
+    ScanCode: u16,
+}
+
+struct ExtKeySubst {
+    wMod: u16,
+    wVirKey: u16,
+    wUnicodeChar: utf16,
+}
+
+struct ExtKeyDef {
+    keys: [3]ExtKeySubst,
+}
+
+[Pack(2)]
+struct ExtKeyDefBuf {
+    dwVersion: u32,
+    dwCheckSum: u32,
+    table: [26]ExtKeyDef,
+}
+
+enum CONSOLECONTROL: i32 {
+    Reserved1 = 0,
+    ConsoleNotifyConsoleApplication = 1,
+    Reserved2 = 2,
+    ConsoleSetCaretInfo = 3,
+    Reserved3 = 4,
+    ConsoleSetForeground = 5,
+    ConsoleSetWindowOwner = 6,
+    ConsoleEndTask = 7,
+}
+
+struct CONSOLEENDTASK {
+    ProcessId: Win32.Foundation.HANDLE,
+    hwnd: Win32.Foundation.HWND,
+    ConsoleEventCode: u32,
+    ConsoleFlags: u32,
+}
+
+struct CONSOLEWINDOWOWNER {
+    hwnd: Win32.Foundation.HWND,
+    ProcessId: u32,
+    ThreadId: u32,
+}
+
+struct CONSOLESETFOREGROUND {
+    hProcess: Win32.Foundation.HANDLE,
+    bForeground: Win32.Foundation.BOOL,
+}
+
+struct CONSOLE_PROCESS_INFO {
+    dwProcessID: u32,
+    dwFlags: u32,
+}
+
+struct CONSOLE_CARET_INFO {
+    hwnd: Win32.Foundation.HWND,
+    rc: Win32.Foundation.RECT,
+}

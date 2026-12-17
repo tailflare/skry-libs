@@ -1,0 +1,113 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.UI.HiDpi;
+
+const DPI_AWARENESS_CONTEXT_UNAWARE: DPI_AWARENESS_CONTEXT = -1;
+const DPI_AWARENESS_CONTEXT_SYSTEM_AWARE: DPI_AWARENESS_CONTEXT = -2;
+const DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE: DPI_AWARENESS_CONTEXT = -3;
+const DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2: DPI_AWARENESS_CONTEXT = -4;
+const DPI_AWARENESS_CONTEXT_UNAWARE_GDISCALED: DPI_AWARENESS_CONTEXT = -5;
+/// https://learn.microsoft.com/windows/win32/api/uxtheme/nf-uxtheme-openthemedatafordpi
+[Export("UxTheme.dll"), System] fn OpenThemeDataForDpi(hwnd: Win32.Foundation.HWND, pszClassList: osstring, dpi: u32) Win32.UI.Controls.HTHEME;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setdialogcontroldpichangebehavior
+[Export("USER32.dll"), System] fn SetDialogControlDpiChangeBehavior(hWnd: Win32.Foundation.HWND, mask: DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS, values: DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdialogcontroldpichangebehavior
+[Export("USER32.dll"), System] fn GetDialogControlDpiChangeBehavior(hWnd: Win32.Foundation.HWND) DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setdialogdpichangebehavior
+[Export("USER32.dll"), System] fn SetDialogDpiChangeBehavior(hDlg: Win32.Foundation.HWND, mask: DIALOG_DPI_CHANGE_BEHAVIORS, values: DIALOG_DPI_CHANGE_BEHAVIORS) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdialogdpichangebehavior
+[Export("USER32.dll"), System] fn GetDialogDpiChangeBehavior(hDlg: Win32.Foundation.HWND) DIALOG_DPI_CHANGE_BEHAVIORS;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemmetricsfordpi
+[Export("USER32.dll"), System] fn GetSystemMetricsForDpi(nIndex: Win32.UI.WindowsAndMessaging.SYSTEM_METRICS_INDEX, dpi: u32) i32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-adjustwindowrectexfordpi
+[Export("USER32.dll"), System] fn AdjustWindowRectExForDpi(lpRect: *Win32.Foundation.RECT, dwStyle: Win32.UI.WindowsAndMessaging.WINDOW_STYLE, bMenu: Win32.Foundation.BOOL, dwExStyle: Win32.UI.WindowsAndMessaging.WINDOW_EX_STYLE, dpi: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-logicaltophysicalpointforpermonitordpi
+[Export("USER32.dll"), System] fn LogicalToPhysicalPointForPerMonitorDPI(hWnd: Win32.Foundation.HWND, lpPoint: *Win32.Foundation.POINT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-physicaltologicalpointforpermonitordpi
+[Export("USER32.dll"), System] fn PhysicalToLogicalPointForPerMonitorDPI(hWnd: Win32.Foundation.HWND, lpPoint: *Win32.Foundation.POINT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-systemparametersinfofordpi
+[Export("USER32.dll"), System] fn SystemParametersInfoForDpi(uiAction: u32, uiParam: u32, pvParam: ?*void, fWinIni: u32, dpi: u32) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setthreaddpiawarenesscontext
+[Export("USER32.dll"), System] fn SetThreadDpiAwarenessContext(dpiContext: DPI_AWARENESS_CONTEXT) DPI_AWARENESS_CONTEXT;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getthreaddpiawarenesscontext
+[Export("USER32.dll"), System] fn GetThreadDpiAwarenessContext() DPI_AWARENESS_CONTEXT;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowdpiawarenesscontext
+[Export("USER32.dll"), System] fn GetWindowDpiAwarenessContext(hwnd: Win32.Foundation.HWND) DPI_AWARENESS_CONTEXT;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getawarenessfromdpiawarenesscontext
+[Export("USER32.dll"), System] fn GetAwarenessFromDpiAwarenessContext(value: DPI_AWARENESS_CONTEXT) DPI_AWARENESS;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpifromdpiawarenesscontext
+[Export("USER32.dll"), System] fn GetDpiFromDpiAwarenessContext(value: DPI_AWARENESS_CONTEXT) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-aredpiawarenesscontextsequal
+[Export("USER32.dll"), System] fn AreDpiAwarenessContextsEqual(dpiContextA: DPI_AWARENESS_CONTEXT, dpiContextB: DPI_AWARENESS_CONTEXT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-isvaliddpiawarenesscontext
+[Export("USER32.dll"), System] fn IsValidDpiAwarenessContext(value: DPI_AWARENESS_CONTEXT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpiforwindow
+[Export("USER32.dll"), System] fn GetDpiForWindow(hwnd: Win32.Foundation.HWND) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getdpiforsystem
+[Export("USER32.dll"), System] fn GetDpiForSystem() u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getsystemdpiforprocess
+[Export("USER32.dll"), System] fn GetSystemDpiForProcess(hProcess: Win32.Foundation.HANDLE) u32;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-enablenonclientdpiscaling
+[Export("USER32.dll"), System] fn EnableNonClientDpiScaling(hwnd: Win32.Foundation.HWND) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setprocessdpiawarenesscontext
+[Export("USER32.dll"), System] fn SetProcessDpiAwarenessContext(value: DPI_AWARENESS_CONTEXT) Win32.Foundation.BOOL;
+[Export("USER32.dll"), System] fn GetDpiAwarenessContextForProcess(hProcess: Win32.Foundation.HANDLE) DPI_AWARENESS_CONTEXT;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-setthreaddpihostingbehavior
+[Export("USER32.dll"), System] fn SetThreadDpiHostingBehavior(value: DPI_HOSTING_BEHAVIOR) DPI_HOSTING_BEHAVIOR;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getthreaddpihostingbehavior
+[Export("USER32.dll"), System] fn GetThreadDpiHostingBehavior() DPI_HOSTING_BEHAVIOR;
+/// https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-getwindowdpihostingbehavior
+[Export("USER32.dll"), System] fn GetWindowDpiHostingBehavior(hwnd: Win32.Foundation.HWND) DPI_HOSTING_BEHAVIOR;
+/// https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-setprocessdpiawareness
+[Export("api-ms-win-shcore-scaling-l1-1-1.dll"), System] fn SetProcessDpiAwareness(value: PROCESS_DPI_AWARENESS) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getprocessdpiawareness
+[Export("api-ms-win-shcore-scaling-l1-1-1.dll"), System] fn GetProcessDpiAwareness(hprocess: Win32.Foundation.HANDLE, value: *PROCESS_DPI_AWARENESS) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiformonitor
+[Export("api-ms-win-shcore-scaling-l1-1-1.dll"), System] fn GetDpiForMonitor(hmonitor: Win32.Graphics.Gdi.HMONITOR, dpiType: MONITOR_DPI_TYPE, dpiX: *u32, dpiY: *u32) Win32.Foundation.HRESULT;
+
+type DPI_AWARENESS_CONTEXT: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/windef/ne-windef-dpi_awareness
+enum DPI_AWARENESS: i32 {
+    DPI_AWARENESS_INVALID = -1,
+    DPI_AWARENESS_UNAWARE = 0,
+    DPI_AWARENESS_SYSTEM_AWARE = 1,
+    DPI_AWARENESS_PER_MONITOR_AWARE = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/windef/ne-windef-dpi_hosting_behavior
+enum DPI_HOSTING_BEHAVIOR: i32 {
+    DPI_HOSTING_BEHAVIOR_INVALID = -1,
+    DPI_HOSTING_BEHAVIOR_DEFAULT = 0,
+    DPI_HOSTING_BEHAVIOR_MIXED = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-dialog_control_dpi_change_behaviors
+bitfield DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS: i32 {
+    [Bit(0)] DCDC_DISABLE_FONT_UPDATE: bool,
+    [Bit(1)] DCDC_DISABLE_RELAYOUT: bool,
+    const DCDC_DEFAULT: DIALOG_CONTROL_DPI_CHANGE_BEHAVIORS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winuser/ne-winuser-dialog_dpi_change_behaviors
+bitfield DIALOG_DPI_CHANGE_BEHAVIORS: i32 {
+    [Bit(0)] DDC_DISABLE_ALL: bool,
+    [Bit(1)] DDC_DISABLE_RESIZE: bool,
+    [Bit(2)] DDC_DISABLE_CONTROL_RELAYOUT: bool,
+    const DDC_DEFAULT: DIALOG_DPI_CHANGE_BEHAVIORS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/shellscalingapi/ne-shellscalingapi-process_dpi_awareness
+enum PROCESS_DPI_AWARENESS: i32 {
+    PROCESS_DPI_UNAWARE = 0,
+    PROCESS_SYSTEM_DPI_AWARE = 1,
+    PROCESS_PER_MONITOR_DPI_AWARE = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/shellscalingapi/ne-shellscalingapi-monitor_dpi_type
+enum MONITOR_DPI_TYPE: i32 {
+    MDT_EFFECTIVE_DPI = 0,
+    MDT_ANGULAR_DPI = 1,
+    MDT_RAW_DPI = 2,
+    MDT_DEFAULT = 0,
+}

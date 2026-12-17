@@ -1,0 +1,766 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.UI.Shell.PropertiesSystem;
+
+const PKEY_PIDSTR_MAX: u32 = 10;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psformatfordisplay
+[Export("PROPSYS.dll"), System] fn PSFormatForDisplay(propkey: *Win32.Foundation.PROPERTYKEY, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, pdfFlags: PROPDESC_FORMAT_FLAGS, pwszText: *utf16, cchText: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psformatfordisplayalloc
+[Export("PROPSYS.dll"), System] fn PSFormatForDisplayAlloc(key: *Win32.Foundation.PROPERTYKEY, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, pdff: PROPDESC_FORMAT_FLAGS, ppszDisplay: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psformatpropertyvalue
+[Export("PROPSYS.dll"), System] fn PSFormatPropertyValue(pps: *IPropertyStore, ppd: *IPropertyDescription, pdff: PROPDESC_FORMAT_FLAGS, ppszDisplay: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetimagereferenceforvalue
+[Export("PROPSYS.dll"), System] fn PSGetImageReferenceForValue(propkey: *Win32.Foundation.PROPERTYKEY, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, ppszImageRes: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psstringfrompropertykey
+[Export("PROPSYS.dll"), System] fn PSStringFromPropertyKey(pkey: *Win32.Foundation.PROPERTYKEY, psz: *utf16, cch: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertykeyfromstring
+[Export("PROPSYS.dll"), System] fn PSPropertyKeyFromString(pszString: osstring, pkey: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscreatememorypropertystore
+[Export("PROPSYS.dll"), System] fn PSCreateMemoryPropertyStore(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscreatedelayedmultiplexpropertystore
+[Export("PROPSYS.dll"), System] fn PSCreateDelayedMultiplexPropertyStore(flags: GETPROPERTYSTOREFLAGS, pdpsf: *IDelayedPropertyStoreFactory, rgStoreIds: *u32, cStores: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscreatemultiplexpropertystore
+[Export("PROPSYS.dll"), System] fn PSCreateMultiplexPropertyStore(prgpunkStores: **Win32.System.Com.IUnknown, cStores: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscreatepropertychangearray
+[Export("PROPSYS.dll"), System] fn PSCreatePropertyChangeArray(rgpropkey: ?*Win32.Foundation.PROPERTYKEY, rgflags: ?*PKA_FLAGS, rgpropvar: ?*Win32.System.Com.StructuredStorage.PROPVARIANT, cChanges: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscreatesimplepropertychange
+[Export("PROPSYS.dll"), System] fn PSCreateSimplePropertyChange(flags: PKA_FLAGS, key: *Win32.Foundation.PROPERTYKEY, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetpropertydescription
+[Export("PROPSYS.dll"), System] fn PSGetPropertyDescription(propkey: *Win32.Foundation.PROPERTYKEY, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetpropertydescriptionbyname
+[Export("PROPSYS.dll"), System] fn PSGetPropertyDescriptionByName(pszCanonicalName: osstring, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pslookuppropertyhandlerclsid
+[Export("PROPSYS.dll"), System] fn PSLookupPropertyHandlerCLSID(pszFilePath: osstring, pclsid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetitempropertyhandler
+[Export("PROPSYS.dll"), System] fn PSGetItemPropertyHandler(punkItem: *Win32.System.Com.IUnknown, fReadWrite: Win32.Foundation.BOOL, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetitempropertyhandlerwithcreateobject
+[Export("PROPSYS.dll"), System] fn PSGetItemPropertyHandlerWithCreateObject(punkItem: *Win32.System.Com.IUnknown, fReadWrite: Win32.Foundation.BOOL, punkCreateObject: *Win32.System.Com.IUnknown, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetpropertyvalue
+[Export("PROPSYS.dll"), System] fn PSGetPropertyValue(pps: *IPropertyStore, ppd: *IPropertyDescription, ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pssetpropertyvalue
+[Export("PROPSYS.dll"), System] fn PSSetPropertyValue(pps: *IPropertyStore, ppd: *IPropertyDescription, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psregisterpropertyschema
+[Export("PROPSYS.dll"), System] fn PSRegisterPropertySchema(pszPath: osstring) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psunregisterpropertyschema
+[Export("PROPSYS.dll"), System] fn PSUnregisterPropertySchema(pszPath: osstring) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psrefreshpropertyschema
+[Export("PROPSYS.dll"), System] fn PSRefreshPropertySchema() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psenumeratepropertydescriptions
+[Export("PROPSYS.dll"), System] fn PSEnumeratePropertyDescriptions(filterOn: PROPDESC_ENUMFILTER, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetpropertykeyfromname
+[Export("PROPSYS.dll"), System] fn PSGetPropertyKeyFromName(pszName: osstring, ppropkey: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetnamefrompropertykey
+[Export("PROPSYS.dll"), System] fn PSGetNameFromPropertyKey(propkey: *Win32.Foundation.PROPERTYKEY, ppszCanonicalName: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscoercetocanonicalvalue
+[Export("PROPSYS.dll"), System] fn PSCoerceToCanonicalValue(key: *Win32.Foundation.PROPERTYKEY, ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetpropertydescriptionlistfromstring
+[Export("PROPSYS.dll"), System] fn PSGetPropertyDescriptionListFromString(pszPropList: osstring, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscreatepropertystorefrompropertysetstorage
+[Export("PROPSYS.dll"), System] fn PSCreatePropertyStoreFromPropertySetStorage(ppss: *Win32.System.Com.StructuredStorage.IPropertySetStorage, grfMode: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscreatepropertystorefromobject
+[Export("PROPSYS.dll"), System] fn PSCreatePropertyStoreFromObject(punk: *Win32.System.Com.IUnknown, grfMode: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pscreateadapterfrompropertystore
+[Export("PROPSYS.dll"), System] fn PSCreateAdapterFromPropertyStore(pps: *IPropertyStore, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetpropertysystem
+[Export("PROPSYS.dll"), System] fn PSGetPropertySystem(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetpropertyfrompropertystorage
+[Export("PROPSYS.dll"), System] fn PSGetPropertyFromPropertyStorage(psps: PCUSERIALIZEDPROPSTORAGE, cb: u32, rpkey: *Win32.Foundation.PROPERTYKEY, ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-psgetnamedpropertyfrompropertystorage
+[Export("PROPSYS.dll"), System] fn PSGetNamedPropertyFromPropertyStorage(psps: PCUSERIALIZEDPROPSTORAGE, cb: u32, pszName: osstring, ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readtype
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadType(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, var: *Win32.System.Variant.VARIANT, type: Win32.System.Variant.VARENUM) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readstr
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadStr(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *utf16, characterCount: i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readstralloc
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadStrAlloc(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readbstr
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadBSTR(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: **utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writestr
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteStr(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: osstring) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writebstr
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteBSTR(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *utf16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readint
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadInt(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writeint
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteInt(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readshort
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadSHORT(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *i16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writeshort
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteSHORT(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: i16) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readlong
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadLONG(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writelong
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteLONG(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readdword
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadDWORD(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writedword
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteDWORD(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readbool
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadBOOL(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writebool
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteBOOL(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readpointl
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadPOINTL(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.POINTL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writepointl
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WritePOINTL(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.POINTL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readpoints
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadPOINTS(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.POINTS) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writepoints
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WritePOINTS(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.POINTS) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readrectl
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadRECTL(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.RECTL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writerectl
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteRECTL(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.RECTL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readstream
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadStream(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: **Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writestream
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteStream(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_delete
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_Delete(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readulonglong
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadULONGLONG(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writeulonglong
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteULONGLONG(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readunknown
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadUnknown(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writeunknown
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteUnknown(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, punk: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readguid
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadGUID(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writeguid
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WriteGUID(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_readpropertykey
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_ReadPropertyKey(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-pspropertybag_writepropertykey
+[Export("PROPSYS.dll"), System] fn PSPropertyBag_WritePropertyKey(propBag: *Win32.System.Com.StructuredStorage.IPropertyBag, propName: osstring, value: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-shgetpropertystorefromidlist
+[Export("SHELL32.dll"), System] fn SHGetPropertyStoreFromIDList(pidl: *Win32.UI.Shell.Common.ITEMIDLIST, flags: GETPROPERTYSTOREFLAGS, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-shgetpropertystorefromparsingname
+[Export("SHELL32.dll"), System] fn SHGetPropertyStoreFromParsingName(pszPath: osstring, pbc: ?*Win32.System.Com.IBindCtx, flags: GETPROPERTYSTOREFLAGS, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shobjidl/nf-shobjidl-shadddefaultpropertiesbyext
+[Export("SHELL32.dll"), System] fn SHAddDefaultPropertiesByExt(pszExt: osstring, pPropStore: *IPropertyStore) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-pifmgr_openproperties
+[Export("SHELL32.dll"), System] fn PifMgr_OpenProperties(pszApp: osstring, pszPIF: ?osstring, hInf: u32, flOpt: u32) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-pifmgr_getproperties
+[Export("SHELL32.dll"), System] fn PifMgr_GetProperties(hProps: Win32.Foundation.HANDLE, pszGroup: ?cstring, lpProps: ?*void, cbProps: i32, flOpt: u32) i32;
+/// https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-pifmgr_setproperties
+[Export("SHELL32.dll"), System] fn PifMgr_SetProperties(hProps: Win32.Foundation.HANDLE, pszGroup: ?cstring, lpProps: *void, cbProps: i32, flOpt: u32) i32;
+/// https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-pifmgr_closeproperties
+[Export("SHELL32.dll"), System] fn PifMgr_CloseProperties(hProps: Win32.Foundation.HANDLE, flOpt: u32) Win32.Foundation.HANDLE;
+/// https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shpropstgcreate
+[Export("SHELL32.dll"), System] fn SHPropStgCreate(psstg: *Win32.System.Com.StructuredStorage.IPropertySetStorage, fmtid: *Guid, pclsid: ?*Guid, grfFlags: u32, grfMode: u32, dwDisposition: u32, ppstg: **Win32.System.Com.StructuredStorage.IPropertyStorage, puCodePage: ?*u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shpropstgreadmultiple
+[Export("SHELL32.dll"), System] fn SHPropStgReadMultiple(pps: *Win32.System.Com.StructuredStorage.IPropertyStorage, uCodePage: u32, cpspec: u32, rgpspec: *Win32.System.Com.StructuredStorage.PROPSPEC, rgvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shlobj_core/nf-shlobj_core-shpropstgwritemultiple
+[Export("SHELL32.dll"), System] fn SHPropStgWriteMultiple(pps: *Win32.System.Com.StructuredStorage.IPropertyStorage, puCodePage: ?*u32, cpspec: u32, rgpspec: *Win32.System.Com.StructuredStorage.PROPSPEC, rgvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, propidNameFirst: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shellapi/nf-shellapi-shgetpropertystoreforwindow
+[Export("SHELL32.dll"), System] fn SHGetPropertyStoreForWindow(hwnd: Win32.Foundation.HWND, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+
+type SERIALIZEDPROPSTORAGE: isize;
+
+type PCUSERIALIZEDPROPSTORAGE: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-iinitializewithfile
+[Iid("b7d14566-0509-4cce-a71f-0a554233bd9b")]
+trait IInitializeWithFile: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-iinitializewithfile-initialize
+    fn Initialize(pszFilePath: osstring, grfMode: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-iinitializewithstream
+[Iid("b824b49d-22ac-4161-ac8a-9916e8fa3f7f")]
+trait IInitializeWithStream: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-iinitializewithstream-initialize
+    fn Initialize(pstream: *Win32.System.Com.IStream, grfMode: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertystore
+[Iid("886d8eeb-8cf2-4446-8d02-cdba1dbdcf99")]
+trait IPropertyStore: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getcount
+    fn GetCount(cProps: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getat
+    fn GetAt(iProp: u32, pkey: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-getvalue
+    fn GetValue(key: *Win32.Foundation.PROPERTYKEY, pv: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-setvalue
+    fn SetValue(key: *Win32.Foundation.PROPERTYKEY, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystore-commit
+    fn Commit() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-inamedpropertystore
+[Iid("71604b0f-97b0-4764-8577-2f13e98a1422")]
+trait INamedPropertyStore: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-inamedpropertystore-getnamedvalue
+    fn GetNamedValue(pszName: osstring, ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-inamedpropertystore-setnamedvalue
+    fn SetNamedValue(pszName: osstring, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-inamedpropertystore-getnamecount
+    fn GetNameCount(pdwCount: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-inamedpropertystore-getnameat
+    fn GetNameAt(iProp: u32, pbstrName: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-getpropertystoreflags
+bitfield GETPROPERTYSTOREFLAGS: i32 {
+    [Bit(0)] GPS_HANDLERPROPERTIESONLY: bool,
+    [Bit(1)] GPS_READWRITE: bool,
+    [Bit(2)] GPS_TEMPORARY: bool,
+    [Bit(3)] GPS_FASTPROPERTIESONLY: bool,
+    [Bit(4)] GPS_OPENSLOWITEM: bool,
+    [Bit(5)] GPS_DELAYCREATION: bool,
+    [Bit(6)] GPS_BESTEFFORT: bool,
+    [Bit(7)] GPS_NO_OPLOCK: bool,
+    [Bit(8)] GPS_PREFERQUERYPROPERTIES: bool,
+    [Bit(9)] GPS_EXTRINSICPROPERTIES: bool,
+    [Bit(10)] GPS_EXTRINSICPROPERTIESONLY: bool,
+    [Bit(11)] GPS_VOLATILEPROPERTIES: bool,
+    [Bit(12)] GPS_VOLATILEPROPERTIESONLY: bool,
+    const GPS_DEFAULT: GETPROPERTYSTOREFLAGS = {  },
+    const GPS_MASK_VALID: GETPROPERTYSTOREFLAGS = { GPS_HANDLERPROPERTIESONLY: true, GPS_READWRITE: true, GPS_TEMPORARY: true, GPS_FASTPROPERTIESONLY: true, GPS_OPENSLOWITEM: true, GPS_DELAYCREATION: true, GPS_BESTEFFORT: true, GPS_NO_OPLOCK: true, GPS_PREFERQUERYPROPERTIES: true, GPS_EXTRINSICPROPERTIES: true, GPS_EXTRINSICPROPERTIESONLY: true, GPS_VOLATILEPROPERTIES: true, GPS_VOLATILEPROPERTIESONLY: true },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-iobjectwithpropertykey
+[Iid("fc0ca0a7-c316-4fd2-9031-3e628e6d4f23")]
+trait IObjectWithPropertyKey: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-iobjectwithpropertykey-setpropertykey
+    fn SetPropertyKey(key: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-iobjectwithpropertykey-getpropertykey
+    fn GetPropertyKey(pkey: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-pka_flags
+bitfield PKA_FLAGS: i32 {
+    [Bit(0)] PKA_APPEND: bool,
+    [Bit(1)] PKA_DELETE: bool,
+    const PKA_SET: PKA_FLAGS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertychange
+[Iid("f917bc8a-1bba-4478-a245-1bde03eb9431")]
+trait IPropertyChange: IObjectWithPropertyKey {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertychange-applytopropvariant
+    fn ApplyToPropVariant(propvarIn: *Win32.System.Com.StructuredStorage.PROPVARIANT, ppropvarOut: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertychangearray
+[Iid("380f5cad-1b5e-42f2-805d-637fd392d31e")]
+trait IPropertyChangeArray: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertychangearray-getcount
+    fn GetCount(pcOperations: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertychangearray-getat
+    fn GetAt(iIndex: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertychangearray-insertat
+    fn InsertAt(iIndex: u32, ppropChange: *IPropertyChange) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertychangearray-append
+    fn Append(ppropChange: *IPropertyChange) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertychangearray-appendorreplace
+    fn AppendOrReplace(ppropChange: *IPropertyChange) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertychangearray-removeat
+    fn RemoveAt(iIndex: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertychangearray-iskeyinarray
+    fn IsKeyInArray(key: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertystorecapabilities
+[Iid("c8e2d566-186e-4d49-bf41-6909ead56acc")]
+trait IPropertyStoreCapabilities: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystorecapabilities-ispropertywritable
+    fn IsPropertyWritable(key: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-psc_state
+enum PSC_STATE: i32 {
+    PSC_NORMAL = 0,
+    PSC_NOTINSOURCE = 1,
+    PSC_DIRTY = 2,
+    PSC_READONLY = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertystorecache
+[Iid("3017056d-9a91-4e90-937d-746c72abbf4f")]
+trait IPropertyStoreCache: IPropertyStore {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystorecache-getstate
+    fn GetState(key: *Win32.Foundation.PROPERTYKEY, pstate: *PSC_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystorecache-getvalueandstate
+    fn GetValueAndState(key: *Win32.Foundation.PROPERTYKEY, ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, pstate: *PSC_STATE) Win32.Foundation.HRESULT;
+    fn SetState(key: *Win32.Foundation.PROPERTYKEY, state: PSC_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystorecache-setvalueandstate
+    fn SetValueAndState(key: *Win32.Foundation.PROPERTYKEY, ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, state: PSC_STATE) Win32.Foundation.HRESULT;
+}
+
+enum PROPENUMTYPE: i32 {
+    PET_DISCRETEVALUE = 0,
+    PET_RANGEDVALUE = 1,
+    PET_DEFAULTVALUE = 2,
+    PET_ENDRANGE = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertyenumtype
+[Iid("11e1fbf9-2d56-4a6b-8db3-7cd193a471f2")]
+trait IPropertyEnumType: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtype-getenumtype
+    fn GetEnumType(penumtype: *PROPENUMTYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtype-getvalue
+    fn GetValue(ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtype-getrangeminvalue
+    fn GetRangeMinValue(ppropvarMin: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtype-getrangesetvalue
+    fn GetRangeSetValue(ppropvarSet: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtype-getdisplaytext
+    fn GetDisplayText(ppszDisplay: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertyenumtype2
+[Iid("9b6e051c-5ddd-4321-9070-fe2acb55e794")]
+trait IPropertyEnumType2: IPropertyEnumType {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtype2-getimagereference
+    fn GetImageReference(ppszImageRes: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertyenumtypelist
+[Iid("a99400f4-3d84-4557-94ba-1242fb2cc9a6")]
+trait IPropertyEnumTypeList: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtypelist-getcount
+    fn GetCount(pctypes: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtypelist-getat
+    fn GetAt(itype: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtypelist-getconditionat
+    fn GetConditionAt(nIndex: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertyenumtypelist-findmatchingindex
+    fn FindMatchingIndex(propvarCmp: *Win32.System.Com.StructuredStorage.PROPVARIANT, pnIndex: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_type_flags
+bitfield PROPDESC_TYPE_FLAGS: u32 {
+    [Bit(0)] PDTF_MULTIPLEVALUES: bool,
+    [Bit(1)] PDTF_ISINNATE: bool,
+    [Bit(2)] PDTF_ISGROUP: bool,
+    [Bit(3)] PDTF_CANGROUPBY: bool,
+    [Bit(4)] PDTF_CANSTACKBY: bool,
+    [Bit(5)] PDTF_ISTREEPROPERTY: bool,
+    [Bit(6)] PDTF_INCLUDEINFULLTEXTQUERY: bool,
+    [Bit(7)] PDTF_ISVIEWABLE: bool,
+    [Bit(8)] PDTF_ISQUERYABLE: bool,
+    [Bit(9)] PDTF_CANBEPURGED: bool,
+    [Bit(10)] PDTF_SEARCHRAWVALUE: bool,
+    [Bit(11)] PDTF_DONTCOERCEEMPTYSTRINGS: bool,
+    [Bit(12)] PDTF_ALWAYSINSUPPLEMENTALSTORE: bool,
+    [Bit(31)] PDTF_ISSYSTEMPROPERTY: bool,
+    const PDTF_DEFAULT: PROPDESC_TYPE_FLAGS = {  },
+    const PDTF_MASK_ALL: PROPDESC_TYPE_FLAGS = { PDTF_MULTIPLEVALUES: true, PDTF_ISINNATE: true, PDTF_ISGROUP: true, PDTF_CANGROUPBY: true, PDTF_CANSTACKBY: true, PDTF_ISTREEPROPERTY: true, PDTF_INCLUDEINFULLTEXTQUERY: true, PDTF_ISVIEWABLE: true, PDTF_ISQUERYABLE: true, PDTF_CANBEPURGED: true, PDTF_SEARCHRAWVALUE: true, PDTF_DONTCOERCEEMPTYSTRINGS: true, PDTF_ALWAYSINSUPPLEMENTALSTORE: true, PDTF_ISSYSTEMPROPERTY: true },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_view_flags
+bitfield PROPDESC_VIEW_FLAGS: i32 {
+    [Bit(0)] PDVF_CENTERALIGN: bool,
+    [Bit(1)] PDVF_RIGHTALIGN: bool,
+    [Bit(2)] PDVF_BEGINNEWGROUP: bool,
+    [Bit(3)] PDVF_FILLAREA: bool,
+    [Bit(4)] PDVF_SORTDESCENDING: bool,
+    [Bit(5)] PDVF_SHOWONLYIFPRESENT: bool,
+    [Bit(6)] PDVF_SHOWBYDEFAULT: bool,
+    [Bit(7)] PDVF_SHOWINPRIMARYLIST: bool,
+    [Bit(8)] PDVF_SHOWINSECONDARYLIST: bool,
+    [Bit(9)] PDVF_HIDELABEL: bool,
+    [Bit(11)] PDVF_HIDDEN: bool,
+    [Bit(12)] PDVF_CANWRAP: bool,
+    const PDVF_DEFAULT: PROPDESC_VIEW_FLAGS = {  },
+    const PDVF_MASK_ALL: PROPDESC_VIEW_FLAGS = { PDVF_CENTERALIGN: true, PDVF_RIGHTALIGN: true, PDVF_BEGINNEWGROUP: true, PDVF_FILLAREA: true, PDVF_SORTDESCENDING: true, PDVF_SHOWONLYIFPRESENT: true, PDVF_SHOWBYDEFAULT: true, PDVF_SHOWINPRIMARYLIST: true, PDVF_SHOWINSECONDARYLIST: true, PDVF_HIDELABEL: true, PDVF_HIDDEN: true, PDVF_CANWRAP: true },
+}
+
+enum PROPDESC_DISPLAYTYPE: i32 {
+    PDDT_STRING = 0,
+    PDDT_NUMBER = 1,
+    PDDT_BOOLEAN = 2,
+    PDDT_DATETIME = 3,
+    PDDT_ENUMERATED = 4,
+}
+
+enum PROPDESC_GROUPING_RANGE: i32 {
+    PDGR_DISCRETE = 0,
+    PDGR_ALPHANUMERIC = 1,
+    PDGR_SIZE = 2,
+    PDGR_DYNAMIC = 3,
+    PDGR_DATE = 4,
+    PDGR_PERCENT = 5,
+    PDGR_ENUMERATED = 6,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_format_flags
+bitfield PROPDESC_FORMAT_FLAGS: i32 {
+    [Bit(0)] PDFF_PREFIXNAME: bool,
+    [Bit(1)] PDFF_FILENAME: bool,
+    [Bit(2)] PDFF_ALWAYSKB: bool,
+    [Bit(3)] PDFF_RESERVED_RIGHTTOLEFT: bool,
+    [Bit(4)] PDFF_SHORTTIME: bool,
+    [Bit(5)] PDFF_LONGTIME: bool,
+    [Bit(6)] PDFF_HIDETIME: bool,
+    [Bit(7)] PDFF_SHORTDATE: bool,
+    [Bit(8)] PDFF_LONGDATE: bool,
+    [Bit(9)] PDFF_HIDEDATE: bool,
+    [Bit(10)] PDFF_RELATIVEDATE: bool,
+    [Bit(11)] PDFF_USEEDITINVITATION: bool,
+    [Bit(12)] PDFF_READONLY: bool,
+    [Bit(13)] PDFF_NOAUTOREADINGORDER: bool,
+    const PDFF_DEFAULT: PROPDESC_FORMAT_FLAGS = {  },
+}
+
+enum PROPDESC_SORTDESCRIPTION: i32 {
+    PDSD_GENERAL = 0,
+    PDSD_A_Z = 1,
+    PDSD_LOWEST_HIGHEST = 2,
+    PDSD_SMALLEST_BIGGEST = 3,
+    PDSD_OLDEST_NEWEST = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_relativedescription_type
+enum PROPDESC_RELATIVEDESCRIPTION_TYPE: i32 {
+    PDRDT_GENERAL = 0,
+    PDRDT_DATE = 1,
+    PDRDT_SIZE = 2,
+    PDRDT_COUNT = 3,
+    PDRDT_REVISION = 4,
+    PDRDT_LENGTH = 5,
+    PDRDT_DURATION = 6,
+    PDRDT_SPEED = 7,
+    PDRDT_RATE = 8,
+    PDRDT_RATING = 9,
+    PDRDT_PRIORITY = 10,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_aggregation_type
+enum PROPDESC_AGGREGATION_TYPE: i32 {
+    PDAT_DEFAULT = 0,
+    PDAT_FIRST = 1,
+    PDAT_SUM = 2,
+    PDAT_AVERAGE = 3,
+    PDAT_DATERANGE = 4,
+    PDAT_UNION = 5,
+    PDAT_MAX = 6,
+    PDAT_MIN = 7,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_condition_type
+enum PROPDESC_CONDITION_TYPE: i32 {
+    PDCOT_NONE = 0,
+    PDCOT_STRING = 1,
+    PDCOT_SIZE = 2,
+    PDCOT_DATETIME = 3,
+    PDCOT_BOOLEAN = 4,
+    PDCOT_NUMBER = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertydescription
+[Iid("6f79d558-3e96-4549-a1d1-7d75d2288814")]
+trait IPropertyDescription: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getpropertykey
+    fn GetPropertyKey(pkey: *Win32.Foundation.PROPERTYKEY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getcanonicalname
+    fn GetCanonicalName(ppszName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getpropertytype
+    fn GetPropertyType(pvartype: *u16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getdisplayname
+    fn GetDisplayName(ppszName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-geteditinvitation
+    fn GetEditInvitation(ppszInvite: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-gettypeflags
+    fn GetTypeFlags(mask: PROPDESC_TYPE_FLAGS, ppdtFlags: *PROPDESC_TYPE_FLAGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getviewflags
+    fn GetViewFlags(ppdvFlags: *PROPDESC_VIEW_FLAGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getdefaultcolumnwidth
+    fn GetDefaultColumnWidth(pcxChars: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getdisplaytype
+    fn GetDisplayType(pdisplaytype: *PROPDESC_DISPLAYTYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getcolumnstate
+    fn GetColumnState(pcsFlags: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getgroupingrange
+    fn GetGroupingRange(pgr: *PROPDESC_GROUPING_RANGE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getrelativedescriptiontype
+    fn GetRelativeDescriptionType(prdt: *PROPDESC_RELATIVEDESCRIPTION_TYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getrelativedescription
+    fn GetRelativeDescription(propvar1: *Win32.System.Com.StructuredStorage.PROPVARIANT, propvar2: *Win32.System.Com.StructuredStorage.PROPVARIANT, ppszDesc1: **utf16, ppszDesc2: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getsortdescription
+    fn GetSortDescription(psd: *PROPDESC_SORTDESCRIPTION) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getsortdescriptionlabel
+    fn GetSortDescriptionLabel(fDescending: Win32.Foundation.BOOL, ppszDescription: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getaggregationtype
+    fn GetAggregationType(paggtype: *PROPDESC_AGGREGATION_TYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getconditiontype
+    fn GetConditionType(pcontype: *PROPDESC_CONDITION_TYPE, popDefault: *Win32.System.Search.Common.CONDITION_OPERATION) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-getenumtypelist
+    fn GetEnumTypeList(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-coercetocanonicalvalue
+    fn CoerceToCanonicalValue(ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-formatfordisplay
+    fn FormatForDisplay(propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, pdfFlags: PROPDESC_FORMAT_FLAGS, ppszDisplay: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription-isvaluecanonical
+    fn IsValueCanonical(propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertydescription2
+[Iid("57d2eded-5062-400e-b107-5dae79fe57a6")]
+trait IPropertyDescription2: IPropertyDescription {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescription2-getimagereferenceforvalue
+    fn GetImageReferenceForValue(propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, ppszImageRes: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertydescriptionaliasinfo
+[Iid("f67104fc-2af9-46fd-b32d-243c1404f3d1")]
+trait IPropertyDescriptionAliasInfo: IPropertyDescription {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionaliasinfo-getsortbyalias
+    fn GetSortByAlias(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionaliasinfo-getadditionalsortbyaliases
+    fn GetAdditionalSortByAliases(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_searchinfo_flags
+bitfield PROPDESC_SEARCHINFO_FLAGS: i32 {
+    [Bit(0)] PDSIF_ININVERTEDINDEX: bool,
+    [Bit(1)] PDSIF_ISCOLUMN: bool,
+    [Bit(2)] PDSIF_ISCOLUMNSPARSE: bool,
+    [Bit(3)] PDSIF_ALWAYSINCLUDE: bool,
+    [Bit(4)] PDSIF_USEFORTYPEAHEAD: bool,
+    const PDSIF_DEFAULT: PROPDESC_SEARCHINFO_FLAGS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_columnindex_type
+enum PROPDESC_COLUMNINDEX_TYPE: i32 {
+    PDCIT_NONE = 0,
+    PDCIT_ONDISK = 1,
+    PDCIT_INMEMORY = 2,
+    PDCIT_ONDEMAND = 3,
+    PDCIT_ONDISKALL = 4,
+    PDCIT_ONDISKVECTOR = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertydescriptionsearchinfo
+[Iid("078f91bd-29a2-440f-924e-46a291524520")]
+trait IPropertyDescriptionSearchInfo: IPropertyDescription {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionsearchinfo-getsearchinfoflags
+    fn GetSearchInfoFlags(ppdsiFlags: *PROPDESC_SEARCHINFO_FLAGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionsearchinfo-getcolumnindextype
+    fn GetColumnIndexType(ppdciType: *PROPDESC_COLUMNINDEX_TYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionsearchinfo-getprojectionstring
+    fn GetProjectionString(ppszProjection: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionsearchinfo-getmaxsize
+    fn GetMaxSize(pcbMaxSize: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertydescriptionrelatedpropertyinfo
+[Iid("507393f4-2a3d-4a60-b59e-d9c75716c2dd")]
+trait IPropertyDescriptionRelatedPropertyInfo: IPropertyDescription {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionrelatedpropertyinfo-getrelatedproperty
+    fn GetRelatedProperty(pszRelationshipName: osstring, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/ne-propsys-propdesc_enumfilter
+enum PROPDESC_ENUMFILTER: i32 {
+    PDEF_ALL = 0,
+    PDEF_SYSTEM = 1,
+    PDEF_NONSYSTEM = 2,
+    PDEF_VIEWABLE = 3,
+    PDEF_QUERYABLE = 4,
+    PDEF_INFULLTEXTQUERY = 5,
+    PDEF_COLUMN = 6,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertysystem
+[Iid("ca724e8a-c3e6-442b-88a4-6fb0db8035a3")]
+trait IPropertySystem: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-getpropertydescription
+    fn GetPropertyDescription(propkey: *Win32.Foundation.PROPERTYKEY, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-getpropertydescriptionbyname
+    fn GetPropertyDescriptionByName(pszCanonicalName: osstring, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-getpropertydescriptionlistfromstring
+    fn GetPropertyDescriptionListFromString(pszPropList: osstring, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-enumeratepropertydescriptions
+    fn EnumeratePropertyDescriptions(filterOn: PROPDESC_ENUMFILTER, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-formatfordisplay
+    fn FormatForDisplay(key: *Win32.Foundation.PROPERTYKEY, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, pdff: PROPDESC_FORMAT_FLAGS, pszText: *utf16, cchText: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-formatfordisplayalloc
+    fn FormatForDisplayAlloc(key: *Win32.Foundation.PROPERTYKEY, propvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, pdff: PROPDESC_FORMAT_FLAGS, ppszDisplay: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-registerpropertyschema
+    fn RegisterPropertySchema(pszPath: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-unregisterpropertyschema
+    fn UnregisterPropertySchema(pszPath: osstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertysystem-refreshpropertyschema
+    fn RefreshPropertySchema() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertydescriptionlist
+[Iid("1f9fc1d0-c39b-4b26-817f-011967d3440e")]
+trait IPropertyDescriptionList: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionlist-getcount
+    fn GetCount(pcElem: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertydescriptionlist-getat
+    fn GetAt(iElem: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipropertystorefactory
+[Iid("bc110b6d-57e8-4148-a9c6-91015ab2f3a5")]
+trait IPropertyStoreFactory: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystorefactory-getpropertystore
+    fn GetPropertyStore(flags: GETPROPERTYSTOREFLAGS, pUnkFactory: *Win32.System.Com.IUnknown, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipropertystorefactory-getpropertystoreforkeys
+    fn GetPropertyStoreForKeys(rgKeys: *Win32.Foundation.PROPERTYKEY, cKeys: u32, flags: GETPROPERTYSTOREFLAGS, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-idelayedpropertystorefactory
+[Iid("40d4577f-e237-4bdb-bd69-58f089431b6a")]
+trait IDelayedPropertyStoreFactory: IPropertyStoreFactory {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-idelayedpropertystorefactory-getdelayedpropertystore
+    fn GetDelayedPropertyStore(flags: GETPROPERTYSTOREFLAGS, dwStoreId: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+enum _PERSIST_SPROPSTORE_FLAGS: i32 {
+    FPSPS_DEFAULT = 0,
+    FPSPS_READONLY = 1,
+    FPSPS_TREAT_NEW_VALUES_AS_DIRTY = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipersistserializedpropstorage
+[Iid("e318ad57-0aa0-450f-aca5-6fab7103d917")]
+trait IPersistSerializedPropStorage: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipersistserializedpropstorage-setflags
+    fn SetFlags(flags: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipersistserializedpropstorage-setpropertystorage
+    fn SetPropertyStorage(psps: PCUSERIALIZEDPROPSTORAGE, cb: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipersistserializedpropstorage-getpropertystorage
+    fn GetPropertyStorage(ppsps: **SERIALIZEDPROPSTORAGE, pcb: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-ipersistserializedpropstorage2
+[Iid("77effa68-4f98-4366-ba72-573b3d880571")]
+trait IPersistSerializedPropStorage2: IPersistSerializedPropStorage {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipersistserializedpropstorage2-getpropertystoragesize
+    fn GetPropertyStorageSize(pcb: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-ipersistserializedpropstorage2-getpropertystoragebuffer
+    fn GetPropertyStorageBuffer(psps: *SERIALIZEDPROPSTORAGE, cb: u32, pcbWritten: *u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("fa955fd9-38be-4879-a6ce-824cf52d609f")]
+trait IPropertySystemChangeNotify: Win32.System.Com.IUnknown {
+    fn SchemaRefreshed() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/propsys/nn-propsys-icreateobject
+[Iid("75121952-e0d0-43e5-9380-1d80483acf72")]
+trait ICreateObject: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/propsys/nf-propsys-icreateobject-createobject
+    fn CreateObject(clsid: *Guid, pUnkOuter: *Win32.System.Com.IUnknown, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+const CLSID_InMemoryPropertyStore: Guid = { data1: 0x9a02e012, data2: 0x6303, data3: 0x4e1e, data4: { 0xb9, 0xa1, 0x63, 0x0f, 0x80, 0x25, 0x92, 0xc5 } };
+
+const CLSID_InMemoryPropertyStoreMarshalByValue: Guid = { data1: 0xd4ca0e2d, data2: 0x6da7, data3: 0x4b75, data4: { 0xa9, 0x7c, 0x5f, 0x30, 0x6f, 0x0e, 0xae, 0xdc } };
+
+const CLSID_PropertySystem: Guid = { data1: 0xb8967f85, data2: 0x58ae, data3: 0x4f46, data4: { 0x9f, 0xb2, 0x5d, 0x79, 0x04, 0x79, 0x8f, 0x4b } };
+
+/// https://learn.microsoft.com/windows/win32/api/shobjidl_core/ne-shobjidl_core-sync_transfer_status
+bitfield SYNC_TRANSFER_STATUS: i32 {
+    [Bit(0)] STS_NEEDSUPLOAD: bool,
+    [Bit(1)] STS_NEEDSDOWNLOAD: bool,
+    [Bit(2)] STS_TRANSFERRING: bool,
+    [Bit(3)] STS_PAUSED: bool,
+    [Bit(4)] STS_HASERROR: bool,
+    [Bit(5)] STS_FETCHING_METADATA: bool,
+    [Bit(6)] STS_USER_REQUESTED_REFRESH: bool,
+    [Bit(7)] STS_HASWARNING: bool,
+    [Bit(8)] STS_EXCLUDED: bool,
+    [Bit(9)] STS_INCOMPLETE: bool,
+    [Bit(10)] STS_PLACEHOLDER_IFEMPTY: bool,
+    const STS_NONE: SYNC_TRANSFER_STATUS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/shobjidl_core/ne-shobjidl_core-placeholder_states
+bitfield PLACEHOLDER_STATES: i32 {
+    [Bit(0)] PS_MARKED_FOR_OFFLINE_AVAILABILITY: bool,
+    [Bit(1)] PS_FULL_PRIMARY_STREAM_AVAILABLE: bool,
+    [Bit(2)] PS_CREATE_FILE_ACCESSIBLE: bool,
+    [Bit(3)] PS_CLOUDFILE_PLACEHOLDER: bool,
+    const PS_NONE: PLACEHOLDER_STATES = {  },
+    const PS_DEFAULT: PLACEHOLDER_STATES = { PS_MARKED_FOR_OFFLINE_AVAILABILITY: true, PS_FULL_PRIMARY_STREAM_AVAILABLE: true, PS_CREATE_FILE_ACCESSIBLE: true },
+    const PS_ALL: PLACEHOLDER_STATES = { PS_MARKED_FOR_OFFLINE_AVAILABILITY: true, PS_FULL_PRIMARY_STREAM_AVAILABLE: true, PS_CREATE_FILE_ACCESSIBLE: true, PS_CLOUDFILE_PLACEHOLDER: true },
+}
+
+bitfield PROPERTYUI_NAME_FLAGS: i32 {
+    [Bit(0)] PUIFNF_MNEMONIC: bool,
+    const PUIFNF_DEFAULT: PROPERTYUI_NAME_FLAGS = {  },
+}
+
+bitfield PROPERTYUI_FLAGS: i32 {
+    [Bit(0)] PUIF_RIGHTALIGN: bool,
+    [Bit(1)] PUIF_NOLABELININFOTIP: bool,
+    const PUIF_DEFAULT: PROPERTYUI_FLAGS = {  },
+}
+
+bitfield PROPERTYUI_FORMAT_FLAGS: i32 {
+    [Bit(0)] PUIFFDF_RIGHTTOLEFT: bool,
+    [Bit(1)] PUIFFDF_SHORTFORMAT: bool,
+    [Bit(2)] PUIFFDF_NOTIME: bool,
+    [Bit(3)] PUIFFDF_FRIENDLYDATE: bool,
+    const PUIFFDF_DEFAULT: PROPERTYUI_FORMAT_FLAGS = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nn-shobjidl_core-ipropertyui
+[Iid("757a7d9f-919a-4118-99d7-dbb208c8cc66")]
+trait IPropertyUI: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ipropertyui-parsepropertyname
+    fn ParsePropertyName(pszName: osstring, pfmtid: *Guid, ppid: *u32, pchEaten: *u32) Win32.Foundation.HRESULT;
+    fn GetCannonicalName(fmtid: *Guid, pid: u32, pwszText: *utf16, cchText: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ipropertyui-getdisplayname
+    fn GetDisplayName(fmtid: *Guid, pid: u32, flags: PROPERTYUI_NAME_FLAGS, pwszText: *utf16, cchText: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ipropertyui-getpropertydescription
+    fn GetPropertyDescription(fmtid: *Guid, pid: u32, pwszText: *utf16, cchText: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ipropertyui-getdefaultwidth
+    fn GetDefaultWidth(fmtid: *Guid, pid: u32, pcxChars: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ipropertyui-getflags
+    fn GetFlags(fmtid: *Guid, pid: u32, pflags: *PROPERTYUI_FLAGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ipropertyui-formatfordisplay
+    fn FormatForDisplay(fmtid: *Guid, pid: u32, ppropvar: *Win32.System.Com.StructuredStorage.PROPVARIANT, puiff: PROPERTYUI_FORMAT_FLAGS, pwszText: *utf16, cchText: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/shobjidl_core/nf-shobjidl_core-ipropertyui-gethelpinfo
+    fn GetHelpInfo(fmtid: *Guid, pid: u32, pwszHelpFile: *utf16, cch: u32, puHelpID: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/shobjidl_core/ne-shobjidl_core-pdopstatus
+enum PDOPSTATUS: i32 {
+    PDOPS_RUNNING = 1,
+    PDOPS_PAUSED = 2,
+    PDOPS_CANCELLED = 3,
+    PDOPS_STOPPED = 4,
+    PDOPS_ERRORS = 5,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/shobjidl/ne-shobjidl-sync_engine_state_flags
+bitfield SYNC_ENGINE_STATE_FLAGS: i32 {
+    [Bit(0)] SESF_SERVICE_QUOTA_NEARING_LIMIT: bool,
+    [Bit(1)] SESF_SERVICE_QUOTA_EXCEEDED_LIMIT: bool,
+    [Bit(2)] SESF_AUTHENTICATION_ERROR: bool,
+    [Bit(3)] SESF_PAUSED_DUE_TO_METERED_NETWORK: bool,
+    [Bit(4)] SESF_PAUSED_DUE_TO_DISK_SPACE_FULL: bool,
+    [Bit(5)] SESF_PAUSED_DUE_TO_CLIENT_POLICY: bool,
+    [Bit(6)] SESF_PAUSED_DUE_TO_SERVICE_POLICY: bool,
+    [Bit(7)] SESF_SERVICE_UNAVAILABLE: bool,
+    [Bit(8)] SESF_PAUSED_DUE_TO_USER_REQUEST: bool,
+    const SESF_NONE: SYNC_ENGINE_STATE_FLAGS = {  },
+    const SESF_ALL_FLAGS: SYNC_ENGINE_STATE_FLAGS = { SESF_SERVICE_QUOTA_NEARING_LIMIT: true, SESF_SERVICE_QUOTA_EXCEEDED_LIMIT: true, SESF_AUTHENTICATION_ERROR: true, SESF_PAUSED_DUE_TO_METERED_NETWORK: true, SESF_PAUSED_DUE_TO_DISK_SPACE_FULL: true, SESF_PAUSED_DUE_TO_CLIENT_POLICY: true, SESF_PAUSED_DUE_TO_SERVICE_POLICY: true, SESF_SERVICE_UNAVAILABLE: true, SESF_PAUSED_DUE_TO_USER_REQUEST: true },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/shlobj_core/ns-shlobj_core-propprg
+[Pack(1)]
+struct PROPPRG {
+    flPrg: u16,
+    flPrgInit: u16,
+    achTitle: [30]Win32.Foundation.CHAR,
+    achCmdLine: [128]Win32.Foundation.CHAR,
+    achWorkDir: [64]Win32.Foundation.CHAR,
+    wHotKey: u16,
+    achIconFile: [80]Win32.Foundation.CHAR,
+    wIconIndex: u16,
+    dwEnhModeFlags: u32,
+    dwRealModeFlags: u32,
+    achOtherFile: [80]Win32.Foundation.CHAR,
+    achPIFFile: [260]Win32.Foundation.CHAR,
+}

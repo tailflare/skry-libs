@@ -1,0 +1,300 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Graphics.Dwm;
+
+const DWM_BB_ENABLE: u32 = 1;
+const DWM_BB_BLURREGION: u32 = 2;
+const DWM_BB_TRANSITIONONMAXIMIZED: u32 = 4;
+const DWMWA_COLOR_DEFAULT: u32 = 4294967295;
+const DWMWA_COLOR_NONE: u32 = 4294967294;
+const DWM_CLOAKED_APP: u32 = 1;
+const DWM_CLOAKED_SHELL: u32 = 2;
+const DWM_CLOAKED_INHERITED: u32 = 4;
+const DWM_TNP_RECTDESTINATION: u32 = 1;
+const DWM_TNP_RECTSOURCE: u32 = 2;
+const DWM_TNP_OPACITY: u32 = 4;
+const DWM_TNP_VISIBLE: u32 = 8;
+const DWM_TNP_SOURCECLIENTAREAONLY: u32 = 16;
+const DWM_FRAME_DURATION_DEFAULT: i32 = -1;
+const DWM_EC_DISABLECOMPOSITION: u32 = 0;
+const DWM_EC_ENABLECOMPOSITION: u32 = 1;
+const DWM_SIT_DISPLAYFRAME: u32 = 1;
+const c_DwmMaxQueuedBuffers: u32 = 8;
+const c_DwmMaxMonitors: u32 = 16;
+const c_DwmMaxAdapters: u32 = 16;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmdefwindowproc
+[Export("dwmapi.dll"), System] fn DwmDefWindowProc(hWnd: Win32.Foundation.HWND, msg: u32, wParam: Win32.Foundation.WPARAM, lParam: Win32.Foundation.LPARAM, plResult: *Win32.Foundation.LRESULT) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenableblurbehindwindow
+[Export("dwmapi.dll"), System] fn DwmEnableBlurBehindWindow(hWnd: Win32.Foundation.HWND, pBlurBehind: *DWM_BLURBEHIND) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenablecomposition
+[Export("dwmapi.dll"), System] fn DwmEnableComposition(uCompositionAction: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmenablemmcss
+[Export("dwmapi.dll"), System] fn DwmEnableMMCSS(fEnableMMCSS: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmextendframeintoclientarea
+[Export("dwmapi.dll"), System] fn DwmExtendFrameIntoClientArea(hWnd: Win32.Foundation.HWND, pMarInset: *Win32.UI.Controls.MARGINS) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetcolorizationcolor
+[Export("dwmapi.dll"), System] fn DwmGetColorizationColor(pcrColorization: *u32, pfOpaqueBlend: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetcompositiontiminginfo
+[Export("dwmapi.dll"), System] fn DwmGetCompositionTimingInfo(hwnd: Win32.Foundation.HWND, pTimingInfo: *DWM_TIMING_INFO) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetwindowattribute
+[Export("dwmapi.dll"), System] fn DwmGetWindowAttribute(hwnd: Win32.Foundation.HWND, dwAttribute: u32, pvAttribute: *void, cbAttribute: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmiscompositionenabled
+[Export("dwmapi.dll"), System] fn DwmIsCompositionEnabled(pfEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmmodifypreviousdxframeduration
+[Export("dwmapi.dll"), System] fn DwmModifyPreviousDxFrameDuration(hwnd: Win32.Foundation.HWND, cRefreshes: i32, fRelative: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmquerythumbnailsourcesize
+[Export("dwmapi.dll"), System] fn DwmQueryThumbnailSourceSize(hThumbnail: isize, pSize: *Win32.Foundation.SIZE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmregisterthumbnail
+[Export("dwmapi.dll"), System] fn DwmRegisterThumbnail(hwndDestination: Win32.Foundation.HWND, hwndSource: Win32.Foundation.HWND, phThumbnailId: *isize) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmsetdxframeduration
+[Export("dwmapi.dll"), System] fn DwmSetDxFrameDuration(hwnd: Win32.Foundation.HWND, cRefreshes: i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmsetpresentparameters
+[Export("dwmapi.dll"), System] fn DwmSetPresentParameters(hwnd: Win32.Foundation.HWND, pPresentParams: *DWM_PRESENT_PARAMETERS) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmsetwindowattribute
+[Export("dwmapi.dll"), System] fn DwmSetWindowAttribute(hwnd: Win32.Foundation.HWND, dwAttribute: u32, pvAttribute: *void, cbAttribute: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmunregisterthumbnail
+[Export("dwmapi.dll"), System] fn DwmUnregisterThumbnail(hThumbnailId: isize) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmupdatethumbnailproperties
+[Export("dwmapi.dll"), System] fn DwmUpdateThumbnailProperties(hThumbnailId: isize, ptnProperties: *DWM_THUMBNAIL_PROPERTIES) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmseticonicthumbnail
+[Export("dwmapi.dll"), System] fn DwmSetIconicThumbnail(hwnd: Win32.Foundation.HWND, hbmp: Win32.Graphics.Gdi.HBITMAP, dwSITFlags: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmseticoniclivepreviewbitmap
+[Export("dwmapi.dll"), System] fn DwmSetIconicLivePreviewBitmap(hwnd: Win32.Foundation.HWND, hbmp: Win32.Graphics.Gdi.HBITMAP, pptClient: ?*Win32.Foundation.POINT, dwSITFlags: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwminvalidateiconicbitmaps
+[Export("dwmapi.dll"), System] fn DwmInvalidateIconicBitmaps(hwnd: Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmattachmilcontent
+[Export("dwmapi.dll"), System] fn DwmAttachMilContent(hwnd: Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmdetachmilcontent
+[Export("dwmapi.dll"), System] fn DwmDetachMilContent(hwnd: Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmflush
+[Export("dwmapi.dll"), System] fn DwmFlush() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetgraphicsstreamtransformhint
+[Export("dwmapi.dll"), System] fn DwmGetGraphicsStreamTransformHint(uIndex: u32, pTransform: *MilMatrix3x2D) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetgraphicsstreamclient
+[Export("dwmapi.dll"), System] fn DwmGetGraphicsStreamClient(uIndex: u32, pClientUuid: *Guid) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgettransportattributes
+[Export("dwmapi.dll"), System] fn DwmGetTransportAttributes(pfIsRemoting: *Win32.Foundation.BOOL, pfIsConnected: *Win32.Foundation.BOOL, pDwGeneration: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmtransitionownedwindow
+[Export("dwmapi.dll"), System] fn DwmTransitionOwnedWindow(hwnd: Win32.Foundation.HWND, target: DWMTRANSITION_OWNEDWINDOW_TARGET) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmrendergesture
+[Export("dwmapi.dll"), System] fn DwmRenderGesture(gt: GESTURE_TYPE, cContacts: u32, pdwPointerID: *u32, pPoints: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmtethercontact
+[Export("dwmapi.dll"), System] fn DwmTetherContact(dwPointerID: u32, fEnable: Win32.Foundation.BOOL, ptTether: Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmshowcontact
+[Export("dwmapi.dll"), System] fn DwmShowContact(dwPointerID: u32, eShowContact: DWM_SHOWCONTACT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/nf-dwmapi-dwmgetunmettabrequirements
+[Export("dwmapi.dll"), System] fn DwmGetUnmetTabRequirements(appWindow: Win32.Foundation.HWND, value: *DWM_TAB_WINDOW_REQUIREMENTS) Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_blurbehind
+[Pack(1)]
+struct DWM_BLURBEHIND {
+    dwFlags: u32,
+    fEnable: Win32.Foundation.BOOL,
+    hRgnBlur: Win32.Graphics.Gdi.HRGN,
+    fTransitionOnMaximized: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute
+enum DWMWINDOWATTRIBUTE: i32 {
+    DWMWA_NCRENDERING_ENABLED = 1,
+    DWMWA_NCRENDERING_POLICY = 2,
+    DWMWA_TRANSITIONS_FORCEDISABLED = 3,
+    DWMWA_ALLOW_NCPAINT = 4,
+    DWMWA_CAPTION_BUTTON_BOUNDS = 5,
+    DWMWA_NONCLIENT_RTL_LAYOUT = 6,
+    DWMWA_FORCE_ICONIC_REPRESENTATION = 7,
+    DWMWA_FLIP3D_POLICY = 8,
+    DWMWA_EXTENDED_FRAME_BOUNDS = 9,
+    DWMWA_HAS_ICONIC_BITMAP = 10,
+    DWMWA_DISALLOW_PEEK = 11,
+    DWMWA_EXCLUDED_FROM_PEEK = 12,
+    DWMWA_CLOAK = 13,
+    DWMWA_CLOAKED = 14,
+    DWMWA_FREEZE_REPRESENTATION = 15,
+    DWMWA_PASSIVE_UPDATE_MODE = 16,
+    DWMWA_USE_HOSTBACKDROPBRUSH = 17,
+    DWMWA_USE_IMMERSIVE_DARK_MODE = 20,
+    DWMWA_WINDOW_CORNER_PREFERENCE = 33,
+    DWMWA_BORDER_COLOR = 34,
+    DWMWA_CAPTION_COLOR = 35,
+    DWMWA_TEXT_COLOR = 36,
+    DWMWA_VISIBLE_FRAME_BORDER_THICKNESS = 37,
+    DWMWA_SYSTEMBACKDROP_TYPE = 38,
+    DWMWA_REDIRECTIONBITMAP_ALPHA = 39,
+    DWMWA_BORDER_MARGINS = 40,
+    DWMWA_LAST = 41,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_window_corner_preference
+enum DWM_WINDOW_CORNER_PREFERENCE: i32 {
+    DWMWCP_DEFAULT = 0,
+    DWMWCP_DONOTROUND = 1,
+    DWMWCP_ROUND = 2,
+    DWMWCP_ROUNDSMALL = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_systembackdrop_type
+enum DWM_SYSTEMBACKDROP_TYPE: i32 {
+    DWMSBT_AUTO = 0,
+    DWMSBT_NONE = 1,
+    DWMSBT_MAINWINDOW = 2,
+    DWMSBT_TRANSIENTWINDOW = 3,
+    DWMSBT_TABBEDWINDOW = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmncrenderingpolicy
+enum DWMNCRENDERINGPOLICY: i32 {
+    DWMNCRP_USEWINDOWSTYLE = 0,
+    DWMNCRP_DISABLED = 1,
+    DWMNCRP_ENABLED = 2,
+    DWMNCRP_LAST = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmflip3dwindowpolicy
+enum DWMFLIP3DWINDOWPOLICY: i32 {
+    DWMFLIP3D_DEFAULT = 0,
+    DWMFLIP3D_EXCLUDEBELOW = 1,
+    DWMFLIP3D_EXCLUDEABOVE = 2,
+    DWMFLIP3D_LAST = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_thumbnail_properties
+[Pack(1)]
+struct DWM_THUMBNAIL_PROPERTIES {
+    dwFlags: u32,
+    rcDestination: Win32.Foundation.RECT,
+    rcSource: Win32.Foundation.RECT,
+    opacity: u8,
+    fVisible: Win32.Foundation.BOOL,
+    fSourceClientAreaOnly: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-unsigned_ratio
+[Pack(1)]
+struct UNSIGNED_RATIO {
+    uiNumerator: u32,
+    uiDenominator: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_timing_info
+[Pack(1)]
+struct DWM_TIMING_INFO {
+    cbSize: u32,
+    rateRefresh: UNSIGNED_RATIO,
+    qpcRefreshPeriod: u64,
+    rateCompose: UNSIGNED_RATIO,
+    qpcVBlank: u64,
+    cRefresh: u64,
+    cDXRefresh: u32,
+    qpcCompose: u64,
+    cFrame: u64,
+    cDXPresent: u32,
+    cRefreshFrame: u64,
+    cFrameSubmitted: u64,
+    cDXPresentSubmitted: u32,
+    cFrameConfirmed: u64,
+    cDXPresentConfirmed: u32,
+    cRefreshConfirmed: u64,
+    cDXRefreshConfirmed: u32,
+    cFramesLate: u64,
+    cFramesOutstanding: u32,
+    cFrameDisplayed: u64,
+    qpcFrameDisplayed: u64,
+    cRefreshFrameDisplayed: u64,
+    cFrameComplete: u64,
+    qpcFrameComplete: u64,
+    cFramePending: u64,
+    qpcFramePending: u64,
+    cFramesDisplayed: u64,
+    cFramesComplete: u64,
+    cFramesPending: u64,
+    cFramesAvailable: u64,
+    cFramesDropped: u64,
+    cFramesMissed: u64,
+    cRefreshNextDisplayed: u64,
+    cRefreshNextPresented: u64,
+    cRefreshesDisplayed: u64,
+    cRefreshesPresented: u64,
+    cRefreshStarted: u64,
+    cPixelsReceived: u64,
+    cPixelsDrawn: u64,
+    cBuffersEmpty: u64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_source_frame_sampling
+enum DWM_SOURCE_FRAME_SAMPLING: i32 {
+    DWM_SOURCE_FRAME_SAMPLING_POINT = 0,
+    DWM_SOURCE_FRAME_SAMPLING_COVERAGE = 1,
+    DWM_SOURCE_FRAME_SAMPLING_LAST = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ns-dwmapi-dwm_present_parameters
+[Pack(1)]
+struct DWM_PRESENT_PARAMETERS {
+    cbSize: u32,
+    fQueue: Win32.Foundation.BOOL,
+    cRefreshStart: u64,
+    cBuffer: u32,
+    fUseSourceRate: Win32.Foundation.BOOL,
+    rateSource: UNSIGNED_RATIO,
+    cRefreshesPerFrame: u32,
+    eSampling: DWM_SOURCE_FRAME_SAMPLING,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mileffects/ns-mileffects-milmatrix3x2d
+[Pack(1)]
+struct MilMatrix3x2D {
+    S_11: f64,
+    S_12: f64,
+    S_21: f64,
+    S_22: f64,
+    DX: f64,
+    DY: f64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwmtransition_ownedwindow_target
+enum DWMTRANSITION_OWNEDWINDOW_TARGET: i32 {
+    DWMTRANSITION_OWNEDWINDOW_NULL = -1,
+    DWMTRANSITION_OWNEDWINDOW_REPOSITION = 0,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-gesture_type
+enum GESTURE_TYPE: i32 {
+    GT_PEN_TAP = 0,
+    GT_PEN_DOUBLETAP = 1,
+    GT_PEN_RIGHTTAP = 2,
+    GT_PEN_PRESSANDHOLD = 3,
+    GT_PEN_PRESSANDHOLDABORT = 4,
+    GT_TOUCH_TAP = 5,
+    GT_TOUCH_DOUBLETAP = 6,
+    GT_TOUCH_RIGHTTAP = 7,
+    GT_TOUCH_PRESSANDHOLD = 8,
+    GT_TOUCH_PRESSANDHOLDABORT = 9,
+    GT_TOUCH_PRESSANDTAP = 10,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_showcontact
+bitfield DWM_SHOWCONTACT: u32 {
+    [Bit(0)] DWMSC_DOWN: bool,
+    [Bit(1)] DWMSC_UP: bool,
+    [Bit(2)] DWMSC_DRAG: bool,
+    [Bit(3)] DWMSC_HOLD: bool,
+    [Bit(4)] DWMSC_PENBARREL: bool,
+    const DWMSC_NONE: DWM_SHOWCONTACT = {  },
+    const DWMSC_ALL: DWM_SHOWCONTACT = 0xffffffff,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dwmapi/ne-dwmapi-dwm_tab_window_requirements
+bitfield DWM_TAB_WINDOW_REQUIREMENTS: i32 {
+    [Bit(0)] DWMTWR_IMPLEMENTED_BY_SYSTEM: bool,
+    [Bit(1)] DWMTWR_WINDOW_RELATIONSHIP: bool,
+    [Bit(2)] DWMTWR_WINDOW_STYLES: bool,
+    [Bit(3)] DWMTWR_WINDOW_REGION: bool,
+    [Bit(4)] DWMTWR_WINDOW_DWM_ATTRIBUTES: bool,
+    [Bit(5)] DWMTWR_WINDOW_MARGINS: bool,
+    [Bit(6)] DWMTWR_TABBING_ENABLED: bool,
+    [Bit(7)] DWMTWR_USER_POLICY: bool,
+    [Bit(8)] DWMTWR_GROUP_POLICY: bool,
+    [Bit(9)] DWMTWR_APP_COMPAT: bool,
+    const DWMTWR_NONE: DWM_TAB_WINDOW_REQUIREMENTS = {  },
+}

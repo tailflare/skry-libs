@@ -1,0 +1,29 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.Search;
+
+/// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nn-structuredquerycondition-irichchunk
+[Iid("4fdef69c-dbc9-454e-9910-b34f3c64b510")]
+trait IRichChunk: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nf-structuredquerycondition-irichchunk-getdata
+    fn GetData(pFirstPos: ?*u32, pLength: ?*u32, ppsz: ?**utf16, pValue: ?*Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nn-structuredquerycondition-icondition
+[Iid("0fc988d4-c935-4b97-a973-46282ea175c8")]
+trait ICondition: Win32.System.Com.IPersistStream {
+    /// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nf-structuredquerycondition-icondition-getconditiontype
+    fn GetConditionType(pNodeType: *Win32.System.Search.Common.CONDITION_TYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nf-structuredquerycondition-icondition-getsubconditions
+    fn GetSubConditions(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nf-structuredquerycondition-icondition-getcomparisoninfo
+    fn GetComparisonInfo(ppszPropertyName: ?**utf16, pcop: ?*Win32.System.Search.Common.CONDITION_OPERATION, ppropvar: ?*Win32.System.Com.StructuredStorage.PROPVARIANT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nf-structuredquerycondition-icondition-getvaluetype
+    fn GetValueType(ppszValueTypeName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nf-structuredquerycondition-icondition-getvaluenormalization
+    fn GetValueNormalization(ppszNormalization: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nf-structuredquerycondition-icondition-getinputterms
+    fn GetInputTerms(ppPropertyTerm: ?**IRichChunk, ppOperationTerm: ?**IRichChunk, ppValueTerm: ?**IRichChunk) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/structuredquerycondition/nf-structuredquerycondition-icondition-clone
+    fn Clone(ppc: **ICondition) Win32.Foundation.HRESULT;
+}

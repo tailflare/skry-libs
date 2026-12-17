@@ -1,0 +1,979 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Graphics.DirectComposition;
+
+const COMPOSITIONOBJECT_READ: i32 = 1;
+const COMPOSITIONOBJECT_WRITE: i32 = 2;
+const DCOMPOSITION_MAX_WAITFORCOMPOSITORCLOCK_OBJECTS: u32 = 32;
+const COMPOSITION_STATS_MAX_TARGETS: u32 = 256;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositioncreatedevice
+[Export("dcomp.dll"), System] fn DCompositionCreateDevice(dxgiDevice: ?*Win32.Graphics.Dxgi.IDXGIDevice, iid: *Guid, dcompositionDevice: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositioncreatedevice2
+[Export("dcomp.dll"), System] fn DCompositionCreateDevice2(renderingDevice: ?*Win32.System.Com.IUnknown, iid: *Guid, dcompositionDevice: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositioncreatedevice3
+[Export("dcomp.dll"), System] fn DCompositionCreateDevice3(renderingDevice: ?*Win32.System.Com.IUnknown, iid: *Guid, dcompositionDevice: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositioncreatesurfacehandle
+[Export("dcomp.dll"), System] fn DCompositionCreateSurfaceHandle(desiredAccess: u32, securityAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, surfaceHandle: *Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositionattachmousewheeltohwnd
+[Export("dcomp.dll"), System] fn DCompositionAttachMouseWheelToHwnd(visual: *IDCompositionVisual, hwnd: Win32.Foundation.HWND, enable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositionattachmousedragtohwnd
+[Export("dcomp.dll"), System] fn DCompositionAttachMouseDragToHwnd(visual: *IDCompositionVisual, hwnd: Win32.Foundation.HWND, enable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositiongetframeid
+[Export("dcomp.dll"), System] fn DCompositionGetFrameId(frameIdType: COMPOSITION_FRAME_ID_TYPE, frameId: *u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositiongetstatistics
+[Export("dcomp.dll"), System] fn DCompositionGetStatistics(frameId: u64, frameStats: *COMPOSITION_FRAME_STATS, targetIdCount: u32, targetIds: ?*COMPOSITION_TARGET_ID, actualTargetIdCount: ?*u32) Win32.Foundation.HRESULT;
+[Export("dcomp.dll"), System] fn DCompositionGetTargetStatistics(frameId: u64, targetId: *COMPOSITION_TARGET_ID, targetStats: *COMPOSITION_TARGET_STATS) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositionboostcompositorclock
+[Export("dcomp.dll"), System] fn DCompositionBoostCompositorClock(enable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-dcompositionwaitforcompositorclock
+[Export("dcomp.dll"), System] fn DCompositionWaitForCompositorClock(count: u32, handles: ?*Win32.Foundation.HANDLE, timeoutInMs: u32) u32;
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ne-dcomptypes-dcomposition_bitmap_interpolation_mode
+enum DCOMPOSITION_BITMAP_INTERPOLATION_MODE: i32 {
+    DCOMPOSITION_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR = 0,
+    DCOMPOSITION_BITMAP_INTERPOLATION_MODE_LINEAR = 1,
+    DCOMPOSITION_BITMAP_INTERPOLATION_MODE_INHERIT = -1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ne-dcomptypes-dcomposition_border_mode
+enum DCOMPOSITION_BORDER_MODE: i32 {
+    DCOMPOSITION_BORDER_MODE_SOFT = 0,
+    DCOMPOSITION_BORDER_MODE_HARD = 1,
+    DCOMPOSITION_BORDER_MODE_INHERIT = -1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ne-dcomptypes-dcomposition_composite_mode
+enum DCOMPOSITION_COMPOSITE_MODE: i32 {
+    DCOMPOSITION_COMPOSITE_MODE_SOURCE_OVER = 0,
+    DCOMPOSITION_COMPOSITE_MODE_DESTINATION_INVERT = 1,
+    DCOMPOSITION_COMPOSITE_MODE_MIN_BLEND = 2,
+    DCOMPOSITION_COMPOSITE_MODE_INHERIT = -1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ne-dcomptypes-dcomposition_backface_visibility
+enum DCOMPOSITION_BACKFACE_VISIBILITY: i32 {
+    DCOMPOSITION_BACKFACE_VISIBILITY_VISIBLE = 0,
+    DCOMPOSITION_BACKFACE_VISIBILITY_HIDDEN = 1,
+    DCOMPOSITION_BACKFACE_VISIBILITY_INHERIT = -1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ne-dcomptypes-dcomposition_opacity_mode
+enum DCOMPOSITION_OPACITY_MODE: i32 {
+    DCOMPOSITION_OPACITY_MODE_LAYER = 0,
+    DCOMPOSITION_OPACITY_MODE_MULTIPLY = 1,
+    DCOMPOSITION_OPACITY_MODE_INHERIT = -1,
+}
+
+enum DCOMPOSITION_DEPTH_MODE: i32 {
+    DCOMPOSITION_DEPTH_MODE_TREE = 0,
+    DCOMPOSITION_DEPTH_MODE_SPATIAL = 1,
+    DCOMPOSITION_DEPTH_MODE_SORTED = 3,
+    DCOMPOSITION_DEPTH_MODE_INHERIT = -1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ns-dcomptypes-dcomposition_frame_statistics
+struct DCOMPOSITION_FRAME_STATISTICS {
+    lastFrameTime: i64,
+    currentCompositionRate: Win32.Graphics.Dxgi.Common.DXGI_RATIONAL,
+    currentTime: i64,
+    timeFrequency: i64,
+    nextEstimatedFrameTime: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ne-dcomptypes-composition_frame_id_type
+enum COMPOSITION_FRAME_ID_TYPE: i32 {
+    COMPOSITION_FRAME_ID_CREATED = 0,
+    COMPOSITION_FRAME_ID_CONFIRMED = 1,
+    COMPOSITION_FRAME_ID_COMPLETED = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ns-dcomptypes-composition_frame_stats
+struct COMPOSITION_FRAME_STATS {
+    startTime: u64,
+    targetTime: u64,
+    framePeriod: u64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ns-dcomptypes-composition_target_id
+struct COMPOSITION_TARGET_ID {
+    displayAdapterLuid: Win32.Foundation.LUID,
+    renderAdapterLuid: Win32.Foundation.LUID,
+    vidPnSourceId: u32,
+    vidPnTargetId: u32,
+    uniqueId: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ns-dcomptypes-composition_stats
+struct COMPOSITION_STATS {
+    presentCount: u32,
+    refreshCount: u32,
+    virtualRefreshCount: u32,
+    time: u64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomptypes/ns-dcomptypes-composition_target_stats
+struct COMPOSITION_TARGET_STATS {
+    outstandingPresents: u32,
+    presentTime: u64,
+    vblankDuration: u64,
+    presentedStats: COMPOSITION_STATS,
+    completedStats: COMPOSITION_STATS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcompanimation/nn-dcompanimation-idcompositionanimation
+[Iid("cbfd91d9-51b2-45e4-b3de-d19ccfb863c5")]
+trait IDCompositionAnimation: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dcompanimation/nf-dcompanimation-idcompositionanimation-reset
+    fn Reset() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcompanimation/nf-dcompanimation-idcompositionanimation-setabsolutebegintime
+    fn SetAbsoluteBeginTime(beginTime: i64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcompanimation/nf-dcompanimation-idcompositionanimation-addcubic
+    fn AddCubic(beginOffset: f64, constantCoefficient: f32, linearCoefficient: f32, quadraticCoefficient: f32, cubicCoefficient: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcompanimation/nf-dcompanimation-idcompositionanimation-addsinusoidal
+    fn AddSinusoidal(beginOffset: f64, bias: f32, amplitude: f32, frequency: f32, phase: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcompanimation/nf-dcompanimation-idcompositionanimation-addrepeat
+    fn AddRepeat(beginOffset: f64, durationToRepeat: f64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcompanimation/nf-dcompanimation-idcompositionanimation-end
+    fn End(endOffset: f64, endValue: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondevice
+[Iid("c37ea93a-e7aa-450d-b16f-9746cb0407f3")]
+trait IDCompositionDevice: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-commit
+    fn Commit() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-waitforcommitcompletion
+    fn WaitForCommitCompletion() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-getframestatistics
+    fn GetFrameStatistics(statistics: *DCOMPOSITION_FRAME_STATISTICS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtargetforhwnd
+    fn CreateTargetForHwnd(hwnd: Win32.Foundation.HWND, topmost: Win32.Foundation.BOOL, target: **IDCompositionTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createvisual
+    fn CreateVisual(visual: **IDCompositionVisual) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createsurface
+    fn CreateSurface(width: u32, height: u32, pixelFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, alphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE, surface: **IDCompositionSurface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createvirtualsurface
+    fn CreateVirtualSurface(initialWidth: u32, initialHeight: u32, pixelFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, alphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE, virtualSurface: **IDCompositionVirtualSurface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createsurfacefromhandle
+    fn CreateSurfaceFromHandle(handle: Win32.Foundation.HANDLE, surface: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createsurfacefromhwnd
+    fn CreateSurfaceFromHwnd(hwnd: Win32.Foundation.HWND, surface: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtranslatetransform
+    fn CreateTranslateTransform(translateTransform: **IDCompositionTranslateTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createscaletransform
+    fn CreateScaleTransform(scaleTransform: **IDCompositionScaleTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createrotatetransform
+    fn CreateRotateTransform(rotateTransform: **IDCompositionRotateTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createskewtransform
+    fn CreateSkewTransform(skewTransform: **IDCompositionSkewTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-creatematrixtransform
+    fn CreateMatrixTransform(matrixTransform: **IDCompositionMatrixTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtransformgroup
+    fn CreateTransformGroup(transforms: **IDCompositionTransform, elements: u32, transformGroup: **IDCompositionTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtranslatetransform3d
+    fn CreateTranslateTransform3D(translateTransform3D: **IDCompositionTranslateTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createscaletransform3d
+    fn CreateScaleTransform3D(scaleTransform3D: **IDCompositionScaleTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createrotatetransform3d
+    fn CreateRotateTransform3D(rotateTransform3D: **IDCompositionRotateTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-creatematrixtransform3d
+    fn CreateMatrixTransform3D(matrixTransform3D: **IDCompositionMatrixTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createtransform3dgroup
+    fn CreateTransform3DGroup(transforms3D: **IDCompositionTransform3D, elements: u32, transform3DGroup: **IDCompositionTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createeffectgroup
+    fn CreateEffectGroup(effectGroup: **IDCompositionEffectGroup) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createrectangleclip
+    fn CreateRectangleClip(clip: **IDCompositionRectangleClip) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-createanimation
+    fn CreateAnimation(animation: **IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice-checkdevicestate
+    fn CheckDeviceState(pfValid: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontarget
+[Iid("eacdd04c-117e-4e17-88f4-d1b12b0e3d89")]
+trait IDCompositionTarget: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontarget-setroot
+    fn SetRoot(visual: ?*IDCompositionVisual) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvisual
+[Iid("4d93059d-097b-4651-9a60-f0f25116e2f3")]
+trait IDCompositionVisual: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setoffsetx(idcompositionanimation)
+    fn SetOffsetX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setoffsetx(idcompositionanimation)
+    fn SetOffsetX2(offsetX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setoffsety(idcompositionanimation)
+    fn SetOffsetY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setoffsety(idcompositionanimation)
+    fn SetOffsetY2(offsetY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-settransform(constd2d_matrix_3x2_f_)
+    fn SetTransform(transform: ?*IDCompositionTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-settransform(constd2d_matrix_3x2_f_)
+    fn SetTransform2(matrix: *Win32.Graphics.Direct2D.Common.D2D_MATRIX_3X2_F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-settransformparent
+    fn SetTransformParent(visual: ?*IDCompositionVisual) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-seteffect
+    fn SetEffect(effect: ?*IDCompositionEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setbitmapinterpolationmode
+    fn SetBitmapInterpolationMode(interpolationMode: DCOMPOSITION_BITMAP_INTERPOLATION_MODE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setbordermode
+    fn SetBorderMode(borderMode: DCOMPOSITION_BORDER_MODE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setclip(constd2d_rect_f_)
+    fn SetClip(clip: ?*IDCompositionClip) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setclip(constd2d_rect_f_)
+    fn SetClip2(rect: *Win32.Graphics.Direct2D.Common.D2D_RECT_F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setcontent
+    fn SetContent(content: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-addvisual
+    fn AddVisual(visual: *IDCompositionVisual, insertAbove: Win32.Foundation.BOOL, referenceVisual: ?*IDCompositionVisual) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-removevisual
+    fn RemoveVisual(visual: *IDCompositionVisual) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-removeallvisuals
+    fn RemoveAllVisuals() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual-setcompositemode
+    fn SetCompositeMode(compositeMode: DCOMPOSITION_COMPOSITE_MODE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositioneffect
+[Iid("ec81b08f-bfcb-4e8d-b193-a915587999e8")]
+trait IDCompositionEffect: Win32.System.Com.IUnknown {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontransform3d
+[Iid("71185722-246b-41f2-aad1-0443f7f4bfc2")]
+trait IDCompositionTransform3D: IDCompositionEffect {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontransform
+[Iid("fd55faa7-37e0-4c20-95d2-9be45bc33f55")]
+trait IDCompositionTransform: IDCompositionTransform3D {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontranslatetransform
+[Iid("06791122-c6f0-417d-8323-269e987f5954")]
+trait IDCompositionTranslateTransform: IDCompositionTransform {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform-setoffsetx(idcompositionanimation)
+    fn SetOffsetX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform-setoffsetx(idcompositionanimation)
+    fn SetOffsetX2(offsetX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform-setoffsety(float)
+    fn SetOffsetY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform-setoffsety(float)
+    fn SetOffsetY2(offsetY: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionscaletransform
+[Iid("71fde914-40ef-45ef-bd51-68b037c339f9")]
+trait IDCompositionScaleTransform: IDCompositionTransform {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform-setscalex(float)
+    fn SetScaleX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform-setscalex(float)
+    fn SetScaleX2(scaleX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform-setscaley(float)
+    fn SetScaleY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform-setscaley(float)
+    fn SetScaleY2(scaleY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform-setcenterx(idcompositionanimation)
+    fn SetCenterX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform-setcenterx(idcompositionanimation)
+    fn SetCenterX2(centerX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform-setcentery(idcompositionanimation)
+    fn SetCenterY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform-setcentery(idcompositionanimation)
+    fn SetCenterY2(centerY: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionrotatetransform
+[Iid("641ed83c-ae96-46c5-90dc-32774cc5c6d5")]
+trait IDCompositionRotateTransform: IDCompositionTransform {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform-setangle(idcompositionanimation)
+    fn SetAngle(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform-setangle(idcompositionanimation)
+    fn SetAngle2(angle: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform-setcenterx(idcompositionanimation)
+    fn SetCenterX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform-setcenterx(idcompositionanimation)
+    fn SetCenterX2(centerX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform-setcentery(float)
+    fn SetCenterY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform-setcentery(float)
+    fn SetCenterY2(centerY: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionskewtransform
+[Iid("e57aa735-dcdb-4c72-9c61-0591f58889ee")]
+trait IDCompositionSkewTransform: IDCompositionTransform {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionskewtransform-setanglex(float)
+    fn SetAngleX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionskewtransform-setanglex(float)
+    fn SetAngleX2(angleX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionskewtransform-setangley(idcompositionanimation)
+    fn SetAngleY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionskewtransform-setangley(idcompositionanimation)
+    fn SetAngleY2(angleY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionskewtransform-setcenterx(idcompositionanimation)
+    fn SetCenterX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionskewtransform-setcenterx(idcompositionanimation)
+    fn SetCenterX2(centerX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionskewtransform-setcentery(idcompositionanimation)
+    fn SetCenterY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionskewtransform-setcentery(idcompositionanimation)
+    fn SetCenterY2(centerY: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionmatrixtransform
+[Iid("16cdff07-c503-419c-83f2-0965c7af1fa6")]
+trait IDCompositionMatrixTransform: IDCompositionTransform {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionmatrixtransform-setmatrix
+    fn SetMatrix(matrix: *Win32.Graphics.Direct2D.Common.D2D_MATRIX_3X2_F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionmatrixtransform-setmatrixelement(int_int_idcompositionanimation)
+    fn SetMatrixElement(row: i32, column: i32, animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionmatrixtransform-setmatrixelement(int_int_idcompositionanimation)
+    fn SetMatrixElement2(row: i32, column: i32, value: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositioneffectgroup
+[Iid("a7929a74-e6b2-4bd6-8b95-4040119ca34d")]
+trait IDCompositionEffectGroup: IDCompositionEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioneffectgroup-setopacity(idcompositionanimation)
+    fn SetOpacity(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioneffectgroup-setopacity(idcompositionanimation)
+    fn SetOpacity2(opacity: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioneffectgroup-settransform3d
+    fn SetTransform3D(transform3D: ?*IDCompositionTransform3D) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontranslatetransform3d
+[Iid("91636d4b-9ba1-4532-aaf7-e3344994d788")]
+trait IDCompositionTranslateTransform3D: IDCompositionTransform3D {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform3d-setoffsetx(idcompositionanimation)
+    fn SetOffsetX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform3d-setoffsetx(idcompositionanimation)
+    fn SetOffsetX2(offsetX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform3d-setoffsety(idcompositionanimation)
+    fn SetOffsetY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform3d-setoffsety(idcompositionanimation)
+    fn SetOffsetY2(offsetY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform3d-setoffsetz(float)
+    fn SetOffsetZ(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontranslatetransform3d-setoffsetz(float)
+    fn SetOffsetZ2(offsetZ: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionscaletransform3d
+[Iid("2a9e9ead-364b-4b15-a7c4-a1997f78b389")]
+trait IDCompositionScaleTransform3D: IDCompositionTransform3D {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setscalex(idcompositionanimation)
+    fn SetScaleX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setscalex(idcompositionanimation)
+    fn SetScaleX2(scaleX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setscaley(float)
+    fn SetScaleY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setscaley(float)
+    fn SetScaleY2(scaleY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setscalez(idcompositionanimation)
+    fn SetScaleZ(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setscalez(idcompositionanimation)
+    fn SetScaleZ2(scaleZ: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setcenterx(float)
+    fn SetCenterX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setcenterx(float)
+    fn SetCenterX2(centerX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setcentery(idcompositionanimation)
+    fn SetCenterY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setcentery(idcompositionanimation)
+    fn SetCenterY2(centerY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setcenterz(idcompositionanimation)
+    fn SetCenterZ(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionscaletransform3d-setcenterz(idcompositionanimation)
+    fn SetCenterZ2(centerZ: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionrotatetransform3d
+[Iid("d8f5b23f-d429-4a91-b55a-d2f45fd75b18")]
+trait IDCompositionRotateTransform3D: IDCompositionTransform3D {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setangle(idcompositionanimation)
+    fn SetAngle(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setangle(idcompositionanimation)
+    fn SetAngle2(angle: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setaxisx(float)
+    fn SetAxisX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setaxisx(float)
+    fn SetAxisX2(axisX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setaxisy(float)
+    fn SetAxisY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setaxisy(float)
+    fn SetAxisY2(axisY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setaxisz(float)
+    fn SetAxisZ(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setaxisz(float)
+    fn SetAxisZ2(axisZ: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setcenterx(idcompositionanimation)
+    fn SetCenterX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setcenterx(idcompositionanimation)
+    fn SetCenterX2(centerX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setcentery(idcompositionanimation)
+    fn SetCenterY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setcentery(idcompositionanimation)
+    fn SetCenterY2(centerY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setcenterz(idcompositionanimation)
+    fn SetCenterZ(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrotatetransform3d-setcenterz(idcompositionanimation)
+    fn SetCenterZ2(centerZ: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionmatrixtransform3d
+[Iid("4b3363f0-643b-41b7-b6e0-ccf22d34467c")]
+trait IDCompositionMatrixTransform3D: IDCompositionTransform3D {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionmatrixtransform3d-setmatrix
+    fn SetMatrix(matrix: *Win32.Graphics.Direct3D.D3DMATRIX) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionmatrixtransform3d-setmatrixelement(int_int_idcompositionanimation)
+    fn SetMatrixElement(row: i32, column: i32, animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionmatrixtransform3d-setmatrixelement(int_int_idcompositionanimation)
+    fn SetMatrixElement2(row: i32, column: i32, value: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionclip
+[Iid("64ac3703-9d3f-45ec-a109-7cac0e7a13a7")]
+trait IDCompositionClip: Win32.System.Com.IUnknown {
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionrectangleclip
+[Iid("9842ad7d-d9cf-4908-aed7-48b51da5e7c2")]
+trait IDCompositionRectangleClip: IDCompositionClip {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setleft(float)
+    fn SetLeft(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setleft(float)
+    fn SetLeft2(left: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-settop(float)
+    fn SetTop(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-settop(float)
+    fn SetTop2(top: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setright(idcompositionanimation)
+    fn SetRight(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setright(idcompositionanimation)
+    fn SetRight2(right: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setbottom(float)
+    fn SetBottom(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionrectangleclip-setbottom(float)
+    fn SetBottom2(bottom: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settopleftradiusx
+    fn SetTopLeftRadiusX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settopleftradiusx
+    fn SetTopLeftRadiusX2(radius: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settopleftradiusy
+    fn SetTopLeftRadiusY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settopleftradiusy
+    fn SetTopLeftRadiusY2(radius: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settoprightradiusx
+    fn SetTopRightRadiusX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settoprightradiusx
+    fn SetTopRightRadiusX2(radius: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settoprightradiusy
+    fn SetTopRightRadiusY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-settoprightradiusy
+    fn SetTopRightRadiusY2(radius: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomleftradiusx
+    fn SetBottomLeftRadiusX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomleftradiusx
+    fn SetBottomLeftRadiusX2(radius: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomleftradiusy
+    fn SetBottomLeftRadiusY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomleftradiusy
+    fn SetBottomLeftRadiusY2(radius: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomrightradiusx
+    fn SetBottomRightRadiusX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomrightradiusx
+    fn SetBottomRightRadiusX2(radius: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomrightradiusy
+    fn SetBottomRightRadiusY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/directcomp/idcompositionrectangleclip-setbottomrightradiusy
+    fn SetBottomRightRadiusY2(radius: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionsurface
+[Iid("bb8a4953-2c99-4f5a-96f5-4819027fa3ac")]
+trait IDCompositionSurface: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-begindraw
+    fn BeginDraw(updateRect: ?*Win32.Foundation.RECT, iid: *Guid, updateObject: **void, updateOffset: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-enddraw
+    fn EndDraw() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-suspenddraw
+    fn SuspendDraw() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-resumedraw
+    fn ResumeDraw() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurface-scroll
+    fn Scroll(scrollRect: ?*Win32.Foundation.RECT, clipRect: ?*Win32.Foundation.RECT, offsetX: i32, offsetY: i32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvirtualsurface
+[Iid("ae471c51-5f53-4a24-8d3e-d0c39c30b3f0")]
+trait IDCompositionVirtualSurface: IDCompositionSurface {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvirtualsurface-resize
+    fn Resize(width: u32, height: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvirtualsurface-trim
+    fn Trim(rectangles: ?*Win32.Foundation.RECT, count: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondevice2
+[Iid("75f6468d-1b8e-447c-9bc6-75fea80b5b25")]
+trait IDCompositionDevice2: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-commit
+    fn Commit() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-waitforcommitcompletion
+    fn WaitForCommitCompletion() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-getframestatistics
+    fn GetFrameStatistics(statistics: *DCOMPOSITION_FRAME_STATISTICS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createvisual
+    fn CreateVisual(visual: **IDCompositionVisual2) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createsurfacefactory
+    fn CreateSurfaceFactory(renderingDevice: *Win32.System.Com.IUnknown, surfaceFactory: **IDCompositionSurfaceFactory) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createsurface
+    fn CreateSurface(width: u32, height: u32, pixelFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, alphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE, surface: **IDCompositionSurface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createvirtualsurface
+    fn CreateVirtualSurface(initialWidth: u32, initialHeight: u32, pixelFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, alphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE, virtualSurface: **IDCompositionVirtualSurface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createtranslatetransform
+    fn CreateTranslateTransform(translateTransform: **IDCompositionTranslateTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createscaletransform
+    fn CreateScaleTransform(scaleTransform: **IDCompositionScaleTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createrotatetransform
+    fn CreateRotateTransform(rotateTransform: **IDCompositionRotateTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createskewtransform
+    fn CreateSkewTransform(skewTransform: **IDCompositionSkewTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-creatematrixtransform
+    fn CreateMatrixTransform(matrixTransform: **IDCompositionMatrixTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createtransformgroup
+    fn CreateTransformGroup(transforms: **IDCompositionTransform, elements: u32, transformGroup: **IDCompositionTransform) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createtranslatetransform3d
+    fn CreateTranslateTransform3D(translateTransform3D: **IDCompositionTranslateTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createscaletransform3d
+    fn CreateScaleTransform3D(scaleTransform3D: **IDCompositionScaleTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createrotatetransform3d
+    fn CreateRotateTransform3D(rotateTransform3D: **IDCompositionRotateTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-creatematrixtransform3d
+    fn CreateMatrixTransform3D(matrixTransform3D: **IDCompositionMatrixTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createtransform3dgroup
+    fn CreateTransform3DGroup(transforms3D: **IDCompositionTransform3D, elements: u32, transform3DGroup: **IDCompositionTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createeffectgroup
+    fn CreateEffectGroup(effectGroup: **IDCompositionEffectGroup) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createrectangleclip
+    fn CreateRectangleClip(clip: **IDCompositionRectangleClip) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice2-createanimation
+    fn CreateAnimation(animation: **IDCompositionAnimation) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondesktopdevice
+[Iid("5f4633fe-1e08-4cb8-8c75-ce24333f5602")]
+trait IDCompositionDesktopDevice: IDCompositionDevice2 {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondesktopdevice-createtargetforhwnd
+    fn CreateTargetForHwnd(hwnd: Win32.Foundation.HWND, topmost: Win32.Foundation.BOOL, target: **IDCompositionTarget) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondesktopdevice-createsurfacefromhandle
+    fn CreateSurfaceFromHandle(handle: Win32.Foundation.HANDLE, surface: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondesktopdevice-createsurfacefromhwnd
+    fn CreateSurfaceFromHwnd(hwnd: Win32.Foundation.HWND, surface: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondevicedebug
+[Iid("a1a3c64a-224f-4a81-9773-4f03a89d3c6c")]
+trait IDCompositionDeviceDebug: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevicedebug-enabledebugcounters
+    fn EnableDebugCounters() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevicedebug-disabledebugcounters
+    fn DisableDebugCounters() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionsurfacefactory
+[Iid("e334bc12-3937-4e02-85eb-fcf4eb30d2c8")]
+trait IDCompositionSurfaceFactory: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurfacefactory-createsurface
+    fn CreateSurface(width: u32, height: u32, pixelFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, alphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE, surface: **IDCompositionSurface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsurfacefactory-createvirtualsurface
+    fn CreateVirtualSurface(initialWidth: u32, initialHeight: u32, pixelFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, alphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE, virtualSurface: **IDCompositionVirtualSurface) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvisual2
+[Iid("e8de1639-4331-4b26-bc5f-6a321d347a85")]
+trait IDCompositionVisual2: IDCompositionVisual {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual2-setopacitymode
+    fn SetOpacityMode(mode: DCOMPOSITION_OPACITY_MODE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual2-setbackfacevisibility
+    fn SetBackFaceVisibility(visibility: DCOMPOSITION_BACKFACE_VISIBILITY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvisualdebug
+[Iid("fed2b808-5eb4-43a0-aea3-35f65280f91b")]
+trait IDCompositionVisualDebug: IDCompositionVisual2 {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisualdebug-enableheatmap
+    fn EnableHeatMap(color: *Win32.Graphics.Direct2D.Common.D2D1_COLOR_F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisualdebug-disableheatmap
+    fn DisableHeatMap() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisualdebug-enableredrawregions
+    fn EnableRedrawRegions() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisualdebug-disableredrawregions
+    fn DisableRedrawRegions() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionvisual3
+[Iid("2775f462-b6c1-4015-b0be-b3e7d6a4976d")]
+trait IDCompositionVisual3: IDCompositionVisualDebug {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setdepthmode
+    fn SetDepthMode(mode: DCOMPOSITION_DEPTH_MODE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setoffsetz(float)
+    fn SetOffsetZ(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setoffsetz(float)
+    fn SetOffsetZ2(offsetZ: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setopacity(idcompositionanimation)
+    fn SetOpacity(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setopacity(idcompositionanimation)
+    fn SetOpacity2(opacity: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-settransform(constd2d_matrix_4x4_f_)
+    fn SetTransform3(transform: ?*IDCompositionTransform3D) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-settransform(constd2d_matrix_4x4_f_)
+    fn SetTransform4(matrix: *Win32.Graphics.Direct2D.Common.D2D_MATRIX_4X4_F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionvisual3-setvisible
+    fn SetVisible(visible: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiondevice3
+[Iid("0987cb06-f916-48bf-8d35-ce7641781bd9")]
+trait IDCompositionDevice3: IDCompositionDevice2 {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-creategaussianblureffect
+    fn CreateGaussianBlurEffect(gaussianBlurEffect: **IDCompositionGaussianBlurEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createbrightnesseffect
+    fn CreateBrightnessEffect(brightnessEffect: **IDCompositionBrightnessEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createcolormatrixeffect
+    fn CreateColorMatrixEffect(colorMatrixEffect: **IDCompositionColorMatrixEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createshadoweffect
+    fn CreateShadowEffect(shadowEffect: **IDCompositionShadowEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createhuerotationeffect
+    fn CreateHueRotationEffect(hueRotationEffect: **IDCompositionHueRotationEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createsaturationeffect
+    fn CreateSaturationEffect(saturationEffect: **IDCompositionSaturationEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createturbulenceeffect
+    fn CreateTurbulenceEffect(turbulenceEffect: **IDCompositionTurbulenceEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createlineartransfereffect
+    fn CreateLinearTransferEffect(linearTransferEffect: **IDCompositionLinearTransferEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createtabletransfereffect
+    fn CreateTableTransferEffect(tableTransferEffect: **IDCompositionTableTransferEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createcompositeeffect
+    fn CreateCompositeEffect(compositeEffect: **IDCompositionCompositeEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createblendeffect
+    fn CreateBlendEffect(blendEffect: **IDCompositionBlendEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createarithmeticcompositeeffect
+    fn CreateArithmeticCompositeEffect(arithmeticCompositeEffect: **IDCompositionArithmeticCompositeEffect) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiondevice3-createaffinetransform2deffect
+    fn CreateAffineTransform2DEffect(affineTransform2dEffect: **IDCompositionAffineTransform2DEffect) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionfiltereffect
+[Iid("30c421d5-8cb2-4e9f-b133-37be270d4ac2")]
+trait IDCompositionFilterEffect: IDCompositionEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionfiltereffect-setinput
+    fn SetInput(index: u32, input: ?*Win32.System.Com.IUnknown, flags: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiongaussianblureffect
+[Iid("45d4d0b7-1bd4-454e-8894-2bfa68443033")]
+trait IDCompositionGaussianBlurEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiongaussianblureffect-setstandarddeviation(float)
+    fn SetStandardDeviation(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiongaussianblureffect-setstandarddeviation(float)
+    fn SetStandardDeviation2(amount: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiongaussianblureffect-setbordermode
+    fn SetBorderMode(mode: Win32.Graphics.Direct2D.Common.D2D1_BORDER_MODE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionbrightnesseffect
+[Iid("6027496e-cb3a-49ab-934f-d798da4f7da6")]
+trait IDCompositionBrightnessEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setwhitepoint
+    fn SetWhitePoint(whitePoint: *Win32.Graphics.Direct2D.Common.D2D_VECTOR_2F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setblackpoint
+    fn SetBlackPoint(blackPoint: *Win32.Graphics.Direct2D.Common.D2D_VECTOR_2F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setwhitepointx(float)
+    fn SetWhitePointX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setwhitepointx(float)
+    fn SetWhitePointX2(whitePointX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setwhitepointy(idcompositionanimation)
+    fn SetWhitePointY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setwhitepointy(idcompositionanimation)
+    fn SetWhitePointY2(whitePointY: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setblackpointx(idcompositionanimation)
+    fn SetBlackPointX(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setblackpointx(idcompositionanimation)
+    fn SetBlackPointX2(blackPointX: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setblackpointy(float)
+    fn SetBlackPointY(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionbrightnesseffect-setblackpointy(float)
+    fn SetBlackPointY2(blackPointY: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositioncolormatrixeffect
+[Iid("c1170a22-3ce2-4966-90d4-55408bfc84c4")]
+trait IDCompositionColorMatrixEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioncolormatrixeffect-setmatrix
+    fn SetMatrix(matrix: *Win32.Graphics.Direct2D.Common.D2D_MATRIX_5X4_F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioncolormatrixeffect-setmatrixelement(int_int_float)
+    fn SetMatrixElement(row: i32, column: i32, animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioncolormatrixeffect-setmatrixelement(int_int_float)
+    fn SetMatrixElement2(row: i32, column: i32, value: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioncolormatrixeffect-setalphamode
+    fn SetAlphaMode(mode: Win32.Graphics.Direct2D.Common.D2D1_COLORMATRIX_ALPHA_MODE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioncolormatrixeffect-setclampoutput
+    fn SetClampOutput(clamp: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionshadoweffect
+[Iid("4ad18ac0-cfd2-4c2f-bb62-96e54fdb6879")]
+trait IDCompositionShadowEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setstandarddeviation(float)
+    fn SetStandardDeviation(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setstandarddeviation(float)
+    fn SetStandardDeviation2(amount: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setcolor
+    fn SetColor(color: *Win32.Graphics.Direct2D.Common.D2D_VECTOR_4F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setred(float)
+    fn SetRed(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setred(float)
+    fn SetRed2(amount: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setgreen(float)
+    fn SetGreen(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setgreen(float)
+    fn SetGreen2(amount: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setblue(idcompositionanimation)
+    fn SetBlue(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setblue(idcompositionanimation)
+    fn SetBlue2(amount: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setalpha(idcompositionanimation)
+    fn SetAlpha(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionshadoweffect-setalpha(idcompositionanimation)
+    fn SetAlpha2(amount: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionhuerotationeffect
+[Iid("6db9f920-0770-4781-b0c6-381912f9d167")]
+trait IDCompositionHueRotationEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionhuerotationeffect-setangle(float)
+    fn SetAngle(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionhuerotationeffect-setangle(float)
+    fn SetAngle2(amountDegrees: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionsaturationeffect
+[Iid("a08debda-3258-4fa4-9f16-9174d3fe93b1")]
+trait IDCompositionSaturationEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsaturationeffect-setsaturation(float)
+    fn SetSaturation(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionsaturationeffect-setsaturation(float)
+    fn SetSaturation2(ratio: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionturbulenceeffect
+[Iid("a6a55bda-c09c-49f3-9193-a41922c89715")]
+trait IDCompositionTurbulenceEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionturbulenceeffect-setoffset
+    fn SetOffset(offset: *Win32.Graphics.Direct2D.Common.D2D_VECTOR_2F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionturbulenceeffect-setbasefrequency
+    fn SetBaseFrequency(frequency: *Win32.Graphics.Direct2D.Common.D2D_VECTOR_2F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionturbulenceeffect-setsize
+    fn SetSize(size: *Win32.Graphics.Direct2D.Common.D2D_VECTOR_2F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionturbulenceeffect-setnumoctaves
+    fn SetNumOctaves(numOctaves: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionturbulenceeffect-setseed
+    fn SetSeed(seed: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionturbulenceeffect-setnoise
+    fn SetNoise(noise: Win32.Graphics.Direct2D.Common.D2D1_TURBULENCE_NOISE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionturbulenceeffect-setstitchable
+    fn SetStitchable(stitchable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionlineartransfereffect
+[Iid("4305ee5b-c4a0-4c88-9385-67124e017683")]
+trait IDCompositionLinearTransferEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setredyintercept(float)
+    fn SetRedYIntercept(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setredyintercept(float)
+    fn SetRedYIntercept2(redYIntercept: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setredslope(float)
+    fn SetRedSlope(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setredslope(float)
+    fn SetRedSlope2(redSlope: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setreddisable
+    fn SetRedDisable(redDisable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setgreenyintercept(idcompositionanimation)
+    fn SetGreenYIntercept(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setgreenyintercept(idcompositionanimation)
+    fn SetGreenYIntercept2(greenYIntercept: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setgreenslope(float)
+    fn SetGreenSlope(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setgreenslope(float)
+    fn SetGreenSlope2(greenSlope: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setgreendisable
+    fn SetGreenDisable(greenDisable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setblueyintercept(idcompositionanimation)
+    fn SetBlueYIntercept(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setblueyintercept(idcompositionanimation)
+    fn SetBlueYIntercept2(blueYIntercept: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setblueslope(float)
+    fn SetBlueSlope(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setblueslope(float)
+    fn SetBlueSlope2(blueSlope: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setbluedisable
+    fn SetBlueDisable(blueDisable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setalphayintercept(float)
+    fn SetAlphaYIntercept(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setalphayintercept(float)
+    fn SetAlphaYIntercept2(alphaYIntercept: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setalphaslope(float)
+    fn SetAlphaSlope(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setalphaslope(float)
+    fn SetAlphaSlope2(alphaSlope: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setalphadisable
+    fn SetAlphaDisable(alphaDisable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionlineartransfereffect-setclampoutput
+    fn SetClampOutput(clampOutput: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositiontabletransfereffect
+[Iid("9b7e82e2-69c5-4eb4-a5f5-a7033f5132cd")]
+trait IDCompositionTableTransferEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setredtable
+    fn SetRedTable(tableValues: *f32, count: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setgreentable
+    fn SetGreenTable(tableValues: *f32, count: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setbluetable
+    fn SetBlueTable(tableValues: *f32, count: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setalphatable
+    fn SetAlphaTable(tableValues: *f32, count: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setreddisable
+    fn SetRedDisable(redDisable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setgreendisable
+    fn SetGreenDisable(greenDisable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setbluedisable
+    fn SetBlueDisable(blueDisable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setalphadisable
+    fn SetAlphaDisable(alphaDisable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setclampoutput
+    fn SetClampOutput(clampOutput: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setredtablevalue(uint_idcompositionanimation)
+    fn SetRedTableValue(index: u32, animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setredtablevalue(uint_idcompositionanimation)
+    fn SetRedTableValue2(index: u32, value: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setgreentablevalue(uint_idcompositionanimation)
+    fn SetGreenTableValue(index: u32, animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setgreentablevalue(uint_idcompositionanimation)
+    fn SetGreenTableValue2(index: u32, value: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setbluetablevalue(uint_idcompositionanimation)
+    fn SetBlueTableValue(index: u32, animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setbluetablevalue(uint_idcompositionanimation)
+    fn SetBlueTableValue2(index: u32, value: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setalphatablevalue(uint_idcompositionanimation)
+    fn SetAlphaTableValue(index: u32, animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositiontabletransfereffect-setalphatablevalue(uint_idcompositionanimation)
+    fn SetAlphaTableValue2(index: u32, value: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositioncompositeeffect
+[Iid("576616c0-a231-494d-a38d-00fd5ec4db46")]
+trait IDCompositionCompositeEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositioncompositeeffect-setmode
+    fn SetMode(mode: Win32.Graphics.Direct2D.Common.D2D1_COMPOSITE_MODE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionblendeffect
+[Iid("33ecdc0a-578a-4a11-9c14-0cb90517f9c5")]
+trait IDCompositionBlendEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionblendeffect-setmode
+    fn SetMode(mode: Win32.Graphics.Direct2D.Common.D2D1_BLEND_MODE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionarithmeticcompositeeffect
+[Iid("3b67dfa8-e3dd-4e61-b640-46c2f3d739dc")]
+trait IDCompositionArithmeticCompositeEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficients
+    fn SetCoefficients(coefficients: *Win32.Graphics.Direct2D.Common.D2D_VECTOR_4F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setclampoutput
+    fn SetClampOutput(clampoutput: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficient1(float)
+    fn SetCoefficient1(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficient1(float)
+    fn SetCoefficient12(Coeffcient1: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficient2(idcompositionanimation)
+    fn SetCoefficient2(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficient2(idcompositionanimation)
+    fn SetCoefficient22(Coefficient2: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficient3(float)
+    fn SetCoefficient3(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficient3(float)
+    fn SetCoefficient32(Coefficient3: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficient4(float)
+    fn SetCoefficient4(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionarithmeticcompositeeffect-setcoefficient4(float)
+    fn SetCoefficient42(Coefficient4: f32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dcomp/nn-dcomp-idcompositionaffinetransform2deffect
+[Iid("0b74b9e8-cdd6-492f-bbbc-5ed32157026d")]
+trait IDCompositionAffineTransform2DEffect: IDCompositionFilterEffect {
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionaffinetransform2deffect-setinterpolationmode
+    fn SetInterpolationMode(interpolationMode: Win32.Graphics.Direct2D.Common.D2D1_2DAFFINETRANSFORM_INTERPOLATION_MODE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionaffinetransform2deffect-setbordermode
+    fn SetBorderMode(borderMode: Win32.Graphics.Direct2D.Common.D2D1_BORDER_MODE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionaffinetransform2deffect-settransformmatrix
+    fn SetTransformMatrix(transformMatrix: *Win32.Graphics.Direct2D.Common.D2D_MATRIX_3X2_F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionaffinetransform2deffect-settransformmatrixelement(int_int_idcompositionanimation)
+    fn SetTransformMatrixElement(row: i32, column: i32, animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionaffinetransform2deffect-settransformmatrixelement(int_int_idcompositionanimation)
+    fn SetTransformMatrixElement2(row: i32, column: i32, value: f32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionaffinetransform2deffect-setsharpness(float)
+    fn SetSharpness(animation: *IDCompositionAnimation) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dcomp/nf-dcomp-idcompositionaffinetransform2deffect-setsharpness(float)
+    fn SetSharpness2(sharpness: f32) Win32.Foundation.HRESULT;
+}
+
+struct DCompositionInkTrailPoint {
+    x: f32,
+    y: f32,
+    radius: f32,
+}
+
+[Iid("c2448e9b-547d-4057-8cf5-8144ede1c2da")]
+trait IDCompositionDelegatedInkTrail: Win32.System.Com.IUnknown {
+    fn AddTrailPoints(inkPoints: *DCompositionInkTrailPoint, inkPointsCount: u32, generationId: *u32) Win32.Foundation.HRESULT;
+    fn AddTrailPointsWithPrediction(inkPoints: *DCompositionInkTrailPoint, inkPointsCount: u32, predictedInkPoints: *DCompositionInkTrailPoint, predictedInkPointsCount: u32, generationId: *u32) Win32.Foundation.HRESULT;
+    fn RemoveTrailPoints(generationId: u32) Win32.Foundation.HRESULT;
+    fn StartNewTrail(color: *Win32.Graphics.Direct2D.Common.D2D1_COLOR_F) Win32.Foundation.HRESULT;
+}
+
+[Iid("df0c7cec-cdeb-4d4a-b91c-721bf22f4e6c")]
+trait IDCompositionInkTrailDevice: Win32.System.Com.IUnknown {
+    fn CreateDelegatedInkTrail(inkTrail: **IDCompositionDelegatedInkTrail) Win32.Foundation.HRESULT;
+    fn CreateDelegatedInkTrailForSwapChain(swapChain: *Win32.System.Com.IUnknown, inkTrail: **IDCompositionDelegatedInkTrail) Win32.Foundation.HRESULT;
+}
+
+[Iid("929bb1aa-725f-433b-abd7-273075a835f2")]
+trait IDCompositionTexture: Win32.System.Com.IUnknown {
+    fn SetSourceRect(sourceRect: *Win32.Graphics.Direct2D.Common.D2D_RECT_U) Win32.Foundation.HRESULT;
+    fn SetColorSpace(colorSpace: Win32.Graphics.Dxgi.Common.DXGI_COLOR_SPACE_TYPE) Win32.Foundation.HRESULT;
+    fn SetAlphaMode(alphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE) Win32.Foundation.HRESULT;
+    fn GetAvailableFence(fenceValue: *u64, iid: *Guid, availableFence: **void) Win32.Foundation.HRESULT;
+}
+
+[Iid("85fc5cca-2da6-494c-86b6-4a775c049b8a")]
+trait IDCompositionDevice4: IDCompositionDevice3 {
+    fn CheckCompositionTextureSupport(renderingDevice: *Win32.System.Com.IUnknown, supportsCompositionTextures: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn CreateCompositionTexture(d3dTexture: *Win32.System.Com.IUnknown, compositionTexture: **IDCompositionTexture) Win32.Foundation.HRESULT;
+}
+
+[Iid("a1de1d3f-6405-447f-8e95-1383a34b0277")]
+trait IDCompositionDynamicTexture: Win32.System.Com.IUnknown {
+    fn SetTexture(pTexture: *IDCompositionTexture, pRects: *Win32.Foundation.RECT, rectCount: usize) Win32.Foundation.HRESULT;
+    fn SetTexture2(pTexture: *IDCompositionTexture) Win32.Foundation.HRESULT;
+}
+
+[Iid("2c6bebfe-a603-472f-af34-d2443356e61b")]
+trait IDCompositionDevice5: IDCompositionDevice4 {
+    fn CreateDynamicTexture(compositionDynamicTexture: **IDCompositionDynamicTexture) Win32.Foundation.HRESULT;
+}

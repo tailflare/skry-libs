@@ -1,0 +1,5 @@
+//! `wglSwapBuffers`, which `SwapBuffers` calls. Written by hand, as it's not in Windows' headers.
+
+[Only(windows)] namespace Win32.Graphics.OpenGL;
+
+[Export("OPENGL32.dll"), System] fn wglSwapBuffers(dc: Win32.Graphics.Gdi.HDC) Win32.Foundation.BOOL;

@@ -1,0 +1,566 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.System.WinRT;
+
+const MAX_ERROR_MESSAGE_CHARS: u32 = 512;
+const CastingSourceInfo_Property_PreferredSourceUriScheme: string = "PreferredSourceUriScheme";
+const CastingSourceInfo_Property_CastingTypes: string = "CastingTypes";
+const CastingSourceInfo_Property_ProtectedMedia: string = "ProtectedMedia";
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-codecodeproxy
+[Export("OLE32.dll"), System] fn CoDecodeProxy(dwClientPid: u32, ui64ProxyAddress: u64, pServerInformation: *ServerInformation) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-rogetagilereference
+[Export("OLE32.dll"), System] fn RoGetAgileReference(options: AgileReferenceOptions, riid: *Guid, pUnk: *Win32.System.Com.IUnknown, ppAgileReference: **IAgileReference) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/remotesystemadditionalinfo/nf-remotesystemadditionalinfo-hstring_usersize
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn HSTRING_UserSize(param0: *u32, param1: u32, param2: *HSTRING) u32;
+/// https://learn.microsoft.com/windows/win32/api/remotesystemadditionalinfo/nf-remotesystemadditionalinfo-hstring_usermarshal
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn HSTRING_UserMarshal(param0: *u32, param1: *u8, param2: *HSTRING) ?*u8;
+/// https://learn.microsoft.com/windows/win32/api/remotesystemadditionalinfo/nf-remotesystemadditionalinfo-hstring_userunmarshal
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn HSTRING_UserUnmarshal(param0: *u32, param1: *u8, param2: *HSTRING) ?*u8;
+/// https://learn.microsoft.com/windows/win32/api/remotesystemadditionalinfo/nf-remotesystemadditionalinfo-hstring_userfree
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn HSTRING_UserFree(param0: *u32, param1: *HSTRING) void;
+/// https://learn.microsoft.com/windows/win32/api/remotesystemadditionalinfo/nf-remotesystemadditionalinfo-hstring_usersize64
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn HSTRING_UserSize64(param0: *u32, param1: u32, param2: *HSTRING) u32;
+/// https://learn.microsoft.com/windows/win32/api/remotesystemadditionalinfo/nf-remotesystemadditionalinfo-hstring_usermarshal64
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn HSTRING_UserMarshal64(param0: *u32, param1: *u8, param2: *HSTRING) ?*u8;
+/// https://learn.microsoft.com/windows/win32/api/remotesystemadditionalinfo/nf-remotesystemadditionalinfo-hstring_userunmarshal64
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn HSTRING_UserUnmarshal64(param0: *u32, param1: *u8, param2: *HSTRING) ?*u8;
+/// https://learn.microsoft.com/windows/win32/api/remotesystemadditionalinfo/nf-remotesystemadditionalinfo-hstring_userfree64
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn HSTRING_UserFree64(param0: *u32, param1: *HSTRING) void;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowscreatestring
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsCreateString(sourceString: ?osstring, length: u32, string: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowscreatestringreference
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsCreateStringReference(sourceString: ?osstring, length: u32, hstringHeader: *HSTRING_HEADER, string: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsdeletestring
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsDeleteString(string: HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsduplicatestring
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsDuplicateString(string: HSTRING, newString: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsgetstringlen
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsGetStringLen(string: HSTRING) u32;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsgetstringrawbuffer
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsGetStringRawBuffer(string: HSTRING, length: ?*u32) ?*utf16;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsisstringempty
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsIsStringEmpty(string: HSTRING) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsstringhasembeddednull
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsStringHasEmbeddedNull(string: HSTRING, hasEmbedNull: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowscomparestringordinal
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsCompareStringOrdinal(string1: HSTRING, string2: HSTRING, result: *i32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowssubstring
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsSubstring(string: HSTRING, startIndex: u32, newString: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowssubstringwithspecifiedlength
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsSubstringWithSpecifiedLength(string: HSTRING, startIndex: u32, length: u32, newString: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsconcatstring
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsConcatString(string1: HSTRING, string2: HSTRING, newString: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsreplacestring
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsReplaceString(string: HSTRING, stringReplaced: HSTRING, stringReplaceWith: HSTRING, newString: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowstrimstringstart
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsTrimStringStart(string: HSTRING, trimString: HSTRING, newString: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowstrimstringend
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsTrimStringEnd(string: HSTRING, trimString: HSTRING, newString: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowspreallocatestringbuffer
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsPreallocateStringBuffer(length: u32, charBuffer: **u16, bufferHandle: *HSTRING_BUFFER) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowspromotestringbuffer
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsPromoteStringBuffer(bufferHandle: HSTRING_BUFFER, string: *HSTRING) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsdeletestringbuffer
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsDeleteStringBuffer(bufferHandle: HSTRING_BUFFER) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsinspectstring
+[Export("api-ms-win-core-winrt-string-l1-1-0.dll"), System] fn WindowsInspectString(targetHString: usize, machine: u16, callback: ?PINSPECT_HSTRING_CALLBACK, context: ?*void, length: *u32, targetStringAddress: *usize) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/winstring/nf-winstring-windowsinspectstring2
+[Export("api-ms-win-core-winrt-string-l1-1-1.dll"), System] fn WindowsInspectString2(targetHString: u64, machine: u16, callback: ?PINSPECT_HSTRING_CALLBACK2, context: ?*void, length: *u32, targetStringAddress: *u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dispatcherqueue/nf-dispatcherqueue-createdispatcherqueuecontroller
+[Export("CoreMessaging.dll"), System] fn CreateDispatcherQueueController(options: DispatcherQueueOptions, dispatcherQueueController: *usize) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-roinitialize
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoInitialize(initType: RO_INIT_TYPE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-rouninitialize
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoUninitialize() void;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-roactivateinstance
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoActivateInstance(activatableClassId: HSTRING, instance: **IInspectable) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-roregisteractivationfactories
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoRegisterActivationFactories(activatableClassIds: *HSTRING, activationFactoryCallbacks: *?PFNGETACTIVATIONFACTORY, count: u32, cookie: *RO_REGISTRATION_COOKIE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-rorevokeactivationfactories
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoRevokeActivationFactories(cookie: RO_REGISTRATION_COOKIE) void;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-rogetactivationfactory
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoGetActivationFactory(activatableClassId: HSTRING, iid: *Guid, factory: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-roregisterforapartmentshutdown
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoRegisterForApartmentShutdown(callbackObject: *IApartmentShutdown, apartmentIdentifier: *u64, regCookie: *APARTMENT_SHUTDOWN_REGISTRATION_COOKIE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-rounregisterforapartmentshutdown
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoUnregisterForApartmentShutdown(regCookie: APARTMENT_SHUTDOWN_REGISTRATION_COOKIE) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roapi/nf-roapi-rogetapartmentidentifier
+[Export("api-ms-win-core-winrt-l1-1-0.dll"), System] fn RoGetApartmentIdentifier(apartmentIdentifier: *u64) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/robuffer/nf-robuffer-rogetbuffermarshaler
+[Export("api-ms-win-core-winrt-robuffer-l1-1-0.dll"), System] fn RoGetBufferMarshaler(bufferMarshaler: **Win32.System.Com.Marshal.IMarshal) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rogeterrorreportingflags
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoGetErrorReportingFlags(pflags: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-roseterrorreportingflags
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoSetErrorReportingFlags(flags: u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-roresolverestrictederrorinforeference
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoResolveRestrictedErrorInfoReference(reference: osstring, ppRestrictedErrorInfo: **IRestrictedErrorInfo) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-setrestrictederrorinfo
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn SetRestrictedErrorInfo(pRestrictedErrorInfo: ?*IRestrictedErrorInfo) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-getrestrictederrorinfo
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn GetRestrictedErrorInfo(ppRestrictedErrorInfo: **IRestrictedErrorInfo) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rooriginateerrorw
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoOriginateErrorW(error: Win32.Foundation.HRESULT, cchMax: u32, message: ?osstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rooriginateerror
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoOriginateError(error: Win32.Foundation.HRESULT, message: HSTRING) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rotransformerrorw
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoTransformErrorW(oldError: Win32.Foundation.HRESULT, newError: Win32.Foundation.HRESULT, cchMax: u32, message: ?osstring) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rotransformerror
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoTransformError(oldError: Win32.Foundation.HRESULT, newError: Win32.Foundation.HRESULT, message: HSTRING) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rocaptureerrorcontext
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoCaptureErrorContext(hr: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rofailfastwitherrorcontext
+[Export("api-ms-win-core-winrt-error-l1-1-0.dll"), System] fn RoFailFastWithErrorContext(hrError: Win32.Foundation.HRESULT) void;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rooriginatelanguageexception
+[Export("api-ms-win-core-winrt-error-l1-1-1.dll"), System] fn RoOriginateLanguageException(error: Win32.Foundation.HRESULT, message: HSTRING, languageException: ?*Win32.System.Com.IUnknown) Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-roclearerror
+[Export("api-ms-win-core-winrt-error-l1-1-1.dll"), System] fn RoClearError() void;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-roreportunhandlederror
+[Export("api-ms-win-core-winrt-error-l1-1-1.dll"), System] fn RoReportUnhandledError(pRestrictedErrorInfo: *IRestrictedErrorInfo) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-roinspectthreaderrorinfo
+[Export("api-ms-win-core-winrt-error-l1-1-1.dll"), System] fn RoInspectThreadErrorInfo(targetTebAddress: usize, machine: u16, readMemoryCallback: ?PINSPECT_MEMORY_CALLBACK, context: ?*void, targetErrorInfoAddress: *usize) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-roinspectcapturedstackbacktrace
+[Export("api-ms-win-core-winrt-error-l1-1-1.dll"), System] fn RoInspectCapturedStackBackTrace(targetErrorInfoAddress: usize, machine: u16, readMemoryCallback: ?PINSPECT_MEMORY_CALLBACK, context: ?*void, frameCount: *u32, targetBackTraceAddress: *usize) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-rogetmatchingrestrictederrorinfo
+[Export("api-ms-win-core-winrt-error-l1-1-1.dll"), System] fn RoGetMatchingRestrictedErrorInfo(hrIn: Win32.Foundation.HRESULT, ppRestrictedErrorInfo: **IRestrictedErrorInfo) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-roreportfaileddelegate
+[Export("api-ms-win-core-winrt-error-l1-1-1.dll"), System] fn RoReportFailedDelegate(punkDelegate: *Win32.System.Com.IUnknown, pRestrictedErrorInfo: *IRestrictedErrorInfo) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/nf-roerrorapi-iserrorpropagationenabled
+[Export("api-ms-win-core-winrt-error-l1-1-1.dll"), System] fn IsErrorPropagationEnabled() Win32.Foundation.BOOL;
+/// https://learn.microsoft.com/windows/win32/api/roregistrationapi/nf-roregistrationapi-rogetserveractivatableclasses
+[Export("api-ms-win-core-winrt-registration-l1-1-0.dll"), System] fn RoGetServerActivatableClasses(serverName: HSTRING, activatableClassIds: **HSTRING, count: *u32) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createrandomaccessstreamonfile
+[Export("api-ms-win-shcore-stream-winrt-l1-1-0.dll"), System] fn CreateRandomAccessStreamOnFile(filePath: osstring, accessMode: u32, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createrandomaccessstreamoverstream
+[Export("api-ms-win-shcore-stream-winrt-l1-1-0.dll"), System] fn CreateRandomAccessStreamOverStream(stream: *Win32.System.Com.IStream, options: BSOS_OPTIONS, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/shcore/nf-shcore-createstreamoverrandomaccessstream
+[Export("api-ms-win-shcore-stream-winrt-l1-1-0.dll"), System] fn CreateStreamOverRandomAccessStream(randomAccessStream: *Win32.System.Com.IUnknown, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/corewindow/nf-corewindow-createcontrolinput
+[Export("Windows.UI.dll"), Cdecl] fn CreateControlInput(riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/corewindow/nf-corewindow-createcontrolinputex
+[Export("Windows.UI.dll"), Cdecl] fn CreateControlInputEx(pCoreWindow: *Win32.System.Com.IUnknown, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/eventtoken/ns-eventtoken-eventregistrationtoken
+struct EventRegistrationToken {
+    value: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/hstring/ns-hstring-hstring_header
+struct HSTRING_HEADER {
+    flags: u32,
+    length: u32,
+    padding1: u32,
+    padding2: u32,
+    data: isize,
+}
+
+/// https://learn.microsoft.com/windows/win32/WinRT/hstring
+type HSTRING: isize;
+
+/// https://learn.microsoft.com/windows/win32/WinRT/hstring-buffer
+type HSTRING_BUFFER: isize;
+
+type APARTMENT_SHUTDOWN_REGISTRATION_COOKIE: isize;
+
+/// https://learn.microsoft.com/windows/win32/WinRT/ro-registration-cookie
+type RO_REGISTRATION_COOKIE: isize;
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/ne-objidl-activationtype
+enum ACTIVATIONTYPE: i32 {
+    ACTIVATIONTYPE_UNCATEGORIZED = 0,
+    ACTIVATIONTYPE_FROM_MONIKER = 1,
+    ACTIVATIONTYPE_FROM_DATA = 2,
+    ACTIVATIONTYPE_FROM_STORAGE = 4,
+    ACTIVATIONTYPE_FROM_STREAM = 8,
+    ACTIVATIONTYPE_FROM_FILE = 16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iagilereference
+[Iid("c03f6a43-65a4-9818-987e-e0b810d2a6f2")]
+trait IAgileReference: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/WinRT/iagilereference-resolve
+    fn Resolve(riid: *Guid, ppvObjectReference: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/objidl/nn-objidl-iapartmentshutdown
+[Iid("a2f05a09-27a2-42b5-bc0e-ac163ef49d9b")]
+trait IApartmentShutdown: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/objidl/nf-objidl-iapartmentshutdown-onuninitialize
+    fn OnUninitialize(ui64ApartmentIdentifier: u64) void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/ns-combaseapi-serverinformation
+struct ServerInformation {
+    dwServerPid: u32,
+    dwServerTid: u32,
+    ui64ServerAddress: u64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/combaseapi/ne-combaseapi-agilereferenceoptions
+enum AgileReferenceOptions: i32 {
+    AGILEREFERENCE_DEFAULT = 0,
+    AGILEREFERENCE_DELAYEDMARSHAL = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/spatialinteractionmanagerinterop/nn-spatialinteractionmanagerinterop-ispatialinteractionmanagerinterop
+[Iid("5c4ee536-6a98-4b86-a170-587013d6fd4b")]
+trait ISpatialInteractionManagerInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/spatialinteractionmanagerinterop/nf-spatialinteractionmanagerinterop-ispatialinteractionmanagerinterop-getforwindow
+    fn GetForWindow(window: Win32.Foundation.HWND, riid: *Guid, spatialInteractionManager: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/holographicspaceinterop/nn-holographicspaceinterop-iholographicspaceinterop
+[Iid("5c4ee536-6a98-4b86-a170-587013d6fd4b")]
+trait IHolographicSpaceInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/holographicspaceinterop/nf-holographicspaceinterop-iholographicspaceinterop-createforwindow
+    fn CreateForWindow(window: Win32.Foundation.HWND, riid: *Guid, holographicSpace: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/inspectable/ne-inspectable-trustlevel
+enum TrustLevel: i32 {
+    BaseTrust = 0,
+    PartialTrust = 1,
+    FullTrust = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/inspectable/nn-inspectable-iinspectable
+[Iid("af86e2e0-b12d-4c6a-9c5a-d7aa65101e90")]
+trait IInspectable: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/inspectable/nf-inspectable-iinspectable-getiids
+    fn GetIids(iidCount: *u32, iids: **Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/inspectable/nf-inspectable-iinspectable-getruntimeclassname
+    fn GetRuntimeClassName(className: *HSTRING) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/inspectable/nf-inspectable-iinspectable-gettrustlevel
+    fn GetTrustLevel(trustLevel: *TrustLevel) Win32.Foundation.HRESULT;
+}
+
+[System]
+type PINSPECT_HSTRING_CALLBACK = *fn(context: *void, readAddress: usize, length: u32, buffer: *u8) Win32.Foundation.HRESULT;
+
+[System]
+type PINSPECT_HSTRING_CALLBACK2 = *fn(context: *void, readAddress: u64, length: u32, buffer: *u8) Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/dispatcherqueue/ne-dispatcherqueue-dispatcherqueue_thread_apartmenttype
+enum DISPATCHERQUEUE_THREAD_APARTMENTTYPE: i32 {
+    DQTAT_COM_NONE = 0,
+    DQTAT_COM_ASTA = 1,
+    DQTAT_COM_STA = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dispatcherqueue/ne-dispatcherqueue-dispatcherqueue_thread_type
+enum DISPATCHERQUEUE_THREAD_TYPE: i32 {
+    DQTYPE_THREAD_DEDICATED = 1,
+    DQTYPE_THREAD_CURRENT = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dispatcherqueue/ns-dispatcherqueue-dispatcherqueueoptions
+struct DispatcherQueueOptions {
+    dwSize: u32,
+    threadType: DISPATCHERQUEUE_THREAD_TYPE,
+    apartmentType: DISPATCHERQUEUE_THREAD_APARTMENTTYPE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/accountssettingspaneinterop/nn-accountssettingspaneinterop-iaccountssettingspaneinterop
+[Iid("d3ee12ad-3865-4362-9746-b75a682df0e6")]
+trait IAccountsSettingsPaneInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/accountssettingspaneinterop/nf-accountssettingspaneinterop-iaccountssettingspaneinterop-getforwindow
+    fn GetForWindow(appWindow: Win32.Foundation.HWND, riid: *Guid, accountsSettingsPane: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/accountssettingspaneinterop/nf-accountssettingspaneinterop-iaccountssettingspaneinterop-showmanageaccountsforwindowasync
+    fn ShowManageAccountsForWindowAsync(appWindow: Win32.Foundation.HWND, riid: *Guid, asyncAction: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/accountssettingspaneinterop/nf-accountssettingspaneinterop-iaccountssettingspaneinterop-showaddaccountforwindowasync
+    fn ShowAddAccountForWindowAsync(appWindow: Win32.Foundation.HWND, riid: *Guid, asyncAction: **void) Win32.Foundation.HRESULT;
+}
+
+[Iid("65219584-f9cb-4ae3-81f9-a28a6ca450d9")]
+trait IAppServiceConnectionExtendedExecution: Win32.System.Com.IUnknown {
+    fn OpenForExtendedExecutionAsync(riid: *Guid, operation: **void) Win32.Foundation.HRESULT;
+}
+
+[Iid("152b8a3b-b9b9-4685-b56e-974847bc7545")]
+trait ICorrelationVectorSource: Win32.System.Com.IUnknown {
+    fn get_CorrelationVector(cv: *HSTRING) Win32.Foundation.HRESULT;
+}
+
+enum CASTING_CONNECTION_ERROR_STATUS: i32 {
+    CASTING_CONNECTION_ERROR_STATUS_SUCCEEDED = 0,
+    CASTING_CONNECTION_ERROR_STATUS_DEVICE_DID_NOT_RESPOND = 1,
+    CASTING_CONNECTION_ERROR_STATUS_DEVICE_ERROR = 2,
+    CASTING_CONNECTION_ERROR_STATUS_DEVICE_LOCKED = 3,
+    CASTING_CONNECTION_ERROR_STATUS_PROTECTED_PLAYBACK_FAILED = 4,
+    CASTING_CONNECTION_ERROR_STATUS_INVALID_CASTING_SOURCE = 5,
+    CASTING_CONNECTION_ERROR_STATUS_UNKNOWN = 6,
+}
+
+enum CASTING_CONNECTION_STATE: i32 {
+    CASTING_CONNECTION_STATE_DISCONNECTED = 0,
+    CASTING_CONNECTION_STATE_CONNECTED = 1,
+    CASTING_CONNECTION_STATE_RENDERING = 2,
+    CASTING_CONNECTION_STATE_DISCONNECTING = 3,
+    CASTING_CONNECTION_STATE_CONNECTING = 4,
+}
+
+[Iid("c79a6cb7-bebd-47a6-a2ad-4d45ad79c7bc")]
+trait ICastingEventHandler: Win32.System.Com.IUnknown {
+    fn OnStateChanged(newState: CASTING_CONNECTION_STATE) Win32.Foundation.HRESULT;
+    fn OnError(errorStatus: CASTING_CONNECTION_ERROR_STATUS, errorMessage: osstring) Win32.Foundation.HRESULT;
+}
+
+[Iid("f0a56423-a664-4fbd-8b43-409a45e8d9a1")]
+trait ICastingController: Win32.System.Com.IUnknown {
+    fn Initialize(castingEngine: *Win32.System.Com.IUnknown, castingSource: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn Connect() Win32.Foundation.HRESULT;
+    fn Disconnect() Win32.Foundation.HRESULT;
+    fn Advise(eventHandler: *ICastingEventHandler, cookie: *u32) Win32.Foundation.HRESULT;
+    fn UnAdvise(cookie: u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("45101ab7-7c3a-4bce-9500-12c09024b298")]
+trait ICastingSourceInfo: Win32.System.Com.IUnknown {
+    fn GetController(controller: **ICastingController) Win32.Foundation.HRESULT;
+    fn GetProperties(props: **Win32.UI.Shell.PropertiesSystem.INamedPropertyStore) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dragdropinterop/nn-dragdropinterop-idragdropmanagerinterop
+[Iid("5ad8cba7-4c01-4dac-9074-827894292d63")]
+trait IDragDropManagerInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/dragdropinterop/nf-dragdropinterop-idragdropmanagerinterop-getforwindow
+    fn GetForWindow(hwnd: Win32.Foundation.HWND, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/inputpaneinterop/nn-inputpaneinterop-iinputpaneinterop
+[Iid("75cf2c57-9195-4931-8332-f0b409e916af")]
+trait IInputPaneInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/inputpaneinterop/nf-inputpaneinterop-iinputpaneinterop-getforwindow
+    fn GetForWindow(appWindow: Win32.Foundation.HWND, riid: *Guid, inputPane: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/playtomanagerinterop/nn-playtomanagerinterop-iplaytomanagerinterop
+[Iid("24394699-1f2c-4eb3-8cd7-0ec1da42a540")]
+trait IPlayToManagerInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/playtomanagerinterop/nf-playtomanagerinterop-iplaytomanagerinterop-getforwindow
+    fn GetForWindow(appWindow: Win32.Foundation.HWND, riid: *Guid, playToManager: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/playtomanagerinterop/nf-playtomanagerinterop-iplaytomanagerinterop-showplaytouiforwindow
+    fn ShowPlayToUIForWindow(appWindow: Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+}
+
+[Iid("83c78b3c-d88b-4950-aa6e-22b8d22aabd3")]
+trait ICorrelationVectorInformation: IInspectable {
+    fn get_LastCorrelationVectorForThread(cv: *HSTRING) Win32.Foundation.HRESULT;
+    fn get_NextCorrelationVectorForThread(cv: *HSTRING) Win32.Foundation.HRESULT;
+    fn put_NextCorrelationVectorForThread(cv: HSTRING) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/uiviewsettingsinterop/nn-uiviewsettingsinterop-iuiviewsettingsinterop
+[Iid("3694dbf9-8f68-44be-8ff5-195c98ede8a6")]
+trait IUIViewSettingsInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/uiviewsettingsinterop/nf-uiviewsettingsinterop-iuiviewsettingsinterop-getforwindow
+    fn GetForWindow(hwnd: Win32.Foundation.HWND, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/useractivityinterop/nn-useractivityinterop-iuseractivityinterop
+[Iid("1ade314d-0e0a-40d9-824c-9a088a50059f")]
+trait IUserActivityInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/useractivityinterop/nf-useractivityinterop-iuseractivityinterop-createsessionforwindow
+    fn CreateSessionForWindow(window: Win32.Foundation.HWND, iid: *Guid, value: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/useractivityinterop/nn-useractivityinterop-iuseractivitysourcehostinterop
+[Iid("c15df8bc-8844-487a-b85b-7578e0f61419")]
+trait IUserActivitySourceHostInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/useractivityinterop/nf-useractivityinterop-iuseractivitysourcehostinterop-setactivitysourcehost
+    fn SetActivitySourceHost(activitySourceHost: HSTRING) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/useractivityinterop/nn-useractivityinterop-iuseractivityrequestmanagerinterop
+[Iid("dd69f876-9699-4715-9095-e37ea30dfa1b")]
+trait IUserActivityRequestManagerInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/useractivityinterop/nf-useractivityinterop-iuseractivityrequestmanagerinterop-getforwindow
+    fn GetForWindow(window: Win32.Foundation.HWND, iid: *Guid, value: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/userconsentverifierinterop/nn-userconsentverifierinterop-iuserconsentverifierinterop
+[Iid("39e050c3-4e74-441a-8dc0-b81104df949c")]
+trait IUserConsentVerifierInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/userconsentverifierinterop/nf-userconsentverifierinterop-iuserconsentverifierinterop-requestverificationforwindowasync
+    fn RequestVerificationForWindowAsync(appWindow: Win32.Foundation.HWND, message: HSTRING, riid: *Guid, asyncOperation: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/webauthenticationcoremanagerinterop/nn-webauthenticationcoremanagerinterop-iwebauthenticationcoremanagerinterop
+[Iid("f4b8e804-811e-4436-b69c-44cb67b72084")]
+trait IWebAuthenticationCoreManagerInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/webauthenticationcoremanagerinterop/nf-webauthenticationcoremanagerinterop-iwebauthenticationcoremanagerinterop-requesttokenforwindowasync
+    fn RequestTokenForWindowAsync(appWindow: Win32.Foundation.HWND, request: *IInspectable, riid: *Guid, asyncInfo: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/webauthenticationcoremanagerinterop/nf-webauthenticationcoremanagerinterop-iwebauthenticationcoremanagerinterop-requesttokenwithwebaccountforwindowasync
+    fn RequestTokenWithWebAccountForWindowAsync(appWindow: Win32.Foundation.HWND, request: *IInspectable, webAccount: *IInspectable, riid: *Guid, asyncInfo: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nn-restrictederrorinfo-irestrictederrorinfo
+[Iid("82ba7092-4c88-427d-a7bc-16dd93feb67e")]
+trait IRestrictedErrorInfo: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nf-restrictederrorinfo-irestrictederrorinfo-geterrordetails
+    fn GetErrorDetails(description: **utf16, error: *Win32.Foundation.HRESULT, restrictedDescription: **utf16, capabilitySid: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nf-restrictederrorinfo-irestrictederrorinfo-getreference
+    fn GetReference(reference: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nn-restrictederrorinfo-ilanguageexceptionerrorinfo
+[Iid("04a2dbf3-df83-116c-0946-0812abf6e07d")]
+trait ILanguageExceptionErrorInfo: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nf-restrictederrorinfo-ilanguageexceptionerrorinfo-getlanguageexception
+    fn GetLanguageException(languageException: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nn-restrictederrorinfo-ilanguageexceptiontransform
+[Iid("feb5a271-a6cd-45ce-880a-696706badc65")]
+trait ILanguageExceptionTransform: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nf-restrictederrorinfo-ilanguageexceptiontransform-gettransformedrestrictederrorinfo
+    fn GetTransformedRestrictedErrorInfo(restrictedErrorInfo: **IRestrictedErrorInfo) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nn-restrictederrorinfo-ilanguageexceptionstackbacktrace
+[Iid("cbe53fb5-f967-4258-8d34-42f5e25833de")]
+trait ILanguageExceptionStackBackTrace: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nf-restrictederrorinfo-ilanguageexceptionstackbacktrace-getstackbacktrace
+    fn GetStackBackTrace(maxFramesToCapture: u32, stackBackTrace: *usize, framesCaptured: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nn-restrictederrorinfo-ilanguageexceptionerrorinfo2
+[Iid("5746e5c4-5b97-424c-b620-2822915734dd")]
+trait ILanguageExceptionErrorInfo2: ILanguageExceptionErrorInfo {
+    /// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nf-restrictederrorinfo-ilanguageexceptionerrorinfo2-getpreviouslanguageexceptionerrorinfo
+    fn GetPreviousLanguageExceptionErrorInfo(previousLanguageExceptionErrorInfo: **ILanguageExceptionErrorInfo2) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nf-restrictederrorinfo-ilanguageexceptionerrorinfo2-capturepropagationcontext
+    fn CapturePropagationContext(languageException: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/restrictederrorinfo/nf-restrictederrorinfo-ilanguageexceptionerrorinfo2-getpropagationcontexthead
+    fn GetPropagationContextHead(propagatedLanguageExceptionErrorInfoHead: **ILanguageExceptionErrorInfo2) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/activation/nn-activation-iactivationfactory
+[Iid("00000035-0000-0000-c000-000000000046")]
+trait IActivationFactory: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/activation/nf-activation-iactivationfactory-activateinstance
+    fn ActivateInstance(instance: **IInspectable) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/roapi/ne-roapi-ro_init_type
+enum RO_INIT_TYPE: i32 {
+    RO_INIT_SINGLETHREADED = 0,
+    RO_INIT_MULTITHREADED = 1,
+}
+
+[System]
+type PFNGETACTIVATIONFACTORY = *fn(param0: HSTRING, param1: **IActivationFactory) Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/robuffer/ns-robuffer-ibufferbyteaccess
+[Iid("905a0fef-bc53-11df-8c49-001e4fc686da")]
+trait IBufferByteAccess: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/robuffer/nf-robuffer-ibufferbyteaccess-buffer
+    fn Buffer(value: **u8) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/roerrorapi/ne-roerrorapi-ro_error_reporting_flags
+bitfield RO_ERROR_REPORTING_FLAGS: i32 {
+    [Bit(0)] RO_ERROR_REPORTING_SUPPRESSEXCEPTIONS: bool,
+    [Bit(1)] RO_ERROR_REPORTING_FORCEEXCEPTIONS: bool,
+    [Bit(2)] RO_ERROR_REPORTING_USESETERRORINFO: bool,
+    [Bit(3)] RO_ERROR_REPORTING_SUPPRESSSETERRORINFO: bool,
+    const RO_ERROR_REPORTING_NONE: RO_ERROR_REPORTING_FLAGS = {  },
+}
+
+[System]
+type PINSPECT_MEMORY_CALLBACK = *fn(context: ?*void, readAddress: usize, length: u32, buffer: *u8) Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/shcore/ne-shcore-bsos_options
+enum BSOS_OPTIONS: i32 {
+    BSOS_DEFAULT = 0,
+    BSOS_PREFERDESTINATIONSTREAM = 1,
+}
+
+[Iid("5b0d3235-4dba-4d44-865e-8f1d0e4fd04d")]
+trait IMemoryBufferByteAccess: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/memorybuffer/nf-memorybuffer-imemorybufferbyteaccess-getbuffer
+    fn GetBuffer(value: **u8, capacity: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/weakreference/nn-weakreference-iweakreference
+[Iid("00000037-0000-0000-c000-000000000046")]
+trait IWeakReference: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/weakreference/nf-weakreference-iweakreference-resolve(t_)
+    fn Resolve(riid: *Guid, objectReference: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/weakreference/nn-weakreference-iweakreferencesource
+[Iid("00000038-0000-0000-c000-000000000046")]
+trait IWeakReferenceSource: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/weakreference/nf-weakreference-iweakreferencesource-getweakreference
+    fn GetWeakReference(weakReference: **IWeakReference) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/systemmediatransportcontrolsinterop/nn-systemmediatransportcontrolsinterop-isystemmediatransportcontrolsinterop
+[Iid("ddb0472d-c911-4a1f-86d9-dc3d71a95f5a")]
+trait ISystemMediaTransportControlsInterop: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/systemmediatransportcontrolsinterop/nf-systemmediatransportcontrolsinterop-isystemmediatransportcontrolsinterop-getforwindow
+    fn GetForWindow(appWindow: Win32.Foundation.HWND, riid: *Guid, mediaTransportControl: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sharewindowcommandsourceinterop/nn-sharewindowcommandsourceinterop-isharewindowcommandeventargsinterop
+[Iid("6571a721-643d-43d4-aca4-6b6f5f30f1ad")]
+trait IShareWindowCommandEventArgsInterop: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sharewindowcommandsourceinterop/nf-sharewindowcommandsourceinterop-isharewindowcommandeventargsinterop-getwindow
+    fn GetWindow(value: *Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/sharewindowcommandsourceinterop/nn-sharewindowcommandsourceinterop-isharewindowcommandsourceinterop
+[Iid("461a191f-8424-43a6-a0fa-3451a22f56ab")]
+trait IShareWindowCommandSourceInterop: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/sharewindowcommandsourceinterop/nf-sharewindowcommandsourceinterop-isharewindowcommandsourceinterop-getforwindow
+    fn GetForWindow(appWindow: Win32.Foundation.HWND, riid: *Guid, shareWindowCommandSource: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/imessagedispatcher/nn-imessagedispatcher-imessagedispatcher
+[Iid("f5f84c8f-cfd0-4cd6-b66b-c5d26ff1689d")]
+trait IMessageDispatcher: IInspectable {
+    /// https://learn.microsoft.com/windows/win32/api/imessagedispatcher/nf-imessagedispatcher-imessagedispatcher-pumpmessages
+    fn PumpMessages() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/corewindow/nn-corewindow-icorewindowinterop
+[Iid("45d64a29-a63e-4cb6-b498-5781d298cb4f")]
+trait ICoreWindowInterop: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/corewindow/nf-corewindow-icorewindowinterop-get_windowhandle
+    fn get_WindowHandle(hwnd: *Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/corewindow/nf-corewindow-icorewindowinterop-put_messagehandled
+    fn put_MessageHandled(value: u8) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/corewindow/nn-corewindow-icoreinputinterop
+[Iid("40bfe3e3-b75a-4479-ac96-475365749bb8")]
+trait ICoreInputInterop: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/corewindow/nf-corewindow-icoreinputinterop-setinputsource
+    fn SetInputSource(value: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/corewindow/nf-corewindow-icoreinputinterop-put_messagehandled
+    fn put_MessageHandled(value: u8) Win32.Foundation.HRESULT;
+}
+
+[Iid("0576ab31-a310-4c40-ba31-fd37e0298dfa")]
+trait ICoreWindowComponentInterop: Win32.System.Com.IUnknown {
+    fn ConfigureComponentInput(hostViewInstanceId: u32, hwndHost: Win32.Foundation.HWND, inputSourceVisual: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn GetViewInstanceId(componentViewInstanceId: *u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("7a5b6fd1-cd73-4b6c-9cf4-2e869eaf470a")]
+trait ICoreWindowAdapterInterop: IInspectable {
+    fn get_AppActivationClientAdapter(value: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn get_ApplicationViewClientAdapter(value: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn get_CoreApplicationViewClientAdapter(value: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn get_HoloViewClientAdapter(value: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn get_PositionerClientAdapter(value: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn get_SystemNavigationClientAdapter(value: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn get_TitleBarClientAdapter(value: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn SetWindowClientAdapter(value: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+[Iid("b8a2acd7-a0f0-40ee-8ee7-c82f59cc5cd4")]
+trait ICoreInputInterop2: IInspectable {
+    fn get_WindowHandle(window: *Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+    fn ChangeHostingContext(newParentWindow: Win32.Foundation.HWND, newViewInstanceId: u32) Win32.Foundation.HRESULT;
+}

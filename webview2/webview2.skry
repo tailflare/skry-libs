@@ -1,0 +1,2961 @@
+//! Generated from WebView2.idl 1.0.4370.26. Don't edit.
+
+[Only(windows)] namespace WebView2;
+
+enum COREWEBVIEW2_BOUNDS_MODE: i32 {
+    COREWEBVIEW2_BOUNDS_MODE_USE_RAW_PIXELS = 0,
+    COREWEBVIEW2_BOUNDS_MODE_USE_RASTERIZATION_SCALE = 1,
+}
+
+enum COREWEBVIEW2_BROWSER_PROCESS_EXIT_KIND: i32 {
+    COREWEBVIEW2_BROWSER_PROCESS_EXIT_KIND_NORMAL = 0,
+    COREWEBVIEW2_BROWSER_PROCESS_EXIT_KIND_FAILED = 1,
+}
+
+bitfield COREWEBVIEW2_BROWSING_DATA_KINDS: u32 {
+    [Bit(0)] COREWEBVIEW2_BROWSING_DATA_KINDS_FILE_SYSTEMS: bool,
+    [Bit(1)] COREWEBVIEW2_BROWSING_DATA_KINDS_INDEXED_DB: bool,
+    [Bit(2)] COREWEBVIEW2_BROWSING_DATA_KINDS_LOCAL_STORAGE: bool,
+    [Bit(3)] COREWEBVIEW2_BROWSING_DATA_KINDS_WEB_SQL: bool,
+    [Bit(4)] COREWEBVIEW2_BROWSING_DATA_KINDS_CACHE_STORAGE: bool,
+    [Bit(5)] COREWEBVIEW2_BROWSING_DATA_KINDS_ALL_DOM_STORAGE: bool,
+    [Bit(6)] COREWEBVIEW2_BROWSING_DATA_KINDS_COOKIES: bool,
+    [Bit(7)] COREWEBVIEW2_BROWSING_DATA_KINDS_ALL_SITE: bool,
+    [Bit(8)] COREWEBVIEW2_BROWSING_DATA_KINDS_DISK_CACHE: bool,
+    [Bit(9)] COREWEBVIEW2_BROWSING_DATA_KINDS_DOWNLOAD_HISTORY: bool,
+    [Bit(10)] COREWEBVIEW2_BROWSING_DATA_KINDS_GENERAL_AUTOFILL: bool,
+    [Bit(11)] COREWEBVIEW2_BROWSING_DATA_KINDS_PASSWORD_AUTOSAVE: bool,
+    [Bit(12)] COREWEBVIEW2_BROWSING_DATA_KINDS_BROWSING_HISTORY: bool,
+    [Bit(13)] COREWEBVIEW2_BROWSING_DATA_KINDS_SETTINGS: bool,
+    [Bit(14)] COREWEBVIEW2_BROWSING_DATA_KINDS_ALL_PROFILE: bool,
+    [Bit(15)] COREWEBVIEW2_BROWSING_DATA_KINDS_SERVICE_WORKERS: bool,
+}
+
+enum COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT: i32 {
+    COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_PNG = 0,
+    COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_JPEG = 1,
+}
+
+enum COREWEBVIEW2_CHANNEL_SEARCH_KIND: i32 {
+    COREWEBVIEW2_CHANNEL_SEARCH_KIND_MOST_STABLE = 0,
+    COREWEBVIEW2_CHANNEL_SEARCH_KIND_LEAST_STABLE = 1,
+}
+
+enum COREWEBVIEW2_CLIENT_CERTIFICATE_KIND: i32 {
+    COREWEBVIEW2_CLIENT_CERTIFICATE_KIND_SMART_CARD = 0,
+    COREWEBVIEW2_CLIENT_CERTIFICATE_KIND_PIN = 1,
+    COREWEBVIEW2_CLIENT_CERTIFICATE_KIND_OTHER = 2,
+}
+
+enum COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND: i32 {
+    COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_COMMAND = 0,
+    COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_CHECK_BOX = 1,
+    COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_RADIO = 2,
+    COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SEPARATOR = 3,
+    COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND_SUBMENU = 4,
+}
+
+enum COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND: i32 {
+    COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND_PAGE = 0,
+    COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND_IMAGE = 1,
+    COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND_SELECTED_TEXT = 2,
+    COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND_AUDIO = 3,
+    COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND_VIDEO = 4,
+}
+
+enum COREWEBVIEW2_COOKIE_SAME_SITE_KIND: i32 {
+    COREWEBVIEW2_COOKIE_SAME_SITE_KIND_NONE = 0,
+    COREWEBVIEW2_COOKIE_SAME_SITE_KIND_LAX = 1,
+    COREWEBVIEW2_COOKIE_SAME_SITE_KIND_STRICT = 2,
+}
+
+enum COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT: i32 {
+    COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT_TOP_LEFT = 0,
+    COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT_TOP_RIGHT = 1,
+    COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT_BOTTOM_LEFT = 2,
+    COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT_BOTTOM_RIGHT = 3,
+}
+
+enum COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON: i32 {
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_NONE = 0,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_FAILED = 1,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_ACCESS_DENIED = 2,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_NO_SPACE = 3,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_NAME_TOO_LONG = 4,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_TOO_LARGE = 5,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_MALICIOUS = 6,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_TRANSIENT_ERROR = 7,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_BLOCKED_BY_POLICY = 8,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_SECURITY_CHECK_FAILED = 9,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_TOO_SHORT = 10,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_FILE_HASH_MISMATCH = 11,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_NETWORK_FAILED = 12,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_NETWORK_TIMEOUT = 13,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_NETWORK_DISCONNECTED = 14,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_NETWORK_SERVER_DOWN = 15,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_NETWORK_INVALID_REQUEST = 16,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_FAILED = 17,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_NO_RANGE = 18,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_BAD_CONTENT = 19,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_UNAUTHORIZED = 20,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_CERTIFICATE_PROBLEM = 21,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_FORBIDDEN = 22,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_UNEXPECTED_RESPONSE = 23,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_CONTENT_LENGTH_MISMATCH = 24,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_SERVER_CROSS_ORIGIN_REDIRECT = 25,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_USER_CANCELED = 26,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_USER_SHUTDOWN = 27,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_USER_PAUSED = 28,
+    COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON_DOWNLOAD_PROCESS_CRASHED = 29,
+}
+
+enum COREWEBVIEW2_DOWNLOAD_STATE: i32 {
+    COREWEBVIEW2_DOWNLOAD_STATE_IN_PROGRESS = 0,
+    COREWEBVIEW2_DOWNLOAD_STATE_INTERRUPTED = 1,
+    COREWEBVIEW2_DOWNLOAD_STATE_COMPLETED = 2,
+}
+
+enum COREWEBVIEW2_FAVICON_IMAGE_FORMAT: i32 {
+    COREWEBVIEW2_FAVICON_IMAGE_FORMAT_PNG = 0,
+    COREWEBVIEW2_FAVICON_IMAGE_FORMAT_JPEG = 1,
+}
+
+enum COREWEBVIEW2_FILE_SYSTEM_HANDLE_KIND: i32 {
+    COREWEBVIEW2_FILE_SYSTEM_HANDLE_KIND_FILE = 0,
+    COREWEBVIEW2_FILE_SYSTEM_HANDLE_KIND_DIRECTORY = 1,
+}
+
+enum COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION: i32 {
+    COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION_READ_ONLY = 0,
+    COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION_READ_WRITE = 1,
+}
+
+enum COREWEBVIEW2_FRAME_KIND: i32 {
+    COREWEBVIEW2_FRAME_KIND_UNKNOWN = 0,
+    COREWEBVIEW2_FRAME_KIND_MAIN_FRAME = 1,
+    COREWEBVIEW2_FRAME_KIND_IFRAME = 2,
+    COREWEBVIEW2_FRAME_KIND_EMBED = 3,
+    COREWEBVIEW2_FRAME_KIND_OBJECT = 4,
+}
+
+enum COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND: i32 {
+    COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND_DENY = 0,
+    COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND_ALLOW = 1,
+    COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND_DENY_CORS = 2,
+}
+
+enum COREWEBVIEW2_KEY_EVENT_KIND: i32 {
+    COREWEBVIEW2_KEY_EVENT_KIND_KEY_DOWN = 0,
+    COREWEBVIEW2_KEY_EVENT_KIND_KEY_UP = 1,
+    COREWEBVIEW2_KEY_EVENT_KIND_SYSTEM_KEY_DOWN = 2,
+    COREWEBVIEW2_KEY_EVENT_KIND_SYSTEM_KEY_UP = 3,
+}
+
+enum COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL: i32 {
+    COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_NORMAL = 0,
+    COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW = 1,
+}
+
+enum COREWEBVIEW2_MOUSE_EVENT_KIND: i32 {
+    COREWEBVIEW2_MOUSE_EVENT_KIND_HORIZONTAL_WHEEL = 526,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_LEFT_BUTTON_DOUBLE_CLICK = 515,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_LEFT_BUTTON_DOWN = 513,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_LEFT_BUTTON_UP = 514,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_LEAVE = 675,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_MIDDLE_BUTTON_DOUBLE_CLICK = 521,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_MIDDLE_BUTTON_DOWN = 519,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_MIDDLE_BUTTON_UP = 520,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_MOVE = 512,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_RIGHT_BUTTON_DOUBLE_CLICK = 518,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_RIGHT_BUTTON_DOWN = 516,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_RIGHT_BUTTON_UP = 517,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_WHEEL = 522,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_X_BUTTON_DOUBLE_CLICK = 525,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_X_BUTTON_DOWN = 523,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_X_BUTTON_UP = 524,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_NON_CLIENT_RIGHT_BUTTON_DOWN = 164,
+    COREWEBVIEW2_MOUSE_EVENT_KIND_NON_CLIENT_RIGHT_BUTTON_UP = 165,
+}
+
+bitfield COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS: u32 {
+    [Bit(0)] COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_LEFT_BUTTON: bool,
+    [Bit(1)] COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_RIGHT_BUTTON: bool,
+    [Bit(2)] COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_SHIFT: bool,
+    [Bit(3)] COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_CONTROL: bool,
+    [Bit(4)] COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_MIDDLE_BUTTON: bool,
+    [Bit(5)] COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_X_BUTTON1: bool,
+    [Bit(6)] COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS_X_BUTTON2: bool,
+}
+
+enum COREWEBVIEW2_MOVE_FOCUS_REASON: i32 {
+    COREWEBVIEW2_MOVE_FOCUS_REASON_PROGRAMMATIC = 0,
+    COREWEBVIEW2_MOVE_FOCUS_REASON_NEXT = 1,
+    COREWEBVIEW2_MOVE_FOCUS_REASON_PREVIOUS = 2,
+}
+
+enum COREWEBVIEW2_NAVIGATION_KIND: i32 {
+    COREWEBVIEW2_NAVIGATION_KIND_RELOAD = 0,
+    COREWEBVIEW2_NAVIGATION_KIND_BACK_OR_FORWARD = 1,
+    COREWEBVIEW2_NAVIGATION_KIND_NEW_DOCUMENT = 2,
+}
+
+enum COREWEBVIEW2_NON_CLIENT_REGION_KIND: i32 {
+    COREWEBVIEW2_NON_CLIENT_REGION_KIND_NOWHERE = 0,
+    COREWEBVIEW2_NON_CLIENT_REGION_KIND_CLIENT = 1,
+    COREWEBVIEW2_NON_CLIENT_REGION_KIND_CAPTION = 2,
+    COREWEBVIEW2_NON_CLIENT_REGION_KIND_MINIMIZE = 8,
+    COREWEBVIEW2_NON_CLIENT_REGION_KIND_MAXIMIZE = 9,
+    COREWEBVIEW2_NON_CLIENT_REGION_KIND_CLOSE = 20,
+}
+
+bitfield COREWEBVIEW2_PDF_TOOLBAR_ITEMS: u32 {
+    [Bit(0)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_SAVE: bool,
+    [Bit(1)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_PRINT: bool,
+    [Bit(2)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_SAVE_AS: bool,
+    [Bit(3)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_ZOOM_IN: bool,
+    [Bit(4)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_ZOOM_OUT: bool,
+    [Bit(5)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_ROTATE: bool,
+    [Bit(6)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_FIT_PAGE: bool,
+    [Bit(7)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_PAGE_LAYOUT: bool,
+    [Bit(8)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_BOOKMARKS: bool,
+    [Bit(9)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_PAGE_SELECTOR: bool,
+    [Bit(10)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_SEARCH: bool,
+    [Bit(11)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_FULL_SCREEN: bool,
+    [Bit(12)] COREWEBVIEW2_PDF_TOOLBAR_ITEMS_MORE_SETTINGS: bool,
+}
+
+enum COREWEBVIEW2_PERMISSION_KIND: i32 {
+    COREWEBVIEW2_PERMISSION_KIND_UNKNOWN_PERMISSION = 0,
+    COREWEBVIEW2_PERMISSION_KIND_MICROPHONE = 1,
+    COREWEBVIEW2_PERMISSION_KIND_CAMERA = 2,
+    COREWEBVIEW2_PERMISSION_KIND_GEOLOCATION = 3,
+    COREWEBVIEW2_PERMISSION_KIND_NOTIFICATIONS = 4,
+    COREWEBVIEW2_PERMISSION_KIND_OTHER_SENSORS = 5,
+    COREWEBVIEW2_PERMISSION_KIND_CLIPBOARD_READ = 6,
+    COREWEBVIEW2_PERMISSION_KIND_MULTIPLE_AUTOMATIC_DOWNLOADS = 7,
+    COREWEBVIEW2_PERMISSION_KIND_FILE_READ_WRITE = 8,
+    COREWEBVIEW2_PERMISSION_KIND_AUTOPLAY = 9,
+    COREWEBVIEW2_PERMISSION_KIND_LOCAL_FONTS = 10,
+    COREWEBVIEW2_PERMISSION_KIND_MIDI_SYSTEM_EXCLUSIVE_MESSAGES = 11,
+    COREWEBVIEW2_PERMISSION_KIND_WINDOW_MANAGEMENT = 12,
+    COREWEBVIEW2_PERMISSION_KIND_PERSISTENT_STORAGE = 13,
+}
+
+enum COREWEBVIEW2_PERMISSION_STATE: i32 {
+    COREWEBVIEW2_PERMISSION_STATE_DEFAULT = 0,
+    COREWEBVIEW2_PERMISSION_STATE_ALLOW = 1,
+    COREWEBVIEW2_PERMISSION_STATE_DENY = 2,
+}
+
+enum COREWEBVIEW2_POINTER_EVENT_KIND: i32 {
+    COREWEBVIEW2_POINTER_EVENT_KIND_ACTIVATE = 587,
+    COREWEBVIEW2_POINTER_EVENT_KIND_DOWN = 582,
+    COREWEBVIEW2_POINTER_EVENT_KIND_ENTER = 585,
+    COREWEBVIEW2_POINTER_EVENT_KIND_LEAVE = 586,
+    COREWEBVIEW2_POINTER_EVENT_KIND_UP = 583,
+    COREWEBVIEW2_POINTER_EVENT_KIND_UPDATE = 581,
+}
+
+enum COREWEBVIEW2_PREFERRED_COLOR_SCHEME: i32 {
+    COREWEBVIEW2_PREFERRED_COLOR_SCHEME_AUTO = 0,
+    COREWEBVIEW2_PREFERRED_COLOR_SCHEME_LIGHT = 1,
+    COREWEBVIEW2_PREFERRED_COLOR_SCHEME_DARK = 2,
+}
+
+enum COREWEBVIEW2_PRINT_COLLATION: i32 {
+    COREWEBVIEW2_PRINT_COLLATION_DEFAULT = 0,
+    COREWEBVIEW2_PRINT_COLLATION_COLLATED = 1,
+    COREWEBVIEW2_PRINT_COLLATION_UNCOLLATED = 2,
+}
+
+enum COREWEBVIEW2_PRINT_COLOR_MODE: i32 {
+    COREWEBVIEW2_PRINT_COLOR_MODE_DEFAULT = 0,
+    COREWEBVIEW2_PRINT_COLOR_MODE_COLOR = 1,
+    COREWEBVIEW2_PRINT_COLOR_MODE_GRAYSCALE = 2,
+}
+
+enum COREWEBVIEW2_PRINT_DIALOG_KIND: i32 {
+    COREWEBVIEW2_PRINT_DIALOG_KIND_BROWSER = 0,
+    COREWEBVIEW2_PRINT_DIALOG_KIND_SYSTEM = 1,
+}
+
+enum COREWEBVIEW2_PRINT_DUPLEX: i32 {
+    COREWEBVIEW2_PRINT_DUPLEX_DEFAULT = 0,
+    COREWEBVIEW2_PRINT_DUPLEX_ONE_SIDED = 1,
+    COREWEBVIEW2_PRINT_DUPLEX_TWO_SIDED_LONG_EDGE = 2,
+    COREWEBVIEW2_PRINT_DUPLEX_TWO_SIDED_SHORT_EDGE = 3,
+}
+
+enum COREWEBVIEW2_PRINT_MEDIA_SIZE: i32 {
+    COREWEBVIEW2_PRINT_MEDIA_SIZE_DEFAULT = 0,
+    COREWEBVIEW2_PRINT_MEDIA_SIZE_CUSTOM = 1,
+}
+
+enum COREWEBVIEW2_PRINT_ORIENTATION: i32 {
+    COREWEBVIEW2_PRINT_ORIENTATION_PORTRAIT = 0,
+    COREWEBVIEW2_PRINT_ORIENTATION_LANDSCAPE = 1,
+}
+
+enum COREWEBVIEW2_PRINT_STATUS: i32 {
+    COREWEBVIEW2_PRINT_STATUS_SUCCEEDED = 0,
+    COREWEBVIEW2_PRINT_STATUS_PRINTER_UNAVAILABLE = 1,
+    COREWEBVIEW2_PRINT_STATUS_OTHER_ERROR = 2,
+}
+
+enum COREWEBVIEW2_PROCESS_FAILED_KIND: i32 {
+    COREWEBVIEW2_PROCESS_FAILED_KIND_BROWSER_PROCESS_EXITED = 0,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_EXITED = 1,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_RENDER_PROCESS_UNRESPONSIVE = 2,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_FRAME_RENDER_PROCESS_EXITED = 3,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_UTILITY_PROCESS_EXITED = 4,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_SANDBOX_HELPER_PROCESS_EXITED = 5,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_GPU_PROCESS_EXITED = 6,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_PPAPI_PLUGIN_PROCESS_EXITED = 7,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_PPAPI_BROKER_PROCESS_EXITED = 8,
+    COREWEBVIEW2_PROCESS_FAILED_KIND_UNKNOWN_PROCESS_EXITED = 9,
+}
+
+enum COREWEBVIEW2_PROCESS_FAILED_REASON: i32 {
+    COREWEBVIEW2_PROCESS_FAILED_REASON_UNEXPECTED = 0,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_UNRESPONSIVE = 1,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_TERMINATED = 2,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_CRASHED = 3,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_LAUNCH_FAILED = 4,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_OUT_OF_MEMORY = 5,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_PROFILE_DELETED = 6,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_NORMAL_EXIT = 7,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_ABNORMAL_EXIT = 8,
+    COREWEBVIEW2_PROCESS_FAILED_REASON_INTEGRITY_FAILURE = 9,
+}
+
+enum COREWEBVIEW2_PROCESS_KIND: i32 {
+    COREWEBVIEW2_PROCESS_KIND_BROWSER = 0,
+    COREWEBVIEW2_PROCESS_KIND_RENDERER = 1,
+    COREWEBVIEW2_PROCESS_KIND_UTILITY = 2,
+    COREWEBVIEW2_PROCESS_KIND_SANDBOX_HELPER = 3,
+    COREWEBVIEW2_PROCESS_KIND_GPU = 4,
+    COREWEBVIEW2_PROCESS_KIND_PPAPI_PLUGIN = 5,
+    COREWEBVIEW2_PROCESS_KIND_PPAPI_BROKER = 6,
+}
+
+bitfield COREWEBVIEW2_RELEASE_CHANNELS: u32 {
+    [Bit(0)] COREWEBVIEW2_RELEASE_CHANNELS_STABLE: bool,
+    [Bit(1)] COREWEBVIEW2_RELEASE_CHANNELS_BETA: bool,
+    [Bit(2)] COREWEBVIEW2_RELEASE_CHANNELS_DEV: bool,
+    [Bit(3)] COREWEBVIEW2_RELEASE_CHANNELS_CANARY: bool,
+}
+
+enum COREWEBVIEW2_SAVE_AS_KIND: i32 {
+    COREWEBVIEW2_SAVE_AS_KIND_DEFAULT = 0,
+    COREWEBVIEW2_SAVE_AS_KIND_HTML_ONLY = 1,
+    COREWEBVIEW2_SAVE_AS_KIND_SINGLE_FILE = 2,
+    COREWEBVIEW2_SAVE_AS_KIND_COMPLETE = 3,
+}
+
+enum COREWEBVIEW2_SAVE_AS_UI_RESULT: i32 {
+    COREWEBVIEW2_SAVE_AS_UI_RESULT_SUCCESS = 0,
+    COREWEBVIEW2_SAVE_AS_UI_RESULT_INVALID_PATH = 1,
+    COREWEBVIEW2_SAVE_AS_UI_RESULT_FILE_ALREADY_EXISTS = 2,
+    COREWEBVIEW2_SAVE_AS_UI_RESULT_KIND_NOT_SUPPORTED = 3,
+    COREWEBVIEW2_SAVE_AS_UI_RESULT_CANCELLED = 4,
+}
+
+enum COREWEBVIEW2_SCRIPT_DIALOG_KIND: i32 {
+    COREWEBVIEW2_SCRIPT_DIALOG_KIND_ALERT = 0,
+    COREWEBVIEW2_SCRIPT_DIALOG_KIND_CONFIRM = 1,
+    COREWEBVIEW2_SCRIPT_DIALOG_KIND_PROMPT = 2,
+    COREWEBVIEW2_SCRIPT_DIALOG_KIND_BEFOREUNLOAD = 3,
+}
+
+enum COREWEBVIEW2_SCROLLBAR_STYLE: i32 {
+    COREWEBVIEW2_SCROLLBAR_STYLE_DEFAULT = 0,
+    COREWEBVIEW2_SCROLLBAR_STYLE_FLUENT_OVERLAY = 1,
+}
+
+enum COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION: i32 {
+    COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION_ALWAYS_ALLOW = 0,
+    COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION_CANCEL = 1,
+    COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION_DEFAULT = 2,
+}
+
+enum COREWEBVIEW2_SHARED_BUFFER_ACCESS: i32 {
+    COREWEBVIEW2_SHARED_BUFFER_ACCESS_READ_ONLY = 0,
+    COREWEBVIEW2_SHARED_BUFFER_ACCESS_READ_WRITE = 1,
+}
+
+enum COREWEBVIEW2_TEXT_DIRECTION_KIND: i32 {
+    COREWEBVIEW2_TEXT_DIRECTION_KIND_DEFAULT = 0,
+    COREWEBVIEW2_TEXT_DIRECTION_KIND_LEFT_TO_RIGHT = 1,
+    COREWEBVIEW2_TEXT_DIRECTION_KIND_RIGHT_TO_LEFT = 2,
+}
+
+enum COREWEBVIEW2_TRACKING_PREVENTION_LEVEL: i32 {
+    COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_NONE = 0,
+    COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_BASIC = 1,
+    COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_BALANCED = 2,
+    COREWEBVIEW2_TRACKING_PREVENTION_LEVEL_STRICT = 3,
+}
+
+enum COREWEBVIEW2_WEB_ERROR_STATUS: i32 {
+    COREWEBVIEW2_WEB_ERROR_STATUS_UNKNOWN = 0,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_COMMON_NAME_IS_INCORRECT = 1,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_EXPIRED = 2,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CLIENT_CERTIFICATE_CONTAINS_ERRORS = 3,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_REVOKED = 4,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CERTIFICATE_IS_INVALID = 5,
+    COREWEBVIEW2_WEB_ERROR_STATUS_SERVER_UNREACHABLE = 6,
+    COREWEBVIEW2_WEB_ERROR_STATUS_TIMEOUT = 7,
+    COREWEBVIEW2_WEB_ERROR_STATUS_ERROR_HTTP_INVALID_SERVER_RESPONSE = 8,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_ABORTED = 9,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CONNECTION_RESET = 10,
+    COREWEBVIEW2_WEB_ERROR_STATUS_DISCONNECTED = 11,
+    COREWEBVIEW2_WEB_ERROR_STATUS_CANNOT_CONNECT = 12,
+    COREWEBVIEW2_WEB_ERROR_STATUS_HOST_NAME_NOT_RESOLVED = 13,
+    COREWEBVIEW2_WEB_ERROR_STATUS_OPERATION_CANCELED = 14,
+    COREWEBVIEW2_WEB_ERROR_STATUS_REDIRECT_FAILED = 15,
+    COREWEBVIEW2_WEB_ERROR_STATUS_UNEXPECTED_ERROR = 16,
+    COREWEBVIEW2_WEB_ERROR_STATUS_VALID_AUTHENTICATION_CREDENTIALS_REQUIRED = 17,
+    COREWEBVIEW2_WEB_ERROR_STATUS_VALID_PROXY_AUTHENTICATION_REQUIRED = 18,
+}
+
+enum COREWEBVIEW2_WEB_RESOURCE_CONTEXT: i32 {
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_ALL = 0,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_DOCUMENT = 1,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_STYLESHEET = 2,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_IMAGE = 3,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_MEDIA = 4,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_FONT = 5,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_SCRIPT = 6,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_XML_HTTP_REQUEST = 7,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_FETCH = 8,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_TEXT_TRACK = 9,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_EVENT_SOURCE = 10,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_WEBSOCKET = 11,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_MANIFEST = 12,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_SIGNED_EXCHANGE = 13,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_PING = 14,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_CSP_VIOLATION_REPORT = 15,
+    COREWEBVIEW2_WEB_RESOURCE_CONTEXT_OTHER = 16,
+}
+
+enum COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS: u32 {
+    COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_NONE = 0,
+    COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_DOCUMENT = 1,
+    COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SHARED_WORKER = 2,
+    COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_SERVICE_WORKER = 4,
+    COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS_ALL = 4294967295,
+}
+
+struct COREWEBVIEW2_COLOR {
+    A: u8,
+    R: u8,
+    G: u8,
+    B: u8,
+}
+
+struct COREWEBVIEW2_PHYSICAL_KEY_STATUS {
+    RepeatCount: u32,
+    ScanCode: u32,
+    IsExtendedKey: Win32.Foundation.BOOL,
+    IsMenuKeyDown: Win32.Foundation.BOOL,
+    WasKeyDown: Win32.Foundation.BOOL,
+    IsKeyReleased: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2addscripttoexecuteondocumentcreatedcompletedhandler
+[Iid("b99369f3-9b11-47b5-bc6f-8e7895fcea17")]
+trait ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2executescriptcompletedhandler
+[Iid("49511172-cc67-4bca-9923-137112f4c4cc")]
+trait ICoreWebView2ExecuteScriptCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2capturepreviewcompletedhandler
+[Iid("697e05e9-3d8f-45fa-96f4-8ffe1ededaf5")]
+trait ICoreWebView2CapturePreviewCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2calldevtoolsprotocolmethodcompletedhandler
+[Iid("5c4889f0-5ef6-4c5a-952c-d8f1b92d0574")]
+trait ICoreWebView2CallDevToolsProtocolMethodCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2containsfullscreenelementchangedeventhandler
+[Iid("e45d98b1-afef-45be-8baf-6c7728867f73")]
+trait ICoreWebView2ContainsFullScreenElementChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2contentloadingeventhandler
+[Iid("364471e7-f2be-4910-bdba-d72077d51c4b")]
+trait ICoreWebView2ContentLoadingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2ContentLoadingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2documenttitlechangedeventhandler
+[Iid("f5f2b923-953e-4042-9f95-f3a118e1afd4")]
+trait ICoreWebView2DocumentTitleChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2historychangedeventhandler
+[Iid("c79a420c-efd9-4058-9295-3e8b4bcab645")]
+trait ICoreWebView2HistoryChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2navigationcompletedeventhandler
+[Iid("d33a35bf-1c49-4f98-93ab-006e0533fe1c")]
+trait ICoreWebView2NavigationCompletedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2NavigationCompletedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2navigationstartingeventhandler
+[Iid("9adbe429-f36d-432b-9ddc-f8881fbd76e3")]
+trait ICoreWebView2NavigationStartingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2NavigationStartingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2newwindowrequestedeventhandler
+[Iid("d4c185fe-c81c-4989-97af-2d3fa7ab5651")]
+trait ICoreWebView2NewWindowRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2NewWindowRequestedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2permissionrequestedeventhandler
+[Iid("15e1c6a3-c72a-4df3-91d7-d097fbec6bfd")]
+trait ICoreWebView2PermissionRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2PermissionRequestedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processfailedeventhandler
+[Iid("79e0aea4-990b-42d9-aa1d-0fcc2e5bc7f1")]
+trait ICoreWebView2ProcessFailedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2ProcessFailedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2scriptdialogopeningeventhandler
+[Iid("ef381bf9-afa8-4e37-91c4-8ac48524bdfb")]
+trait ICoreWebView2ScriptDialogOpeningEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2ScriptDialogOpeningEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sourcechangedeventhandler
+[Iid("3c067f9f-5388-4772-8b48-79f7ef1ab37c")]
+trait ICoreWebView2SourceChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2SourceChangedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webmessagereceivedeventhandler
+[Iid("57213f19-00e6-49fa-8e07-898ea01ecbd2")]
+trait ICoreWebView2WebMessageReceivedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2WebMessageReceivedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourcerequestedeventhandler
+[Iid("ab00b74c-15f1-4646-80e8-e76341d25d71")]
+trait ICoreWebView2WebResourceRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2WebResourceRequestedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2windowcloserequestedeventhandler
+[Iid("5c19e9e0-092f-486b-affa-ca8231913039")]
+trait ICoreWebView2WindowCloseRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2domcontentloadedeventhandler
+[Iid("4bac7e9c-199e-49ed-87ed-249303acf019")]
+trait ICoreWebView2DOMContentLoadedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2DOMContentLoadedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourceresponsereceivedeventhandler
+[Iid("7de9898a-24f5-40c3-a2de-d4f458e69828")]
+trait ICoreWebView2WebResourceResponseReceivedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2WebResourceResponseReceivedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2trysuspendcompletedhandler
+[Iid("00f206a7-9d17-4605-91f6-4e8e4de192e3")]
+trait ICoreWebView2TrySuspendCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2downloadstartingeventhandler
+[Iid("efedc989-c396-41ca-83f7-07f845a55724")]
+trait ICoreWebView2DownloadStartingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2DownloadStartingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framecreatedeventhandler
+[Iid("38059770-9baa-11eb-a8b3-0242ac130003")]
+trait ICoreWebView2FrameCreatedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2FrameCreatedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2isdocumentplayingaudiochangedeventhandler
+[Iid("5def109a-2f4b-49fa-b7f6-11c39e513328")]
+trait ICoreWebView2IsDocumentPlayingAudioChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2ismutedchangedeventhandler
+[Iid("57d90347-cd0e-4952-a4a2-7483a2756f08")]
+trait ICoreWebView2IsMutedChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2isdefaultdownloaddialogopenchangedeventhandler
+[Iid("3117da26-ae13-438d-bd46-edbeb2c4ce81")]
+trait ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2contextmenurequestedeventhandler
+[Iid("04d3fe1d-ab87-42fb-a898-da241d35b63c")]
+trait ICoreWebView2ContextMenuRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2ContextMenuRequestedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2statusbartextchangedeventhandler
+[Iid("a5e3b0d0-10df-4156-bfad-3b43867acac6")]
+trait ICoreWebView2StatusBarTextChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2getfaviconcompletedhandler
+[Iid("a2508329-7da8-49d7-8c05-fa125e4aee8d")]
+trait ICoreWebView2GetFaviconCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2faviconchangedeventhandler
+[Iid("2913da94-833d-4de0-8dca-900fc524a1a4")]
+trait ICoreWebView2FaviconChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2printcompletedhandler
+[Iid("8fd80075-ed08-42db-8570-f5d14977461e")]
+trait ICoreWebView2PrintCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: COREWEBVIEW2_PRINT_STATUS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2printtopdfstreamcompletedhandler
+[Iid("4c9f8229-8f93-444f-a711-2c0dfd6359d5")]
+trait ICoreWebView2PrintToPdfStreamCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2cursorchangedeventhandler
+[Iid("9da43ccc-26e1-4dad-b56c-d8961c94c571")]
+trait ICoreWebView2CursorChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2CompositionController, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2nonclientregionchangedeventhandler
+[Iid("4a794e66-aa6c-46bd-93a3-382196837680")]
+trait ICoreWebView2NonClientRegionChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2CompositionController, args: ?*ICoreWebView2NonClientRegionChangedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2regionrectcollectionview
+[Iid("333353b8-48bf-4449-8fcc-22697faf5753")]
+trait ICoreWebView2RegionRectCollectionView: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2acceleratorkeypressedeventhandler
+[Iid("b29c7e28-fa79-41a8-8e44-65811c76dcb2")]
+trait ICoreWebView2AcceleratorKeyPressedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Controller, args: ?*ICoreWebView2AcceleratorKeyPressedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2focuschangedeventhandler
+[Iid("05ea24bd-6452-4926-9014-4b82b498135d")]
+trait ICoreWebView2FocusChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Controller, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2movefocusrequestedeventhandler
+[Iid("69035451-6dc7-4cb8-9bce-b2bd70ad289f")]
+trait ICoreWebView2MoveFocusRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Controller, args: ?*ICoreWebView2MoveFocusRequestedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2zoomfactorchangedeventhandler
+[Iid("b52d71d6-c4df-4543-a90c-64a3e60f38cb")]
+trait ICoreWebView2ZoomFactorChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Controller, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2rasterizationscalechangedeventhandler
+[Iid("9c98c8b1-ac53-427e-a345-3049b5524bbe")]
+trait ICoreWebView2RasterizationScaleChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Controller, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2createcorewebview2controllercompletedhandler
+[Iid("6c4819f3-c9b7-4260-8127-c9f5bde7f68c")]
+trait ICoreWebView2CreateCoreWebView2ControllerCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2Controller) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2newbrowserversionavailableeventhandler
+[Iid("f9a2976e-d34e-44fc-adee-81b6b57ca914")]
+trait ICoreWebView2NewBrowserVersionAvailableEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Environment, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2browserextensionremovecompletedhandler
+[Iid("8e41909a-9b18-4bb1-8cdf-930f467a50be")]
+trait ICoreWebView2BrowserExtensionRemoveCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2browserextensionenablecompletedhandler
+[Iid("30c186ce-7fad-421f-a3bc-a8eaf071ddb8")]
+trait ICoreWebView2BrowserExtensionEnableCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2stringcollection
+[Iid("f41f3f8a-bcc3-11eb-8529-0242ac130003")]
+trait ICoreWebView2StringCollection: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2clientcertificatecollection
+[Iid("ef5674d2-bcc3-11eb-8529-0242ac130003")]
+trait ICoreWebView2ClientCertificateCollection: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*ICoreWebView2ClientCertificate) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2customitemselectedeventhandler
+[Iid("49e1d0bc-fe9e-4481-b7c2-32324aa21998")]
+trait ICoreWebView2CustomItemSelectedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2ContextMenuItem, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2getcookiescompletedhandler
+[Iid("5a4f5069-5c15-47c3-8646-f4de1c116670")]
+trait ICoreWebView2GetCookiesCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2CookieList) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2cookielist
+[Iid("f7f6f714-5d2a-43c6-9503-346ece02d186")]
+trait ICoreWebView2CookieList: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*ICoreWebView2Cookie) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2bytesreceivedchangedeventhandler
+[Iid("828e8ab6-d94c-4264-9cef-5217170d6251")]
+trait ICoreWebView2BytesReceivedChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2DownloadOperation, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2estimatedendtimechangedeventhandler
+[Iid("28f0d425-93fe-4e63-9f8d-2aeec6d3ba1e")]
+trait ICoreWebView2EstimatedEndTimeChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2DownloadOperation, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2statechangedeventhandler
+[Iid("81336594-7ede-4ba9-bf71-acf0a95b58dd")]
+trait ICoreWebView2StateChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2DownloadOperation, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framedestroyedeventhandler
+[Iid("59dd7b4c-9baa-11eb-a8b3-0242ac130003")]
+trait ICoreWebView2FrameDestroyedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framenamechangedeventhandler
+[Iid("435c7dc8-9baa-11eb-a8b3-0242ac130003")]
+trait ICoreWebView2FrameNameChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framecontentloadingeventhandler
+[Iid("0d6156f2-d332-49a7-9e03-7d8f2feeee54")]
+trait ICoreWebView2FrameContentLoadingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2ContentLoadingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framedomcontentloadedeventhandler
+[Iid("38d9520d-340f-4d1e-a775-43fce9753683")]
+trait ICoreWebView2FrameDOMContentLoadedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2DOMContentLoadedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framenavigationcompletedeventhandler
+[Iid("609302ad-0e36-4f9a-a210-6a45272842a9")]
+trait ICoreWebView2FrameNavigationCompletedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2NavigationCompletedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framenavigationstartingeventhandler
+[Iid("e79908bf-2d5d-4968-83db-263fea2c1da3")]
+trait ICoreWebView2FrameNavigationStartingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2NavigationStartingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framewebmessagereceivedeventhandler
+[Iid("e371e005-6d1d-4517-934b-a8f1629c62a5")]
+trait ICoreWebView2FrameWebMessageReceivedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2WebMessageReceivedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profiledeletedeventhandler
+[Iid("df35055d-772e-4dbe-b743-5fbf74a2b258")]
+trait ICoreWebView2ProfileDeletedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Profile, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourceresponseviewgetcontentcompletedhandler
+[Iid("875738e1-9fa2-40e3-8b74-2e8972dd6fe7")]
+trait ICoreWebView2WebResourceResponseViewGetContentCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2notificationcloserequestedeventhandler
+[Iid("47c32d23-1e94-4733-85f1-d9bf4acd0974")]
+trait ICoreWebView2NotificationCloseRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Notification, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2
+[Iid("76eceacb-0462-4d94-ac83-423a6793775e")]
+trait ICoreWebView2: Win32.System.Com.IUnknown {
+    fn get_Settings(settings: *?*ICoreWebView2Settings) Win32.Foundation.HRESULT;
+    fn get_Source(uri: *?*utf16) Win32.Foundation.HRESULT;
+    fn Navigate(uri: ?*utf16) Win32.Foundation.HRESULT;
+    fn NavigateToString(htmlContent: ?*utf16) Win32.Foundation.HRESULT;
+    fn add_NavigationStarting(eventHandler: ?*ICoreWebView2NavigationStartingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NavigationStarting(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_ContentLoading(eventHandler: ?*ICoreWebView2ContentLoadingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ContentLoading(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_SourceChanged(eventHandler: ?*ICoreWebView2SourceChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_SourceChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_HistoryChanged(eventHandler: ?*ICoreWebView2HistoryChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_HistoryChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_NavigationCompleted(eventHandler: ?*ICoreWebView2NavigationCompletedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NavigationCompleted(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_FrameNavigationStarting(eventHandler: ?*ICoreWebView2NavigationStartingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_FrameNavigationStarting(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_FrameNavigationCompleted(eventHandler: ?*ICoreWebView2NavigationCompletedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_FrameNavigationCompleted(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_ScriptDialogOpening(eventHandler: ?*ICoreWebView2ScriptDialogOpeningEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ScriptDialogOpening(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_PermissionRequested(eventHandler: ?*ICoreWebView2PermissionRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_PermissionRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_ProcessFailed(eventHandler: ?*ICoreWebView2ProcessFailedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ProcessFailed(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn AddScriptToExecuteOnDocumentCreated(javaScript: ?*utf16, handler: ?*ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler) Win32.Foundation.HRESULT;
+    fn RemoveScriptToExecuteOnDocumentCreated(id: ?*utf16) Win32.Foundation.HRESULT;
+    fn ExecuteScript(javaScript: ?*utf16, handler: ?*ICoreWebView2ExecuteScriptCompletedHandler) Win32.Foundation.HRESULT;
+    fn CapturePreview(imageFormat: COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT, imageStream: ?*Win32.System.Com.IStream, handler: ?*ICoreWebView2CapturePreviewCompletedHandler) Win32.Foundation.HRESULT;
+    fn Reload() Win32.Foundation.HRESULT;
+    fn PostWebMessageAsJson(webMessageAsJson: ?*utf16) Win32.Foundation.HRESULT;
+    fn PostWebMessageAsString(webMessageAsString: ?*utf16) Win32.Foundation.HRESULT;
+    fn add_WebMessageReceived(handler: ?*ICoreWebView2WebMessageReceivedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_WebMessageReceived(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn CallDevToolsProtocolMethod(methodName: ?*utf16, parametersAsJson: ?*utf16, handler: ?*ICoreWebView2CallDevToolsProtocolMethodCompletedHandler) Win32.Foundation.HRESULT;
+    fn get_BrowserProcessId(value: *u32) Win32.Foundation.HRESULT;
+    fn get_CanGoBack(canGoBack: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_CanGoForward(canGoForward: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GoBack() Win32.Foundation.HRESULT;
+    fn GoForward() Win32.Foundation.HRESULT;
+    fn GetDevToolsProtocolEventReceiver(eventName: ?*utf16, receiver: *?*ICoreWebView2DevToolsProtocolEventReceiver) Win32.Foundation.HRESULT;
+    fn Stop() Win32.Foundation.HRESULT;
+    fn add_NewWindowRequested(eventHandler: ?*ICoreWebView2NewWindowRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NewWindowRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_DocumentTitleChanged(eventHandler: ?*ICoreWebView2DocumentTitleChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DocumentTitleChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_DocumentTitle(title: *?*utf16) Win32.Foundation.HRESULT;
+    fn AddHostObjectToScript(name: ?*utf16, object: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn RemoveHostObjectFromScript(name: ?*utf16) Win32.Foundation.HRESULT;
+    fn OpenDevToolsWindow() Win32.Foundation.HRESULT;
+    fn add_ContainsFullScreenElementChanged(eventHandler: ?*ICoreWebView2ContainsFullScreenElementChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ContainsFullScreenElementChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_ContainsFullScreenElement(containsFullScreenElement: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn add_WebResourceRequested(eventHandler: ?*ICoreWebView2WebResourceRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_WebResourceRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn AddWebResourceRequestedFilter(uri: ?*utf16, resourceContext: COREWEBVIEW2_WEB_RESOURCE_CONTEXT) Win32.Foundation.HRESULT;
+    fn RemoveWebResourceRequestedFilter(uri: ?*utf16, resourceContext: COREWEBVIEW2_WEB_RESOURCE_CONTEXT) Win32.Foundation.HRESULT;
+    fn add_WindowCloseRequested(eventHandler: ?*ICoreWebView2WindowCloseRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_WindowCloseRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_2
+[Iid("9E8F0CF8-E670-4B5E-B2BC-73E061E3184C")]
+trait ICoreWebView2_2: ICoreWebView2 {
+    fn add_WebResourceResponseReceived(eventHandler: ?*ICoreWebView2WebResourceResponseReceivedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_WebResourceResponseReceived(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn NavigateWithWebResourceRequest(request: ?*ICoreWebView2WebResourceRequest) Win32.Foundation.HRESULT;
+    fn add_DOMContentLoaded(eventHandler: ?*ICoreWebView2DOMContentLoadedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DOMContentLoaded(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_CookieManager(cookieManager: *?*ICoreWebView2CookieManager) Win32.Foundation.HRESULT;
+    fn get_Environment(environment: *?*ICoreWebView2Environment) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_3
+[Iid("A0D6DF20-3B92-416D-AA0C-437A9C727857")]
+trait ICoreWebView2_3: ICoreWebView2_2 {
+    fn TrySuspend(handler: ?*ICoreWebView2TrySuspendCompletedHandler) Win32.Foundation.HRESULT;
+    fn Resume() Win32.Foundation.HRESULT;
+    fn get_IsSuspended(isSuspended: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn SetVirtualHostNameToFolderMapping(hostName: ?*utf16, folderPath: ?*utf16, accessKind: COREWEBVIEW2_HOST_RESOURCE_ACCESS_KIND) Win32.Foundation.HRESULT;
+    fn ClearVirtualHostNameToFolderMapping(hostName: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_4
+[Iid("20d02d59-6df2-42dc-bd06-f98a694b1302")]
+trait ICoreWebView2_4: ICoreWebView2_3 {
+    fn add_FrameCreated(eventHandler: ?*ICoreWebView2FrameCreatedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_FrameCreated(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_DownloadStarting(eventHandler: ?*ICoreWebView2DownloadStartingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DownloadStarting(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_8
+[Iid("E9632730-6E1E-43AB-B7B8-7B2C9E62E094")]
+trait ICoreWebView2_8: ICoreWebView2_7 {
+    fn add_IsMutedChanged(eventHandler: ?*ICoreWebView2IsMutedChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_IsMutedChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_IsMuted(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsMuted(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn add_IsDocumentPlayingAudioChanged(eventHandler: ?*ICoreWebView2IsDocumentPlayingAudioChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_IsDocumentPlayingAudioChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_IsDocumentPlayingAudio(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_9
+[Iid("4d7b2eab-9fdc-468d-b998-a9260b5ed651")]
+trait ICoreWebView2_9: ICoreWebView2_8 {
+    fn add_IsDefaultDownloadDialogOpenChanged(handler: ?*ICoreWebView2IsDefaultDownloadDialogOpenChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_IsDefaultDownloadDialogOpenChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_IsDefaultDownloadDialogOpen(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn OpenDefaultDownloadDialog() Win32.Foundation.HRESULT;
+    fn CloseDefaultDownloadDialog() Win32.Foundation.HRESULT;
+    fn get_DefaultDownloadDialogCornerAlignment(value: *COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT) Win32.Foundation.HRESULT;
+    fn put_DefaultDownloadDialogCornerAlignment(value: COREWEBVIEW2_DEFAULT_DOWNLOAD_DIALOG_CORNER_ALIGNMENT) Win32.Foundation.HRESULT;
+    fn get_DefaultDownloadDialogMargin(value: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn put_DefaultDownloadDialogMargin(value: Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_11
+[Iid("0be78e56-c193-4051-b943-23b460c08bdb")]
+trait ICoreWebView2_11: ICoreWebView2_10 {
+    fn CallDevToolsProtocolMethodForSession(sessionId: ?*utf16, methodName: ?*utf16, parametersAsJson: ?*utf16, handler: ?*ICoreWebView2CallDevToolsProtocolMethodCompletedHandler) Win32.Foundation.HRESULT;
+    fn add_ContextMenuRequested(eventHandler: ?*ICoreWebView2ContextMenuRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ContextMenuRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_12
+[Iid("35D69927-BCFA-4566-9349-6B3E0D154CAC")]
+trait ICoreWebView2_12: ICoreWebView2_11 {
+    fn add_StatusBarTextChanged(eventHandler: ?*ICoreWebView2StatusBarTextChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_StatusBarTextChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_StatusBarText(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_15
+[Iid("517B2D1D-7DAE-4A66-A4F4-10352FFB9518")]
+trait ICoreWebView2_15: ICoreWebView2_14 {
+    fn add_FaviconChanged(eventHandler: ?*ICoreWebView2FaviconChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_FaviconChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_FaviconUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn GetFavicon(format: COREWEBVIEW2_FAVICON_IMAGE_FORMAT, completedHandler: ?*ICoreWebView2GetFaviconCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_16
+[Iid("0EB34DC9-9F91-41E1-8639-95CD5943906B")]
+trait ICoreWebView2_16: ICoreWebView2_15 {
+    fn Print(printSettings: ?*ICoreWebView2PrintSettings, handler: ?*ICoreWebView2PrintCompletedHandler) Win32.Foundation.HRESULT;
+    fn ShowPrintUI(printDialogKind: COREWEBVIEW2_PRINT_DIALOG_KIND) Win32.Foundation.HRESULT;
+    fn PrintToPdfStream(printSettings: ?*ICoreWebView2PrintSettings, handler: ?*ICoreWebView2PrintToPdfStreamCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings
+[Iid("e562e4f0-d7fa-43ac-8d71-c05150499f00")]
+trait ICoreWebView2Settings: Win32.System.Com.IUnknown {
+    fn get_IsScriptEnabled(isScriptEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsScriptEnabled(isScriptEnabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsWebMessageEnabled(isWebMessageEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsWebMessageEnabled(isWebMessageEnabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_AreDefaultScriptDialogsEnabled(areDefaultScriptDialogsEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AreDefaultScriptDialogsEnabled(areDefaultScriptDialogsEnabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsStatusBarEnabled(isStatusBarEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsStatusBarEnabled(isStatusBarEnabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_AreDevToolsEnabled(areDevToolsEnabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AreDevToolsEnabled(areDevToolsEnabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_AreDefaultContextMenusEnabled(enabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AreDefaultContextMenusEnabled(enabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_AreHostObjectsAllowed(allowed: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AreHostObjectsAllowed(allowed: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsZoomControlEnabled(enabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsZoomControlEnabled(enabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsBuiltInErrorPageEnabled(enabled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsBuiltInErrorPageEnabled(enabled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings4
+[Iid("cb56846c-4168-4d53-b04f-03b6d6796ff2")]
+trait ICoreWebView2Settings4: ICoreWebView2Settings3 {
+    fn get_IsPasswordAutosaveEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsPasswordAutosaveEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsGeneralAutofillEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsGeneralAutofillEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2controller
+[Iid("4d00c0d1-9434-4eb6-8078-8697a560334f")]
+trait ICoreWebView2Controller: Win32.System.Com.IUnknown {
+    fn get_IsVisible(isVisible: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsVisible(isVisible: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Bounds(bounds: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn put_Bounds(bounds: Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn get_ZoomFactor(zoomFactor: *f64) Win32.Foundation.HRESULT;
+    fn put_ZoomFactor(zoomFactor: f64) Win32.Foundation.HRESULT;
+    fn add_ZoomFactorChanged(eventHandler: ?*ICoreWebView2ZoomFactorChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ZoomFactorChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn SetBoundsAndZoomFactor(bounds: Win32.Foundation.RECT, zoomFactor: f64) Win32.Foundation.HRESULT;
+    fn MoveFocus(reason: COREWEBVIEW2_MOVE_FOCUS_REASON) Win32.Foundation.HRESULT;
+    fn add_MoveFocusRequested(eventHandler: ?*ICoreWebView2MoveFocusRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_MoveFocusRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_GotFocus(eventHandler: ?*ICoreWebView2FocusChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_GotFocus(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_LostFocus(eventHandler: ?*ICoreWebView2FocusChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_LostFocus(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_AcceleratorKeyPressed(eventHandler: ?*ICoreWebView2AcceleratorKeyPressedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_AcceleratorKeyPressed(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_ParentWindow(parentWindow: *Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+    fn put_ParentWindow(parentWindow: Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+    fn NotifyParentWindowPositionChanged() Win32.Foundation.HRESULT;
+    fn Close() Win32.Foundation.HRESULT;
+    fn get_CoreWebView2(coreWebView2: *?*ICoreWebView2) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2controller3
+[Iid("f9614724-5d2b-41dc-aef7-73d62b51543b")]
+trait ICoreWebView2Controller3: ICoreWebView2Controller2 {
+    fn get_RasterizationScale(scale: *f64) Win32.Foundation.HRESULT;
+    fn put_RasterizationScale(scale: f64) Win32.Foundation.HRESULT;
+    fn get_ShouldDetectMonitorScaleChanges(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_ShouldDetectMonitorScaleChanges(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn add_RasterizationScaleChanged(eventHandler: ?*ICoreWebView2RasterizationScaleChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_RasterizationScaleChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_BoundsMode(boundsMode: *COREWEBVIEW2_BOUNDS_MODE) Win32.Foundation.HRESULT;
+    fn put_BoundsMode(boundsMode: COREWEBVIEW2_BOUNDS_MODE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment
+[Iid("b96d755e-0319-4e92-a296-23436f46a1fc")]
+trait ICoreWebView2Environment: Win32.System.Com.IUnknown {
+    fn CreateCoreWebView2Controller(parentWindow: Win32.Foundation.HWND, handler: ?*ICoreWebView2CreateCoreWebView2ControllerCompletedHandler) Win32.Foundation.HRESULT;
+    fn CreateWebResourceResponse(content: ?*Win32.System.Com.IStream, statusCode: i32, reasonPhrase: ?*utf16, headers: ?*utf16, response: *?*ICoreWebView2WebResourceResponse) Win32.Foundation.HRESULT;
+    fn get_BrowserVersionString(versionInfo: *?*utf16) Win32.Foundation.HRESULT;
+    fn add_NewBrowserVersionAvailable(eventHandler: ?*ICoreWebView2NewBrowserVersionAvailableEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NewBrowserVersionAvailable(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions
+[Iid("2fde08a8-1e9a-4766-8c05-95a9ceb9d1c5")]
+trait ICoreWebView2EnvironmentOptions: Win32.System.Com.IUnknown {
+    fn get_AdditionalBrowserArguments(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_AdditionalBrowserArguments(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_Language(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_Language(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_TargetCompatibleBrowserVersion(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_TargetCompatibleBrowserVersion(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_AllowSingleSignOnUsingOSPrimaryAccount(allow: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AllowSingleSignOnUsingOSPrimaryAccount(allow: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2acceleratorkeypressedeventargs
+[Iid("9f760f8a-fb79-42be-9990-7b56900fa9c7")]
+trait ICoreWebView2AcceleratorKeyPressedEventArgs: Win32.System.Com.IUnknown {
+    fn get_KeyEventKind(keyEventKind: *COREWEBVIEW2_KEY_EVENT_KIND) Win32.Foundation.HRESULT;
+    fn get_VirtualKey(virtualKey: *u32) Win32.Foundation.HRESULT;
+    fn get_KeyEventLParam(lParam: *i32) Win32.Foundation.HRESULT;
+    fn get_PhysicalKeyStatus(physicalKeyStatus: *COREWEBVIEW2_PHYSICAL_KEY_STATUS) Win32.Foundation.HRESULT;
+    fn get_Handled(handled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Handled(handled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2basicauthenticationrequestedeventargs
+[Iid("ef05516f-d897-4f9e-b672-d8e2307a3fb0")]
+trait ICoreWebView2BasicAuthenticationRequestedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Uri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Challenge(challenge: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Response(response: *?*ICoreWebView2BasicAuthenticationResponse) Win32.Foundation.HRESULT;
+    fn get_Cancel(cancel: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Cancel(cancel: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2basicauthenticationresponse
+[Iid("07023f7d-2d77-4d67-9040-6e7d428c6a40")]
+trait ICoreWebView2BasicAuthenticationResponse: Win32.System.Com.IUnknown {
+    fn get_UserName(userName: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_UserName(userName: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_Password(password: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_Password(password: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2browserextension
+[Iid("7EF7FFA0-FAC5-462C-B189-3D9EDBE575DA")]
+trait ICoreWebView2BrowserExtension: Win32.System.Com.IUnknown {
+    fn get_Id(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Name(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn Remove(handler: ?*ICoreWebView2BrowserExtensionRemoveCompletedHandler) Win32.Foundation.HRESULT;
+    fn get_IsEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn Enable(isEnabled: Win32.Foundation.BOOL, handler: ?*ICoreWebView2BrowserExtensionEnableCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2certificate
+[Iid("C5FB2FCE-1CAC-4AEE-9C79-5ED0362EAAE0")]
+trait ICoreWebView2Certificate: Win32.System.Com.IUnknown {
+    fn get_Subject(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Issuer(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ValidFrom(value: *f64) Win32.Foundation.HRESULT;
+    fn get_ValidTo(value: *f64) Win32.Foundation.HRESULT;
+    fn get_DerEncodedSerialNumber(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_DisplayName(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn ToPemEncoding(pemEncodedData: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_PemEncodedIssuerCertificateChain(value: *?*ICoreWebView2StringCollection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2clientcertificate
+[Iid("e7188076-bcc3-11eb-8529-0242ac130003")]
+trait ICoreWebView2ClientCertificate: Win32.System.Com.IUnknown {
+    fn get_Subject(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Issuer(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ValidFrom(value: *f64) Win32.Foundation.HRESULT;
+    fn get_ValidTo(value: *f64) Win32.Foundation.HRESULT;
+    fn get_DerEncodedSerialNumber(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_DisplayName(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn ToPemEncoding(pemEncodedData: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_PemEncodedIssuerCertificateChain(value: *?*ICoreWebView2StringCollection) Win32.Foundation.HRESULT;
+    fn get_Kind(value: *COREWEBVIEW2_CLIENT_CERTIFICATE_KIND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2clientcertificaterequestedeventargs
+[Iid("bc59db28-bcc3-11eb-8529-0242ac130003")]
+trait ICoreWebView2ClientCertificateRequestedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Host(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Port(value: *i32) Win32.Foundation.HRESULT;
+    fn get_IsProxy(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_AllowedCertificateAuthorities(value: *?*ICoreWebView2StringCollection) Win32.Foundation.HRESULT;
+    fn get_MutuallyTrustedCertificates(value: *?*ICoreWebView2ClientCertificateCollection) Win32.Foundation.HRESULT;
+    fn get_SelectedCertificate(value: *?*ICoreWebView2ClientCertificate) Win32.Foundation.HRESULT;
+    fn put_SelectedCertificate(value: ?*ICoreWebView2ClientCertificate) Win32.Foundation.HRESULT;
+    fn get_Cancel(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Cancel(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Handled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Handled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2compositioncontroller
+[Iid("3df9b733-b9ae-4a15-86b4-eb9ee9826469")]
+trait ICoreWebView2CompositionController: Win32.System.Com.IUnknown {
+    fn get_RootVisualTarget(target: *?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn put_RootVisualTarget(target: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn SendMouseInput(eventKind: COREWEBVIEW2_MOUSE_EVENT_KIND, virtualKeys: COREWEBVIEW2_MOUSE_EVENT_VIRTUAL_KEYS, mouseData: u32, point: Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn SendPointerInput(eventKind: COREWEBVIEW2_POINTER_EVENT_KIND, pointerInfo: ?*ICoreWebView2PointerInfo) Win32.Foundation.HRESULT;
+    fn get_Cursor(cursor: *Win32.UI.WindowsAndMessaging.HCURSOR) Win32.Foundation.HRESULT;
+    fn get_SystemCursorId(systemCursorId: *u32) Win32.Foundation.HRESULT;
+    fn add_CursorChanged(eventHandler: ?*ICoreWebView2CursorChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_CursorChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2compositioncontroller3
+[Iid("9570570e-4d76-4361-9ee1-f04d0dbdfb1e")]
+trait ICoreWebView2CompositionController3: ICoreWebView2CompositionController2 {
+    fn DragEnter(dataObject: ?*Win32.System.Com.IDataObject, keyState: u32, point: Win32.Foundation.POINT, effect: *u32) Win32.Foundation.HRESULT;
+    fn DragLeave() Win32.Foundation.HRESULT;
+    fn DragOver(keyState: u32, point: Win32.Foundation.POINT, effect: *u32) Win32.Foundation.HRESULT;
+    fn Drop(dataObject: ?*Win32.System.Com.IDataObject, keyState: u32, point: Win32.Foundation.POINT, effect: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2compositioncontroller4
+[Iid("7C367B9B-3D2B-450F-9E58-D61A20F486AA")]
+trait ICoreWebView2CompositionController4: ICoreWebView2CompositionController3 {
+    fn GetNonClientRegionAtPoint(point: Win32.Foundation.POINT, value: *COREWEBVIEW2_NON_CLIENT_REGION_KIND) Win32.Foundation.HRESULT;
+    fn QueryNonClientRegion(kind: COREWEBVIEW2_NON_CLIENT_REGION_KIND, rects: *?*ICoreWebView2RegionRectCollectionView) Win32.Foundation.HRESULT;
+    fn add_NonClientRegionChanged(eventHandler: ?*ICoreWebView2NonClientRegionChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NonClientRegionChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2contextmenuitem
+[Iid("7aed49e3-a93f-497a-811c-749c6b6b6c65")]
+trait ICoreWebView2ContextMenuItem: Win32.System.Com.IUnknown {
+    fn get_Name(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Label(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_CommandId(value: *i32) Win32.Foundation.HRESULT;
+    fn get_ShortcutKeyDescription(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Icon(value: *?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    fn get_Kind(value: *COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND) Win32.Foundation.HRESULT;
+    fn put_IsEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsChecked(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsChecked(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Children(value: *?*ICoreWebView2ContextMenuItemCollection) Win32.Foundation.HRESULT;
+    fn add_CustomItemSelected(eventHandler: ?*ICoreWebView2CustomItemSelectedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_CustomItemSelected(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2contextmenutarget
+[Iid("b8611d99-eed6-4f3f-902c-a198502ad472")]
+trait ICoreWebView2ContextMenuTarget: Win32.System.Com.IUnknown {
+    fn get_Kind(value: *COREWEBVIEW2_CONTEXT_MENU_TARGET_KIND) Win32.Foundation.HRESULT;
+    fn get_IsEditable(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsRequestedForMainFrame(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_PageUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_FrameUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_HasLinkUri(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_LinkUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_HasLinkText(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_LinkText(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_HasSourceUri(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_SourceUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_HasSelection(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_SelectionText(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2contextmenurequestedeventargs
+[Iid("a1d309ee-c03f-11eb-8529-0242ac130003")]
+trait ICoreWebView2ContextMenuRequestedEventArgs: Win32.System.Com.IUnknown {
+    fn get_MenuItems(value: *?*ICoreWebView2ContextMenuItemCollection) Win32.Foundation.HRESULT;
+    fn get_ContextMenuTarget(value: *?*ICoreWebView2ContextMenuTarget) Win32.Foundation.HRESULT;
+    fn get_Location(value: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn put_SelectedCommandId(value: i32) Win32.Foundation.HRESULT;
+    fn get_SelectedCommandId(value: *i32) Win32.Foundation.HRESULT;
+    fn put_Handled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Handled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions
+[Iid("12aae616-8ccb-44ec-bcb3-eb1831881635")]
+trait ICoreWebView2ControllerOptions: Win32.System.Com.IUnknown {
+    fn get_ProfileName(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_ProfileName(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_IsInPrivateModeEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsInPrivateModeEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2cookie
+[Iid("AD26D6BE-1486-43E6-BF87-A2034006CA21")]
+trait ICoreWebView2Cookie: Win32.System.Com.IUnknown {
+    fn get_Name(name: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Value(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_Value(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_Domain(domain: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Path(path: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Expires(expires: *f64) Win32.Foundation.HRESULT;
+    fn put_Expires(expires: f64) Win32.Foundation.HRESULT;
+    fn get_IsHttpOnly(isHttpOnly: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsHttpOnly(isHttpOnly: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_SameSite(sameSite: *COREWEBVIEW2_COOKIE_SAME_SITE_KIND) Win32.Foundation.HRESULT;
+    fn put_SameSite(sameSite: COREWEBVIEW2_COOKIE_SAME_SITE_KIND) Win32.Foundation.HRESULT;
+    fn get_IsSecure(isSecure: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsSecure(isSecure: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsSession(isSession: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2cookiemanager
+[Iid("177CD9E7-B6F5-451A-94A0-5D7A3A4C4141")]
+trait ICoreWebView2CookieManager: Win32.System.Com.IUnknown {
+    fn CreateCookie(name: ?*utf16, value: ?*utf16, domain: ?*utf16, path: ?*utf16, cookie: *?*ICoreWebView2Cookie) Win32.Foundation.HRESULT;
+    fn CopyCookie(cookieParam: ?*ICoreWebView2Cookie, cookie: *?*ICoreWebView2Cookie) Win32.Foundation.HRESULT;
+    fn GetCookies(uri: ?*utf16, handler: ?*ICoreWebView2GetCookiesCompletedHandler) Win32.Foundation.HRESULT;
+    fn AddOrUpdateCookie(cookie: ?*ICoreWebView2Cookie) Win32.Foundation.HRESULT;
+    fn DeleteCookie(cookie: ?*ICoreWebView2Cookie) Win32.Foundation.HRESULT;
+    fn DeleteCookies(name: ?*utf16, uri: ?*utf16) Win32.Foundation.HRESULT;
+    fn DeleteCookiesWithDomainAndPath(name: ?*utf16, domain: ?*utf16, path: ?*utf16) Win32.Foundation.HRESULT;
+    fn DeleteAllCookies() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2customschemeregistration
+[Iid("d60ac92c-37a6-4b26-a39e-95cfe59047bb")]
+trait ICoreWebView2CustomSchemeRegistration: Win32.System.Com.IUnknown {
+    fn get_SchemeName(schemeName: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_TreatAsSecure(treatAsSecure: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_TreatAsSecure(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetAllowedOrigins(allowedOriginsCount: *u32, allowedOrigins: **?*utf16) Win32.Foundation.HRESULT;
+    fn SetAllowedOrigins(allowedOriginsCount: u32, allowedOrigins: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_HasAuthorityComponent(hasAuthorityComponent: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_HasAuthorityComponent(hasAuthorityComponent: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2downloadoperation
+[Iid("3d6b6cf2-afe1-44c7-a995-c65117714336")]
+trait ICoreWebView2DownloadOperation: Win32.System.Com.IUnknown {
+    fn add_BytesReceivedChanged(eventHandler: ?*ICoreWebView2BytesReceivedChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_BytesReceivedChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_EstimatedEndTimeChanged(eventHandler: ?*ICoreWebView2EstimatedEndTimeChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_EstimatedEndTimeChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_StateChanged(eventHandler: ?*ICoreWebView2StateChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_StateChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn get_Uri(uri: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ContentDisposition(contentDisposition: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_MimeType(mimeType: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_TotalBytesToReceive(totalBytesToReceive: *i64) Win32.Foundation.HRESULT;
+    fn get_BytesReceived(bytesReceived: *i64) Win32.Foundation.HRESULT;
+    fn get_EstimatedEndTime(estimatedEndTime: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ResultFilePath(resultFilePath: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_State(downloadState: *COREWEBVIEW2_DOWNLOAD_STATE) Win32.Foundation.HRESULT;
+    fn get_InterruptReason(interruptReason: *COREWEBVIEW2_DOWNLOAD_INTERRUPT_REASON) Win32.Foundation.HRESULT;
+    fn Cancel() Win32.Foundation.HRESULT;
+    fn Pause() Win32.Foundation.HRESULT;
+    fn Resume() Win32.Foundation.HRESULT;
+    fn get_CanResume(canResume: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2downloadstartingeventargs
+[Iid("e99bbe21-43e9-4544-a732-282764eafa60")]
+trait ICoreWebView2DownloadStartingEventArgs: Win32.System.Com.IUnknown {
+    fn get_DownloadOperation(downloadOperation: *?*ICoreWebView2DownloadOperation) Win32.Foundation.HRESULT;
+    fn get_Cancel(cancel: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Cancel(cancel: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ResultFilePath(resultFilePath: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_ResultFilePath(resultFilePath: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_Handled(handled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Handled(handled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2executescriptresult
+[Iid("0CE15963-3698-4DF7-9399-71ED6CDD8C9F")]
+trait ICoreWebView2ExecuteScriptResult: Win32.System.Com.IUnknown {
+    fn get_Succeeded(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ResultAsJson(jsonResult: *?*utf16) Win32.Foundation.HRESULT;
+    fn TryGetResultAsString(stringResult: *?*utf16, value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Exception(exception: *?*ICoreWebView2ScriptException) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frame
+[Iid("f1131a5e-9ba9-11eb-a8b3-0242ac130003")]
+trait ICoreWebView2Frame: Win32.System.Com.IUnknown {
+    fn get_Name(name: *?*utf16) Win32.Foundation.HRESULT;
+    fn add_NameChanged(eventHandler: ?*ICoreWebView2FrameNameChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NameChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn AddHostObjectToScriptWithOrigins(name: ?*utf16, object: *Win32.System.Variant.VARIANT, originsCount: u32, origins: *?*utf16) Win32.Foundation.HRESULT;
+    fn RemoveHostObjectFromScript(name: ?*utf16) Win32.Foundation.HRESULT;
+    fn add_Destroyed(eventHandler: ?*ICoreWebView2FrameDestroyedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_Destroyed(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn IsDestroyed(destroyed: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frame2
+[Iid("7a6a5834-d185-4dbf-b63f-4a9bc43107d4")]
+trait ICoreWebView2Frame2: ICoreWebView2Frame {
+    fn add_NavigationStarting(eventHandler: ?*ICoreWebView2FrameNavigationStartingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NavigationStarting(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_ContentLoading(eventHandler: ?*ICoreWebView2FrameContentLoadingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ContentLoading(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_NavigationCompleted(eventHandler: ?*ICoreWebView2FrameNavigationCompletedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NavigationCompleted(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_DOMContentLoaded(eventHandler: ?*ICoreWebView2FrameDOMContentLoadedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DOMContentLoaded(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn ExecuteScript(javaScript: ?*utf16, handler: ?*ICoreWebView2ExecuteScriptCompletedHandler) Win32.Foundation.HRESULT;
+    fn PostWebMessageAsJson(webMessageAsJson: ?*utf16) Win32.Foundation.HRESULT;
+    fn PostWebMessageAsString(webMessageAsString: ?*utf16) Win32.Foundation.HRESULT;
+    fn add_WebMessageReceived(handler: ?*ICoreWebView2FrameWebMessageReceivedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_WebMessageReceived(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frameinfo2
+[Iid("56f85cfa-72c4-11ee-b962-0242ac120002")]
+trait ICoreWebView2FrameInfo2: ICoreWebView2FrameInfo {
+    fn get_ParentFrameInfo(frameInfo: *?*ICoreWebView2FrameInfo) Win32.Foundation.HRESULT;
+    fn get_FrameId(id: *u32) Win32.Foundation.HRESULT;
+    fn get_FrameKind(kind: *COREWEBVIEW2_FRAME_KIND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2httpheaderscollectioniterator
+[Iid("0702fc30-f43b-47bb-ab52-a42cb552ad9f")]
+trait ICoreWebView2HttpHeadersCollectionIterator: Win32.System.Com.IUnknown {
+    fn GetCurrentHeader(name: *?*utf16, value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_HasCurrentHeader(hasCurrent: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn MoveNext(hasNext: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2launchingexternalurischemeeventargs
+[Iid("07D1A6C3-7175-4BA1-9306-E593CA07E46C")]
+trait ICoreWebView2LaunchingExternalUriSchemeEventArgs: Win32.System.Com.IUnknown {
+    fn get_Uri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_InitiatingOrigin(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_IsUserInitiated(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Cancel(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Cancel(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(value: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2movefocusrequestedeventargs
+[Iid("2d6aa13b-3839-4a15-92fc-d88b3c0d9c9d")]
+trait ICoreWebView2MoveFocusRequestedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Reason(reason: *COREWEBVIEW2_MOVE_FOCUS_REASON) Win32.Foundation.HRESULT;
+    fn get_Handled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Handled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2navigationcompletedeventargs
+[Iid("30d68b7d-20d9-4752-a9ca-ec8448fbb5c1")]
+trait ICoreWebView2NavigationCompletedEventArgs: Win32.System.Com.IUnknown {
+    fn get_IsSuccess(isSuccess: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_WebErrorStatus(webErrorStatus: *COREWEBVIEW2_WEB_ERROR_STATUS) Win32.Foundation.HRESULT;
+    fn get_NavigationId(navigationId: *u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2navigationstartingeventargs
+[Iid("5b495469-e119-438a-9b18-7604f25f2e49")]
+trait ICoreWebView2NavigationStartingEventArgs: Win32.System.Com.IUnknown {
+    fn get_Uri(uri: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_IsUserInitiated(isUserInitiated: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsRedirected(isRedirected: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_RequestHeaders(requestHeaders: *?*ICoreWebView2HttpRequestHeaders) Win32.Foundation.HRESULT;
+    fn get_Cancel(cancel: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Cancel(cancel: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_NavigationId(navigationId: *u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2newwindowrequestedeventargs
+[Iid("34acb11c-fc37-4418-9132-f9c21d1eafb9")]
+trait ICoreWebView2NewWindowRequestedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Uri(uri: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_NewWindow(newWindow: ?*ICoreWebView2) Win32.Foundation.HRESULT;
+    fn get_NewWindow(newWindow: *?*ICoreWebView2) Win32.Foundation.HRESULT;
+    fn put_Handled(handled: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Handled(handled: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsUserInitiated(isUserInitiated: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+    fn get_WindowFeatures(value: *?*ICoreWebView2WindowFeatures) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2permissionrequestedeventargs
+[Iid("973ae2ef-ff18-4894-8fb2-3c758f046810")]
+trait ICoreWebView2PermissionRequestedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Uri(uri: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_PermissionKind(permissionKind: *COREWEBVIEW2_PERMISSION_KIND) Win32.Foundation.HRESULT;
+    fn get_IsUserInitiated(isUserInitiated: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_State(state: *COREWEBVIEW2_PERMISSION_STATE) Win32.Foundation.HRESULT;
+    fn put_State(state: COREWEBVIEW2_PERMISSION_STATE) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2permissionsettingcollectionview
+[Iid("f5596f62-3de5-47b1-91e8-a4104b596b96")]
+trait ICoreWebView2PermissionSettingCollectionView: Win32.System.Com.IUnknown {
+    fn GetValueAtIndex(index: u32, permissionSetting: *?*ICoreWebView2PermissionSetting) Win32.Foundation.HRESULT;
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2pointerinfo
+[Iid("e6995887-d10d-4f5d-9359-4ce46e4f96b9")]
+trait ICoreWebView2PointerInfo: Win32.System.Com.IUnknown {
+    fn get_PointerKind(pointerKind: *u32) Win32.Foundation.HRESULT;
+    fn put_PointerKind(pointerKind: u32) Win32.Foundation.HRESULT;
+    fn get_PointerId(pointerId: *u32) Win32.Foundation.HRESULT;
+    fn put_PointerId(pointerId: u32) Win32.Foundation.HRESULT;
+    fn get_FrameId(frameId: *u32) Win32.Foundation.HRESULT;
+    fn put_FrameId(frameId: u32) Win32.Foundation.HRESULT;
+    fn get_PointerFlags(pointerFlags: *u32) Win32.Foundation.HRESULT;
+    fn put_PointerFlags(pointerFlags: u32) Win32.Foundation.HRESULT;
+    fn get_PointerDeviceRect(pointerDeviceRect: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn put_PointerDeviceRect(pointerDeviceRect: Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn get_DisplayRect(displayRect: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn put_DisplayRect(displayRect: Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn get_PixelLocation(pixelLocation: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn put_PixelLocation(pixelLocation: Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn get_HimetricLocation(himetricLocation: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn put_HimetricLocation(himetricLocation: Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn get_PixelLocationRaw(pixelLocationRaw: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn put_PixelLocationRaw(pixelLocationRaw: Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn get_HimetricLocationRaw(himetricLocationRaw: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn put_HimetricLocationRaw(himetricLocationRaw: Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn get_Time(time: *u32) Win32.Foundation.HRESULT;
+    fn put_Time(time: u32) Win32.Foundation.HRESULT;
+    fn get_HistoryCount(historyCount: *u32) Win32.Foundation.HRESULT;
+    fn put_HistoryCount(historyCount: u32) Win32.Foundation.HRESULT;
+    fn get_InputData(inputData: *i32) Win32.Foundation.HRESULT;
+    fn put_InputData(inputData: i32) Win32.Foundation.HRESULT;
+    fn get_KeyStates(keyStates: *u32) Win32.Foundation.HRESULT;
+    fn put_KeyStates(keyStates: u32) Win32.Foundation.HRESULT;
+    fn get_PerformanceCount(performanceCount: *u64) Win32.Foundation.HRESULT;
+    fn put_PerformanceCount(performanceCount: u64) Win32.Foundation.HRESULT;
+    fn get_ButtonChangeKind(buttonChangeKind: *i32) Win32.Foundation.HRESULT;
+    fn put_ButtonChangeKind(buttonChangeKind: i32) Win32.Foundation.HRESULT;
+    fn get_PenFlags(penFLags: *u32) Win32.Foundation.HRESULT;
+    fn put_PenFlags(penFLags: u32) Win32.Foundation.HRESULT;
+    fn get_PenMask(penMask: *u32) Win32.Foundation.HRESULT;
+    fn put_PenMask(penMask: u32) Win32.Foundation.HRESULT;
+    fn get_PenPressure(penPressure: *u32) Win32.Foundation.HRESULT;
+    fn put_PenPressure(penPressure: u32) Win32.Foundation.HRESULT;
+    fn get_PenRotation(penRotation: *u32) Win32.Foundation.HRESULT;
+    fn put_PenRotation(penRotation: u32) Win32.Foundation.HRESULT;
+    fn get_PenTiltX(penTiltX: *i32) Win32.Foundation.HRESULT;
+    fn put_PenTiltX(penTiltX: i32) Win32.Foundation.HRESULT;
+    fn get_PenTiltY(penTiltY: *i32) Win32.Foundation.HRESULT;
+    fn put_PenTiltY(penTiltY: i32) Win32.Foundation.HRESULT;
+    fn get_TouchFlags(touchFlags: *u32) Win32.Foundation.HRESULT;
+    fn put_TouchFlags(touchFlags: u32) Win32.Foundation.HRESULT;
+    fn get_TouchMask(touchMask: *u32) Win32.Foundation.HRESULT;
+    fn put_TouchMask(touchMask: u32) Win32.Foundation.HRESULT;
+    fn get_TouchContact(touchContact: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn put_TouchContact(touchContact: Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn get_TouchContactRaw(touchContactRaw: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn put_TouchContactRaw(touchContactRaw: Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn get_TouchOrientation(touchOrientation: *u32) Win32.Foundation.HRESULT;
+    fn put_TouchOrientation(touchOrientation: u32) Win32.Foundation.HRESULT;
+    fn get_TouchPressure(touchPressure: *u32) Win32.Foundation.HRESULT;
+    fn put_TouchPressure(touchPressure: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2printsettings
+[Iid("377f3721-c74e-48ca-8db1-df68e51d60e2")]
+trait ICoreWebView2PrintSettings: Win32.System.Com.IUnknown {
+    fn get_Orientation(orientation: *COREWEBVIEW2_PRINT_ORIENTATION) Win32.Foundation.HRESULT;
+    fn put_Orientation(orientation: COREWEBVIEW2_PRINT_ORIENTATION) Win32.Foundation.HRESULT;
+    fn get_ScaleFactor(scaleFactor: *f64) Win32.Foundation.HRESULT;
+    fn put_ScaleFactor(scaleFactor: f64) Win32.Foundation.HRESULT;
+    fn get_PageWidth(pageWidth: *f64) Win32.Foundation.HRESULT;
+    fn put_PageWidth(pageWidth: f64) Win32.Foundation.HRESULT;
+    fn get_PageHeight(pageHeight: *f64) Win32.Foundation.HRESULT;
+    fn put_PageHeight(pageHeight: f64) Win32.Foundation.HRESULT;
+    fn get_MarginTop(marginTop: *f64) Win32.Foundation.HRESULT;
+    fn put_MarginTop(marginTop: f64) Win32.Foundation.HRESULT;
+    fn get_MarginBottom(marginBottom: *f64) Win32.Foundation.HRESULT;
+    fn put_MarginBottom(marginBottom: f64) Win32.Foundation.HRESULT;
+    fn get_MarginLeft(marginLeft: *f64) Win32.Foundation.HRESULT;
+    fn put_MarginLeft(marginLeft: f64) Win32.Foundation.HRESULT;
+    fn get_MarginRight(marginRight: *f64) Win32.Foundation.HRESULT;
+    fn put_MarginRight(marginRight: f64) Win32.Foundation.HRESULT;
+    fn get_ShouldPrintBackgrounds(shouldPrintBackgrounds: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_ShouldPrintBackgrounds(shouldPrintBackgrounds: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ShouldPrintSelectionOnly(shouldPrintSelectionOnly: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_ShouldPrintSelectionOnly(shouldPrintSelectionOnly: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ShouldPrintHeaderAndFooter(shouldPrintHeaderAndFooter: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_ShouldPrintHeaderAndFooter(shouldPrintHeaderAndFooter: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_HeaderTitle(headerTitle: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_HeaderTitle(headerTitle: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_FooterUri(footerUri: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_FooterUri(footerUri: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2printsettings2
+[Iid("CA7F0E1F-3484-41D1-8C1A-65CD44A63F8D")]
+trait ICoreWebView2PrintSettings2: ICoreWebView2PrintSettings {
+    fn get_PageRanges(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_PageRanges(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_PagesPerSide(value: *i32) Win32.Foundation.HRESULT;
+    fn put_PagesPerSide(value: i32) Win32.Foundation.HRESULT;
+    fn get_Copies(value: *i32) Win32.Foundation.HRESULT;
+    fn put_Copies(value: i32) Win32.Foundation.HRESULT;
+    fn get_Collation(value: *COREWEBVIEW2_PRINT_COLLATION) Win32.Foundation.HRESULT;
+    fn put_Collation(value: COREWEBVIEW2_PRINT_COLLATION) Win32.Foundation.HRESULT;
+    fn get_ColorMode(value: *COREWEBVIEW2_PRINT_COLOR_MODE) Win32.Foundation.HRESULT;
+    fn put_ColorMode(value: COREWEBVIEW2_PRINT_COLOR_MODE) Win32.Foundation.HRESULT;
+    fn get_Duplex(value: *COREWEBVIEW2_PRINT_DUPLEX) Win32.Foundation.HRESULT;
+    fn put_Duplex(value: COREWEBVIEW2_PRINT_DUPLEX) Win32.Foundation.HRESULT;
+    fn get_MediaSize(value: *COREWEBVIEW2_PRINT_MEDIA_SIZE) Win32.Foundation.HRESULT;
+    fn put_MediaSize(value: COREWEBVIEW2_PRINT_MEDIA_SIZE) Win32.Foundation.HRESULT;
+    fn get_PrinterName(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_PrinterName(value: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processextendedinfo
+[Iid("af4c4c2e-45db-11ee-be56-0242ac120002")]
+trait ICoreWebView2ProcessExtendedInfo: Win32.System.Com.IUnknown {
+    fn get_ProcessInfo(processInfo: *?*ICoreWebView2ProcessInfo) Win32.Foundation.HRESULT;
+    fn get_AssociatedFrameInfos(frames: *?*ICoreWebView2FrameInfoCollection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processfailedeventargs2
+[Iid("4dab9422-46fa-4c3e-a5d2-41d2071d3680")]
+trait ICoreWebView2ProcessFailedEventArgs2: ICoreWebView2ProcessFailedEventArgs {
+    fn get_Reason(reason: *COREWEBVIEW2_PROCESS_FAILED_REASON) Win32.Foundation.HRESULT;
+    fn get_ExitCode(exitCode: *i32) Win32.Foundation.HRESULT;
+    fn get_ProcessDescription(processDescription: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_FrameInfosForFailedProcess(frames: *?*ICoreWebView2FrameInfoCollection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processinfo
+[Iid("84FA7612-3F3D-4FBF-889D-FAD000492D72")]
+trait ICoreWebView2ProcessInfo: Win32.System.Com.IUnknown {
+    fn get_ProcessId(value: *i32) Win32.Foundation.HRESULT;
+    fn get_Kind(kind: *COREWEBVIEW2_PROCESS_KIND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile
+[Iid("79110ad3-cd5d-4373-8bc3-c60658f17a5f")]
+trait ICoreWebView2Profile: Win32.System.Com.IUnknown {
+    fn get_ProfileName(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_IsInPrivateModeEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ProfilePath(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_DefaultDownloadFolderPath(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_DefaultDownloadFolderPath(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_PreferredColorScheme(value: *COREWEBVIEW2_PREFERRED_COLOR_SCHEME) Win32.Foundation.HRESULT;
+    fn put_PreferredColorScheme(value: COREWEBVIEW2_PREFERRED_COLOR_SCHEME) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile6
+[Iid("BD82FA6A-1D65-4C33-B2B4-0393020CC61B")]
+trait ICoreWebView2Profile6: ICoreWebView2Profile5 {
+    fn get_IsPasswordAutosaveEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsPasswordAutosaveEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsGeneralAutofillEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsGeneralAutofillEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile8
+[Iid("fbf70c2f-eb1f-4383-85a0-163e92044011")]
+trait ICoreWebView2Profile8: ICoreWebView2Profile7 {
+    fn Delete() Win32.Foundation.HRESULT;
+    fn add_Deleted(eventHandler: ?*ICoreWebView2ProfileDeletedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_Deleted(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2scriptdialogopeningeventargs
+[Iid("7390bb70-abe0-4843-9529-f143b31b03d6")]
+trait ICoreWebView2ScriptDialogOpeningEventArgs: Win32.System.Com.IUnknown {
+    fn get_Uri(uri: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Kind(kind: *COREWEBVIEW2_SCRIPT_DIALOG_KIND) Win32.Foundation.HRESULT;
+    fn get_Message(message: *?*utf16) Win32.Foundation.HRESULT;
+    fn Accept() Win32.Foundation.HRESULT;
+    fn get_DefaultText(defaultText: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ResultText(resultText: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_ResultText(resultText: ?*utf16) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2scriptexception
+[Iid("054DAE00-84A3-49FF-BC17-4012A90BC9FD")]
+trait ICoreWebView2ScriptException: Win32.System.Com.IUnknown {
+    fn get_LineNumber(value: *u32) Win32.Foundation.HRESULT;
+    fn get_ColumnNumber(value: *u32) Win32.Foundation.HRESULT;
+    fn get_Name(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Message(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ToJson(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2servercertificateerrordetectedeventargs
+[Iid("012193ED-7C13-48FF-969D-A84C1F432A14")]
+trait ICoreWebView2ServerCertificateErrorDetectedEventArgs: Win32.System.Com.IUnknown {
+    fn get_ErrorStatus(value: *COREWEBVIEW2_WEB_ERROR_STATUS) Win32.Foundation.HRESULT;
+    fn get_RequestUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ServerCertificate(value: *?*ICoreWebView2Certificate) Win32.Foundation.HRESULT;
+    fn get_Action(value: *COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION) Win32.Foundation.HRESULT;
+    fn put_Action(value: COREWEBVIEW2_SERVER_CERTIFICATE_ERROR_ACTION) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sharedbuffer
+[Iid("B747A495-0C6F-449E-97B8-2F81E9D6AB43")]
+trait ICoreWebView2SharedBuffer: Win32.System.Com.IUnknown {
+    fn get_Size(value: *u64) Win32.Foundation.HRESULT;
+    fn get_Buffer(value: **u8) Win32.Foundation.HRESULT;
+    fn OpenStream(value: *?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    fn get_FileMappingHandle(value: *Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+    fn Close() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourcerequest
+[Iid("97055cd4-512c-4264-8b5f-e3f446cea6a5")]
+trait ICoreWebView2WebResourceRequest: Win32.System.Com.IUnknown {
+    fn get_Uri(uri: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_Uri(uri: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_Method(method: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_Method(method: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_Content(content: *?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    fn put_Content(content: ?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    fn get_Headers(headers: *?*ICoreWebView2HttpRequestHeaders) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourcerequestedeventargs
+[Iid("453e667f-12c7-49d4-be6d-ddbe7956f57a")]
+trait ICoreWebView2WebResourceRequestedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Request(request: *?*ICoreWebView2WebResourceRequest) Win32.Foundation.HRESULT;
+    fn get_Response(response: *?*ICoreWebView2WebResourceResponse) Win32.Foundation.HRESULT;
+    fn put_Response(response: ?*ICoreWebView2WebResourceResponse) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+    fn get_ResourceContext(context: *COREWEBVIEW2_WEB_RESOURCE_CONTEXT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourceresponse
+[Iid("aafcc94f-fa27-48fd-97df-830ef75aaec9")]
+trait ICoreWebView2WebResourceResponse: Win32.System.Com.IUnknown {
+    fn get_Content(content: *?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    fn put_Content(content: ?*Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    fn get_Headers(headers: *?*ICoreWebView2HttpResponseHeaders) Win32.Foundation.HRESULT;
+    fn get_StatusCode(statusCode: *i32) Win32.Foundation.HRESULT;
+    fn put_StatusCode(statusCode: i32) Win32.Foundation.HRESULT;
+    fn get_ReasonPhrase(reasonPhrase: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_ReasonPhrase(reasonPhrase: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourceresponseview
+[Iid("79701053-7759-4162-8F7D-F1B3F084928D")]
+trait ICoreWebView2WebResourceResponseView: Win32.System.Com.IUnknown {
+    fn get_Headers(headers: *?*ICoreWebView2HttpResponseHeaders) Win32.Foundation.HRESULT;
+    fn get_StatusCode(statusCode: *i32) Win32.Foundation.HRESULT;
+    fn get_ReasonPhrase(reasonPhrase: *?*utf16) Win32.Foundation.HRESULT;
+    fn GetContent(handler: ?*ICoreWebView2WebResourceResponseViewGetContentCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2windowfeatures
+[Iid("5eaf559f-b46e-4397-8860-e422f287ff1e")]
+trait ICoreWebView2WindowFeatures: Win32.System.Com.IUnknown {
+    fn get_HasPosition(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_HasSize(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Left(value: *u32) Win32.Foundation.HRESULT;
+    fn get_Top(value: *u32) Win32.Foundation.HRESULT;
+    fn get_Height(value: *u32) Win32.Foundation.HRESULT;
+    fn get_Width(value: *u32) Win32.Foundation.HRESULT;
+    fn get_ShouldDisplayMenuBar(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ShouldDisplayStatus(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ShouldDisplayToolbar(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ShouldDisplayScrollBars(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2objectcollection
+[Iid("5cfec11c-25bd-4e8d-9e1a-7acdaeeec047")]
+trait ICoreWebView2ObjectCollection: ICoreWebView2ObjectCollectionView {
+    fn RemoveValueAtIndex(index: u32) Win32.Foundation.HRESULT;
+    fn InsertValueAtIndex(index: u32, value: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2notification
+[Iid("B7434D98-6BC8-419D-9DA5-FB5A96D4DACD")]
+trait ICoreWebView2Notification: Win32.System.Com.IUnknown {
+    fn add_CloseRequested(eventHandler: ?*ICoreWebView2NotificationCloseRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_CloseRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn ReportShown() Win32.Foundation.HRESULT;
+    fn ReportClicked() Win32.Foundation.HRESULT;
+    fn ReportClosed() Win32.Foundation.HRESULT;
+    fn get_Body(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Direction(value: *COREWEBVIEW2_TEXT_DIRECTION_KIND) Win32.Foundation.HRESULT;
+    fn get_Language(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Tag(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_IconUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Title(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_BadgeUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_BodyImageUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ShouldRenotify(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_RequiresInteraction(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_IsSilent(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Timestamp(value: *f64) Win32.Foundation.HRESULT;
+    fn GetVibrationPattern(count: *u32, vibrationPattern: **u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2notificationreceivedeventargs
+[Iid("1512DD5B-5514-4F85-886E-21C3A4C9CFE6")]
+trait ICoreWebView2NotificationReceivedEventArgs: Win32.System.Com.IUnknown {
+    fn get_SenderOrigin(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Notification(value: *?*ICoreWebView2Notification) Win32.Foundation.HRESULT;
+    fn put_Handled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Handled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(deferral: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2saveasuishowingeventargs
+[Iid("55902952-0e0d-5aaa-a7d0-e833cdb34f62")]
+trait ICoreWebView2SaveAsUIShowingEventArgs: Win32.System.Com.IUnknown {
+    fn get_ContentMimeType(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_Cancel(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Cancel(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_SuppressDefaultDialog(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_SuppressDefaultDialog(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(value: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+    fn put_SaveAsFilePath(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_SaveAsFilePath(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_AllowReplace(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_AllowReplace(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Kind(value: COREWEBVIEW2_SAVE_AS_KIND) Win32.Foundation.HRESULT;
+    fn get_Kind(value: *COREWEBVIEW2_SAVE_AS_KIND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2acceleratorkeypressedeventargs2
+[Iid("03b2c8c8-7799-4e34-bd66-ed26aa85f2bf")]
+trait ICoreWebView2AcceleratorKeyPressedEventArgs2: ICoreWebView2AcceleratorKeyPressedEventArgs {
+    fn get_IsBrowserAcceleratorKeyEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsBrowserAcceleratorKeyEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2browserprocessexitedeventargs
+[Iid("1f00663f-af8c-4782-9cdd-dd01c52e34cb")]
+trait ICoreWebView2BrowserProcessExitedEventArgs: Win32.System.Com.IUnknown {
+    fn get_BrowserProcessExitKind(value: *COREWEBVIEW2_BROWSER_PROCESS_EXIT_KIND) Win32.Foundation.HRESULT;
+    fn get_BrowserProcessId(value: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2compositioncontroller2
+[Iid("0b6a3d24-49cb-4806-ba20-b5e0734a7b26")]
+trait ICoreWebView2CompositionController2: ICoreWebView2CompositionController {
+    fn get_AutomationProvider(value: *?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2dragstartingeventhandler
+[Iid("3b149321-83c3-5d1f-b03f-a42899bc1c15")]
+trait ICoreWebView2DragStartingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2CompositionController, args: ?*ICoreWebView2DragStartingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2compositioncontroller5
+[Iid("8d0f82eb-7c33-5a4c-9108-84ca28ccc3b4")]
+trait ICoreWebView2CompositionController5: ICoreWebView2CompositionController4 {
+    fn add_DragStarting(eventHandler: ?*ICoreWebView2DragStartingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DragStarting(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2contentloadingeventargs
+[Iid("0c8a1275-9b6b-4901-87ad-70df25bafa6e")]
+trait ICoreWebView2ContentLoadingEventArgs: Win32.System.Com.IUnknown {
+    fn get_IsErrorPage(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_NavigationId(value: *u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2contextmenuitemcollection
+[Iid("f562a2f5-c415-45cf-b909-d4b7c1e276d3")]
+trait ICoreWebView2ContextMenuItemCollection: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*ICoreWebView2ContextMenuItem) Win32.Foundation.HRESULT;
+    fn RemoveValueAtIndex(index: u32) Win32.Foundation.HRESULT;
+    fn InsertValueAtIndex(index: u32, value: ?*ICoreWebView2ContextMenuItem) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2controller2
+[Iid("c979903e-d4ca-4228-92eb-47ee3fa96eab")]
+trait ICoreWebView2Controller2: ICoreWebView2Controller {
+    fn get_DefaultBackgroundColor(value: *COREWEBVIEW2_COLOR) Win32.Foundation.HRESULT;
+    fn put_DefaultBackgroundColor(value: COREWEBVIEW2_COLOR) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2controller4
+[Iid("97d418d5-a426-4e49-a151-e1a10f327d9e")]
+trait ICoreWebView2Controller4: ICoreWebView2Controller3 {
+    fn get_AllowExternalDrop(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AllowExternalDrop(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions2
+[Iid("06c991d8-9e7e-11ed-a8fc-0242ac120002")]
+trait ICoreWebView2ControllerOptions2: ICoreWebView2ControllerOptions {
+    fn get_ScriptLocale(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_ScriptLocale(value: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions3
+[Iid("b32b191a-8998-57ca-b7cb-e04617e4ce4a")]
+trait ICoreWebView2ControllerOptions3: ICoreWebView2ControllerOptions2 {
+    fn get_DefaultBackgroundColor(value: *COREWEBVIEW2_COLOR) Win32.Foundation.HRESULT;
+    fn put_DefaultBackgroundColor(value: COREWEBVIEW2_COLOR) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2controlleroptions4
+[Iid("21eb052f-ad39-555e-824a-c87b091d4d36")]
+trait ICoreWebView2ControllerOptions4: ICoreWebView2ControllerOptions3 {
+    fn get_AllowHostInputProcessing(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AllowHostInputProcessing(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2crashreport
+[Iid("74128fe8-5080-5f46-941d-fb747b0bcd62")]
+trait ICoreWebView2CrashReport: Win32.System.Com.IUnknown {
+    fn get_BucketId(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_CrashReportId(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ExceptionCode(value: *u32) Win32.Foundation.HRESULT;
+    fn get_FaultOffset(value: *u64) Win32.Foundation.HRESULT;
+    fn get_FaultingModuleName(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_FaultingModuleVersion(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ReportTime(value: *u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2domcontentloadedeventargs
+[Iid("16b1e21a-c503-44f2-84c9-70aba5031283")]
+trait ICoreWebView2DOMContentLoadedEventArgs: Win32.System.Com.IUnknown {
+    fn get_NavigationId(value: *u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2dedicatedworkerdedicatedworkercreatedeventhandler
+[Iid("a85b1b35-f6d7-5ae6-9fd7-57905deff79f")]
+trait ICoreWebView2DedicatedWorkerDedicatedWorkerCreatedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2DedicatedWorker, args: ?*ICoreWebView2DedicatedWorkerCreatedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2dedicatedworkerdestroyingeventhandler
+[Iid("72473d5f-cba2-57ca-a42e-03610a349fef")]
+trait ICoreWebView2DedicatedWorkerDestroyingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2DedicatedWorker, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2dedicatedworkerwebmessagereceivedeventhandler
+[Iid("b366218b-0bb8-58a3-ac33-f40a2235366e")]
+trait ICoreWebView2DedicatedWorkerWebMessageReceivedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2DedicatedWorker, args: ?*ICoreWebView2WebMessageReceivedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2dedicatedworker
+[Iid("66833876-edba-5a60-8508-7da64504a9d2")]
+trait ICoreWebView2DedicatedWorker: Win32.System.Com.IUnknown {
+    fn get_ScriptUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn add_DedicatedWorkerCreated(eventHandler: ?*ICoreWebView2DedicatedWorkerDedicatedWorkerCreatedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DedicatedWorkerCreated(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_Destroying(eventHandler: ?*ICoreWebView2DedicatedWorkerDestroyingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_Destroying(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_WebMessageReceived(eventHandler: ?*ICoreWebView2DedicatedWorkerWebMessageReceivedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_WebMessageReceived(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn PostWebMessageAsJson(webMessageAsJson: ?*utf16) Win32.Foundation.HRESULT;
+    fn PostWebMessageAsString(webMessageAsString: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2dedicatedworkercreatedeventargs
+[Iid("910c52af-8129-516d-ab9a-b524e377d8ac")]
+trait ICoreWebView2DedicatedWorkerCreatedEventArgs: Win32.System.Com.IUnknown {
+    fn get_OriginalSourceFrameInfo(value: *?*ICoreWebView2FrameInfo) Win32.Foundation.HRESULT;
+    fn get_Worker(value: *?*ICoreWebView2DedicatedWorker) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2deferral
+[Iid("c10e7f7b-b585-46f0-a623-8befbf3e4ee0")]
+trait ICoreWebView2Deferral: Win32.System.Com.IUnknown {
+    fn Complete() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2devtoolsprotocoleventreceivedeventargs
+[Iid("653c2959-bb3a-4377-8632-b58ada4e66c4")]
+trait ICoreWebView2DevToolsProtocolEventReceivedEventArgs: Win32.System.Com.IUnknown {
+    fn get_ParameterObjectAsJson(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2devtoolsprotocoleventreceivedeventargs2
+[Iid("2dc4959d-1494-4393-95ba-bea4cb9ebd1b")]
+trait ICoreWebView2DevToolsProtocolEventReceivedEventArgs2: ICoreWebView2DevToolsProtocolEventReceivedEventArgs {
+    fn get_SessionId(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2devtoolsprotocoleventreceivedeventhandler
+[Iid("e2fda4be-5456-406c-a261-3d452138362c")]
+trait ICoreWebView2DevToolsProtocolEventReceivedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2DevToolsProtocolEventReceivedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2devtoolsprotocoleventreceiver
+[Iid("b32ca51a-8371-45e9-9317-af021d080367")]
+trait ICoreWebView2DevToolsProtocolEventReceiver: Win32.System.Com.IUnknown {
+    fn add_DevToolsProtocolEventReceived(eventHandler: ?*ICoreWebView2DevToolsProtocolEventReceivedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DevToolsProtocolEventReceived(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2dragstartingeventargs
+[Iid("8b8d9c7e-2f1a-4e6b-9d5a-3c8f7b9e1a2d")]
+trait ICoreWebView2DragStartingEventArgs: Win32.System.Com.IUnknown {
+    fn get_AllowedDropEffects(value: *u32) Win32.Foundation.HRESULT;
+    fn get_Data(value: *?*Win32.System.Com.IDataObject) Win32.Foundation.HRESULT;
+    fn get_Handled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Handled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Position(value: *Win32.Foundation.POINT) Win32.Foundation.HRESULT;
+    fn GetDeferral(value: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment10
+[Iid("ee0eb9df-6f12-46ce-b53f-3f47b9c928e0")]
+trait ICoreWebView2Environment10: ICoreWebView2Environment9 {
+    fn CreateCoreWebView2ControllerOptions(value: *?*ICoreWebView2ControllerOptions) Win32.Foundation.HRESULT;
+    fn CreateCoreWebView2ControllerWithOptions(ParentWindow: Win32.Foundation.HWND, options: ?*ICoreWebView2ControllerOptions, handler: ?*ICoreWebView2CreateCoreWebView2ControllerCompletedHandler) Win32.Foundation.HRESULT;
+    fn CreateCoreWebView2CompositionControllerWithOptions(ParentWindow: Win32.Foundation.HWND, options: ?*ICoreWebView2ControllerOptions, handler: ?*ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment11
+[Iid("f0913dc6-a0ec-42ef-9805-91dff3a2966a")]
+trait ICoreWebView2Environment11: ICoreWebView2Environment10 {
+    fn get_FailureReportFolderPath(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment12
+[Iid("f503db9b-739f-48dd-b151-fdfcf253f54e")]
+trait ICoreWebView2Environment12: ICoreWebView2Environment11 {
+    fn CreateSharedBuffer(Size: u64, value: *?*ICoreWebView2SharedBuffer) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2getprocessextendedinfoscompletedhandler
+[Iid("f45e55aa-3bc2-11ee-be56-0242ac120002")]
+trait ICoreWebView2GetProcessExtendedInfosCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2ProcessExtendedInfoCollection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processextendedinfocollection
+[Iid("32efa696-407a-11ee-be56-0242ac120002")]
+trait ICoreWebView2ProcessExtendedInfoCollection: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*ICoreWebView2ProcessExtendedInfo) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment13
+[Iid("af641f58-72b2-11ee-b962-0242ac120002")]
+trait ICoreWebView2Environment13: ICoreWebView2Environment12 {
+    fn GetProcessExtendedInfos(handler: ?*ICoreWebView2GetProcessExtendedInfosCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment14
+[Iid("a5e9fad9-c875-59da-9bd7-473aa5ca1cef")]
+trait ICoreWebView2Environment14: ICoreWebView2Environment13 {
+    fn CreateWebFileSystemFileHandle(path: ?*utf16, permission: COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION, value: *?*ICoreWebView2FileSystemHandle) Win32.Foundation.HRESULT;
+    fn CreateWebFileSystemDirectoryHandle(path: ?*utf16, permission: COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION, value: *?*ICoreWebView2FileSystemHandle) Win32.Foundation.HRESULT;
+    fn CreateObjectCollection(length: u32, items: *?*Win32.System.Com.IUnknown, objectCollection: *?*ICoreWebView2ObjectCollection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment15
+[Iid("2ac5ebfb-e654-5961-a667-7971885c7b27")]
+trait ICoreWebView2Environment15: ICoreWebView2Environment14 {
+    fn CreateFindOptions(value: *?*ICoreWebView2FindOptions) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment2
+[Iid("41f3632b-5ef4-404f-ad82-2d606c5a9a21")]
+trait ICoreWebView2Environment2: ICoreWebView2Environment {
+    fn CreateWebResourceRequest(uri: ?*utf16, Method: ?*utf16, postData: ?*Win32.System.Com.IStream, Headers: ?*utf16, value: *?*ICoreWebView2WebResourceRequest) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2createcorewebview2compositioncontrollercompletedhandler
+[Iid("02fab84b-1428-4fb7-ad45-1b2e64736184")]
+trait ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2CompositionController) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment3
+[Iid("80a22ae3-be7c-4ce2-afe1-5a50056cdeeb")]
+trait ICoreWebView2Environment3: ICoreWebView2Environment2 {
+    fn CreateCoreWebView2CompositionController(ParentWindow: Win32.Foundation.HWND, handler: ?*ICoreWebView2CreateCoreWebView2CompositionControllerCompletedHandler) Win32.Foundation.HRESULT;
+    fn CreateCoreWebView2PointerInfo(value: *?*ICoreWebView2PointerInfo) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment4
+[Iid("20944379-6dcf-41d6-a0a0-abc0fc50de0d")]
+trait ICoreWebView2Environment4: ICoreWebView2Environment3 {
+    fn GetAutomationProviderForWindow(hwnd: Win32.Foundation.HWND, value: *?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2browserprocessexitedeventhandler
+[Iid("fa504257-a216-4911-a860-fe8825712861")]
+trait ICoreWebView2BrowserProcessExitedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Environment, args: ?*ICoreWebView2BrowserProcessExitedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment5
+[Iid("319e423d-e0d7-4b8d-9254-ae9475de9b17")]
+trait ICoreWebView2Environment5: ICoreWebView2Environment4 {
+    fn add_BrowserProcessExited(eventHandler: ?*ICoreWebView2BrowserProcessExitedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_BrowserProcessExited(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment6
+[Iid("e59ee362-acbd-4857-9a8e-d3644d9459a9")]
+trait ICoreWebView2Environment6: ICoreWebView2Environment5 {
+    fn CreatePrintSettings(value: *?*ICoreWebView2PrintSettings) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment7
+[Iid("43c22296-3bbd-43a4-9c00-5c0df6dd29a2")]
+trait ICoreWebView2Environment7: ICoreWebView2Environment6 {
+    fn get_UserDataFolder(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processinfoschangedeventhandler
+[Iid("f4af0c39-44b9-40e9-8b11-0484cfb9e0a1")]
+trait ICoreWebView2ProcessInfosChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Environment, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processinfocollection
+[Iid("402b99cd-a0cc-4fa5-b7a5-51d86a1d2339")]
+trait ICoreWebView2ProcessInfoCollection: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*ICoreWebView2ProcessInfo) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment8
+[Iid("d6eb91dd-c3d2-45e5-bd29-6dc2bc4de9cf")]
+trait ICoreWebView2Environment8: ICoreWebView2Environment7 {
+    fn add_ProcessInfosChanged(eventHandler: ?*ICoreWebView2ProcessInfosChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ProcessInfosChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn GetProcessInfos(value: *?*ICoreWebView2ProcessInfoCollection) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environment9
+[Iid("f06f41bf-4b5a-49d8-b9f6-fa16cd29f274")]
+trait ICoreWebView2Environment9: ICoreWebView2Environment8 {
+    fn CreateContextMenuItem(Label: ?*utf16, iconStream: ?*Win32.System.Com.IStream, Kind: COREWEBVIEW2_CONTEXT_MENU_ITEM_KIND, value: *?*ICoreWebView2ContextMenuItem) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions2
+[Iid("ff85c98a-1ba7-4a6b-90c8-2b752c89e9e2")]
+trait ICoreWebView2EnvironmentOptions2: Win32.System.Com.IUnknown {
+    fn get_ExclusiveUserDataFolderAccess(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_ExclusiveUserDataFolderAccess(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions3
+[Iid("4a5c436e-a9e3-4a2e-89c3-910d3513f5cc")]
+trait ICoreWebView2EnvironmentOptions3: Win32.System.Com.IUnknown {
+    fn get_IsCustomCrashReportingEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsCustomCrashReportingEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions4
+[Iid("ac52d13f-0d38-475a-9dca-876580d6793e")]
+trait ICoreWebView2EnvironmentOptions4: Win32.System.Com.IUnknown {
+    fn GetCustomSchemeRegistrations(count: *u32, schemeRegistrations: **?*ICoreWebView2CustomSchemeRegistration) Win32.Foundation.HRESULT;
+    fn SetCustomSchemeRegistrations(count: u32, schemeRegistrations: *?*ICoreWebView2CustomSchemeRegistration) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions5
+[Iid("0ae35d64-c47f-4464-814e-259c345d1501")]
+trait ICoreWebView2EnvironmentOptions5: Win32.System.Com.IUnknown {
+    fn get_EnableTrackingPrevention(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_EnableTrackingPrevention(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions6
+[Iid("57d29cc3-c84f-42a0-b0e2-effbd5e179de")]
+trait ICoreWebView2EnvironmentOptions6: Win32.System.Com.IUnknown {
+    fn get_AreBrowserExtensionsEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AreBrowserExtensionsEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions8
+[Iid("7c7ecf51-e918-5caf-853c-e9a2bcc27775")]
+trait ICoreWebView2EnvironmentOptions8: Win32.System.Com.IUnknown {
+    fn get_ScrollBarStyle(value: *COREWEBVIEW2_SCROLLBAR_STYLE) Win32.Foundation.HRESULT;
+    fn put_ScrollBarStyle(value: COREWEBVIEW2_SCROLLBAR_STYLE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2environmentoptions7
+[Iid("c48d539f-e39f-441c-ae68-1f66e570bdc5")]
+trait ICoreWebView2EnvironmentOptions7: Win32.System.Com.IUnknown {
+    fn get_ChannelSearchKind(value: *COREWEBVIEW2_CHANNEL_SEARCH_KIND) Win32.Foundation.HRESULT;
+    fn put_ChannelSearchKind(value: COREWEBVIEW2_CHANNEL_SEARCH_KIND) Win32.Foundation.HRESULT;
+    fn get_ReleaseChannels(value: *COREWEBVIEW2_RELEASE_CHANNELS) Win32.Foundation.HRESULT;
+    fn put_ReleaseChannels(value: COREWEBVIEW2_RELEASE_CHANNELS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2createcorewebview2environmentcompletedhandler
+[Iid("4e8a3389-c9d8-4bd2-b6b5-124fee6cc14d")]
+trait ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2Environment) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2file
+[Iid("f2c19559-6bc1-4583-a757-90021be9afec")]
+trait ICoreWebView2File: Win32.System.Com.IUnknown {
+    fn get_Path(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2filesystemhandle
+[Iid("c65100ac-0de2-5551-a362-23d9bd1d0e1f")]
+trait ICoreWebView2FileSystemHandle: Win32.System.Com.IUnknown {
+    fn get_Kind(value: *COREWEBVIEW2_FILE_SYSTEM_HANDLE_KIND) Win32.Foundation.HRESULT;
+    fn get_Path(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Permission(value: *COREWEBVIEW2_FILE_SYSTEM_HANDLE_PERMISSION) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2findstartcompletedhandler
+[Iid("6a90ecaf-44b0-5bd9-8f07-1967e17be9fb")]
+trait ICoreWebView2FindStartCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2findactivematchindexchangedeventhandler
+[Iid("0054f514-9a8e-5876-aed5-30b37f8c86a5")]
+trait ICoreWebView2FindActiveMatchIndexChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Find, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2findmatchcountchangedeventhandler
+[Iid("da0d6827-4254-5b10-a6d9-412076afc9f3")]
+trait ICoreWebView2FindMatchCountChangedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Find, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2find
+[Iid("a3ec0f5f-ddbc-54ed-8546-af75a785b9a6")]
+trait ICoreWebView2Find: Win32.System.Com.IUnknown {
+    fn get_ActiveMatchIndex(value: *i32) Win32.Foundation.HRESULT;
+    fn get_MatchCount(value: *i32) Win32.Foundation.HRESULT;
+    fn add_ActiveMatchIndexChanged(eventHandler: ?*ICoreWebView2FindActiveMatchIndexChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ActiveMatchIndexChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_MatchCountChanged(eventHandler: ?*ICoreWebView2FindMatchCountChangedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_MatchCountChanged(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn Start(options: ?*ICoreWebView2FindOptions, handler: ?*ICoreWebView2FindStartCompletedHandler) Win32.Foundation.HRESULT;
+    fn FindNext() Win32.Foundation.HRESULT;
+    fn FindPrevious() Win32.Foundation.HRESULT;
+    fn Stop() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2findoptions
+[Iid("e82e3b2b-a4af-5bc6-94c6-18b44157a16c")]
+trait ICoreWebView2FindOptions: Win32.System.Com.IUnknown {
+    fn get_FindTerm(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_FindTerm(value: ?*utf16) Win32.Foundation.HRESULT;
+    fn get_IsCaseSensitive(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsCaseSensitive(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ShouldHighlightAllMatches(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_ShouldHighlightAllMatches(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ShouldMatchWord(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_ShouldMatchWord(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_SuppressDefaultFindDialog(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_SuppressDefaultFindDialog(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framepermissionrequestedeventhandler
+[Iid("845d0edd-8bd8-429b-9915-4821789f23e9")]
+trait ICoreWebView2FramePermissionRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2PermissionRequestedEventArgs2) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frame3
+[Iid("b50d82cc-cc28-481d-9614-cb048895e6a0")]
+trait ICoreWebView2Frame3: ICoreWebView2Frame2 {
+    fn add_PermissionRequested(eventHandler: ?*ICoreWebView2FramePermissionRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_PermissionRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frame4
+[Iid("188782dc-92aa-4732-ab3c-fcc59f6f68b9")]
+trait ICoreWebView2Frame4: ICoreWebView2Frame3 {
+    fn PostSharedBufferToScript(sharedBuffer: ?*ICoreWebView2SharedBuffer, access: COREWEBVIEW2_SHARED_BUFFER_ACCESS, additionalDataAsJson: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frame5
+[Iid("99d199c4-7305-11ee-b962-0242ac120002")]
+trait ICoreWebView2Frame5: ICoreWebView2Frame4 {
+    fn get_FrameId(value: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framescreencapturestartingeventhandler
+[Iid("a6c1d8ad-bb80-59c5-895b-fba1698b9309")]
+trait ICoreWebView2FrameScreenCaptureStartingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2ScreenCaptureStartingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frame6
+[Iid("0de611fd-31e9-5ddc-9d71-95eda26eff32")]
+trait ICoreWebView2Frame6: ICoreWebView2Frame5 {
+    fn add_ScreenCaptureStarting(eventHandler: ?*ICoreWebView2FrameScreenCaptureStartingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ScreenCaptureStarting(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framechildframecreatedeventhandler
+[Iid("569e40e7-46b7-563d-83ae-1073155664d7")]
+trait ICoreWebView2FrameChildFrameCreatedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2FrameCreatedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frame7
+[Iid("3598cfa2-d85d-5a9f-9228-4dde1f59ec64")]
+trait ICoreWebView2Frame7: ICoreWebView2Frame6 {
+    fn add_FrameCreated(eventHandler: ?*ICoreWebView2FrameChildFrameCreatedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_FrameCreated(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framededicatedworkercreatedeventhandler
+[Iid("3e28d307-9d58-5306-8097-a79301de4f05")]
+trait ICoreWebView2FrameDedicatedWorkerCreatedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2Frame, args: ?*ICoreWebView2DedicatedWorkerCreatedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frame8
+[Iid("9deff655-e3d5-5b8f-9107-52e66b3ec3fc")]
+trait ICoreWebView2Frame8: ICoreWebView2Frame7 {
+    fn add_DedicatedWorkerCreated(eventHandler: ?*ICoreWebView2FrameDedicatedWorkerCreatedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DedicatedWorkerCreated(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2framecreatedeventargs
+[Iid("4d6e7b5e-9baa-11eb-a8b3-0242ac130003")]
+trait ICoreWebView2FrameCreatedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Frame(value: *?*ICoreWebView2Frame) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frameinfo
+[Iid("da86b8a1-bdf3-4f11-9955-528cefa59727")]
+trait ICoreWebView2FrameInfo: Win32.System.Com.IUnknown {
+    fn get_Name(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_Source(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frameinfocollection
+[Iid("8f834154-d38e-4d90-affb-6800a7272839")]
+trait ICoreWebView2FrameInfoCollection: Win32.System.Com.IUnknown {
+    fn GetIterator(value: *?*ICoreWebView2FrameInfoCollectionIterator) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2frameinfocollectioniterator
+[Iid("1bf89e2d-1b2b-4629-b28f-05099b41bb03")]
+trait ICoreWebView2FrameInfoCollectionIterator: Win32.System.Com.IUnknown {
+    fn get_HasCurrent(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetCurrent(value: *?*ICoreWebView2FrameInfo) Win32.Foundation.HRESULT;
+    fn MoveNext(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2httprequestheaders
+[Iid("e86cac0e-5523-465c-b536-8fb9fc8c8c60")]
+trait ICoreWebView2HttpRequestHeaders: Win32.System.Com.IUnknown {
+    fn GetHeader(name: ?*utf16, value: *?*utf16) Win32.Foundation.HRESULT;
+    fn GetHeaders(name: ?*utf16, value: *?*ICoreWebView2HttpHeadersCollectionIterator) Win32.Foundation.HRESULT;
+    fn Contains(name: ?*utf16, value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn SetHeader(name: ?*utf16, value: ?*utf16) Win32.Foundation.HRESULT;
+    fn RemoveHeader(name: ?*utf16) Win32.Foundation.HRESULT;
+    fn GetIterator(value: *?*ICoreWebView2HttpHeadersCollectionIterator) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2httpresponseheaders
+[Iid("03c5ff5a-9b45-4a88-881c-89a9f328619c")]
+trait ICoreWebView2HttpResponseHeaders: Win32.System.Com.IUnknown {
+    fn AppendHeader(name: ?*utf16, value: ?*utf16) Win32.Foundation.HRESULT;
+    fn Contains(name: ?*utf16, value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetHeader(name: ?*utf16, value: *?*utf16) Win32.Foundation.HRESULT;
+    fn GetHeaders(name: ?*utf16, value: *?*ICoreWebView2HttpHeadersCollectionIterator) Win32.Foundation.HRESULT;
+    fn GetIterator(value: *?*ICoreWebView2HttpHeadersCollectionIterator) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2navigationcompletedeventargs2
+[Iid("fdf8b738-ee1e-4db2-a329-8d7d7b74d792")]
+trait ICoreWebView2NavigationCompletedEventArgs2: ICoreWebView2NavigationCompletedEventArgs {
+    fn get_HttpStatusCode(value: *i32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2navigationstartingeventargs2
+[Iid("9086be93-91aa-472d-a7e0-579f2ba006ad")]
+trait ICoreWebView2NavigationStartingEventArgs2: ICoreWebView2NavigationStartingEventArgs {
+    fn get_AdditionalAllowedFrameAncestors(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_AdditionalAllowedFrameAncestors(value: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2navigationstartingeventargs3
+[Iid("ddffe494-4942-4bd2-ab73-35b8ff40e19f")]
+trait ICoreWebView2NavigationStartingEventArgs3: ICoreWebView2NavigationStartingEventArgs2 {
+    fn get_NavigationKind(value: *COREWEBVIEW2_NAVIGATION_KIND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2newwindowrequestedeventargs2
+[Iid("bbc7baed-74c6-4c92-b63a-7f5aeae03de3")]
+trait ICoreWebView2NewWindowRequestedEventArgs2: ICoreWebView2NewWindowRequestedEventArgs {
+    fn get_Name(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2newwindowrequestedeventargs3
+[Iid("842bed3c-6ad6-4dd9-b938-28c96667ad66")]
+trait ICoreWebView2NewWindowRequestedEventArgs3: ICoreWebView2NewWindowRequestedEventArgs2 {
+    fn get_OriginalSourceFrameInfo(value: *?*ICoreWebView2FrameInfo) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2nonclientregionchangedeventargs
+[Iid("ab71d500-0820-4a52-809c-48db04ff93bf")]
+trait ICoreWebView2NonClientRegionChangedEventArgs: Win32.System.Com.IUnknown {
+    fn get_RegionKind(value: *COREWEBVIEW2_NON_CLIENT_REGION_KIND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2objectcollectionview
+[Iid("0f36fd87-4f69-4415-98da-888f89fb9a33")]
+trait ICoreWebView2ObjectCollectionView: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2permissionrequestedeventargs2
+[Iid("74d7127f-9de6-4200-8734-42d6fb4ff741")]
+trait ICoreWebView2PermissionRequestedEventArgs2: ICoreWebView2PermissionRequestedEventArgs {
+    fn get_Handled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Handled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2permissionrequestedeventargs3
+[Iid("e61670bc-3dce-4177-86d2-c629ae3cb6ac")]
+trait ICoreWebView2PermissionRequestedEventArgs3: ICoreWebView2PermissionRequestedEventArgs2 {
+    fn get_SavesInProfile(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_SavesInProfile(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2permissionsetting
+[Iid("792b6eca-5576-421c-9119-74ebb3a4ffb3")]
+trait ICoreWebView2PermissionSetting: Win32.System.Com.IUnknown {
+    fn get_PermissionKind(value: *COREWEBVIEW2_PERMISSION_KIND) Win32.Foundation.HRESULT;
+    fn get_PermissionOrigin(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_PermissionState(value: *COREWEBVIEW2_PERMISSION_STATE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processfailedeventargs
+[Iid("8155a9a4-1474-4a86-8cae-151b0fa6b8ca")]
+trait ICoreWebView2ProcessFailedEventArgs: Win32.System.Com.IUnknown {
+    fn get_ProcessFailedKind(value: *COREWEBVIEW2_PROCESS_FAILED_KIND) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processfailedeventargs3
+[Iid("ab667428-094d-5fd1-b480-8b4c0fdbdf2f")]
+trait ICoreWebView2ProcessFailedEventArgs3: ICoreWebView2ProcessFailedEventArgs2 {
+    fn get_FailureSourceModulePath(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2processfailedeventargs4
+[Iid("e00e3c7f-d6d3-5e64-b7ab-581b6316b227")]
+trait ICoreWebView2ProcessFailedEventArgs4: ICoreWebView2ProcessFailedEventArgs3 {
+    fn get_CrashReport(value: *?*ICoreWebView2CrashReport) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile9
+[Iid("40c764d0-12fc-5d23-816d-971b353174c1")]
+trait ICoreWebView2Profile9: ICoreWebView2Profile8 {
+    fn get_AreWebViewScriptApisEnabledForServiceWorkers(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AreWebViewScriptApisEnabledForServiceWorkers(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_ServiceWorkerManager(value: *?*ICoreWebView2ServiceWorkerManager) Win32.Foundation.HRESULT;
+    fn get_SharedWorkerManager(value: *?*ICoreWebView2SharedWorkerManager) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2clearbrowsingdatacompletedhandler
+[Iid("e9710a06-1d1d-49b2-8234-226f35846ae5")]
+trait ICoreWebView2ClearBrowsingDataCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile2
+[Iid("fa740d4b-5eae-4344-a8ad-74be31925397")]
+trait ICoreWebView2Profile2: ICoreWebView2Profile {
+    fn ClearBrowsingData(dataKinds: COREWEBVIEW2_BROWSING_DATA_KINDS, handler: ?*ICoreWebView2ClearBrowsingDataCompletedHandler) Win32.Foundation.HRESULT;
+    fn ClearBrowsingDataInTimeRange(dataKinds: COREWEBVIEW2_BROWSING_DATA_KINDS, startTime: f64, endTime: f64, handler: ?*ICoreWebView2ClearBrowsingDataCompletedHandler) Win32.Foundation.HRESULT;
+    fn ClearBrowsingDataAll(handler: ?*ICoreWebView2ClearBrowsingDataCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile3
+[Iid("b188e659-5685-4e05-bdba-fc640e0f1992")]
+trait ICoreWebView2Profile3: ICoreWebView2Profile2 {
+    fn get_PreferredTrackingPreventionLevel(value: *COREWEBVIEW2_TRACKING_PREVENTION_LEVEL) Win32.Foundation.HRESULT;
+    fn put_PreferredTrackingPreventionLevel(value: COREWEBVIEW2_TRACKING_PREVENTION_LEVEL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2setpermissionstatecompletedhandler
+[Iid("fc77fb30-9c9e-4076-b8c7-7644a703ca1b")]
+trait ICoreWebView2SetPermissionStateCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2getnondefaultpermissionsettingscompletedhandler
+[Iid("38274481-a15c-4563-94cf-990edc9aeb95")]
+trait ICoreWebView2GetNonDefaultPermissionSettingsCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2PermissionSettingCollectionView) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile4
+[Iid("8f4ae680-192e-4ec8-833a-21cfadaef628")]
+trait ICoreWebView2Profile4: ICoreWebView2Profile3 {
+    fn SetPermissionState(PermissionKind: COREWEBVIEW2_PERMISSION_KIND, origin: ?*utf16, State: COREWEBVIEW2_PERMISSION_STATE, handler: ?*ICoreWebView2SetPermissionStateCompletedHandler) Win32.Foundation.HRESULT;
+    fn GetNonDefaultPermissionSettings(handler: ?*ICoreWebView2GetNonDefaultPermissionSettingsCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile5
+[Iid("2ee5b76e-6e80-4df2-bcd3-d4ec3340a01b")]
+trait ICoreWebView2Profile5: ICoreWebView2Profile4 {
+    fn get_CookieManager(value: *?*ICoreWebView2CookieManager) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profileaddbrowserextensioncompletedhandler
+[Iid("df1aab27-82b9-4ab6-aae8-017a49398c14")]
+trait ICoreWebView2ProfileAddBrowserExtensionCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2BrowserExtension) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profilegetbrowserextensionscompletedhandler
+[Iid("fce16a1c-f107-4601-8b75-fc4940ae25d0")]
+trait ICoreWebView2ProfileGetBrowserExtensionsCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2BrowserExtensionList) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2browserextensionlist
+[Iid("2ef3d2dc-bd5f-4f4d-90af-fd67798f0c2f")]
+trait ICoreWebView2BrowserExtensionList: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*ICoreWebView2BrowserExtension) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2profile7
+[Iid("7b4c7906-a1aa-4cb4-b723-db09f813d541")]
+trait ICoreWebView2Profile7: ICoreWebView2Profile6 {
+    fn AddBrowserExtension(extensionFolderPath: ?*utf16, handler: ?*ICoreWebView2ProfileAddBrowserExtensionCompletedHandler) Win32.Foundation.HRESULT;
+    fn GetBrowserExtensions(handler: ?*ICoreWebView2ProfileGetBrowserExtensionsCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2savefilesecuritycheckstartingeventargs
+[Iid("cf4ff1d1-5a67-5660-8d63-ef699881ea65")]
+trait ICoreWebView2SaveFileSecurityCheckStartingEventArgs: Win32.System.Com.IUnknown {
+    fn get_CancelSave(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_CancelSave(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_DocumentOriginUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_FileExtension(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_FilePath(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_SuppressDefaultPolicy(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_SuppressDefaultPolicy(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetDeferral(value: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2screencapturestartingeventargs
+[Iid("892c03fd-aee3-5eba-a1fa-6fd2f6484b2b")]
+trait ICoreWebView2ScreenCaptureStartingEventArgs: Win32.System.Com.IUnknown {
+    fn get_Cancel(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Cancel(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_Handled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_Handled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn get_OriginalSourceFrameInfo(value: *?*ICoreWebView2FrameInfo) Win32.Foundation.HRESULT;
+    fn GetDeferral(value: *?*ICoreWebView2Deferral) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkerdestroyingeventhandler
+[Iid("c7528449-5674-5e34-b990-ff4cef046214")]
+trait ICoreWebView2ServiceWorkerDestroyingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2ServiceWorker, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkerwebmessagereceivedeventhandler
+[Iid("65f0a1a6-a295-5a9f-8041-70db71566f98")]
+trait ICoreWebView2ServiceWorkerWebMessageReceivedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2ServiceWorker, args: ?*ICoreWebView2WebMessageReceivedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworker
+[Iid("245a7bb7-7c31-582d-95ee-0f2d99d2f5b0")]
+trait ICoreWebView2ServiceWorker: Win32.System.Com.IUnknown {
+    fn get_ScriptUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn add_Destroying(eventHandler: ?*ICoreWebView2ServiceWorkerDestroyingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_Destroying(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_WebMessageReceived(eventHandler: ?*ICoreWebView2ServiceWorkerWebMessageReceivedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_WebMessageReceived(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn PostWebMessageAsJson(webMessageAsJson: ?*utf16) Win32.Foundation.HRESULT;
+    fn PostWebMessageAsString(webMessageAsString: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkeractivatedeventargs
+[Iid("5685c4b6-a514-58b2-9721-b61ef4ccd9d8")]
+trait ICoreWebView2ServiceWorkerActivatedEventArgs: Win32.System.Com.IUnknown {
+    fn get_ActiveServiceWorker(value: *?*ICoreWebView2ServiceWorker) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2getserviceworkerregistrationscompletedhandler
+[Iid("ea83432f-6528-592f-903b-0917eb0fd9c7")]
+trait ICoreWebView2GetServiceWorkerRegistrationsCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2ServiceWorkerRegistrationCollectionView) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkerregisteredeventhandler
+[Iid("c024c910-4df2-54a3-b5c1-6152ca0e4577")]
+trait ICoreWebView2ServiceWorkerRegisteredEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2ServiceWorkerManager, args: ?*ICoreWebView2ServiceWorkerRegisteredEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkerregistrationcollectionview
+[Iid("83d8cfa9-ef83-5447-9431-91c203c4c9d8")]
+trait ICoreWebView2ServiceWorkerRegistrationCollectionView: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*ICoreWebView2ServiceWorkerRegistration) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkermanager
+[Iid("a2d52fd4-9b10-5971-8499-c67d1560f47a")]
+trait ICoreWebView2ServiceWorkerManager: Win32.System.Com.IUnknown {
+    fn add_ServiceWorkerRegistered(eventHandler: ?*ICoreWebView2ServiceWorkerRegisteredEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ServiceWorkerRegistered(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn GetServiceWorkerRegistrations(handler: ?*ICoreWebView2GetServiceWorkerRegistrationsCompletedHandler) Win32.Foundation.HRESULT;
+    fn GetServiceWorkerRegistrationsForScope(scopeUri: ?*utf16, handler: ?*ICoreWebView2GetServiceWorkerRegistrationsCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkerregisteredeventargs
+[Iid("c6172932-407a-553b-b4d1-cdd12605eb6a")]
+trait ICoreWebView2ServiceWorkerRegisteredEventArgs: Win32.System.Com.IUnknown {
+    fn get_ServiceWorkerRegistration(value: *?*ICoreWebView2ServiceWorkerRegistration) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkeractivatedeventhandler
+[Iid("ecaa9897-769d-5ece-a1e5-8859818caf86")]
+trait ICoreWebView2ServiceWorkerActivatedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2ServiceWorkerRegistration, args: ?*ICoreWebView2ServiceWorkerActivatedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkerregistrationunregisteringeventhandler
+[Iid("bec01d14-6ad9-5257-9ff6-84f01baa0cca")]
+trait ICoreWebView2ServiceWorkerRegistrationUnregisteringEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2ServiceWorkerRegistration, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2serviceworkerregistration
+[Iid("06003f5e-af92-5e7e-b497-3fa167dd37c2")]
+trait ICoreWebView2ServiceWorkerRegistration: Win32.System.Com.IUnknown {
+    fn get_ActiveServiceWorker(value: *?*ICoreWebView2ServiceWorker) Win32.Foundation.HRESULT;
+    fn get_Origin(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ScopeUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_TopLevelOrigin(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn add_ServiceWorkerActivated(eventHandler: ?*ICoreWebView2ServiceWorkerActivatedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ServiceWorkerActivated(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn add_Unregistering(eventHandler: ?*ICoreWebView2ServiceWorkerRegistrationUnregisteringEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_Unregistering(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings2
+[Iid("ee9a0f68-f46c-4e32-ac23-ef8cac224d2a")]
+trait ICoreWebView2Settings2: ICoreWebView2Settings {
+    fn get_UserAgent(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn put_UserAgent(value: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings3
+[Iid("fdb5ab74-af33-4854-84f0-0a631deb5eba")]
+trait ICoreWebView2Settings3: ICoreWebView2Settings2 {
+    fn get_AreBrowserAcceleratorKeysEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_AreBrowserAcceleratorKeysEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings5
+[Iid("183e7052-1d03-43a0-ab99-98e043b66b39")]
+trait ICoreWebView2Settings5: ICoreWebView2Settings4 {
+    fn get_IsPinchZoomEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsPinchZoomEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings6
+[Iid("11cb3acd-9bc8-43b8-83bf-f40753714f87")]
+trait ICoreWebView2Settings6: ICoreWebView2Settings5 {
+    fn get_IsSwipeNavigationEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsSwipeNavigationEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings7
+[Iid("488dc902-35ef-42d2-bc7d-94b65c4bc49c")]
+trait ICoreWebView2Settings7: ICoreWebView2Settings6 {
+    fn get_HiddenPdfToolbarItems(value: *COREWEBVIEW2_PDF_TOOLBAR_ITEMS) Win32.Foundation.HRESULT;
+    fn put_HiddenPdfToolbarItems(value: COREWEBVIEW2_PDF_TOOLBAR_ITEMS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings8
+[Iid("9e6b0e8f-86ad-4e81-8147-a9b5edb68650")]
+trait ICoreWebView2Settings8: ICoreWebView2Settings7 {
+    fn get_IsReputationCheckingRequired(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsReputationCheckingRequired(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2settings9
+[Iid("0528a73b-e92d-49f4-927a-e547dddaa37d")]
+trait ICoreWebView2Settings9: ICoreWebView2Settings8 {
+    fn get_IsNonClientRegionSupportEnabled(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn put_IsNonClientRegionSupportEnabled(value: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sharedworkerdestroyingeventhandler
+[Iid("5a459f84-fd04-5cce-a998-6fab56f09eeb")]
+trait ICoreWebView2SharedWorkerDestroyingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2SharedWorker, args: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sharedworker
+[Iid("bcd39c8d-48bb-5f1b-be22-89f9c0c4484a")]
+trait ICoreWebView2SharedWorker: Win32.System.Com.IUnknown {
+    fn get_Origin(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_ScriptUri(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_TopLevelOrigin(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn add_Destroying(eventHandler: ?*ICoreWebView2SharedWorkerDestroyingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_Destroying(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sharedworkercreatedeventargs
+[Iid("9f6615b0-08f1-5baa-9c95-a02a1dc56d3f")]
+trait ICoreWebView2SharedWorkerCreatedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Worker(value: *?*ICoreWebView2SharedWorker) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2getsharedworkerscompletedhandler
+[Iid("1f3179ae-15e5-51e4-8583-be0caf85adc7")]
+trait ICoreWebView2GetSharedWorkersCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2SharedWorkerCollectionView) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sharedworkercreatedeventhandler
+[Iid("79cb8524-b842-551a-8d31-5f824b6955ed")]
+trait ICoreWebView2SharedWorkerCreatedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2SharedWorkerManager, args: ?*ICoreWebView2SharedWorkerCreatedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sharedworkercollectionview
+[Iid("f8842b09-0108-5575-a965-3d76fd267050")]
+trait ICoreWebView2SharedWorkerCollectionView: Win32.System.Com.IUnknown {
+    fn get_Count(value: *u32) Win32.Foundation.HRESULT;
+    fn GetValueAtIndex(index: u32, value: *?*ICoreWebView2SharedWorker) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sharedworkermanager
+[Iid("9b897103-d035-551f-892e-3e8f2916d03e")]
+trait ICoreWebView2SharedWorkerManager: Win32.System.Com.IUnknown {
+    fn add_SharedWorkerCreated(eventHandler: ?*ICoreWebView2SharedWorkerCreatedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_SharedWorkerCreated(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn GetSharedWorkers(handler: ?*ICoreWebView2GetSharedWorkersCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2sourcechangedeventargs
+[Iid("31e0e545-1dba-4266-8914-f63848a1f7d7")]
+trait ICoreWebView2SourceChangedEventArgs: Win32.System.Com.IUnknown {
+    fn get_IsNewDocument(value: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webmessagereceivedeventargs
+[Iid("0f99a40c-e962-4207-9e92-e3d542eff849")]
+trait ICoreWebView2WebMessageReceivedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Source(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn get_WebMessageAsJson(value: *?*utf16) Win32.Foundation.HRESULT;
+    fn TryGetWebMessageAsString(value: *?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webmessagereceivedeventargs2
+[Iid("06fc7ab7-c90c-4297-9389-33ca01cf6d5e")]
+trait ICoreWebView2WebMessageReceivedEventArgs2: ICoreWebView2WebMessageReceivedEventArgs {
+    fn get_AdditionalObjects(value: *?*ICoreWebView2ObjectCollectionView) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourcerequestedeventargs2
+[Iid("9c562c24-b219-4d7f-92f6-b187fbbadd56")]
+trait ICoreWebView2WebResourceRequestedEventArgs2: ICoreWebView2WebResourceRequestedEventArgs {
+    fn get_RequestedSourceKind(value: *COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2webresourceresponsereceivedeventargs
+[Iid("d1db483d-6796-4b8b-80fc-13712bb716f4")]
+trait ICoreWebView2WebResourceResponseReceivedEventArgs: Win32.System.Com.IUnknown {
+    fn get_Request(value: *?*ICoreWebView2WebResourceRequest) Win32.Foundation.HRESULT;
+    fn get_Response(value: *?*ICoreWebView2WebResourceResponseView) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2basicauthenticationrequestedeventhandler
+[Iid("58b4d6c2-18d4-497e-b39b-9a96533fa278")]
+trait ICoreWebView2BasicAuthenticationRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2BasicAuthenticationRequestedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_10
+[Iid("b1690564-6f5a-4983-8e48-31d1143fecdb")]
+trait ICoreWebView2_10: ICoreWebView2_9 {
+    fn add_BasicAuthenticationRequested(eventHandler: ?*ICoreWebView2BasicAuthenticationRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_BasicAuthenticationRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_13
+[Iid("f75f09a8-667e-4983-88d6-c8773f315e84")]
+trait ICoreWebView2_13: ICoreWebView2_12 {
+    fn get_Profile(value: *?*ICoreWebView2Profile) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2clearservercertificateerroractionscompletedhandler
+[Iid("3b40aac6-acfe-4ffd-8211-f607b96e2d5b")]
+trait ICoreWebView2ClearServerCertificateErrorActionsCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2servercertificateerrordetectedeventhandler
+[Iid("969b3a26-d85e-4795-8199-fef57344da22")]
+trait ICoreWebView2ServerCertificateErrorDetectedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2ServerCertificateErrorDetectedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_14
+[Iid("6daa4f10-4a90-4753-8898-77c5df534165")]
+trait ICoreWebView2_14: ICoreWebView2_13 {
+    fn add_ServerCertificateErrorDetected(eventHandler: ?*ICoreWebView2ServerCertificateErrorDetectedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ServerCertificateErrorDetected(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn ClearServerCertificateErrorActions(handler: ?*ICoreWebView2ClearServerCertificateErrorActionsCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_17
+[Iid("702e75d4-fd44-434d-9d70-1a68a6b1192a")]
+trait ICoreWebView2_17: ICoreWebView2_16 {
+    fn PostSharedBufferToScript(sharedBuffer: ?*ICoreWebView2SharedBuffer, access: COREWEBVIEW2_SHARED_BUFFER_ACCESS, additionalDataAsJson: ?*utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2launchingexternalurischemeeventhandler
+[Iid("74f712e0-8165-43a9-a13f-0cce597e75df")]
+trait ICoreWebView2LaunchingExternalUriSchemeEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2LaunchingExternalUriSchemeEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_18
+[Iid("7a626017-28be-49b2-b865-3ba2b3522d90")]
+trait ICoreWebView2_18: ICoreWebView2_17 {
+    fn add_LaunchingExternalUriScheme(eventHandler: ?*ICoreWebView2LaunchingExternalUriSchemeEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_LaunchingExternalUriScheme(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_19
+[Iid("6921f954-79b0-437f-a997-c85811897c68")]
+trait ICoreWebView2_19: ICoreWebView2_18 {
+    fn get_MemoryUsageTargetLevel(value: *COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL) Win32.Foundation.HRESULT;
+    fn put_MemoryUsageTargetLevel(value: COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_20
+[Iid("b4bc1926-7305-11ee-b962-0242ac120002")]
+trait ICoreWebView2_20: ICoreWebView2_19 {
+    fn get_FrameId(value: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2executescriptwithresultcompletedhandler
+[Iid("1bb5317b-8238-4c67-a7ff-baf6558f289d")]
+trait ICoreWebView2ExecuteScriptWithResultCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: ?*ICoreWebView2ExecuteScriptResult) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_21
+[Iid("c4980dea-587b-43b9-8143-3ef3bf552d95")]
+trait ICoreWebView2_21: ICoreWebView2_20 {
+    fn ExecuteScriptWithResult(javaScript: ?*utf16, handler: ?*ICoreWebView2ExecuteScriptWithResultCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_22
+[Iid("db75dfc7-a857-4632-a398-6969dde26c0a")]
+trait ICoreWebView2_22: ICoreWebView2_21 {
+    fn AddWebResourceRequestedFilterWithRequestSourceKinds(uri: ?*utf16, ResourceContext: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, requestSourceKinds: COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS) Win32.Foundation.HRESULT;
+    fn RemoveWebResourceRequestedFilterWithRequestSourceKinds(uri: ?*utf16, ResourceContext: COREWEBVIEW2_WEB_RESOURCE_CONTEXT, requestSourceKinds: COREWEBVIEW2_WEB_RESOURCE_REQUEST_SOURCE_KINDS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2showsaveasuicompletedhandler
+[Iid("e24b07e3-8169-5c34-994a-7f6478946a3c")]
+trait ICoreWebView2ShowSaveAsUICompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: COREWEBVIEW2_SAVE_AS_UI_RESULT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2saveasuishowingeventhandler
+[Iid("6baa177e-3a2e-5ccf-9a13-fad676cd0522")]
+trait ICoreWebView2SaveAsUIShowingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2SaveAsUIShowingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_25
+[Iid("b5a86092-df50-5b4f-a17b-6c8f8b40b771")]
+trait ICoreWebView2_25: ICoreWebView2_24 {
+    fn add_SaveAsUIShowing(eventHandler: ?*ICoreWebView2SaveAsUIShowingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_SaveAsUIShowing(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn ShowSaveAsUI(handler: ?*ICoreWebView2ShowSaveAsUICompletedHandler) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_23
+[Iid("508f0db5-90c4-5872-90a7-267a91377502")]
+trait ICoreWebView2_23: ICoreWebView2_22 {
+    fn PostWebMessageAsJsonWithAdditionalObjects(webMessageAsJson: ?*utf16, additionalObjects: ?*ICoreWebView2ObjectCollectionView) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2screencapturestartingeventhandler
+[Iid("e24ff05a-1db5-59d9-89f3-3c864268db4a")]
+trait ICoreWebView2ScreenCaptureStartingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2ScreenCaptureStartingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_27
+[Iid("00fbe33b-8c07-517c-aa23-0ddd4b5f6fa0")]
+trait ICoreWebView2_27: ICoreWebView2_26 {
+    fn add_ScreenCaptureStarting(eventHandler: ?*ICoreWebView2ScreenCaptureStartingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ScreenCaptureStarting(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_28
+[Iid("62e50381-5bf5-51a8-aae0-f20a3a9c8a90")]
+trait ICoreWebView2_28: ICoreWebView2_27 {
+    fn get_Find(value: *?*ICoreWebView2Find) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2savefilesecuritycheckstartingeventhandler
+[Iid("7899576c-19e3-57c8-b7d1-55808292de57")]
+trait ICoreWebView2SaveFileSecurityCheckStartingEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2SaveFileSecurityCheckStartingEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_26
+[Iid("806268b8-f897-5685-88e5-c45fca0b1a48")]
+trait ICoreWebView2_26: ICoreWebView2_25 {
+    fn add_SaveFileSecurityCheckStarting(eventHandler: ?*ICoreWebView2SaveFileSecurityCheckStartingEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_SaveFileSecurityCheckStarting(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2notificationreceivedeventhandler
+[Iid("89c5d598-8788-423b-be97-e6e01c0f9ee3")]
+trait ICoreWebView2NotificationReceivedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2NotificationReceivedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_24
+[Iid("39a7ad55-4287-5cc1-88a1-c6f458593824")]
+trait ICoreWebView2_24: ICoreWebView2_23 {
+    fn add_NotificationReceived(eventHandler: ?*ICoreWebView2NotificationReceivedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_NotificationReceived(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2dedicatedworkercreatedeventhandler
+[Iid("cba7462c-52c1-5706-8bbc-e9fc36476de4")]
+trait ICoreWebView2DedicatedWorkerCreatedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2DedicatedWorkerCreatedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_29
+[Iid("650f917e-cc16-5c8c-9287-b0bbc8a4ab2c")]
+trait ICoreWebView2_29: ICoreWebView2_28 {
+    fn add_DedicatedWorkerCreated(eventHandler: ?*ICoreWebView2DedicatedWorkerCreatedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_DedicatedWorkerCreated(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2clientcertificaterequestedeventhandler
+[Iid("d7175ba2-bcc3-11eb-8529-0242ac130003")]
+trait ICoreWebView2ClientCertificateRequestedEventHandler: Win32.System.Com.IUnknown {
+    fn Invoke(sender: ?*ICoreWebView2, args: ?*ICoreWebView2ClientCertificateRequestedEventArgs) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_5
+[Iid("bedb11b8-d63c-11eb-b8bc-0242ac130003")]
+trait ICoreWebView2_5: ICoreWebView2_4 {
+    fn add_ClientCertificateRequested(eventHandler: ?*ICoreWebView2ClientCertificateRequestedEventHandler, token: *Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+    fn remove_ClientCertificateRequested(token: Win32.System.WinRT.EventRegistrationToken) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_6
+[Iid("499aadac-d92c-4589-8a75-111bfc167795")]
+trait ICoreWebView2_6: ICoreWebView2_5 {
+    fn OpenTaskManagerWindow() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2printtopdfcompletedhandler
+[Iid("ccf1ef04-fd8e-4d5f-b2de-0983e41b8c36")]
+trait ICoreWebView2PrintToPdfCompletedHandler: Win32.System.Com.IUnknown {
+    fn Invoke(errorCode: Win32.Foundation.HRESULT, result: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/microsoft-edge/webview2/reference/win32/icorewebview2_7
+[Iid("79c24d83-09a3-45ae-9418-487f32a58740")]
+trait ICoreWebView2_7: ICoreWebView2_6 {
+    fn PrintToPdf(ResultFilePath: ?*utf16, printSettings: ?*ICoreWebView2PrintSettings, handler: ?*ICoreWebView2PrintToPdfCompletedHandler) Win32.Foundation.HRESULT;
+}
+
+[Export("WebView2Loader.dll"), System] fn CreateCoreWebView2Environment(environmentCreatedHandler: ?*ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler) Win32.Foundation.HRESULT;
+
+[Export("WebView2Loader.dll"), System] fn CreateCoreWebView2EnvironmentWithOptions(browserExecutableFolder: ?*utf16, userDataFolder: ?*utf16, environmentOptions: ?*ICoreWebView2EnvironmentOptions, environmentCreatedHandler: ?*ICoreWebView2CreateCoreWebView2EnvironmentCompletedHandler) Win32.Foundation.HRESULT;
+
+[Export("WebView2Loader.dll"), System] fn GetAvailableCoreWebView2BrowserVersionString(browserExecutableFolder: ?*utf16, versionInfo: *?*utf16) Win32.Foundation.HRESULT;
+
+[Export("WebView2Loader.dll"), System] fn CompareBrowserVersions(version1: ?*utf16, version2: ?*utf16, result: *i32) Win32.Foundation.HRESULT;
+
+[Export("WebView2Loader.dll"), System] fn GetAvailableCoreWebView2BrowserVersionStringWithOptions(browserExecutableFolder: ?*utf16, environmentOptions: ?*ICoreWebView2EnvironmentOptions, versionInfo: *?*utf16) Win32.Foundation.HRESULT;

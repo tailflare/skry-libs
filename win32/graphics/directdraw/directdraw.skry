@@ -1,0 +1,1082 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Graphics.DirectDraw;
+
+type PDD_DESTROYDRIVERDATA: isize;
+
+type PDD_SETMODEDATA: isize;
+
+[System]
+type LPDDENUMMODESCALLBACK = *fn(param0: *DDSURFACEDESC, param1: *void) Win32.Foundation.HRESULT;
+
+[System]
+type LPDDENUMSURFACESCALLBACK = *fn(param0: *IDirectDrawSurface, param1: *DDSURFACEDESC, param2: *void) Win32.Foundation.HRESULT;
+
+struct DDARGB {
+    blue: u8,
+    green: u8,
+    red: u8,
+    alpha: u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddcolorkey
+struct DDCOLORKEY {
+    dwColorSpaceLowValue: u32,
+    dwColorSpaceHighValue: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddbltfx
+struct DDBLTFX {
+    dwSize: u32,
+    dwDDFX: u32,
+    dwROP: u32,
+    dwDDROP: u32,
+    dwRotationAngle: u32,
+    dwZBufferOpCode: u32,
+    dwZBufferLow: u32,
+    dwZBufferHigh: u32,
+    dwZBufferBaseDest: u32,
+    dwZDestConstBitDepth: u32,
+    Anonymous1: DDBLTFX_Anonymous1,
+    dwZSrcConstBitDepth: u32,
+    Anonymous2: DDBLTFX_Anonymous2,
+    dwAlphaEdgeBlendBitDepth: u32,
+    dwAlphaEdgeBlend: u32,
+    dwReserved: u32,
+    dwAlphaDestConstBitDepth: u32,
+    Anonymous3: DDBLTFX_Anonymous3,
+    dwAlphaSrcConstBitDepth: u32,
+    Anonymous4: DDBLTFX_Anonymous4,
+    Anonymous5: DDBLTFX_Anonymous5,
+    ddckDestColorkey: DDCOLORKEY,
+    ddckSrcColorkey: DDCOLORKEY,
+}
+
+union DDBLTFX_Anonymous1 {
+    dwZDestConst: u32,
+    lpDDSZBufferDest: ?*IDirectDrawSurface,
+}
+
+union DDBLTFX_Anonymous2 {
+    dwZSrcConst: u32,
+    lpDDSZBufferSrc: ?*IDirectDrawSurface,
+}
+
+union DDBLTFX_Anonymous3 {
+    dwAlphaDestConst: u32,
+    lpDDSAlphaDest: ?*IDirectDrawSurface,
+}
+
+union DDBLTFX_Anonymous4 {
+    dwAlphaSrcConst: u32,
+    lpDDSAlphaSrc: ?*IDirectDrawSurface,
+}
+
+union DDBLTFX_Anonymous5 {
+    dwFillColor: u32,
+    dwFillDepth: u32,
+    dwFillPixel: u32,
+    lpDDSPattern: ?*IDirectDrawSurface,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddscaps
+struct DDSCAPS {
+    dwCaps: u32,
+}
+
+struct DDSCAPSEX {
+    dwCaps2: u32,
+    dwCaps3: u32,
+    Anonymous: DDSCAPSEX_Anonymous,
+}
+
+union DDSCAPSEX_Anonymous {
+    dwCaps4: u32,
+    dwVolumeDepth: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddscaps2
+struct DDSCAPS2 {
+    dwCaps: u32,
+    dwCaps2: u32,
+    dwCaps3: u32,
+    Anonymous: DDSCAPS2_Anonymous,
+}
+
+union DDSCAPS2_Anonymous {
+    dwCaps4: u32,
+    dwVolumeDepth: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddcaps_dx7
+struct DDCAPS_DX7 {
+    dwSize: u32,
+    dwCaps: u32,
+    dwCaps2: u32,
+    dwCKeyCaps: u32,
+    dwFXCaps: u32,
+    dwFXAlphaCaps: u32,
+    dwPalCaps: u32,
+    dwSVCaps: u32,
+    dwAlphaBltConstBitDepths: u32,
+    dwAlphaBltPixelBitDepths: u32,
+    dwAlphaBltSurfaceBitDepths: u32,
+    dwAlphaOverlayConstBitDepths: u32,
+    dwAlphaOverlayPixelBitDepths: u32,
+    dwAlphaOverlaySurfaceBitDepths: u32,
+    dwZBufferBitDepths: u32,
+    dwVidMemTotal: u32,
+    dwVidMemFree: u32,
+    dwMaxVisibleOverlays: u32,
+    dwCurrVisibleOverlays: u32,
+    dwNumFourCCCodes: u32,
+    dwAlignBoundarySrc: u32,
+    dwAlignSizeSrc: u32,
+    dwAlignBoundaryDest: u32,
+    dwAlignSizeDest: u32,
+    dwAlignStrideAlign: u32,
+    dwRops: [8]u32,
+    ddsOldCaps: DDSCAPS,
+    dwMinOverlayStretch: u32,
+    dwMaxOverlayStretch: u32,
+    dwMinLiveVideoStretch: u32,
+    dwMaxLiveVideoStretch: u32,
+    dwMinHwCodecStretch: u32,
+    dwMaxHwCodecStretch: u32,
+    dwReserved1: u32,
+    dwReserved2: u32,
+    dwReserved3: u32,
+    dwSVBCaps: u32,
+    dwSVBCKeyCaps: u32,
+    dwSVBFXCaps: u32,
+    dwSVBRops: [8]u32,
+    dwVSBCaps: u32,
+    dwVSBCKeyCaps: u32,
+    dwVSBFXCaps: u32,
+    dwVSBRops: [8]u32,
+    dwSSBCaps: u32,
+    dwSSBCKeyCaps: u32,
+    dwSSBFXCaps: u32,
+    dwSSBRops: [8]u32,
+    dwMaxVideoPorts: u32,
+    dwCurrVideoPorts: u32,
+    dwSVBCaps2: u32,
+    dwNLVBCaps: u32,
+    dwNLVBCaps2: u32,
+    dwNLVBCKeyCaps: u32,
+    dwNLVBFXCaps: u32,
+    dwNLVBRops: [8]u32,
+    ddsCaps: DDSCAPS2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddpixelformat
+struct DDPIXELFORMAT {
+    dwSize: u32,
+    dwFlags: u32,
+    dwFourCC: u32,
+    Anonymous1: DDPIXELFORMAT_Anonymous1,
+    Anonymous2: DDPIXELFORMAT_Anonymous2,
+    Anonymous3: DDPIXELFORMAT_Anonymous3,
+    Anonymous4: DDPIXELFORMAT_Anonymous4,
+    Anonymous5: DDPIXELFORMAT_Anonymous5,
+}
+
+union DDPIXELFORMAT_Anonymous1 {
+    dwRGBBitCount: u32,
+    dwYUVBitCount: u32,
+    dwZBufferBitDepth: u32,
+    dwAlphaBitDepth: u32,
+    dwLuminanceBitCount: u32,
+    dwBumpBitCount: u32,
+    dwPrivateFormatBitCount: u32,
+}
+
+union DDPIXELFORMAT_Anonymous2 {
+    dwRBitMask: u32,
+    dwYBitMask: u32,
+    dwStencilBitDepth: u32,
+    dwLuminanceBitMask: u32,
+    dwBumpDuBitMask: u32,
+    dwOperations: u32,
+}
+
+union DDPIXELFORMAT_Anonymous3 {
+    dwGBitMask: u32,
+    dwUBitMask: u32,
+    dwZBitMask: u32,
+    dwBumpDvBitMask: u32,
+    MultiSampleCaps: DDPIXELFORMAT_Anonymous3_MultiSampleCaps,
+}
+
+struct DDPIXELFORMAT_Anonymous3_MultiSampleCaps {
+    wFlipMSTypes: u16,
+    wBltMSTypes: u16,
+}
+
+union DDPIXELFORMAT_Anonymous4 {
+    dwBBitMask: u32,
+    dwVBitMask: u32,
+    dwStencilBitMask: u32,
+    dwBumpLuminanceBitMask: u32,
+}
+
+union DDPIXELFORMAT_Anonymous5 {
+    dwRGBAlphaBitMask: u32,
+    dwYUVAlphaBitMask: u32,
+    dwLuminanceAlphaBitMask: u32,
+    dwRGBZBitMask: u32,
+    dwYUVZBitMask: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddoverlayfx
+struct DDOVERLAYFX {
+    dwSize: u32,
+    dwAlphaEdgeBlendBitDepth: u32,
+    dwAlphaEdgeBlend: u32,
+    dwReserved: u32,
+    dwAlphaDestConstBitDepth: u32,
+    Anonymous1: DDOVERLAYFX_Anonymous1,
+    dwAlphaSrcConstBitDepth: u32,
+    Anonymous2: DDOVERLAYFX_Anonymous2,
+    dckDestColorkey: DDCOLORKEY,
+    dckSrcColorkey: DDCOLORKEY,
+    dwDDFX: u32,
+    dwFlags: u32,
+}
+
+union DDOVERLAYFX_Anonymous1 {
+    dwAlphaDestConst: u32,
+    lpDDSAlphaDest: ?*IDirectDrawSurface,
+}
+
+union DDOVERLAYFX_Anonymous2 {
+    dwAlphaSrcConst: u32,
+    lpDDSAlphaSrc: ?*IDirectDrawSurface,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddbltbatch
+struct DDBLTBATCH {
+    lprDest: ?*Win32.Foundation.RECT,
+    lpDDSSrc: ?*IDirectDrawSurface,
+    lprSrc: ?*Win32.Foundation.RECT,
+    dwFlags: u32,
+    lpDDBltFx: ?*DDBLTFX,
+}
+
+[Iid("6c14db80-a733-11ce-a521-0020af0be560")]
+trait IDirectDraw: Win32.System.Com.IUnknown {
+    fn Compact() Win32.Foundation.HRESULT;
+    fn CreateClipper(param0: u32, param1: **IDirectDrawClipper, param2: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn CreatePalette(param0: u32, param1: *Win32.Graphics.Gdi.PALETTEENTRY, param2: **IDirectDrawPalette, param3: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn CreateSurface(param0: *DDSURFACEDESC, param1: **IDirectDrawSurface, param2: *Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    fn DuplicateSurface(param0: *IDirectDrawSurface, param1: **IDirectDrawSurface) Win32.Foundation.HRESULT;
+    fn EnumDisplayModes(param0: u32, param1: *DDSURFACEDESC, param2: *void, param3: ?LPDDENUMMODESCALLBACK) Win32.Foundation.HRESULT;
+    fn EnumSurfaces(param0: u32, param1: *DDSURFACEDESC, param2: *void, param3: ?LPDDENUMSURFACESCALLBACK) Win32.Foundation.HRESULT;
+    fn FlipToGDISurface() Win32.Foundation.HRESULT;
+    fn GetCaps(param0: *DDCAPS_DX7, param1: *DDCAPS_DX7) Win32.Foundation.HRESULT;
+    fn GetDisplayMode(param0: *DDSURFACEDESC) Win32.Foundation.HRESULT;
+    fn GetFourCCCodes(param0: *u32, param1: *u32) Win32.Foundation.HRESULT;
+    fn GetGDISurface(param0: **IDirectDrawSurface) Win32.Foundation.HRESULT;
+    fn GetMonitorFrequency(param0: *u32) Win32.Foundation.HRESULT;
+    fn GetScanLine(param0: *u32) Win32.Foundation.HRESULT;
+    fn GetVerticalBlankStatus(param0: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn Initialize(param0: *Guid) Win32.Foundation.HRESULT;
+    fn RestoreDisplayMode() Win32.Foundation.HRESULT;
+    fn SetCooperativeLevel(param0: Win32.Foundation.HWND, param1: u32) Win32.Foundation.HRESULT;
+    fn SetDisplayMode(param0: u32, param1: u32, param2: u32) Win32.Foundation.HRESULT;
+    fn WaitForVerticalBlank(param0: u32, param1: Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/nn-ddraw-idirectdrawpalette
+[Iid("6c14db84-a733-11ce-a521-0020af0be560")]
+trait IDirectDrawPalette: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawpalette-getcaps
+    fn GetCaps(param0: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawpalette-getentries
+    fn GetEntries(param0: u32, param1: u32, param2: u32, param3: *Win32.Graphics.Gdi.PALETTEENTRY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawpalette-initialize
+    fn Initialize(param0: *IDirectDraw, param1: u32, param2: *Win32.Graphics.Gdi.PALETTEENTRY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawpalette-setentries
+    fn SetEntries(param0: u32, param1: u32, param2: u32, param3: *Win32.Graphics.Gdi.PALETTEENTRY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/nn-ddraw-idirectdrawclipper
+[Iid("6c14db85-a733-11ce-a521-0020af0be560")]
+trait IDirectDrawClipper: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawclipper-getcliplist
+    fn GetClipList(param0: *Win32.Foundation.RECT, param1: *Win32.Graphics.Gdi.RGNDATA, param2: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawclipper-gethwnd
+    fn GetHWnd(param0: *Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawclipper-initialize
+    fn Initialize(param0: *IDirectDraw, param1: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawclipper-iscliplistchanged
+    fn IsClipListChanged(param0: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawclipper-setcliplist
+    fn SetClipList(param0: *Win32.Graphics.Gdi.RGNDATA, param1: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ddraw/nf-ddraw-idirectdrawclipper-sethwnd
+    fn SetHWnd(param0: u32, param1: Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+}
+
+[Iid("6c14db81-a733-11ce-a521-0020af0be560")]
+trait IDirectDrawSurface: Win32.System.Com.IUnknown {
+    fn AddAttachedSurface(param0: *IDirectDrawSurface) Win32.Foundation.HRESULT;
+    fn AddOverlayDirtyRect(param0: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    fn Blt(param0: *Win32.Foundation.RECT, param1: *IDirectDrawSurface, param2: *Win32.Foundation.RECT, param3: u32, param4: *DDBLTFX) Win32.Foundation.HRESULT;
+    fn BltBatch(param0: *DDBLTBATCH, param1: u32, param2: u32) Win32.Foundation.HRESULT;
+    fn BltFast(param0: u32, param1: u32, param2: *IDirectDrawSurface, param3: *Win32.Foundation.RECT, param4: u32) Win32.Foundation.HRESULT;
+    fn DeleteAttachedSurface(param0: u32, param1: *IDirectDrawSurface) Win32.Foundation.HRESULT;
+    fn EnumAttachedSurfaces(param0: *void, param1: ?LPDDENUMSURFACESCALLBACK) Win32.Foundation.HRESULT;
+    fn EnumOverlayZOrders(param0: u32, param1: *void, param2: ?LPDDENUMSURFACESCALLBACK) Win32.Foundation.HRESULT;
+    fn Flip(param0: *IDirectDrawSurface, param1: u32) Win32.Foundation.HRESULT;
+    fn GetAttachedSurface(param0: *DDSCAPS, param1: **IDirectDrawSurface) Win32.Foundation.HRESULT;
+    fn GetBltStatus(param0: u32) Win32.Foundation.HRESULT;
+    fn GetCaps(param0: *DDSCAPS) Win32.Foundation.HRESULT;
+    fn GetClipper(param0: **IDirectDrawClipper) Win32.Foundation.HRESULT;
+    fn GetColorKey(param0: u32, param1: *DDCOLORKEY) Win32.Foundation.HRESULT;
+    fn GetDC(param0: *Win32.Graphics.Gdi.HDC) Win32.Foundation.HRESULT;
+    fn GetFlipStatus(param0: u32) Win32.Foundation.HRESULT;
+    fn GetOverlayPosition(param0: *i32, param1: *i32) Win32.Foundation.HRESULT;
+    fn GetPalette(param0: **IDirectDrawPalette) Win32.Foundation.HRESULT;
+    fn GetPixelFormat(param0: *DDPIXELFORMAT) Win32.Foundation.HRESULT;
+    fn GetSurfaceDesc(param0: *DDSURFACEDESC) Win32.Foundation.HRESULT;
+    fn Initialize(param0: *IDirectDraw, param1: *DDSURFACEDESC) Win32.Foundation.HRESULT;
+    fn IsLost() Win32.Foundation.HRESULT;
+    fn Lock(param0: *Win32.Foundation.RECT, param1: *DDSURFACEDESC, param2: u32, param3: Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+    fn ReleaseDC(param0: Win32.Graphics.Gdi.HDC) Win32.Foundation.HRESULT;
+    fn Restore() Win32.Foundation.HRESULT;
+    fn SetClipper(param0: *IDirectDrawClipper) Win32.Foundation.HRESULT;
+    fn SetColorKey(param0: u32, param1: *DDCOLORKEY) Win32.Foundation.HRESULT;
+    fn SetOverlayPosition(param0: i32, param1: i32) Win32.Foundation.HRESULT;
+    fn SetPalette(param0: *IDirectDrawPalette) Win32.Foundation.HRESULT;
+    fn Unlock(param0: *void) Win32.Foundation.HRESULT;
+    fn UpdateOverlay(param0: *Win32.Foundation.RECT, param1: *IDirectDrawSurface, param2: *Win32.Foundation.RECT, param3: u32, param4: *DDOVERLAYFX) Win32.Foundation.HRESULT;
+    fn UpdateOverlayDisplay(param0: u32) Win32.Foundation.HRESULT;
+    fn UpdateOverlayZOrder(param0: u32, param1: *IDirectDrawSurface) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddraw/ns-ddraw-ddsurfacedesc
+struct DDSURFACEDESC {
+    dwSize: u32,
+    dwFlags: u32,
+    dwHeight: u32,
+    dwWidth: u32,
+    Anonymous1: DDSURFACEDESC_Anonymous1,
+    dwBackBufferCount: u32,
+    Anonymous2: DDSURFACEDESC_Anonymous2,
+    dwAlphaBitDepth: u32,
+    dwReserved: u32,
+    lpSurface: ?*void,
+    ddckCKDestOverlay: DDCOLORKEY,
+    ddckCKDestBlt: DDCOLORKEY,
+    ddckCKSrcOverlay: DDCOLORKEY,
+    ddckCKSrcBlt: DDCOLORKEY,
+    ddpfPixelFormat: DDPIXELFORMAT,
+    ddsCaps: DDSCAPS,
+}
+
+union DDSURFACEDESC_Anonymous1 {
+    lPitch: i32,
+    dwLinearSize: u32,
+}
+
+union DDSURFACEDESC_Anonymous2 {
+    dwMipMapCount: u32,
+    dwZBufferBitDepth: u32,
+    dwRefreshRate: u32,
+}
+
+struct DDVIDEOPORTCONNECT {
+    dwSize: u32,
+    dwPortWidth: u32,
+    guidTypeID: Guid,
+    dwFlags: u32,
+    dwReserved1: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dvp/ns-dvp-ddvideoportcaps
+struct DDVIDEOPORTCAPS {
+    dwSize: u32,
+    dwFlags: u32,
+    dwMaxWidth: u32,
+    dwMaxVBIWidth: u32,
+    dwMaxHeight: u32,
+    dwVideoPortID: u32,
+    dwCaps: u32,
+    dwFX: u32,
+    dwNumAutoFlipSurfaces: u32,
+    dwAlignVideoPortBoundary: u32,
+    dwAlignVideoPortPrescaleWidth: u32,
+    dwAlignVideoPortCropBoundary: u32,
+    dwAlignVideoPortCropWidth: u32,
+    dwPreshrinkXStep: u32,
+    dwPreshrinkYStep: u32,
+    dwNumVBIAutoFlipSurfaces: u32,
+    dwNumPreferredAutoflip: u32,
+    wNumFilterTapsX: u16,
+    wNumFilterTapsY: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dvp/ns-dvp-ddvideoportdesc
+struct DDVIDEOPORTDESC {
+    dwSize: u32,
+    dwFieldWidth: u32,
+    dwVBIWidth: u32,
+    dwFieldHeight: u32,
+    dwMicrosecondsPerField: u32,
+    dwMaxPixelsPerSecond: u32,
+    dwVideoPortID: u32,
+    dwReserved1: u32,
+    VideoPortType: DDVIDEOPORTCONNECT,
+    dwReserved2: usize,
+    dwReserved3: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dvp/ns-dvp-ddvideoportinfo
+struct DDVIDEOPORTINFO {
+    dwSize: u32,
+    dwOriginX: u32,
+    dwOriginY: u32,
+    dwVPFlags: u32,
+    rCrop: Win32.Foundation.RECT,
+    dwPrescaleWidth: u32,
+    dwPrescaleHeight: u32,
+    lpddpfInputFormat: ?*DDPIXELFORMAT,
+    lpddpfVBIInputFormat: ?*DDPIXELFORMAT,
+    lpddpfVBIOutputFormat: ?*DDPIXELFORMAT,
+    dwVBIHeight: u32,
+    dwReserved1: usize,
+    dwReserved2: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dmemmgr/ns-dmemmgr-surfacealignment
+struct SURFACEALIGNMENT {
+    Anonymous: SURFACEALIGNMENT_Anonymous,
+}
+
+union SURFACEALIGNMENT_Anonymous {
+    Linear: SURFACEALIGNMENT_Anonymous_Linear,
+    Rectangular: SURFACEALIGNMENT_Anonymous_Rectangular,
+}
+
+struct SURFACEALIGNMENT_Anonymous_Linear {
+    dwStartAlignment: u32,
+    dwPitchAlignment: u32,
+    dwFlags: u32,
+    dwReserved2: u32,
+}
+
+struct SURFACEALIGNMENT_Anonymous_Rectangular {
+    dwXAlignment: u32,
+    dwYAlignment: u32,
+    dwFlags: u32,
+    dwReserved2: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dmemmgr/ns-dmemmgr-heapalignment
+struct HEAPALIGNMENT {
+    dwSize: u32,
+    ddsCaps: DDSCAPS,
+    dwReserved: u32,
+    ExecuteBuffer: SURFACEALIGNMENT,
+    Overlay: SURFACEALIGNMENT,
+    Texture: SURFACEALIGNMENT,
+    ZBuffer: SURFACEALIGNMENT,
+    AlphaBuffer: SURFACEALIGNMENT,
+    Offscreen: SURFACEALIGNMENT,
+    FlipTarget: SURFACEALIGNMENT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dmemmgr/ns-dmemmgr-vmemheap
+struct VMEMHEAP {
+    dwFlags: u32,
+    stride: u32,
+    freeList: ?*void,
+    allocList: ?*void,
+    dwTotalSize: u32,
+    fpGARTLin: usize,
+    fpGARTDev: usize,
+    dwCommitedSize: u32,
+    dwCoalesceCount: u32,
+    Alignment: HEAPALIGNMENT,
+    ddsCapsEx: DDSCAPSEX,
+    ddsCapsExAlt: DDSCAPSEX,
+    liPhysAGPBase: i64,
+    hdevAGP: Win32.Foundation.HANDLE,
+    pvPhysRsrv: ?*void,
+    pAgpCommitMask: ?*u8,
+    dwAgpCommitMaskSize: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-videomemory
+struct VIDEOMEMORY {
+    dwFlags: u32,
+    fpStart: usize,
+    Anonymous1: VIDEOMEMORY_Anonymous1,
+    ddsCaps: DDSCAPS,
+    ddsCapsAlt: DDSCAPS,
+    Anonymous2: VIDEOMEMORY_Anonymous2,
+}
+
+union VIDEOMEMORY_Anonymous1 {
+    fpEnd: usize,
+    dwWidth: u32,
+}
+
+union VIDEOMEMORY_Anonymous2 {
+    lpHeap: ?*VMEMHEAP,
+    dwHeight: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-videomemoryinfo
+struct VIDEOMEMORYINFO {
+    fpPrimary: usize,
+    dwFlags: u32,
+    dwDisplayWidth: u32,
+    dwDisplayHeight: u32,
+    lDisplayPitch: i32,
+    ddpfDisplay: DDPIXELFORMAT,
+    dwOffscreenAlign: u32,
+    dwOverlayAlign: u32,
+    dwTextureAlign: u32,
+    dwZBufferAlign: u32,
+    dwAlphaAlign: u32,
+    pvPrimary: ?*void,
+}
+
+[System]
+type PDD_SETCOLORKEY = *fn(param0: *DD_DRVSETCOLORKEYDATA) u32;
+
+[System]
+type PDD_CANCREATESURFACE = *fn(param0: *DD_CANCREATESURFACEDATA) u32;
+
+[System]
+type PDD_WAITFORVERTICALBLANK = *fn(param0: *DD_WAITFORVERTICALBLANKDATA) u32;
+
+[System]
+type PDD_CREATESURFACE = *fn(param0: *DD_CREATESURFACEDATA) u32;
+
+[System]
+type PDD_DESTROYDRIVER = *fn(param0: PDD_DESTROYDRIVERDATA) u32;
+
+[System]
+type PDD_SETMODE = *fn(param0: PDD_SETMODEDATA) u32;
+
+[System]
+type PDD_CREATEPALETTE = *fn(param0: *DD_CREATEPALETTEDATA) u32;
+
+[System]
+type PDD_GETSCANLINE = *fn(param0: *DD_GETSCANLINEDATA) u32;
+
+[System]
+type PDD_MAPMEMORY = *fn(param0: *DD_MAPMEMORYDATA) u32;
+
+[System]
+type PDD_GETDRIVERINFO = *fn(param0: *DD_GETDRIVERINFODATA) u32;
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_callbacks
+struct DD_CALLBACKS {
+    dwSize: u32,
+    dwFlags: u32,
+    DestroyDriver: ?PDD_DESTROYDRIVER,
+    CreateSurface: ?PDD_CREATESURFACE,
+    SetColorKey: ?PDD_SETCOLORKEY,
+    SetMode: ?PDD_SETMODE,
+    WaitForVerticalBlank: ?PDD_WAITFORVERTICALBLANK,
+    CanCreateSurface: ?PDD_CANCREATESURFACE,
+    CreatePalette: ?PDD_CREATEPALETTE,
+    GetScanLine: ?PDD_GETSCANLINE,
+    MapMemory: ?PDD_MAPMEMORY,
+}
+
+[System]
+type PDD_PALCB_DESTROYPALETTE = *fn(param0: *DD_DESTROYPALETTEDATA) u32;
+
+[System]
+type PDD_PALCB_SETENTRIES = *fn(param0: *DD_SETENTRIESDATA) u32;
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_palettecallbacks
+struct DD_PALETTECALLBACKS {
+    dwSize: u32,
+    dwFlags: u32,
+    DestroyPalette: ?PDD_PALCB_DESTROYPALETTE,
+    SetEntries: ?PDD_PALCB_SETENTRIES,
+}
+
+[System]
+type PDD_SURFCB_LOCK = *fn(param0: *DD_LOCKDATA) u32;
+
+[System]
+type PDD_SURFCB_UNLOCK = *fn(param0: *DD_UNLOCKDATA) u32;
+
+[System]
+type PDD_SURFCB_BLT = *fn(param0: *DD_BLTDATA) u32;
+
+[System]
+type PDD_SURFCB_UPDATEOVERLAY = *fn(param0: *DD_UPDATEOVERLAYDATA) u32;
+
+[System]
+type PDD_SURFCB_SETOVERLAYPOSITION = *fn(param0: *DD_SETOVERLAYPOSITIONDATA) u32;
+
+[System]
+type PDD_SURFCB_SETPALETTE = *fn(param0: *DD_SETPALETTEDATA) u32;
+
+[System]
+type PDD_SURFCB_FLIP = *fn(param0: *DD_FLIPDATA) u32;
+
+[System]
+type PDD_SURFCB_DESTROYSURFACE = *fn(param0: *DD_DESTROYSURFACEDATA) u32;
+
+[System]
+type PDD_SURFCB_SETCLIPLIST = *fn(param0: *DD_SETCLIPLISTDATA) u32;
+
+[System]
+type PDD_SURFCB_ADDATTACHEDSURFACE = *fn(param0: *DD_ADDATTACHEDSURFACEDATA) u32;
+
+[System]
+type PDD_SURFCB_SETCOLORKEY = *fn(param0: *DD_SETCOLORKEYDATA) u32;
+
+[System]
+type PDD_SURFCB_GETBLTSTATUS = *fn(param0: *DD_GETBLTSTATUSDATA) u32;
+
+[System]
+type PDD_SURFCB_GETFLIPSTATUS = *fn(param0: *DD_GETFLIPSTATUSDATA) u32;
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_surfacecallbacks
+struct DD_SURFACECALLBACKS {
+    dwSize: u32,
+    dwFlags: u32,
+    DestroySurface: ?PDD_SURFCB_DESTROYSURFACE,
+    Flip: ?PDD_SURFCB_FLIP,
+    SetClipList: ?PDD_SURFCB_SETCLIPLIST,
+    Lock: ?PDD_SURFCB_LOCK,
+    Unlock: ?PDD_SURFCB_UNLOCK,
+    Blt: ?PDD_SURFCB_BLT,
+    SetColorKey: ?PDD_SURFCB_SETCOLORKEY,
+    AddAttachedSurface: ?PDD_SURFCB_ADDATTACHEDSURFACE,
+    GetBltStatus: ?PDD_SURFCB_GETBLTSTATUS,
+    GetFlipStatus: ?PDD_SURFCB_GETFLIPSTATUS,
+    UpdateOverlay: ?PDD_SURFCB_UPDATEOVERLAY,
+    SetOverlayPosition: ?PDD_SURFCB_SETOVERLAYPOSITION,
+    reserved4: ?*void,
+    SetPalette: ?PDD_SURFCB_SETPALETTE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_palette_global
+struct DD_PALETTE_GLOBAL {
+    dwReserved1: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_attachlist
+struct DD_ATTACHLIST {
+    lpLink: ?*DD_ATTACHLIST,
+    lpAttached: ?*DD_SURFACE_LOCAL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_surface_int
+struct DD_SURFACE_INT {
+    lpLcl: ?*DD_SURFACE_LOCAL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_surface_global
+struct DD_SURFACE_GLOBAL {
+    Anonymous1: DD_SURFACE_GLOBAL_Anonymous1,
+    Anonymous2: DD_SURFACE_GLOBAL_Anonymous2,
+    fpVidMem: usize,
+    Anonymous3: DD_SURFACE_GLOBAL_Anonymous3,
+    yHint: i32,
+    xHint: i32,
+    wHeight: u32,
+    wWidth: u32,
+    dwReserved1: usize,
+    ddpfSurface: DDPIXELFORMAT,
+    fpHeapOffset: usize,
+    hCreatorProcess: Win32.Foundation.HANDLE,
+}
+
+union DD_SURFACE_GLOBAL_Anonymous1 {
+    dwBlockSizeY: u32,
+    lSlicePitch: i32,
+}
+
+union DD_SURFACE_GLOBAL_Anonymous2 {
+    lpVidMemHeap: ?*VIDEOMEMORY,
+    dwBlockSizeX: u32,
+    dwUserMemSize: u32,
+}
+
+union DD_SURFACE_GLOBAL_Anonymous3 {
+    lPitch: i32,
+    dwLinearSize: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_surface_more
+struct DD_SURFACE_MORE {
+    dwMipMapCount: u32,
+    lpVideoPort: ?*DD_VIDEOPORT_LOCAL,
+    dwOverlayFlags: u32,
+    ddsCapsEx: DDSCAPSEX,
+    dwSurfaceHandle: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_surface_local
+struct DD_SURFACE_LOCAL {
+    lpGbl: ?*DD_SURFACE_GLOBAL,
+    dwFlags: u32,
+    ddsCaps: DDSCAPS,
+    dwReserved1: usize,
+    Anonymous1: DD_SURFACE_LOCAL_Anonymous1,
+    Anonymous2: DD_SURFACE_LOCAL_Anonymous2,
+    lpSurfMore: ?*DD_SURFACE_MORE,
+    lpAttachList: ?*DD_ATTACHLIST,
+    lpAttachListFrom: ?*DD_ATTACHLIST,
+    rcOverlaySrc: Win32.Foundation.RECT,
+}
+
+union DD_SURFACE_LOCAL_Anonymous1 {
+    ddckCKSrcOverlay: DDCOLORKEY,
+    ddckCKSrcBlt: DDCOLORKEY,
+}
+
+union DD_SURFACE_LOCAL_Anonymous2 {
+    ddckCKDestOverlay: DDCOLORKEY,
+    ddckCKDestBlt: DDCOLORKEY,
+}
+
+struct DDNTCORECAPS {
+    dwSize: u32,
+    dwCaps: u32,
+    dwCaps2: u32,
+    dwCKeyCaps: u32,
+    dwFXCaps: u32,
+    dwFXAlphaCaps: u32,
+    dwPalCaps: u32,
+    dwSVCaps: u32,
+    dwAlphaBltConstBitDepths: u32,
+    dwAlphaBltPixelBitDepths: u32,
+    dwAlphaBltSurfaceBitDepths: u32,
+    dwAlphaOverlayConstBitDepths: u32,
+    dwAlphaOverlayPixelBitDepths: u32,
+    dwAlphaOverlaySurfaceBitDepths: u32,
+    dwZBufferBitDepths: u32,
+    dwVidMemTotal: u32,
+    dwVidMemFree: u32,
+    dwMaxVisibleOverlays: u32,
+    dwCurrVisibleOverlays: u32,
+    dwNumFourCCCodes: u32,
+    dwAlignBoundarySrc: u32,
+    dwAlignSizeSrc: u32,
+    dwAlignBoundaryDest: u32,
+    dwAlignSizeDest: u32,
+    dwAlignStrideAlign: u32,
+    dwRops: [8]u32,
+    ddsCaps: DDSCAPS,
+    dwMinOverlayStretch: u32,
+    dwMaxOverlayStretch: u32,
+    dwMinLiveVideoStretch: u32,
+    dwMaxLiveVideoStretch: u32,
+    dwMinHwCodecStretch: u32,
+    dwMaxHwCodecStretch: u32,
+    dwReserved1: u32,
+    dwReserved2: u32,
+    dwReserved3: u32,
+    dwSVBCaps: u32,
+    dwSVBCKeyCaps: u32,
+    dwSVBFXCaps: u32,
+    dwSVBRops: [8]u32,
+    dwVSBCaps: u32,
+    dwVSBCKeyCaps: u32,
+    dwVSBFXCaps: u32,
+    dwVSBRops: [8]u32,
+    dwSSBCaps: u32,
+    dwSSBCKeyCaps: u32,
+    dwSSBFXCaps: u32,
+    dwSSBRops: [8]u32,
+    dwMaxVideoPorts: u32,
+    dwCurrVideoPorts: u32,
+    dwSVBCaps2: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_d3dbufcallbacks
+struct DD_D3DBUFCALLBACKS {
+    dwSize: u32,
+    dwFlags: u32,
+    CanCreateD3DBuffer: ?PDD_CANCREATESURFACE,
+    CreateD3DBuffer: ?PDD_CREATESURFACE,
+    DestroyD3DBuffer: ?PDD_SURFCB_DESTROYSURFACE,
+    LockD3DBuffer: ?PDD_SURFCB_LOCK,
+    UnlockD3DBuffer: ?PDD_SURFCB_UNLOCK,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_halinfo
+struct DD_HALINFO {
+    dwSize: u32,
+    vmiData: VIDEOMEMORYINFO,
+    ddCaps: DDNTCORECAPS,
+    GetDriverInfo: ?PDD_GETDRIVERINFO,
+    dwFlags: u32,
+    lpD3DGlobalDriverData: ?*void,
+    lpD3DHALCallbacks: ?*void,
+    lpD3DBufCallbacks: ?*DD_D3DBUFCALLBACKS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_directdraw_global
+struct DD_DIRECTDRAW_GLOBAL {
+    dhpdev: ?*void,
+    dwReserved1: usize,
+    dwReserved2: usize,
+    lpDDVideoPortCaps: ?*DDVIDEOPORTCAPS,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_directdraw_local
+struct DD_DIRECTDRAW_LOCAL {
+    lpGbl: ?*DD_DIRECTDRAW_GLOBAL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_videoport_local
+struct DD_VIDEOPORT_LOCAL {
+    lpDD: ?*DD_DIRECTDRAW_LOCAL,
+    ddvpDesc: DDVIDEOPORTDESC,
+    ddvpInfo: DDVIDEOPORTINFO,
+    lpSurface: ?*DD_SURFACE_INT,
+    lpVBISurface: ?*DD_SURFACE_INT,
+    dwNumAutoflip: u32,
+    dwNumVBIAutoflip: u32,
+    dwReserved1: usize,
+    dwReserved2: usize,
+    dwReserved3: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_bltdata
+struct DD_BLTDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDDestSurface: ?*DD_SURFACE_LOCAL,
+    rDest: Win32.Foundation.RECTL,
+    lpDDSrcSurface: ?*DD_SURFACE_LOCAL,
+    rSrc: Win32.Foundation.RECTL,
+    dwFlags: u32,
+    dwROPFlags: u32,
+    bltFX: DDBLTFX,
+    ddRVal: Win32.Foundation.HRESULT,
+    Blt: ?*void,
+    IsClipped: Win32.Foundation.BOOL,
+    rOrigDest: Win32.Foundation.RECTL,
+    rOrigSrc: Win32.Foundation.RECTL,
+    dwRectCnt: u32,
+    prDestRects: ?*Win32.Foundation.RECT,
+    dwAFlags: u32,
+    ddargbScaleFactors: DDARGB,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_lockdata
+struct DD_LOCKDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    bHasRect: u32,
+    rArea: Win32.Foundation.RECTL,
+    lpSurfData: ?*void,
+    ddRVal: Win32.Foundation.HRESULT,
+    Lock: ?*void,
+    dwFlags: u32,
+    fpProcess: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_unlockdata
+struct DD_UNLOCKDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    ddRVal: Win32.Foundation.HRESULT,
+    Unlock: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_updateoverlaydata
+struct DD_UPDATEOVERLAYDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDDestSurface: ?*DD_SURFACE_LOCAL,
+    rDest: Win32.Foundation.RECTL,
+    lpDDSrcSurface: ?*DD_SURFACE_LOCAL,
+    rSrc: Win32.Foundation.RECTL,
+    dwFlags: u32,
+    overlayFX: DDOVERLAYFX,
+    ddRVal: Win32.Foundation.HRESULT,
+    UpdateOverlay: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_setoverlaypositiondata
+struct DD_SETOVERLAYPOSITIONDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSrcSurface: ?*DD_SURFACE_LOCAL,
+    lpDDDestSurface: ?*DD_SURFACE_LOCAL,
+    lXPos: i32,
+    lYPos: i32,
+    ddRVal: Win32.Foundation.HRESULT,
+    SetOverlayPosition: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_setpalettedata
+struct DD_SETPALETTEDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    lpDDPalette: ?*DD_PALETTE_GLOBAL,
+    ddRVal: Win32.Foundation.HRESULT,
+    SetPalette: ?*void,
+    Attach: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_flipdata
+struct DD_FLIPDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpSurfCurr: ?*DD_SURFACE_LOCAL,
+    lpSurfTarg: ?*DD_SURFACE_LOCAL,
+    dwFlags: u32,
+    ddRVal: Win32.Foundation.HRESULT,
+    Flip: ?*void,
+    lpSurfCurrLeft: ?*DD_SURFACE_LOCAL,
+    lpSurfTargLeft: ?*DD_SURFACE_LOCAL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_destroysurfacedata
+struct DD_DESTROYSURFACEDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    ddRVal: Win32.Foundation.HRESULT,
+    DestroySurface: ?*void,
+}
+
+struct DD_SETCLIPLISTDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    ddRVal: Win32.Foundation.HRESULT,
+    SetClipList: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_addattachedsurfacedata
+struct DD_ADDATTACHEDSURFACEDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    lpSurfAttached: ?*DD_SURFACE_LOCAL,
+    ddRVal: Win32.Foundation.HRESULT,
+    AddAttachedSurface: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_setcolorkeydata
+struct DD_SETCOLORKEYDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    dwFlags: u32,
+    ckNew: DDCOLORKEY,
+    ddRVal: Win32.Foundation.HRESULT,
+    SetColorKey: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_getbltstatusdata
+struct DD_GETBLTSTATUSDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    dwFlags: u32,
+    ddRVal: Win32.Foundation.HRESULT,
+    GetBltStatus: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_getflipstatusdata
+struct DD_GETFLIPSTATUSDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    dwFlags: u32,
+    ddRVal: Win32.Foundation.HRESULT,
+    GetFlipStatus: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_destroypalettedata
+struct DD_DESTROYPALETTEDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDPalette: ?*DD_PALETTE_GLOBAL,
+    ddRVal: Win32.Foundation.HRESULT,
+    DestroyPalette: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_setentriesdata
+struct DD_SETENTRIESDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDPalette: ?*DD_PALETTE_GLOBAL,
+    dwBase: u32,
+    dwNumEntries: u32,
+    lpEntries: ?*Win32.Graphics.Gdi.PALETTEENTRY,
+    ddRVal: Win32.Foundation.HRESULT,
+    SetEntries: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_createsurfacedata
+struct DD_CREATESURFACEDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurfaceDesc: ?*DDSURFACEDESC,
+    lplpSList: ?**DD_SURFACE_LOCAL,
+    dwSCnt: u32,
+    ddRVal: Win32.Foundation.HRESULT,
+    CreateSurface: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_cancreatesurfacedata
+struct DD_CANCREATESURFACEDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDSurfaceDesc: ?*DDSURFACEDESC,
+    bIsDifferentPixelFormat: u32,
+    ddRVal: Win32.Foundation.HRESULT,
+    CanCreateSurface: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_createpalettedata
+struct DD_CREATEPALETTEDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    lpDDPalette: ?*DD_PALETTE_GLOBAL,
+    lpColorTable: ?*Win32.Graphics.Gdi.PALETTEENTRY,
+    ddRVal: Win32.Foundation.HRESULT,
+    CreatePalette: ?*void,
+    is_excl: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_waitforverticalblankdata
+struct DD_WAITFORVERTICALBLANKDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    dwFlags: u32,
+    bIsInVB: u32,
+    hEvent: usize,
+    ddRVal: Win32.Foundation.HRESULT,
+    WaitForVerticalBlank: ?*void,
+}
+
+struct DD_DRVSETCOLORKEYDATA {
+    lpDDSurface: ?*DD_SURFACE_LOCAL,
+    dwFlags: u32,
+    ckNew: DDCOLORKEY,
+    ddRVal: Win32.Foundation.HRESULT,
+    SetColorKey: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_getscanlinedata
+struct DD_GETSCANLINEDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    dwScanLine: u32,
+    ddRVal: Win32.Foundation.HRESULT,
+    GetScanLine: ?*void,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_mapmemorydata
+struct DD_MAPMEMORYDATA {
+    lpDD: ?*DD_DIRECTDRAW_GLOBAL,
+    bMap: Win32.Foundation.BOOL,
+    hProcess: Win32.Foundation.HANDLE,
+    fpProcess: usize,
+    ddRVal: Win32.Foundation.HRESULT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ddrawint/ns-ddrawint-dd_getdriverinfodata
+struct DD_GETDRIVERINFODATA {
+    dhpdev: ?*void,
+    dwSize: u32,
+    dwFlags: u32,
+    guidInfo: Guid,
+    dwExpectedSize: u32,
+    lpvData: ?*void,
+    dwActualSize: u32,
+    ddRVal: Win32.Foundation.HRESULT,
+}

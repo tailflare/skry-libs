@@ -1,0 +1,124 @@
+//! Calls in ntdll and win32u that aren't in win32metadata. Written by hand. win32u needs Windows 10.
+
+[Only(windows)] namespace Win32.System.Native;
+
+const LDR_DLL_NOTIFICATION_REASON_LOADED: u32 = 1;
+const LDR_DLL_NOTIFICATION_REASON_UNLOADED: u32 = 2;
+
+/// The DLL that loaded or unloaded.
+struct LDR_DLL_NOTIFICATION_DATA {
+    Flags: u32,
+    FullDllName: *Win32.Foundation.UNICODE_STRING,
+    BaseDllName: *Win32.Foundation.UNICODE_STRING,
+    DllBase: *void,
+    SizeOfImage: u32,
+}
+
+/// Called under the loader lock, with `LDR_DLL_NOTIFICATION_REASON_*`.
+[System]
+type PLDR_DLL_NOTIFICATION_FUNCTION = *fn(NotificationReason: u32, NotificationData: *LDR_DLL_NOTIFICATION_DATA, Context: ?*void) void;
+
+/// The documented classes for `NtQueryInformationThread`.
+enum THREADINFOCLASS: i32 {
+    ThreadBasicInformation = 0,
+    ThreadQuerySetWin32StartAddress = 9,
+    ThreadIsIoPending = 16,
+    ThreadNameInformation = 38,
+}
+
+/// The documented classes for `NtQueryInformationProcess`.
+enum PROCESSINFOCLASS: i32 {
+    ProcessBasicInformation = 0,
+    ProcessDebugPort = 7,
+    ProcessWow64Information = 26,
+    ProcessImageFileName = 27,
+    ProcessBreakOnTermination = 29,
+}
+
+/// The name of a file or another kernel object.
+/// https://learn.microsoft.com/windows/win32/api/ntdef/ns-ntdef-_object_attributes
+struct OBJECT_ATTRIBUTES {
+    Length: u32,
+
+    /// The folder `ObjectName` is in, or 0 if it's a full path.
+    RootDirectory: Win32.Foundation.HANDLE,
+    ObjectName: ?*Win32.Foundation.UNICODE_STRING,
+    Attributes: u32,
+    SecurityDescriptor: ?*void,
+    SecurityQualityOfService: ?*void,
+}
+
+/// Classes for `NtQueryObject`. The name one isn't documented, and gives a `UNICODE_STRING`.
+enum OBJECT_INFORMATION_CLASS: i32 {
+    ObjectBasicInformation = 0,
+    ObjectNameInformation = 1,
+    ObjectTypeInformation = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/devnotes/ldrregisterdllnotification
+[Export("ntdll.dll"), System] fn LdrRegisterDllNotification(Flags: u32, NotificationFunction: PLDR_DLL_NOTIFICATION_FUNCTION, Context: ?*void, Cookie: **void) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows/win32/devnotes/ldrunregisterdllnotification
+[Export("ntdll.dll"), System] fn LdrUnregisterDllNotification(Cookie: *void) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-ntqueryinformationthread
+[Export("ntdll.dll"), System] fn NtQueryInformationThread(ThreadHandle: Win32.Foundation.HANDLE, ThreadInformationClass: THREADINFOCLASS, ThreadInformation: *void, ThreadInformationLength: u32, ReturnLength: ?*u32) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-ntqueryinformationprocess
+[Export("ntdll.dll"), System] fn NtQueryInformationProcess(ProcessHandle: Win32.Foundation.HANDLE, ProcessInformationClass: PROCESSINFOCLASS, ProcessInformation: *void, ProcessInformationLength: u32, ReturnLength: ?*u32) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-ntcreatefile
+[Export("ntdll.dll"), System] fn NtCreateFile(FileHandle: *Win32.Foundation.HANDLE, DesiredAccess: u32, ObjectAttributes: *OBJECT_ATTRIBUTES, IoStatusBlock: *Win32.System.IO.IO_STATUS_BLOCK, AllocationSize: ?*i64, FileAttributes: u32, ShareAccess: u32, CreateDisposition: u32, CreateOptions: u32, EaBuffer: ?*void, EaLength: u32) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-ntopenfile
+[Export("ntdll.dll"), System] fn NtOpenFile(FileHandle: *Win32.Foundation.HANDLE, DesiredAccess: u32, ObjectAttributes: *OBJECT_ATTRIBUTES, IoStatusBlock: *Win32.System.IO.IO_STATUS_BLOCK, ShareAccess: u32, OpenOptions: u32) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntreadfile
+[Export("ntdll.dll"), System] fn NtReadFile(FileHandle: Win32.Foundation.HANDLE, Event: Win32.Foundation.HANDLE, ApcRoutine: ?*void, ApcContext: ?*void, IoStatusBlock: *Win32.System.IO.IO_STATUS_BLOCK, Buffer: *void, Length: u32, ByteOffset: ?*i64, Key: ?*u32) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntwritefile
+[Export("ntdll.dll"), System] fn NtWriteFile(FileHandle: Win32.Foundation.HANDLE, Event: Win32.Foundation.HANDLE, ApcRoutine: ?*void, ApcContext: ?*void, IoStatusBlock: *Win32.System.IO.IO_STATUS_BLOCK, Buffer: *void, Length: u32, ByteOffset: ?*i64, Key: ?*u32) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-ntclose
+[Export("ntdll.dll"), System] fn NtClose(Handle: Win32.Foundation.HANDLE) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntduplicateobject
+[Export("ntdll.dll"), System] fn NtDuplicateObject(SourceProcessHandle: Win32.Foundation.HANDLE, SourceHandle: Win32.Foundation.HANDLE, TargetProcessHandle: Win32.Foundation.HANDLE, TargetHandle: ?*Win32.Foundation.HANDLE, DesiredAccess: u32, HandleAttributes: u32, Options: u32) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatesection
+[Export("ntdll.dll"), System] fn NtCreateSection(SectionHandle: *Win32.Foundation.HANDLE, DesiredAccess: u32, ObjectAttributes: ?*OBJECT_ATTRIBUTES, MaximumSize: ?*i64, SectionPageProtection: u32, AllocationAttributes: u32, FileHandle: Win32.Foundation.HANDLE) Win32.Foundation.NTSTATUS;
+
+/// https://learn.microsoft.com/windows/win32/api/winternl/nf-winternl-ntqueryobject
+[Export("ntdll.dll"), System] fn NtQueryObject(Handle: Win32.Foundation.HANDLE, ObjectInformationClass: OBJECT_INFORMATION_CLASS, ObjectInformation: ?*void, ObjectInformationLength: u32, ReturnLength: ?*u32) Win32.Foundation.NTSTATUS;
+
+/// `GetFileAttributes` can call this. Gives a `FILE_BASIC_INFORMATION`.
+[Export("ntdll.dll"), System] fn NtQueryAttributesFile(ObjectAttributes: *OBJECT_ATTRIBUTES, FileInformation: *void) Win32.Foundation.NTSTATUS;
+
+/// `GetFileAttributes` and `GetFileAttributesEx` can call this. Gives a `FILE_NETWORK_OPEN_INFORMATION`.
+[Export("ntdll.dll"), System] fn NtQueryFullAttributesFile(ObjectAttributes: *OBJECT_ATTRIBUTES, FileInformation: *void) Win32.Foundation.NTSTATUS;
+
+/// Opens the thread after `ThreadHandle`, or the first one if it's 0.
+[Export("ntdll.dll"), System] fn NtGetNextThread(ProcessHandle: Win32.Foundation.HANDLE, ThreadHandle: Win32.Foundation.HANDLE, DesiredAccess: u32, HandleAttributes: u32, Flags: u32, NewThreadHandle: *Win32.Foundation.HANDLE) Win32.Foundation.NTSTATUS;
+
+/// Suspends every thread in the process.
+[Export("ntdll.dll"), System] fn NtSuspendProcess(ProcessHandle: Win32.Foundation.HANDLE) Win32.Foundation.NTSTATUS;
+
+[Export("ntdll.dll"), System] fn NtResumeProcess(ProcessHandle: Win32.Foundation.HANDLE) Win32.Foundation.NTSTATUS;
+
+/// True while the process is exiting.
+[Export("ntdll.dll"), System] fn RtlDllShutdownInProgress() Win32.Foundation.BOOLEAN;
+
+/// `WaitOnAddress` without kernelbase. `Timeout` is in 100ns units, negative for relative, null for none.
+[Export("ntdll.dll"), System] fn RtlWaitOnAddress(Address: *void, CompareAddress: *void, AddressSize: usize, Timeout: ?*i64) Win32.Foundation.NTSTATUS;
+
+/// `WakeByAddressSingle` without kernelbase.
+[Export("ntdll.dll"), System] fn RtlWakeAddressSingle(Address: *void) void;
+
+/// `SetWindowPos` and `DefWindowProc` call this.
+[Export("win32u.dll"), System] fn NtUserSetWindowPos(hWnd: Win32.Foundation.HWND, hWndInsertAfter: Win32.Foundation.HWND, X: i32, Y: i32, cx: i32, cy: i32, uFlags: Win32.UI.WindowsAndMessaging.SET_WINDOW_POS_FLAGS) Win32.Foundation.BOOL;
+
+/// `SetActiveWindow` and `DefWindowProc` call this.
+[Export("win32u.dll"), System] fn NtUserSetActiveWindow(hWnd: Win32.Foundation.HWND) Win32.Foundation.HWND;
+
+/// `SetFocus` and `DefWindowProc` call this.
+[Export("win32u.dll"), System] fn NtUserSetFocus(hWnd: Win32.Foundation.HWND) Win32.Foundation.HWND;

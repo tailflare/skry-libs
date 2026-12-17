@@ -1,0 +1,436 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Storage.EnhancedStorage;
+
+const GUID_DEVINTERFACE_ENHANCED_STORAGE_SILO: Guid = { data1: 0x3897f6a4, data2: 0xfd35, data3: 0x4bc8, data4: { 0xa0, 0xb7, 0x5d, 0xbb, 0xa3, 0x6a, 0xda, 0xfa } };
+const WPD_CATEGORY_ENHANCED_STORAGE: Guid = { data1: 0x91248166, data2: 0xb832, data3: 0x4ad4, data4: { 0xba, 0xa4, 0x7c, 0xa0, 0xb6, 0xb2, 0x79, 0x8c } };
+const ENHANCED_STORAGE_AUTHN_STATE_UNKNOWN: u32 = 0;
+const ENHANCED_STORAGE_AUTHN_STATE_NO_AUTHENTICATION_REQUIRED: u32 = 1;
+const ENHANCED_STORAGE_AUTHN_STATE_NOT_AUTHENTICATED: u32 = 2;
+const ENHANCED_STORAGE_AUTHN_STATE_AUTHENTICATED: u32 = 3;
+const ENHANCED_STORAGE_AUTHN_STATE_AUTHENTICATION_DENIED: u32 = 2147483649;
+const ENHANCED_STORAGE_AUTHN_STATE_DEVICE_ERROR: u32 = 2147483650;
+const CERT_TYPE_EMPTY: u32 = 0;
+const CERT_TYPE_ASCm: u32 = 1;
+const CERT_TYPE_PCp: u32 = 2;
+const CERT_TYPE_ASCh: u32 = 3;
+const CERT_TYPE_HCh: u32 = 4;
+const CERT_TYPE_SIGNER: u32 = 6;
+const CERT_VALIDATION_POLICY_RESERVED: u32 = 0;
+const CERT_VALIDATION_POLICY_NONE: u32 = 1;
+const CERT_VALIDATION_POLICY_BASIC: u32 = 2;
+const CERT_VALIDATION_POLICY_EXTENDED: u32 = 3;
+const CERT_CAPABILITY_HASH_ALG: u32 = 1;
+const CERT_CAPABILITY_ASYMMETRIC_KEY_CRYPTOGRAPHY: u32 = 2;
+const CERT_CAPABILITY_SIGNATURE_ALG: u32 = 3;
+const CERT_CAPABILITY_CERTIFICATE_SUPPORT: u32 = 4;
+const CERT_CAPABILITY_OPTIONAL_FEATURES: u32 = 5;
+const CERT_MAX_CAPABILITY: u32 = 255;
+const CERT_RSA_1024_OID: string = "1.2.840.113549.1.1.1,1024";
+const CERT_RSA_2048_OID: string = "1.2.840.113549.1.1.1,2048";
+const CERT_RSA_3072_OID: string = "1.2.840.113549.1.1.1,3072";
+const CERT_RSASSA_PSS_SHA1_OID: string = "1.2.840.113549.1.1.10,1.3.14.3.2.26";
+const CERT_RSASSA_PSS_SHA256_OID: string = "1.2.840.113549.1.1.10,2.16.840.1.101.3.4.2.1";
+const CERT_RSASSA_PSS_SHA384_OID: string = "1.2.840.113549.1.1.10,2.16.840.1.101.3.4.2.2";
+const CERT_RSASSA_PSS_SHA512_OID: string = "1.2.840.113549.1.1.10,2.16.840.1.101.3.4.2.3";
+const AUDIO_CHANNELCOUNT_MONO: u32 = 1;
+const AUDIO_CHANNELCOUNT_STEREO: u32 = 2;
+const CREATOROPENWITHUIOPTION_HIDDEN: u32 = 0;
+const CREATOROPENWITHUIOPTION_VISIBLE: u32 = 1;
+const ISDEFAULTSAVE_NONE: u32 = 0;
+const ISDEFAULTSAVE_OWNER: u32 = 1;
+const ISDEFAULTSAVE_NONOWNER: u32 = 2;
+const ISDEFAULTSAVE_BOTH: u32 = 3;
+const FILEOFFLINEAVAILABILITYSTATUS_NOTAVAILABLEOFFLINE: u32 = 0;
+const FILEOFFLINEAVAILABILITYSTATUS_PARTIAL: u32 = 1;
+const FILEOFFLINEAVAILABILITYSTATUS_COMPLETE: u32 = 2;
+const FILEOFFLINEAVAILABILITYSTATUS_COMPLETE_PINNED: u32 = 3;
+const FILEOFFLINEAVAILABILITYSTATUS_EXCLUDED: u32 = 4;
+const FILEOFFLINEAVAILABILITYSTATUS_FOLDER_EMPTY: u32 = 5;
+const FLAGSTATUS_NOTFLAGGED: i32 = 0;
+const FLAGSTATUS_COMPLETED: i32 = 1;
+const FLAGSTATUS_FOLLOWUP: i32 = 2;
+const IMPORTANCE_LOW_MIN: i32 = 0;
+const IMPORTANCE_LOW_SET: i32 = 1;
+const IMPORTANCE_LOW_MAX: i32 = 1;
+const IMPORTANCE_NORMAL_MIN: i32 = 2;
+const IMPORTANCE_NORMAL_SET: i32 = 3;
+const IMPORTANCE_NORMAL_MAX: i32 = 4;
+const IMPORTANCE_HIGH_MIN: i32 = 5;
+const IMPORTANCE_HIGH_SET: i32 = 5;
+const IMPORTANCE_HIGH_MAX: i32 = 5;
+const KIND_CALENDAR: string = "calendar";
+const KIND_COMMUNICATION: string = "communication";
+const KIND_CONTACT: string = "contact";
+const KIND_DOCUMENT: string = "document";
+const KIND_EMAIL: string = "email";
+const KIND_FEED: string = "feed";
+const KIND_FOLDER: string = "folder";
+const KIND_GAME: string = "game";
+const KIND_INSTANTMESSAGE: string = "instantmessage";
+const KIND_JOURNAL: string = "journal";
+const KIND_LINK: string = "link";
+const KIND_MOVIE: string = "movie";
+const KIND_MUSIC: string = "music";
+const KIND_NOTE: string = "note";
+const KIND_PICTURE: string = "picture";
+const KIND_PLAYLIST: string = "playlist";
+const KIND_PROGRAM: string = "program";
+const KIND_RECORDEDTV: string = "recordedtv";
+const KIND_SEARCHFOLDER: string = "searchfolder";
+const KIND_TASK: string = "task";
+const KIND_VIDEO: string = "video";
+const KIND_WEBHISTORY: string = "webhistory";
+const KIND_UNKNOWN: string = "unknown";
+const OFFLINEAVAILABILITY_NOT_AVAILABLE: u32 = 0;
+const OFFLINEAVAILABILITY_AVAILABLE: u32 = 1;
+const OFFLINEAVAILABILITY_ALWAYS_AVAILABLE: u32 = 2;
+const OFFLINESTATUS_ONLINE: u32 = 0;
+const OFFLINESTATUS_OFFLINE: u32 = 1;
+const OFFLINESTATUS_OFFLINE_FORCED: u32 = 2;
+const OFFLINESTATUS_OFFLINE_SLOW: u32 = 3;
+const OFFLINESTATUS_OFFLINE_ERROR: u32 = 4;
+const OFFLINESTATUS_OFFLINE_ITEM_VERSION_CONFLICT: u32 = 5;
+const OFFLINESTATUS_OFFLINE_SUSPENDED: u32 = 6;
+const RATING_ONE_STAR_MIN: u32 = 1;
+const RATING_ONE_STAR_SET: u32 = 1;
+const RATING_ONE_STAR_MAX: u32 = 12;
+const RATING_TWO_STARS_MIN: u32 = 13;
+const RATING_TWO_STARS_SET: u32 = 25;
+const RATING_TWO_STARS_MAX: u32 = 37;
+const RATING_THREE_STARS_MIN: u32 = 38;
+const RATING_THREE_STARS_SET: u32 = 50;
+const RATING_THREE_STARS_MAX: u32 = 62;
+const RATING_FOUR_STARS_MIN: u32 = 63;
+const RATING_FOUR_STARS_SET: u32 = 75;
+const RATING_FOUR_STARS_MAX: u32 = 87;
+const RATING_FIVE_STARS_MIN: u32 = 88;
+const RATING_FIVE_STARS_SET: u32 = 99;
+const RATING_FIVE_STARS_MAX: u32 = 99;
+const SHARINGSTATUS_NOTSHARED: u32 = 0;
+const SHARINGSTATUS_SHARED: u32 = 1;
+const SHARINGSTATUS_PRIVATE: u32 = 2;
+const STORAGEPROVIDERCUSTOM_ICON_PHONE: u32 = 0;
+const STORAGE_PROVIDER_SHARE_STATUS_PRIVATE: string = "Private";
+const STORAGE_PROVIDER_SHARE_STATUS_SHARED: string = "Shared";
+const STORAGE_PROVIDER_SHARE_STATUS_PUBLIC: string = "Public";
+const STORAGE_PROVIDER_SHARE_STATUS_GROUP: string = "Group";
+const STORAGE_PROVIDER_SHARE_STATUS_OWNER: string = "Owner";
+const STORAGE_PROVIDER_SHARINGSTATUS_NOTSHARED: u32 = 0;
+const STORAGE_PROVIDER_SHARINGSTATUS_SHARED: u32 = 1;
+const STORAGE_PROVIDER_SHARINGSTATUS_PRIVATE: u32 = 2;
+const STORAGE_PROVIDER_SHARINGSTATUS_PUBLIC: u32 = 3;
+const STORAGE_PROVIDER_SHARINGSTATUS_SHARED_OWNED: u32 = 4;
+const STORAGE_PROVIDER_SHARINGSTATUS_SHARED_COOWNED: u32 = 5;
+const STORAGE_PROVIDER_SHARINGSTATUS_PUBLIC_OWNED: u32 = 6;
+const STORAGE_PROVIDER_SHARINGSTATUS_PUBLIC_COOWNED: u32 = 7;
+const STORAGEPROVIDERUSERACCOUNTKIND_UNKNOWN: u32 = 0;
+const STORAGEPROVIDERUSERACCOUNTKIND_CONSUMER: u32 = 1;
+const STORAGEPROVIDERUSERACCOUNTKIND_BUSINESS: u32 = 2;
+const BLUETOOTH_ADDRESS_TYPE_PUBLIC: u32 = 0;
+const BLUETOOTH_ADDRESS_TYPE_RANDOM: u32 = 1;
+const BLUETOOTH_CACHE_MODE_CACHED: u32 = 0;
+const BLUETOOTH_CACHED_MODE_UNCACHED: u32 = 1;
+const PLAYBACKSTATE_UNKNOWN: u32 = 0;
+const PLAYBACKSTATE_STOPPED: u32 = 1;
+const PLAYBACKSTATE_PLAYING: u32 = 2;
+const PLAYBACKSTATE_TRANSITIONING: u32 = 3;
+const PLAYBACKSTATE_PAUSED: u32 = 4;
+const PLAYBACKSTATE_RECORDINGPAUSED: u32 = 5;
+const PLAYBACKSTATE_RECORDING: u32 = 6;
+const PLAYBACKSTATE_NOMEDIA: u32 = 7;
+const LAYOUTPATTERN_CVMFB_ALPHA: string = "alpha";
+const LAYOUTPATTERN_CVMFB_BETA: string = "beta";
+const LAYOUTPATTERN_CVMFB_GAMMA: string = "gamma";
+const LAYOUTPATTERN_CVMFB_DELTA: string = "delta";
+const LAYOUTPATTERN_CVMFS_ALPHA: string = "alpha";
+const LAYOUTPATTERN_CVMFS_BETA: string = "beta";
+const LAYOUTPATTERN_CVMFS_GAMMA: string = "gamma";
+const LAYOUTPATTERN_CVMFS_DELTA: string = "delta";
+const LINK_STATUS_RESOLVED: i32 = 1;
+const LINK_STATUS_BROKEN: i32 = 2;
+const PHOTO_CONTRAST_NORMAL: u32 = 0;
+const PHOTO_CONTRAST_SOFT: u32 = 1;
+const PHOTO_CONTRAST_HARD: u32 = 2;
+const PHOTO_EXPOSUREPROGRAM_UNKNOWN: u32 = 0;
+const PHOTO_EXPOSUREPROGRAM_MANUAL: u32 = 1;
+const PHOTO_EXPOSUREPROGRAM_NORMAL: u32 = 2;
+const PHOTO_EXPOSUREPROGRAM_APERTURE: u32 = 3;
+const PHOTO_EXPOSUREPROGRAM_SHUTTER: u32 = 4;
+const PHOTO_EXPOSUREPROGRAM_CREATIVE: u32 = 5;
+const PHOTO_EXPOSUREPROGRAM_ACTION: u32 = 6;
+const PHOTO_EXPOSUREPROGRAM_PORTRAIT: u32 = 7;
+const PHOTO_EXPOSUREPROGRAM_LANDSCAPE: u32 = 8;
+const PHOTO_FLASH_NONE: u32 = 0;
+const PHOTO_FLASH_FLASH: u32 = 1;
+const PHOTO_FLASH_WITHOUTSTROBE: u32 = 5;
+const PHOTO_FLASH_WITHSTROBE: u32 = 7;
+const PHOTO_FLASH_FLASH_COMPULSORY: u32 = 9;
+const PHOTO_FLASH_FLASH_COMPULSORY_NORETURNLIGHT: u32 = 13;
+const PHOTO_FLASH_FLASH_COMPULSORY_RETURNLIGHT: u32 = 15;
+const PHOTO_FLASH_NONE_COMPULSORY: u32 = 16;
+const PHOTO_FLASH_NONE_AUTO: u32 = 24;
+const PHOTO_FLASH_FLASH_AUTO: u32 = 25;
+const PHOTO_FLASH_FLASH_AUTO_NORETURNLIGHT: u32 = 29;
+const PHOTO_FLASH_FLASH_AUTO_RETURNLIGHT: u32 = 31;
+const PHOTO_FLASH_NOFUNCTION: u32 = 32;
+const PHOTO_FLASH_FLASH_REDEYE: u32 = 65;
+const PHOTO_FLASH_FLASH_REDEYE_NORETURNLIGHT: u32 = 69;
+const PHOTO_FLASH_FLASH_REDEYE_RETURNLIGHT: u32 = 71;
+const PHOTO_FLASH_FLASH_COMPULSORY_REDEYE: u32 = 73;
+const PHOTO_FLASH_FLASH_COMPULSORY_REDEYE_NORETURNLIGHT: u32 = 77;
+const PHOTO_FLASH_FLASH_COMPULSORY_REDEYE_RETURNLIGHT: u32 = 79;
+const PHOTO_FLASH_FLASH_AUTO_REDEYE: u32 = 89;
+const PHOTO_FLASH_FLASH_AUTO_REDEYE_NORETURNLIGHT: u32 = 93;
+const PHOTO_FLASH_FLASH_AUTO_REDEYE_RETURNLIGHT: u32 = 95;
+const PHOTO_GAINCONTROL_NONE: f64 = 0.0;
+const PHOTO_GAINCONTROL_LOWGAINUP: f64 = 1.0;
+const PHOTO_GAINCONTROL_HIGHGAINUP: f64 = 2.0;
+const PHOTO_GAINCONTROL_LOWGAINDOWN: f64 = 3.0;
+const PHOTO_GAINCONTROL_HIGHGAINDOWN: f64 = 4.0;
+const PHOTO_LIGHTSOURCE_UNKNOWN: u32 = 0;
+const PHOTO_LIGHTSOURCE_DAYLIGHT: u32 = 1;
+const PHOTO_LIGHTSOURCE_FLUORESCENT: u32 = 2;
+const PHOTO_LIGHTSOURCE_TUNGSTEN: u32 = 3;
+const PHOTO_LIGHTSOURCE_STANDARD_A: u32 = 17;
+const PHOTO_LIGHTSOURCE_STANDARD_B: u32 = 18;
+const PHOTO_LIGHTSOURCE_STANDARD_C: u32 = 19;
+const PHOTO_LIGHTSOURCE_D55: u32 = 20;
+const PHOTO_LIGHTSOURCE_D65: u32 = 21;
+const PHOTO_LIGHTSOURCE_D75: u32 = 22;
+const PHOTO_PROGRAMMODE_NOTDEFINED: u32 = 0;
+const PHOTO_PROGRAMMODE_MANUAL: u32 = 1;
+const PHOTO_PROGRAMMODE_NORMAL: u32 = 2;
+const PHOTO_PROGRAMMODE_APERTURE: u32 = 3;
+const PHOTO_PROGRAMMODE_SHUTTER: u32 = 4;
+const PHOTO_PROGRAMMODE_CREATIVE: u32 = 5;
+const PHOTO_PROGRAMMODE_ACTION: u32 = 6;
+const PHOTO_PROGRAMMODE_PORTRAIT: u32 = 7;
+const PHOTO_PROGRAMMODE_LANDSCAPE: u32 = 8;
+const PHOTO_SATURATION_NORMAL: u32 = 0;
+const PHOTO_SATURATION_LOW: u32 = 1;
+const PHOTO_SATURATION_HIGH: u32 = 2;
+const PHOTO_SHARPNESS_NORMAL: u32 = 0;
+const PHOTO_SHARPNESS_SOFT: u32 = 1;
+const PHOTO_SHARPNESS_HARD: u32 = 2;
+const PHOTO_WHITEBALANCE_AUTO: u32 = 0;
+const PHOTO_WHITEBALANCE_MANUAL: u32 = 1;
+const MATCH_KIND_LEXICAL: i32 = 1;
+const MATCH_KIND_SEMANTIC: i32 = 2;
+const HOMEGROUPING_UNSPECIFIED: u32 = 0;
+const HOMEGROUPING_FREQUENT: u32 = 1;
+const HOMEGROUPING_PINNED: u32 = 2;
+const HOMEGROUPING_RECENT: u32 = 3;
+const HOMEGROUPING_RECOMMENDATIONS: u32 = 4;
+const HOMEGROUPING_SHARED: u32 = 5;
+const SFGAOSTR_FILESYS: string = "filesys";
+const SFGAOSTR_FILEANC: string = "fileanc";
+const SFGAOSTR_STORAGEANC: string = "storageanc";
+const SFGAOSTR_STREAM: string = "stream";
+const SFGAOSTR_LINK: string = "link";
+const SFGAOSTR_HIDDEN: string = "hidden";
+const SFGAOSTR_SUPERHIDDEN: string = "superhidden";
+const SFGAOSTR_FOLDER: string = "folder";
+const SFGAOSTR_NONENUM: string = "nonenum";
+const SFGAOSTR_BROWSABLE: string = "browsable";
+const SFGAOSTR_SYSTEM: string = "system";
+const SFGAOSTR_PLACEHOLDER: string = "placeholder";
+const STORAGEPROVIDERSTATE_NONE: u32 = 0;
+const STORAGEPROVIDERSTATE_SPARSE: u32 = 1;
+const STORAGEPROVIDERSTATE_IN_SYNC: u32 = 2;
+const STORAGEPROVIDERSTATE_PINNED: u32 = 3;
+const STORAGEPROVIDERSTATE_PENDING_UPLOAD: u32 = 4;
+const STORAGEPROVIDERSTATE_PENDING_DOWNLOAD: u32 = 5;
+const STORAGEPROVIDERSTATE_TRANSFERRING: u32 = 6;
+const STORAGEPROVIDERSTATE_ERROR: u32 = 7;
+const STORAGEPROVIDERSTATE_WARNING: u32 = 8;
+const STORAGEPROVIDERSTATE_EXCLUDED: u32 = 9;
+const STORAGEPROVIDERSTATE_PENDING_UNSPECIFIED: u32 = 10;
+const APPUSERMODEL_STARTPINOPTION_DEFAULT: u32 = 0;
+const APPUSERMODEL_STARTPINOPTION_NOPINONINSTALL: u32 = 1;
+const APPUSERMODEL_STARTPINOPTION_USERPINNED: u32 = 2;
+const SYNC_HANDLERTYPE_OTHER: u32 = 0;
+const SYNC_HANDLERTYPE_PROGRAMS: u32 = 1;
+const SYNC_HANDLERTYPE_DEVICES: u32 = 2;
+const SYNC_HANDLERTYPE_FOLDERS: u32 = 3;
+const SYNC_HANDLERTYPE_WEBSERVICES: u32 = 4;
+const SYNC_HANDLERTYPE_COMPUTERS: u32 = 5;
+const SYNC_STATE_NOTSETUP: u32 = 0;
+const SYNC_STATE_SYNCNOTRUN: u32 = 1;
+const SYNC_STATE_IDLE: u32 = 2;
+const SYNC_STATE_ERROR: u32 = 3;
+const SYNC_STATE_PENDING: u32 = 4;
+const SYNC_STATE_SYNCING: u32 = 5;
+const ACT_AUTHORIZE_ON_RESUME: u32 = 1;
+const ACT_AUTHORIZE_ON_SESSION_UNLOCK: u32 = 2;
+const ACT_UNAUTHORIZE_ON_SUSPEND: u32 = 1;
+const ACT_UNAUTHORIZE_ON_SESSION_LOCK: u32 = 2;
+const ES_RESERVED_COM_ERROR_START: u32 = 0;
+const ES_RESERVED_COM_ERROR_END: u32 = 511;
+const ES_GENERAL_ERROR_START: u32 = 512;
+const ES_GENERAL_ERROR_END: u32 = 1023;
+const ES_AUTHN_ERROR_START: u32 = 1024;
+const ES_AUTHN_ERROR_END: u32 = 1279;
+const ES_RESERVED_SILO_ERROR_START: u32 = 1280;
+const ES_RESERVED_SILO_ERROR_END: u32 = 4095;
+const ES_PW_SILO_ERROR_START: u32 = 4352;
+const ES_PW_SILO_ERROR_END: u32 = 4607;
+const ES_RESERVED_SILO_SPECIFIC_ERROR_START: u32 = 4608;
+const ES_RESERVED_SILO_SPECIFIC_ERROR_END: u32 = 49151;
+const ES_VENDOR_ERROR_START: u32 = 49152;
+const ES_VENDOR_ERROR_END: u32 = 65535;
+const FACILITY_ENHANCED_STORAGE: u32 = 4;
+const ES_E_INVALID_RESPONSE: u32 = 3221488128;
+const ES_E_UNPROVISIONED_HARDWARE: u32 = 3221488132;
+const ES_E_UNSUPPORTED_HARDWARE: u32 = 3221488133;
+const ES_E_INCOMPLETE_COMMAND: u32 = 3221488134;
+const ES_E_BAD_SEQUENCE: u32 = 3221488135;
+const ES_E_NO_PROBE: u32 = 3221488136;
+const ES_E_INVALID_SILO: u32 = 3221488137;
+const ES_E_INVALID_CAPABILITY: u32 = 3221488138;
+const ES_E_GROUP_POLICY_FORBIDDEN_USE: u32 = 3221488139;
+const ES_E_GROUP_POLICY_FORBIDDEN_OPERATION: u32 = 3221488140;
+const ES_E_INVALID_PARAM_COMBINATION: u32 = 3221488141;
+const ES_E_INVALID_PARAM_LENGTH: u32 = 3221488142;
+const ES_E_INCONSISTENT_PARAM_LENGTH: u32 = 3221488143;
+const ES_E_NO_AUTHENTICATION_REQUIRED: u32 = 3221488640;
+const ES_E_INVALID_FIELD_IDENTIFIER: u32 = 3221491968;
+const ES_E_CHALLENGE_MISMATCH: u32 = 3221491969;
+const ES_E_CHALLENGE_SIZE_MISMATCH: u32 = 3221491970;
+const ES_E_FRIENDLY_NAME_TOO_LONG: u32 = 3221491971;
+const ES_E_SILO_NAME_TOO_LONG: u32 = 3221491972;
+const ES_E_PASSWORD_TOO_LONG: u32 = 3221491973;
+const ES_E_PASSWORD_HINT_TOO_LONG: u32 = 3221491974;
+const ES_E_OTHER_SECURITY_PROTOCOL_ACTIVE: u32 = 3221491975;
+const ES_E_DEVICE_DIGEST_MISSING: u32 = 3221491976;
+const ES_E_NOT_AUTHORIZED_UNEXPECTED: u32 = 3221491977;
+const ES_E_AUTHORIZED_UNEXPECTED: u32 = 3221491978;
+const ES_E_PROVISIONED_UNEXPECTED: u32 = 3221491979;
+const ES_E_UNKNOWN_DIGEST_ALGORITHM: u32 = 3221491980;
+
+/// https://learn.microsoft.com/windows/win32/api/ehstorextensions/ns-ehstorextensions-enhanced_storage_password_silo_information
+struct ENHANCED_STORAGE_PASSWORD_SILO_INFORMATION {
+    CurrentAdminFailures: u8,
+    CurrentUserFailures: u8,
+    TotalUserAuthenticationCount: u32,
+    TotalAdminAuthenticationCount: u32,
+    FipsCompliant: Win32.Foundation.BOOL,
+    SecurityIDAvailable: Win32.Foundation.BOOL,
+    InitializeInProgress: Win32.Foundation.BOOL,
+    ITMSArmed: Win32.Foundation.BOOL,
+    ITMSArmable: Win32.Foundation.BOOL,
+    UserCreated: Win32.Foundation.BOOL,
+    ResetOnPORDefault: Win32.Foundation.BOOL,
+    ResetOnPORCurrent: Win32.Foundation.BOOL,
+    MaxAdminFailures: u8,
+    MaxUserFailures: u8,
+    TimeToCompleteInitialization: u32,
+    TimeRemainingToCompleteInitialization: u32,
+    MinTimeToAuthenticate: u32,
+    MaxAdminPasswordSize: u8,
+    MinAdminPasswordSize: u8,
+    MaxAdminHintSize: u8,
+    MaxUserPasswordSize: u8,
+    MinUserPasswordSize: u8,
+    MaxUserHintSize: u8,
+    MaxUserNameSize: u8,
+    MaxSiloNameSize: u8,
+    MaxChallengeSize: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ehstorapi/ns-ehstorapi-act_authorization_state
+struct ACT_AUTHORIZATION_STATE {
+    ulState: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ehstorapi/ns-ehstorapi-silo_info
+struct SILO_INFO {
+    ulSTID: u32,
+    SpecificationMajor: u8,
+    SpecificationMinor: u8,
+    ImplementationMajor: u8,
+    ImplementationMinor: u8,
+    type: u8,
+    capabilities: u8,
+}
+
+enum ACT_AUTHORIZATION_STATE_VALUE: i32 {
+    ACT_UNAUTHORIZED = 0,
+    ACT_AUTHORIZED = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ehstorapi/nn-ehstorapi-ienumenhancedstorageact
+[Iid("09b224bd-1335-4631-a7ff-cfd3a92646d7")]
+trait IEnumEnhancedStorageACT: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienumenhancedstorageact-getacts
+    fn GetACTs(pppIEnhancedStorageACTs: ***IEnhancedStorageACT, pcEnhancedStorageACTs: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienumenhancedstorageact-getmatchingact
+    fn GetMatchingACT(szVolume: osstring, ppIEnhancedStorageACT: **IEnhancedStorageACT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ehstorapi/nn-ehstorapi-ienhancedstorageact
+[Iid("6e7781f4-e0f2-4239-b976-a01abab52930")]
+trait IEnhancedStorageACT: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstorageact-authorize
+    fn Authorize(hwndParent: u32, dwFlags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstorageact-unauthorize
+    fn Unauthorize() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstorageact-getauthorizationstate
+    fn GetAuthorizationState(pState: *ACT_AUTHORIZATION_STATE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstorageact-getmatchingvolume
+    fn GetMatchingVolume(ppwszVolume: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstorageact-getuniqueidentity
+    fn GetUniqueIdentity(ppwszIdentity: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstorageact-getsilos
+    fn GetSilos(pppIEnhancedStorageSilos: ***IEnhancedStorageSilo, pcEnhancedStorageSilos: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ehstorapi/nn-ehstorapi-ienhancedstorageact2
+[Iid("4da57d2e-8eb3-41f6-a07e-98b52b88242b")]
+trait IEnhancedStorageACT2: IEnhancedStorageACT {
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstorageact2-getdevicename
+    fn GetDeviceName(ppwszDeviceName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstorageact2-isdeviceremovable
+    fn IsDeviceRemovable(pIsDeviceRemovable: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+[Iid("022150a1-113d-11df-bb61-001aa01bbc58")]
+trait IEnhancedStorageACT3: IEnhancedStorageACT2 {
+    fn UnauthorizeEx(dwFlags: u32) Win32.Foundation.HRESULT;
+    fn IsQueueFrozen(pIsQueueFrozen: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    fn GetShellExtSupport(pShellExtSupport: *Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ehstorapi/nn-ehstorapi-ienhancedstoragesilo
+[Iid("5aef78c6-2242-4703-bf49-44b29357a359")]
+trait IEnhancedStorageSilo: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstoragesilo-getinfo
+    fn GetInfo(pSiloInfo: *SILO_INFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstoragesilo-getactions
+    fn GetActions(pppIEnhancedStorageSiloActions: ***IEnhancedStorageSiloAction, pcEnhancedStorageSiloActions: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstoragesilo-sendcommand
+    fn SendCommand(Command: u8, pbCommandBuffer: *u8, cbCommandBuffer: u32, pbResponseBuffer: *u8, pcbResponseBuffer: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstoragesilo-getportabledevice
+    fn GetPortableDevice(ppIPortableDevice: **Win32.Devices.PortableDevices.IPortableDevice) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstoragesilo-getdevicepath
+    fn GetDevicePath(ppwszSiloDevicePath: **utf16) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/ehstorapi/nn-ehstorapi-ienhancedstoragesiloaction
+[Iid("b6f7f311-206f-4ff8-9c4b-27efee77a86f")]
+trait IEnhancedStorageSiloAction: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstoragesiloaction-getname
+    fn GetName(ppwszActionName: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstoragesiloaction-getdescription
+    fn GetDescription(ppwszActionDescription: **utf16) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/ehstorapi/nf-ehstorapi-ienhancedstoragesiloaction-invoke
+    fn Invoke() Win32.Foundation.HRESULT;
+}
+
+const CLSID_EnumEnhancedStorageACT: Guid = { data1: 0xfe841493, data2: 0x835c, data3: 0x4fa3, data4: { 0xb6, 0xcc, 0xb4, 0xb2, 0xd4, 0x71, 0x98, 0x48 } };
+
+const CLSID_EnhancedStorageACT: Guid = { data1: 0xaf076a15, data2: 0x2ece, data3: 0x4ad4, data4: { 0xbb, 0x21, 0x29, 0xf0, 0x40, 0xe1, 0x76, 0xd8 } };
+
+const CLSID_EnhancedStorageSilo: Guid = { data1: 0xcb25220c, data2: 0x76c7, data3: 0x4fee, data4: { 0x84, 0x2b, 0xf3, 0x38, 0x3c, 0xd0, 0x22, 0xbc } };
+
+const CLSID_EnhancedStorageSiloAction: Guid = { data1: 0x886d29dd, data2: 0xb506, data3: 0x466b, data4: { 0x9f, 0xbf, 0xb4, 0x4f, 0xf3, 0x83, 0xfb, 0x3f } };

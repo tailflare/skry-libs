@@ -1,0 +1,202 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Data.Xml.MsXml;
+
+enum DOMNodeType: i32 {
+    NODE_INVALID = 0,
+    NODE_ELEMENT = 1,
+    NODE_ATTRIBUTE = 2,
+    NODE_TEXT = 3,
+    NODE_CDATA_SECTION = 4,
+    NODE_ENTITY_REFERENCE = 5,
+    NODE_ENTITY = 6,
+    NODE_PROCESSING_INSTRUCTION = 7,
+    NODE_COMMENT = 8,
+    NODE_DOCUMENT = 9,
+    NODE_DOCUMENT_TYPE = 10,
+    NODE_DOCUMENT_FRAGMENT = 11,
+    NODE_NOTATION = 12,
+}
+
+[Iid("2933bf8f-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMImplementation: Win32.System.Com.IDispatch {
+    fn hasFeature(feature: *utf16, version: *utf16, hasFeature: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf80-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMNode: Win32.System.Com.IDispatch {
+    fn get_nodeName(name: **utf16) Win32.Foundation.HRESULT;
+    fn get_nodeValue(value: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn put_nodeValue(value: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn get_nodeType(type: *DOMNodeType) Win32.Foundation.HRESULT;
+    fn get_parentNode(parent: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_childNodes(childList: **IXMLDOMNodeList) Win32.Foundation.HRESULT;
+    fn get_firstChild(firstChild: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_lastChild(lastChild: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_previousSibling(previousSibling: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_nextSibling(nextSibling: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_attributes(attributeMap: **IXMLDOMNamedNodeMap) Win32.Foundation.HRESULT;
+    fn insertBefore(newChild: *IXMLDOMNode, refChild: Win32.System.Variant.VARIANT, outNewChild: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn replaceChild(newChild: *IXMLDOMNode, oldChild: *IXMLDOMNode, outOldChild: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn removeChild(childNode: *IXMLDOMNode, oldChild: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn appendChild(newChild: *IXMLDOMNode, outNewChild: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn hasChildNodes(hasChild: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_ownerDocument(XMLDOMDocument: **IXMLDOMDocument) Win32.Foundation.HRESULT;
+    fn cloneNode(deep: Win32.Foundation.VARIANT_BOOL, cloneRoot: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_nodeTypeString(nodeType: **utf16) Win32.Foundation.HRESULT;
+    fn get_text(text: **utf16) Win32.Foundation.HRESULT;
+    fn put_text(text: *utf16) Win32.Foundation.HRESULT;
+    fn get_specified(isSpecified: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_definition(definitionNode: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_nodeTypedValue(typedValue: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn put_nodeTypedValue(typedValue: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn get_dataType(dataTypeName: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn put_dataType(dataTypeName: *utf16) Win32.Foundation.HRESULT;
+    fn get_xml(xmlString: **utf16) Win32.Foundation.HRESULT;
+    fn transformNode(stylesheet: *IXMLDOMNode, xmlString: **utf16) Win32.Foundation.HRESULT;
+    fn selectNodes(queryString: *utf16, resultList: **IXMLDOMNodeList) Win32.Foundation.HRESULT;
+    fn selectSingleNode(queryString: *utf16, resultNode: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_parsed(isParsed: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_namespaceURI(namespaceURI: **utf16) Win32.Foundation.HRESULT;
+    fn get_prefix(prefixString: **utf16) Win32.Foundation.HRESULT;
+    fn get_baseName(nameString: **utf16) Win32.Foundation.HRESULT;
+    fn transformNodeToObject(stylesheet: *IXMLDOMNode, outputObject: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+[Iid("3efaa413-272f-11d2-836f-0000f87a7782")]
+trait IXMLDOMDocumentFragment: IXMLDOMNode {
+}
+
+[Iid("2933bf81-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMDocument: IXMLDOMNode {
+    fn get_doctype(documentType: **IXMLDOMDocumentType) Win32.Foundation.HRESULT;
+    fn get_implementation(impl: **IXMLDOMImplementation) Win32.Foundation.HRESULT;
+    fn get_documentElement(DOMElement: **IXMLDOMElement) Win32.Foundation.HRESULT;
+    fn putref_documentElement(DOMElement: *IXMLDOMElement) Win32.Foundation.HRESULT;
+    fn createElement(tagName: *utf16, element: **IXMLDOMElement) Win32.Foundation.HRESULT;
+    fn createDocumentFragment(docFrag: **IXMLDOMDocumentFragment) Win32.Foundation.HRESULT;
+    fn createTextNode(data: *utf16, text: **IXMLDOMText) Win32.Foundation.HRESULT;
+    fn createComment(data: *utf16, comment: **IXMLDOMComment) Win32.Foundation.HRESULT;
+    fn createCDATASection(data: *utf16, cdata: **IXMLDOMCDATASection) Win32.Foundation.HRESULT;
+    fn createProcessingInstruction(target: *utf16, data: *utf16, pi: **IXMLDOMProcessingInstruction) Win32.Foundation.HRESULT;
+    fn createAttribute(name: *utf16, attribute: **IXMLDOMAttribute) Win32.Foundation.HRESULT;
+    fn createEntityReference(name: *utf16, entityRef: **IXMLDOMEntityReference) Win32.Foundation.HRESULT;
+    fn getElementsByTagName(tagName: *utf16, resultList: **IXMLDOMNodeList) Win32.Foundation.HRESULT;
+    fn createNode(Type: Win32.System.Variant.VARIANT, name: *utf16, namespaceURI: *utf16, node: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn nodeFromID(idString: *utf16, node: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn load(xmlSource: Win32.System.Variant.VARIANT, isSuccessful: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_readyState(value: *i32) Win32.Foundation.HRESULT;
+    fn get_parseError(errorObj: **IXMLDOMParseError) Win32.Foundation.HRESULT;
+    fn get_url(urlString: **utf16) Win32.Foundation.HRESULT;
+    fn get_async(isAsync: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_async(isAsync: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn abort() Win32.Foundation.HRESULT;
+    fn loadXML(bstrXML: *utf16, isSuccessful: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn save(destination: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn get_validateOnParse(isValidating: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_validateOnParse(isValidating: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_resolveExternals(isResolving: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_resolveExternals(isResolving: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn get_preserveWhiteSpace(isPreserving: *Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_preserveWhiteSpace(isPreserving: Win32.Foundation.VARIANT_BOOL) Win32.Foundation.HRESULT;
+    fn put_onreadystatechange(readystatechangeSink: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn put_ondataavailable(ondataavailableSink: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn put_ontransformnode(ontransformnodeSink: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf82-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMNodeList: Win32.System.Com.IDispatch {
+    fn get_item(index: i32, listItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_length(listLength: *i32) Win32.Foundation.HRESULT;
+    fn nextNode(nextItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn reset() Win32.Foundation.HRESULT;
+    fn get__newEnum(ppUnk: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf83-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMNamedNodeMap: Win32.System.Com.IDispatch {
+    fn getNamedItem(name: *utf16, namedItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn setNamedItem(newItem: *IXMLDOMNode, nameItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn removeNamedItem(name: *utf16, namedItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_item(index: i32, listItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn get_length(listLength: *i32) Win32.Foundation.HRESULT;
+    fn getQualifiedItem(baseName: *utf16, namespaceURI: *utf16, qualifiedItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn removeQualifiedItem(baseName: *utf16, namespaceURI: *utf16, qualifiedItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn nextNode(nextItem: **IXMLDOMNode) Win32.Foundation.HRESULT;
+    fn reset() Win32.Foundation.HRESULT;
+    fn get__newEnum(ppUnk: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf84-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMCharacterData: IXMLDOMNode {
+    fn get_data(data: **utf16) Win32.Foundation.HRESULT;
+    fn put_data(data: *utf16) Win32.Foundation.HRESULT;
+    fn get_length(dataLength: *i32) Win32.Foundation.HRESULT;
+    fn substringData(offset: i32, count: i32, data: **utf16) Win32.Foundation.HRESULT;
+    fn appendData(data: *utf16) Win32.Foundation.HRESULT;
+    fn insertData(offset: i32, data: *utf16) Win32.Foundation.HRESULT;
+    fn deleteData(offset: i32, count: i32) Win32.Foundation.HRESULT;
+    fn replaceData(offset: i32, count: i32, data: *utf16) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf85-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMAttribute: IXMLDOMNode {
+    fn get_name(attributeName: **utf16) Win32.Foundation.HRESULT;
+    fn get_value(attributeValue: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn put_value(attributeValue: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf86-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMElement: IXMLDOMNode {
+    fn get_tagName(tagName: **utf16) Win32.Foundation.HRESULT;
+    fn getAttribute(name: *utf16, value: *Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn setAttribute(name: *utf16, value: Win32.System.Variant.VARIANT) Win32.Foundation.HRESULT;
+    fn removeAttribute(name: *utf16) Win32.Foundation.HRESULT;
+    fn getAttributeNode(name: *utf16, attributeNode: **IXMLDOMAttribute) Win32.Foundation.HRESULT;
+    fn setAttributeNode(DOMAttribute: *IXMLDOMAttribute, attributeNode: **IXMLDOMAttribute) Win32.Foundation.HRESULT;
+    fn removeAttributeNode(DOMAttribute: *IXMLDOMAttribute, attributeNode: **IXMLDOMAttribute) Win32.Foundation.HRESULT;
+    fn getElementsByTagName(tagName: *utf16, resultList: **IXMLDOMNodeList) Win32.Foundation.HRESULT;
+    fn normalize() Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf87-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMText: IXMLDOMCharacterData {
+    fn splitText(offset: i32, rightHandTextNode: **IXMLDOMText) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf88-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMComment: IXMLDOMCharacterData {
+}
+
+[Iid("2933bf89-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMProcessingInstruction: IXMLDOMNode {
+    fn get_target(name: **utf16) Win32.Foundation.HRESULT;
+    fn get_data(value: **utf16) Win32.Foundation.HRESULT;
+    fn put_data(value: *utf16) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf8a-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMCDATASection: IXMLDOMText {
+}
+
+[Iid("2933bf8b-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMDocumentType: IXMLDOMNode {
+    fn get_name(rootName: **utf16) Win32.Foundation.HRESULT;
+    fn get_entities(entityMap: **IXMLDOMNamedNodeMap) Win32.Foundation.HRESULT;
+    fn get_notations(notationMap: **IXMLDOMNamedNodeMap) Win32.Foundation.HRESULT;
+}
+
+[Iid("2933bf8e-7b36-11d2-b20e-00c04f983e60")]
+trait IXMLDOMEntityReference: IXMLDOMNode {
+}
+
+[Iid("3efaa426-272f-11d2-836f-0000f87a7782")]
+trait IXMLDOMParseError: Win32.System.Com.IDispatch {
+    fn get_errorCode(errorCode: *i32) Win32.Foundation.HRESULT;
+    fn get_url(urlString: **utf16) Win32.Foundation.HRESULT;
+    fn get_reason(reasonString: **utf16) Win32.Foundation.HRESULT;
+    fn get_srcText(sourceString: **utf16) Win32.Foundation.HRESULT;
+    fn get_line(lineNumber: *i32) Win32.Foundation.HRESULT;
+    fn get_linepos(linePosition: *i32) Win32.Foundation.HRESULT;
+    fn get_filepos(filePosition: *i32) Win32.Foundation.HRESULT;
+}

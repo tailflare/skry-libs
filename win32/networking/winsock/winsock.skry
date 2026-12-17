@@ -1,0 +1,82 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Networking.WinSock;
+
+enum ADDRESS_FAMILY: u16 {
+    AF_INET = 2,
+    AF_INET6 = 23,
+    AF_UNSPEC = 0,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/inaddr/ns-inaddr-in_addr
+struct IN_ADDR {
+    S_un: IN_ADDR_S_un,
+}
+
+union IN_ADDR_S_un {
+    S_un_b: IN_ADDR_S_un_S_un_b,
+    S_un_w: IN_ADDR_S_un_S_un_w,
+    S_addr: u32,
+}
+
+struct IN_ADDR_S_un_S_un_b {
+    s_b1: u8,
+    s_b2: u8,
+    s_b3: u8,
+    s_b4: u8,
+}
+
+struct IN_ADDR_S_un_S_un_w {
+    s_w1: u16,
+    s_w2: u16,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr
+struct SOCKADDR {
+    sa_family: ADDRESS_FAMILY,
+    sa_data: [14]Win32.Foundation.CHAR,
+}
+
+struct SCOPE_ID {
+    Anonymous: SCOPE_ID_Anonymous,
+}
+
+union SCOPE_ID_Anonymous {
+    Anonymous: SCOPE_ID_Anonymous_Anonymous,
+    Value: u32,
+}
+
+struct SCOPE_ID_Anonymous_Anonymous {
+    _bitfield: bitfield: u32 { [Bit(0)] Zone: u32: 28, [Bit(28)] Level: u32: 4 },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/winsock/ns-winsock-sockaddr_in
+struct SOCKADDR_IN {
+    sin_family: ADDRESS_FAMILY,
+    sin_port: u16,
+    sin_addr: IN_ADDR,
+    sin_zero: [8]Win32.Foundation.CHAR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/in6addr/ns-in6addr-in6_addr
+struct IN6_ADDR {
+    u: IN6_ADDR_u,
+}
+
+union IN6_ADDR_u {
+    Byte: [16]u8,
+    Word: [8]u16,
+}
+
+struct SOCKADDR_IN6 {
+    sin6_family: ADDRESS_FAMILY,
+    sin6_port: u16,
+    sin6_flowinfo: u32,
+    sin6_addr: IN6_ADDR,
+    Anonymous: SOCKADDR_IN6_Anonymous,
+}
+
+union SOCKADDR_IN6_Anonymous {
+    sin6_scope_id: u32,
+    sin6_scope_struct: SCOPE_ID,
+}

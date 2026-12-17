@@ -1,0 +1,1648 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Graphics.Dxgi;
+
+/// https://learn.microsoft.com/windows/win32/direct3ddxgi/dxgi-rgba
+struct DXGI_RGBA {
+    r: f32,
+    g: f32,
+    b: f32,
+    a: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/direct3ddxgi/dxgi-usage
+bitfield DXGI_USAGE: u32 {
+    [Bit(4)] DXGI_USAGE_SHADER_INPUT: bool,
+    [Bit(5)] DXGI_USAGE_RENDER_TARGET_OUTPUT: bool,
+    [Bit(6)] DXGI_USAGE_BACK_BUFFER: bool,
+    [Bit(7)] DXGI_USAGE_SHARED: bool,
+    [Bit(8)] DXGI_USAGE_READ_ONLY: bool,
+    [Bit(9)] DXGI_USAGE_DISCARD_ON_PRESENT: bool,
+    [Bit(10)] DXGI_USAGE_UNORDERED_ACCESS: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/direct3ddxgi/dxgi-present
+bitfield DXGI_PRESENT: u32 {
+    [Bit(0)] DXGI_PRESENT_TEST: bool,
+    [Bit(1)] DXGI_PRESENT_DO_NOT_SEQUENCE: bool,
+    [Bit(2)] DXGI_PRESENT_RESTART: bool,
+    [Bit(3)] DXGI_PRESENT_DO_NOT_WAIT: bool,
+    [Bit(4)] DXGI_PRESENT_STEREO_PREFER_RIGHT: bool,
+    [Bit(5)] DXGI_PRESENT_STEREO_TEMPORARY_MONO: bool,
+    [Bit(6)] DXGI_PRESENT_RESTRICT_TO_OUTPUT: bool,
+    [Bit(8)] DXGI_PRESENT_USE_DURATION: bool,
+    [Bit(9)] DXGI_PRESENT_ALLOW_TEARING: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/direct3ddxgi/dxgi-enum-modes
+bitfield DXGI_ENUM_MODES: u32 {
+    [Bit(0)] DXGI_ENUM_MODES_INTERLACED: bool,
+    [Bit(1)] DXGI_ENUM_MODES_SCALING: bool,
+    [Bit(2)] DXGI_ENUM_MODES_STEREO: bool,
+    [Bit(3)] DXGI_ENUM_MODES_DISABLED_STEREO: bool,
+}
+
+bitfield DXGI_MWA_FLAGS: u32 {
+    [Bit(0)] DXGI_MWA_NO_WINDOW_CHANGES: bool,
+    [Bit(1)] DXGI_MWA_NO_ALT_ENTER: bool,
+    [Bit(2)] DXGI_MWA_NO_PRINT_SCREEN: bool,
+    const DXGI_MWA_VALID: DXGI_MWA_FLAGS = { DXGI_MWA_NO_WINDOW_CHANGES: true, DXGI_MWA_NO_ALT_ENTER: true, DXGI_MWA_NO_PRINT_SCREEN: true },
+}
+
+bitfield DXGI_MAP_FLAGS: u32 {
+    [Bit(0)] DXGI_MAP_READ: bool,
+    [Bit(1)] DXGI_MAP_WRITE: bool,
+    [Bit(2)] DXGI_MAP_DISCARD: bool,
+}
+
+enum DXGI_RESOURCE_PRIORITY: u32 {
+    DXGI_RESOURCE_PRIORITY_MINIMUM = 671088640,
+    DXGI_RESOURCE_PRIORITY_LOW = 1342177280,
+    DXGI_RESOURCE_PRIORITY_NORMAL = 2013265920,
+    DXGI_RESOURCE_PRIORITY_HIGH = 2684354560,
+    DXGI_RESOURCE_PRIORITY_MAXIMUM = 3355443200,
+}
+
+/// https://learn.microsoft.com/windows/win32/direct3ddxgi/dxgi-shared-resource-rw
+bitfield DXGI_SHARED_RESOURCE_RW: u32 {
+    [Bit(31)] DXGI_SHARED_RESOURCE_READ: bool,
+    [Bit(0)] DXGI_SHARED_RESOURCE_WRITE: bool,
+}
+
+bitfield DXGI_CREATE_FACTORY_FLAGS: u32 {
+    [Bit(0)] DXGI_CREATE_FACTORY_DEBUG: bool,
+}
+
+const DXGI_MAX_SWAP_CHAIN_BUFFERS: u32 = 16;
+const DXGI_DEBUG_BINARY_VERSION: u32 = 1;
+const DXGI_DEBUG_ALL: Guid = { data1: 0xe48ae283, data2: 0xda80, data3: 0x490b, data4: { 0x87, 0xe6, 0x43, 0xe9, 0xa9, 0xcf, 0xda, 0x08 } };
+const DXGI_DEBUG_DX: Guid = { data1: 0x35cdd7fc, data2: 0x13b2, data3: 0x421d, data4: { 0xa5, 0xd7, 0x7e, 0x44, 0x51, 0x28, 0x7d, 0x64 } };
+const DXGI_DEBUG_DXGI: Guid = { data1: 0x25cddaa4, data2: 0xb1c6, data3: 0x47e1, data4: { 0xac, 0x3e, 0x98, 0x87, 0x5b, 0x5a, 0x2e, 0x2a } };
+const DXGI_DEBUG_APP: Guid = { data1: 0x06cd6e01, data2: 0x4219, data3: 0x4ebd, data4: { 0x87, 0x09, 0x27, 0xed, 0x23, 0x36, 0x0c, 0x62 } };
+const DXGI_INFO_QUEUE_MESSAGE_ID_STRING_FROM_APPLICATION: u32 = 0;
+const DXGI_INFO_QUEUE_DEFAULT_MESSAGE_COUNT_LIMIT: u32 = 1024;
+const DXGI_ERROR_INVALID_CALL: Win32.Foundation.HRESULT = -2005270527;
+const DXGI_ERROR_NOT_FOUND: Win32.Foundation.HRESULT = -2005270526;
+const DXGI_ERROR_MORE_DATA: Win32.Foundation.HRESULT = -2005270525;
+const DXGI_ERROR_UNSUPPORTED: Win32.Foundation.HRESULT = -2005270524;
+const DXGI_ERROR_DEVICE_REMOVED: Win32.Foundation.HRESULT = -2005270523;
+const DXGI_ERROR_DEVICE_HUNG: Win32.Foundation.HRESULT = -2005270522;
+const DXGI_ERROR_DEVICE_RESET: Win32.Foundation.HRESULT = -2005270521;
+const DXGI_ERROR_WAS_STILL_DRAWING: Win32.Foundation.HRESULT = -2005270518;
+const DXGI_ERROR_FRAME_STATISTICS_DISJOINT: Win32.Foundation.HRESULT = -2005270517;
+const DXGI_ERROR_GRAPHICS_VIDPN_SOURCE_IN_USE: Win32.Foundation.HRESULT = -2005270516;
+const DXGI_ERROR_DRIVER_INTERNAL_ERROR: Win32.Foundation.HRESULT = -2005270496;
+const DXGI_ERROR_NONEXCLUSIVE: Win32.Foundation.HRESULT = -2005270495;
+const DXGI_ERROR_NOT_CURRENTLY_AVAILABLE: Win32.Foundation.HRESULT = -2005270494;
+const DXGI_ERROR_REMOTE_CLIENT_DISCONNECTED: Win32.Foundation.HRESULT = -2005270493;
+const DXGI_ERROR_REMOTE_OUTOFMEMORY: Win32.Foundation.HRESULT = -2005270492;
+const DXGI_ERROR_ACCESS_LOST: Win32.Foundation.HRESULT = -2005270490;
+const DXGI_ERROR_WAIT_TIMEOUT: Win32.Foundation.HRESULT = -2005270489;
+const DXGI_ERROR_SESSION_DISCONNECTED: Win32.Foundation.HRESULT = -2005270488;
+const DXGI_ERROR_RESTRICT_TO_OUTPUT_STALE: Win32.Foundation.HRESULT = -2005270487;
+const DXGI_ERROR_CANNOT_PROTECT_CONTENT: Win32.Foundation.HRESULT = -2005270486;
+const DXGI_ERROR_ACCESS_DENIED: Win32.Foundation.HRESULT = -2005270485;
+const DXGI_ERROR_NAME_ALREADY_EXISTS: Win32.Foundation.HRESULT = -2005270484;
+const DXGI_ERROR_SDK_COMPONENT_MISSING: Win32.Foundation.HRESULT = -2005270483;
+const DXGI_ERROR_NOT_CURRENT: Win32.Foundation.HRESULT = -2005270482;
+const DXGI_ERROR_HW_PROTECTION_OUTOFMEMORY: Win32.Foundation.HRESULT = -2005270480;
+const DXGI_ERROR_DYNAMIC_CODE_POLICY_VIOLATION: Win32.Foundation.HRESULT = -2005270479;
+const DXGI_ERROR_NON_COMPOSITED_UI: Win32.Foundation.HRESULT = -2005270478;
+const DXGI_ERROR_MODE_CHANGE_IN_PROGRESS: Win32.Foundation.HRESULT = -2005270491;
+const DXGI_ERROR_CACHE_CORRUPT: Win32.Foundation.HRESULT = -2005270477;
+const DXGI_ERROR_CACHE_FULL: Win32.Foundation.HRESULT = -2005270476;
+const DXGI_ERROR_CACHE_HASH_COLLISION: Win32.Foundation.HRESULT = -2005270475;
+const DXGI_ERROR_ALREADY_EXISTS: Win32.Foundation.HRESULT = -2005270474;
+const DXGI_ERROR_MPO_UNPINNED: Win32.Foundation.HRESULT = -2005270428;
+const DXGI_ERROR_SETDISPLAYMODE_REQUIRED: Win32.Foundation.HRESULT = -2005270427;
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory
+[Export("dxgi.dll"), System] fn CreateDXGIFactory(riid: *Guid, ppFactory: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-createdxgifactory1
+[Export("dxgi.dll"), System] fn CreateDXGIFactory1(riid: *Guid, ppFactory: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-createdxgifactory2
+[Export("dxgi.dll"), System] fn CreateDXGIFactory2(Flags: DXGI_CREATE_FACTORY_FLAGS, riid: *Guid, ppFactory: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-dxgigetdebuginterface1
+[Export("dxgi.dll"), System] fn DXGIGetDebugInterface1(Flags: u32, riid: *Guid, pDebug: **void) Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-dxgideclareadapterremovalsupport
+[Export("dxgi.dll"), System] fn DXGIDeclareAdapterRemovalSupport() Win32.Foundation.HRESULT;
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-dxgidisablevblankvirtualization
+[Export("dxgi.dll"), System] fn DXGIDisableVBlankVirtualization() Win32.Foundation.HRESULT;
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_frame_statistics
+struct DXGI_FRAME_STATISTICS {
+    PresentCount: u32,
+    PresentRefreshCount: u32,
+    SyncRefreshCount: u32,
+    SyncQPCTime: i64,
+    SyncGPUTime: i64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_mapped_rect
+struct DXGI_MAPPED_RECT {
+    Pitch: i32,
+    pBits: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc
+struct DXGI_ADAPTER_DESC {
+    Description: [128]utf16,
+    VendorId: u32,
+    DeviceId: u32,
+    SubSysId: u32,
+    Revision: u32,
+    DedicatedVideoMemory: usize,
+    DedicatedSystemMemory: usize,
+    SharedSystemMemory: usize,
+    AdapterLuid: Win32.Foundation.LUID,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_output_desc
+struct DXGI_OUTPUT_DESC {
+    DeviceName: [32]utf16,
+    DesktopCoordinates: Win32.Foundation.RECT,
+    AttachedToDesktop: Win32.Foundation.BOOL,
+    Rotation: Win32.Graphics.Dxgi.Common.DXGI_MODE_ROTATION,
+    Monitor: Win32.Graphics.Gdi.HMONITOR,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_shared_resource
+struct DXGI_SHARED_RESOURCE {
+    Handle: Win32.Foundation.HANDLE,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ne-dxgi-dxgi_residency
+enum DXGI_RESIDENCY: i32 {
+    DXGI_RESIDENCY_FULLY_RESIDENT = 1,
+    DXGI_RESIDENCY_RESIDENT_IN_SHARED_MEMORY = 2,
+    DXGI_RESIDENCY_EVICTED_TO_DISK = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_surface_desc
+struct DXGI_SURFACE_DESC {
+    Width: u32,
+    Height: u32,
+    Format: Win32.Graphics.Dxgi.Common.DXGI_FORMAT,
+    SampleDesc: Win32.Graphics.Dxgi.Common.DXGI_SAMPLE_DESC,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ne-dxgi-dxgi_swap_effect
+enum DXGI_SWAP_EFFECT: i32 {
+    DXGI_SWAP_EFFECT_DISCARD = 0,
+    DXGI_SWAP_EFFECT_SEQUENTIAL = 1,
+    DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL = 3,
+    DXGI_SWAP_EFFECT_FLIP_DISCARD = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ne-dxgi-dxgi_swap_chain_flag
+bitfield DXGI_SWAP_CHAIN_FLAG: i32 {
+    [Bit(0)] DXGI_SWAP_CHAIN_FLAG_NONPREROTATED: bool,
+    [Bit(1)] DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH: bool,
+    [Bit(2)] DXGI_SWAP_CHAIN_FLAG_GDI_COMPATIBLE: bool,
+    [Bit(3)] DXGI_SWAP_CHAIN_FLAG_RESTRICTED_CONTENT: bool,
+    [Bit(4)] DXGI_SWAP_CHAIN_FLAG_RESTRICT_SHARED_RESOURCE_DRIVER: bool,
+    [Bit(5)] DXGI_SWAP_CHAIN_FLAG_DISPLAY_ONLY: bool,
+    [Bit(6)] DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT: bool,
+    [Bit(7)] DXGI_SWAP_CHAIN_FLAG_FOREGROUND_LAYER: bool,
+    [Bit(8)] DXGI_SWAP_CHAIN_FLAG_FULLSCREEN_VIDEO: bool,
+    [Bit(9)] DXGI_SWAP_CHAIN_FLAG_YUV_VIDEO: bool,
+    [Bit(10)] DXGI_SWAP_CHAIN_FLAG_HW_PROTECTED: bool,
+    [Bit(11)] DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING: bool,
+    [Bit(12)] DXGI_SWAP_CHAIN_FLAG_RESTRICTED_TO_ALL_HOLOGRAPHIC_DISPLAYS: bool,
+    [Bit(15)] DXGI_SWAP_CHAIN_FLAG_USE_DEFAULT_COLOR_SPACE: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_swap_chain_desc
+struct DXGI_SWAP_CHAIN_DESC {
+    BufferDesc: Win32.Graphics.Dxgi.Common.DXGI_MODE_DESC,
+    SampleDesc: Win32.Graphics.Dxgi.Common.DXGI_SAMPLE_DESC,
+    BufferUsage: DXGI_USAGE,
+    BufferCount: u32,
+    OutputWindow: Win32.Foundation.HWND,
+    Windowed: Win32.Foundation.BOOL,
+    SwapEffect: DXGI_SWAP_EFFECT,
+    Flags: DXGI_SWAP_CHAIN_FLAG,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiobject
+[Iid("aec22fb8-76f3-4639-9be0-28eb43a67a2e")]
+trait IDXGIObject: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-setprivatedata
+    fn SetPrivateData(Name: *Guid, DataSize: u32, pData: *void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-setprivatedatainterface
+    fn SetPrivateDataInterface(Name: *Guid, pUnknown: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-getprivatedata
+    fn GetPrivateData(Name: *Guid, pDataSize: *u32, pData: *void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiobject-getparent
+    fn GetParent(riid: *Guid, ppParent: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgidevicesubobject
+[Iid("3d3e0379-f9de-4d58-bb6c-18d62992f1a6")]
+trait IDXGIDeviceSubObject: IDXGIObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevicesubobject-getdevice
+    fn GetDevice(riid: *Guid, ppDevice: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiresource
+[Iid("035f3ab4-482e-4e50-b41f-8a7f8bd8960b")]
+trait IDXGIResource: IDXGIDeviceSubObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiresource-getsharedhandle
+    fn GetSharedHandle(pSharedHandle: *Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiresource-getusage
+    fn GetUsage(pUsage: *DXGI_USAGE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiresource-setevictionpriority
+    fn SetEvictionPriority(EvictionPriority: DXGI_RESOURCE_PRIORITY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiresource-getevictionpriority
+    fn GetEvictionPriority(pEvictionPriority: *DXGI_RESOURCE_PRIORITY) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgikeyedmutex
+[Iid("9d8e1289-d7b3-465f-8126-250e349af85d")]
+trait IDXGIKeyedMutex: IDXGIDeviceSubObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgikeyedmutex-acquiresync
+    fn AcquireSync(Key: u64, dwMilliseconds: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgikeyedmutex-releasesync
+    fn ReleaseSync(Key: u64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgisurface
+[Iid("cafcb56c-6ac3-4889-bf47-9e23bbd260ec")]
+trait IDXGISurface: IDXGIDeviceSubObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface-getdesc
+    fn GetDesc(pDesc: *DXGI_SURFACE_DESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface-map
+    fn Map(pLockedRect: *DXGI_MAPPED_RECT, MapFlags: DXGI_MAP_FLAGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface-unmap
+    fn Unmap() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgisurface1
+[Iid("4ae63092-6327-4c1b-80ae-bfe12ea32b86")]
+trait IDXGISurface1: IDXGISurface {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface1-getdc
+    fn GetDC(Discard: Win32.Foundation.BOOL, phdc: *Win32.Graphics.Gdi.HDC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgisurface1-releasedc
+    fn ReleaseDC(pDirtyRect: ?*Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter
+[Iid("2411e7e1-12ac-4ccf-bd14-9798e8534dc0")]
+trait IDXGIAdapter: IDXGIObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-enumoutputs
+    fn EnumOutputs(Output: u32, ppOutput: **IDXGIOutput) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-getdesc
+    fn GetDesc(pDesc: *DXGI_ADAPTER_DESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter-checkinterfacesupport
+    fn CheckInterfaceSupport(InterfaceName: *Guid, pUMDVersion: *i64) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgioutput
+[Iid("ae02eedb-c735-4690-8d52-5a8dc20213aa")]
+trait IDXGIOutput: IDXGIObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getdesc
+    fn GetDesc(pDesc: *DXGI_OUTPUT_DESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getdisplaymodelist
+    fn GetDisplayModeList(EnumFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, Flags: DXGI_ENUM_MODES, pNumModes: *u32, pDesc: ?*Win32.Graphics.Dxgi.Common.DXGI_MODE_DESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-findclosestmatchingmode
+    fn FindClosestMatchingMode(pModeToMatch: *Win32.Graphics.Dxgi.Common.DXGI_MODE_DESC, pClosestMatch: *Win32.Graphics.Dxgi.Common.DXGI_MODE_DESC, pConcernedDevice: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-waitforvblank
+    fn WaitForVBlank() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-takeownership
+    fn TakeOwnership(pDevice: *Win32.System.Com.IUnknown, Exclusive: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-releaseownership
+    fn ReleaseOwnership() void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getgammacontrolcapabilities
+    fn GetGammaControlCapabilities(pGammaCaps: *Win32.Graphics.Dxgi.Common.DXGI_GAMMA_CONTROL_CAPABILITIES) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-setgammacontrol
+    fn SetGammaControl(pArray: *Win32.Graphics.Dxgi.Common.DXGI_GAMMA_CONTROL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getgammacontrol
+    fn GetGammaControl(pArray: *Win32.Graphics.Dxgi.Common.DXGI_GAMMA_CONTROL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-setdisplaysurface
+    fn SetDisplaySurface(pScanoutSurface: *IDXGISurface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getdisplaysurfacedata
+    fn GetDisplaySurfaceData(pDestination: *IDXGISurface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgioutput-getframestatistics
+    fn GetFrameStatistics(pStats: *DXGI_FRAME_STATISTICS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiswapchain
+[Iid("310d36a0-d2e7-4c0a-aa04-6a9d23b8886a")]
+trait IDXGISwapChain: IDXGIDeviceSubObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-present
+    fn Present(SyncInterval: u32, Flags: DXGI_PRESENT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getbuffer
+    fn GetBuffer(Buffer: u32, riid: *Guid, ppSurface: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-setfullscreenstate
+    fn SetFullscreenState(Fullscreen: Win32.Foundation.BOOL, pTarget: ?*IDXGIOutput) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getfullscreenstate
+    fn GetFullscreenState(pFullscreen: ?*Win32.Foundation.BOOL, ppTarget: ?**IDXGIOutput) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getdesc
+    fn GetDesc(pDesc: *DXGI_SWAP_CHAIN_DESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-resizebuffers
+    fn ResizeBuffers(BufferCount: u32, Width: u32, Height: u32, NewFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, SwapChainFlags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-resizetarget
+    fn ResizeTarget(pNewTargetParameters: *Win32.Graphics.Dxgi.Common.DXGI_MODE_DESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getcontainingoutput
+    fn GetContainingOutput(ppOutput: **IDXGIOutput) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getframestatistics
+    fn GetFrameStatistics(pStats: *DXGI_FRAME_STATISTICS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiswapchain-getlastpresentcount
+    fn GetLastPresentCount(pLastPresentCount: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory
+[Iid("7b7166ec-21c7-44ae-b21a-c9ae321ae369")]
+trait IDXGIFactory: IDXGIObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-enumadapters
+    fn EnumAdapters(Adapter: u32, ppAdapter: **IDXGIAdapter) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-makewindowassociation
+    fn MakeWindowAssociation(WindowHandle: Win32.Foundation.HWND, Flags: DXGI_MWA_FLAGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-getwindowassociation
+    fn GetWindowAssociation(pWindowHandle: *Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createswapchain
+    fn CreateSwapChain(pDevice: *Win32.System.Com.IUnknown, pDesc: *DXGI_SWAP_CHAIN_DESC, ppSwapChain: **IDXGISwapChain) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createsoftwareadapter
+    fn CreateSoftwareAdapter(Module: Win32.Foundation.HMODULE, ppAdapter: **IDXGIAdapter) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgidevice
+[Iid("54ec77fa-1377-44e6-8c32-88fd5f44c84c")]
+trait IDXGIDevice: IDXGIObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-getadapter
+    fn GetAdapter(pAdapter: **IDXGIAdapter) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-createsurface
+    fn CreateSurface(pDesc: *DXGI_SURFACE_DESC, NumSurfaces: u32, Usage: DXGI_USAGE, pSharedResource: ?*DXGI_SHARED_RESOURCE, ppSurface: **IDXGISurface) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-queryresourceresidency
+    fn QueryResourceResidency(ppResources: **Win32.System.Com.IUnknown, pResidencyStatus: *DXGI_RESIDENCY, NumResources: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-setgputhreadpriority
+    fn SetGPUThreadPriority(Priority: i32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice-getgputhreadpriority
+    fn GetGPUThreadPriority(pPriority: *i32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ne-dxgi-dxgi_adapter_flag
+bitfield DXGI_ADAPTER_FLAG: i32 {
+    [Bit(0)] DXGI_ADAPTER_FLAG_REMOTE: bool,
+    [Bit(1)] DXGI_ADAPTER_FLAG_SOFTWARE: bool,
+    const DXGI_ADAPTER_FLAG_NONE: DXGI_ADAPTER_FLAG = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_adapter_desc1
+struct DXGI_ADAPTER_DESC1 {
+    Description: [128]utf16,
+    VendorId: u32,
+    DeviceId: u32,
+    SubSysId: u32,
+    Revision: u32,
+    DedicatedVideoMemory: usize,
+    DedicatedSystemMemory: usize,
+    SharedSystemMemory: usize,
+    AdapterLuid: Win32.Foundation.LUID,
+    Flags: DXGI_ADAPTER_FLAG,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/ns-dxgi-dxgi_display_color_space
+struct DXGI_DISPLAY_COLOR_SPACE {
+    PrimaryCoordinates: [16]f32,
+    WhitePoints: [32]f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgifactory1
+[Iid("770aae78-f26f-4dba-a829-253c83d1b387")]
+trait IDXGIFactory1: IDXGIFactory {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory1-enumadapters1
+    fn EnumAdapters1(Adapter: u32, ppAdapter: **IDXGIAdapter1) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgifactory1-iscurrent
+    fn IsCurrent() Win32.Foundation.BOOL;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgiadapter1
+[Iid("29038f61-3839-4626-91fd-086879011a05")]
+trait IDXGIAdapter1: IDXGIAdapter {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgiadapter1-getdesc1
+    fn GetDesc1(pDesc: *DXGI_ADAPTER_DESC1) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi/nn-dxgi-idxgidevice1
+[Iid("77db970f-6276-48ba-ba28-070143b4392c")]
+trait IDXGIDevice1: IDXGIDevice {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice1-setmaximumframelatency
+    fn SetMaximumFrameLatency(MaxLatency: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi/nf-dxgi-idxgidevice1-getmaximumframelatency
+    fn GetMaximumFrameLatency(pMaxLatency: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgidisplaycontrol
+[Iid("ea9dbf1a-c88e-4486-854a-98aa0138f30c")]
+trait IDXGIDisplayControl: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgidisplaycontrol-isstereoenabled
+    fn IsStereoEnabled() Win32.Foundation.BOOL;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgidisplaycontrol-setstereoenabled
+    fn SetStereoEnabled(enabled: Win32.Foundation.BOOL) void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_outdupl_move_rect
+struct DXGI_OUTDUPL_MOVE_RECT {
+    SourcePoint: Win32.Foundation.POINT,
+    DestinationRect: Win32.Foundation.RECT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_outdupl_desc
+struct DXGI_OUTDUPL_DESC {
+    ModeDesc: Win32.Graphics.Dxgi.Common.DXGI_MODE_DESC,
+    Rotation: Win32.Graphics.Dxgi.Common.DXGI_MODE_ROTATION,
+    DesktopImageInSystemMemory: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_outdupl_pointer_position
+struct DXGI_OUTDUPL_POINTER_POSITION {
+    Position: Win32.Foundation.POINT,
+    Visible: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ne-dxgi1_2-dxgi_outdupl_pointer_shape_type
+enum DXGI_OUTDUPL_POINTER_SHAPE_TYPE: i32 {
+    DXGI_OUTDUPL_POINTER_SHAPE_TYPE_MONOCHROME = 1,
+    DXGI_OUTDUPL_POINTER_SHAPE_TYPE_COLOR = 2,
+    DXGI_OUTDUPL_POINTER_SHAPE_TYPE_MASKED_COLOR = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_outdupl_pointer_shape_info
+struct DXGI_OUTDUPL_POINTER_SHAPE_INFO {
+    Type: u32,
+    Width: u32,
+    Height: u32,
+    Pitch: u32,
+    HotSpot: Win32.Foundation.POINT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_outdupl_frame_info
+struct DXGI_OUTDUPL_FRAME_INFO {
+    LastPresentTime: i64,
+    LastMouseUpdateTime: i64,
+    AccumulatedFrames: u32,
+    RectsCoalesced: Win32.Foundation.BOOL,
+    ProtectedContentMaskedOut: Win32.Foundation.BOOL,
+    PointerPosition: DXGI_OUTDUPL_POINTER_POSITION,
+    TotalMetadataBufferSize: u32,
+    PointerShapeBufferSize: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgioutputduplication
+[Iid("191cfac3-a341-470d-b26e-a864f428319c")]
+trait IDXGIOutputDuplication: IDXGIObject {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutputduplication-getdesc
+    fn GetDesc(pDesc: *DXGI_OUTDUPL_DESC) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutputduplication-acquirenextframe
+    fn AcquireNextFrame(TimeoutInMilliseconds: u32, pFrameInfo: *DXGI_OUTDUPL_FRAME_INFO, ppDesktopResource: **IDXGIResource) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutputduplication-getframedirtyrects
+    fn GetFrameDirtyRects(DirtyRectsBufferSize: u32, pDirtyRectsBuffer: *Win32.Foundation.RECT, pDirtyRectsBufferSizeRequired: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutputduplication-getframemoverects
+    fn GetFrameMoveRects(MoveRectsBufferSize: u32, pMoveRectBuffer: *DXGI_OUTDUPL_MOVE_RECT, pMoveRectsBufferSizeRequired: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutputduplication-getframepointershape
+    fn GetFramePointerShape(PointerShapeBufferSize: u32, pPointerShapeBuffer: *void, pPointerShapeBufferSizeRequired: *u32, pPointerShapeInfo: *DXGI_OUTDUPL_POINTER_SHAPE_INFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutputduplication-mapdesktopsurface
+    fn MapDesktopSurface(pLockedRect: *DXGI_MAPPED_RECT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutputduplication-unmapdesktopsurface
+    fn UnMapDesktopSurface() Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutputduplication-releaseframe
+    fn ReleaseFrame() Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgisurface2
+[Iid("aba496dd-b617-4cb8-a866-bc44d7eb1fa2")]
+trait IDXGISurface2: IDXGISurface1 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgisurface2-getresource
+    fn GetResource(riid: *Guid, ppParentResource: **void, pSubresourceIndex: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgiresource1
+[Iid("30961379-4609-4a41-998e-54fe567ee0c1")]
+trait IDXGIResource1: IDXGIResource {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiresource1-createsubresourcesurface
+    fn CreateSubresourceSurface(index: u32, ppSurface: **IDXGISurface2) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiresource1-createsharedhandle
+    fn CreateSharedHandle(pAttributes: ?*Win32.Security.SECURITY_ATTRIBUTES, dwAccess: u32, lpName: ?osstring, pHandle: *Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ne-dxgi1_2-dxgi_offer_resource_priority
+enum DXGI_OFFER_RESOURCE_PRIORITY: i32 {
+    DXGI_OFFER_RESOURCE_PRIORITY_LOW = 1,
+    DXGI_OFFER_RESOURCE_PRIORITY_NORMAL = 2,
+    DXGI_OFFER_RESOURCE_PRIORITY_HIGH = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgidevice2
+[Iid("05008617-fbfd-4051-a790-144884b4f6a9")]
+trait IDXGIDevice2: IDXGIDevice1 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgidevice2-offerresources
+    fn OfferResources(NumResources: u32, ppResources: **IDXGIResource, Priority: DXGI_OFFER_RESOURCE_PRIORITY) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgidevice2-reclaimresources
+    fn ReclaimResources(NumResources: u32, ppResources: **IDXGIResource, pDiscarded: ?*Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgidevice2-enqueuesetevent
+    fn EnqueueSetEvent(hEvent: Win32.Foundation.HANDLE) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_mode_desc1
+struct DXGI_MODE_DESC1 {
+    Width: u32,
+    Height: u32,
+    RefreshRate: Win32.Graphics.Dxgi.Common.DXGI_RATIONAL,
+    Format: Win32.Graphics.Dxgi.Common.DXGI_FORMAT,
+    ScanlineOrdering: Win32.Graphics.Dxgi.Common.DXGI_MODE_SCANLINE_ORDER,
+    Scaling: Win32.Graphics.Dxgi.Common.DXGI_MODE_SCALING,
+    Stereo: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ne-dxgi1_2-dxgi_scaling
+enum DXGI_SCALING: i32 {
+    DXGI_SCALING_STRETCH = 0,
+    DXGI_SCALING_NONE = 1,
+    DXGI_SCALING_ASPECT_RATIO_STRETCH = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_swap_chain_desc1
+struct DXGI_SWAP_CHAIN_DESC1 {
+    Width: u32,
+    Height: u32,
+    Format: Win32.Graphics.Dxgi.Common.DXGI_FORMAT,
+    Stereo: Win32.Foundation.BOOL,
+    SampleDesc: Win32.Graphics.Dxgi.Common.DXGI_SAMPLE_DESC,
+    BufferUsage: DXGI_USAGE,
+    BufferCount: u32,
+    Scaling: DXGI_SCALING,
+    SwapEffect: DXGI_SWAP_EFFECT,
+    AlphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE,
+    Flags: DXGI_SWAP_CHAIN_FLAG,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_swap_chain_fullscreen_desc
+struct DXGI_SWAP_CHAIN_FULLSCREEN_DESC {
+    RefreshRate: Win32.Graphics.Dxgi.Common.DXGI_RATIONAL,
+    ScanlineOrdering: Win32.Graphics.Dxgi.Common.DXGI_MODE_SCANLINE_ORDER,
+    Scaling: Win32.Graphics.Dxgi.Common.DXGI_MODE_SCALING,
+    Windowed: Win32.Foundation.BOOL,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_present_parameters
+struct DXGI_PRESENT_PARAMETERS {
+    DirtyRectsCount: u32,
+    pDirtyRects: ?*Win32.Foundation.RECT,
+    pScrollRect: ?*Win32.Foundation.RECT,
+    pScrollOffset: ?*Win32.Foundation.POINT,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgiswapchain1
+[Iid("790a45f7-0d42-4876-983a-0a55cfe6f4aa")]
+trait IDXGISwapChain1: IDXGISwapChain {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getdesc1
+    fn GetDesc1(pDesc: *DXGI_SWAP_CHAIN_DESC1) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getfullscreendesc
+    fn GetFullscreenDesc(pDesc: *DXGI_SWAP_CHAIN_FULLSCREEN_DESC) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-gethwnd
+    fn GetHwnd(pHwnd: *Win32.Foundation.HWND) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getcorewindow
+    fn GetCoreWindow(refiid: *Guid, ppUnk: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-present1
+    fn Present1(SyncInterval: u32, PresentFlags: DXGI_PRESENT, pPresentParameters: *DXGI_PRESENT_PARAMETERS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-istemporarymonosupported
+    fn IsTemporaryMonoSupported() Win32.Foundation.BOOL;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getrestricttooutput
+    fn GetRestrictToOutput(ppRestrictToOutput: **IDXGIOutput) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-setbackgroundcolor
+    fn SetBackgroundColor(pColor: *DXGI_RGBA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getbackgroundcolor
+    fn GetBackgroundColor(pColor: *DXGI_RGBA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-setrotation
+    fn SetRotation(Rotation: Win32.Graphics.Dxgi.Common.DXGI_MODE_ROTATION) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiswapchain1-getrotation
+    fn GetRotation(pRotation: *Win32.Graphics.Dxgi.Common.DXGI_MODE_ROTATION) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgifactory2
+[Iid("50c83a1c-e072-4c48-87b0-3630fa36a6d0")]
+trait IDXGIFactory2: IDXGIFactory1 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-iswindowedstereoenabled
+    fn IsWindowedStereoEnabled() Win32.Foundation.BOOL;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforhwnd
+    fn CreateSwapChainForHwnd(pDevice: *Win32.System.Com.IUnknown, hWnd: Win32.Foundation.HWND, pDesc: *DXGI_SWAP_CHAIN_DESC1, pFullscreenDesc: ?*DXGI_SWAP_CHAIN_FULLSCREEN_DESC, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforcorewindow
+    fn CreateSwapChainForCoreWindow(pDevice: *Win32.System.Com.IUnknown, pWindow: *Win32.System.Com.IUnknown, pDesc: *DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-getsharedresourceadapterluid
+    fn GetSharedResourceAdapterLuid(hResource: Win32.Foundation.HANDLE, pLuid: *Win32.Foundation.LUID) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerstereostatuswindow
+    fn RegisterStereoStatusWindow(WindowHandle: Win32.Foundation.HWND, wMsg: u32, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerstereostatusevent
+    fn RegisterStereoStatusEvent(hEvent: Win32.Foundation.HANDLE, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-unregisterstereostatus
+    fn UnregisterStereoStatus(dwCookie: u32) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerocclusionstatuswindow
+    fn RegisterOcclusionStatusWindow(WindowHandle: Win32.Foundation.HWND, wMsg: u32, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-registerocclusionstatusevent
+    fn RegisterOcclusionStatusEvent(hEvent: Win32.Foundation.HANDLE, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-unregisterocclusionstatus
+    fn UnregisterOcclusionStatus(dwCookie: u32) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgifactory2-createswapchainforcomposition
+    fn CreateSwapChainForComposition(pDevice: *Win32.System.Com.IUnknown, pDesc: *DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ne-dxgi1_2-dxgi_graphics_preemption_granularity
+enum DXGI_GRAPHICS_PREEMPTION_GRANULARITY: i32 {
+    DXGI_GRAPHICS_PREEMPTION_DMA_BUFFER_BOUNDARY = 0,
+    DXGI_GRAPHICS_PREEMPTION_PRIMITIVE_BOUNDARY = 1,
+    DXGI_GRAPHICS_PREEMPTION_TRIANGLE_BOUNDARY = 2,
+    DXGI_GRAPHICS_PREEMPTION_PIXEL_BOUNDARY = 3,
+    DXGI_GRAPHICS_PREEMPTION_INSTRUCTION_BOUNDARY = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ne-dxgi1_2-dxgi_compute_preemption_granularity
+enum DXGI_COMPUTE_PREEMPTION_GRANULARITY: i32 {
+    DXGI_COMPUTE_PREEMPTION_DMA_BUFFER_BOUNDARY = 0,
+    DXGI_COMPUTE_PREEMPTION_DISPATCH_BOUNDARY = 1,
+    DXGI_COMPUTE_PREEMPTION_THREAD_GROUP_BOUNDARY = 2,
+    DXGI_COMPUTE_PREEMPTION_THREAD_BOUNDARY = 3,
+    DXGI_COMPUTE_PREEMPTION_INSTRUCTION_BOUNDARY = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/ns-dxgi1_2-dxgi_adapter_desc2
+struct DXGI_ADAPTER_DESC2 {
+    Description: [128]utf16,
+    VendorId: u32,
+    DeviceId: u32,
+    SubSysId: u32,
+    Revision: u32,
+    DedicatedVideoMemory: usize,
+    DedicatedSystemMemory: usize,
+    SharedSystemMemory: usize,
+    AdapterLuid: Win32.Foundation.LUID,
+    Flags: DXGI_ADAPTER_FLAG,
+    GraphicsPreemptionGranularity: DXGI_GRAPHICS_PREEMPTION_GRANULARITY,
+    ComputePreemptionGranularity: DXGI_COMPUTE_PREEMPTION_GRANULARITY,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgiadapter2
+[Iid("0aa1ae0a-fa0e-4b84-8644-e05ff8e5acb5")]
+trait IDXGIAdapter2: IDXGIAdapter1 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgiadapter2-getdesc2
+    fn GetDesc2(pDesc: *DXGI_ADAPTER_DESC2) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nn-dxgi1_2-idxgioutput1
+[Iid("00cddea8-939b-4b83-a340-a685226666cc")]
+trait IDXGIOutput1: IDXGIOutput {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutput1-getdisplaymodelist1
+    fn GetDisplayModeList1(EnumFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, Flags: DXGI_ENUM_MODES, pNumModes: *u32, pDesc: ?*DXGI_MODE_DESC1) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutput1-findclosestmatchingmode1
+    fn FindClosestMatchingMode1(pModeToMatch: *DXGI_MODE_DESC1, pClosestMatch: *DXGI_MODE_DESC1, pConcernedDevice: ?*Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutput1-getdisplaysurfacedata1
+    fn GetDisplaySurfaceData1(pDestination: *IDXGIResource) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_2/nf-dxgi1_2-idxgioutput1-duplicateoutput
+    fn DuplicateOutput(pDevice: *Win32.System.Com.IUnknown, ppOutputDuplication: **IDXGIOutputDuplication) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nn-dxgi1_3-idxgidevice3
+[Iid("6007896c-3244-4afd-bf18-a6d3beda5023")]
+trait IDXGIDevice3: IDXGIDevice2 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidevice3-trim
+    fn Trim() void;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/ns-dxgi1_3-dxgi_matrix_3x2_f
+struct DXGI_MATRIX_3X2_F {
+    _11: f32,
+    _12: f32,
+    _21: f32,
+    _22: f32,
+    _31: f32,
+    _32: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nn-dxgi1_3-idxgiswapchain2
+[Iid("a8be2ac4-199f-4946-b331-79599fb98de7")]
+trait IDXGISwapChain2: IDXGISwapChain1 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchain2-setsourcesize
+    fn SetSourceSize(Width: u32, Height: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchain2-getsourcesize
+    fn GetSourceSize(pWidth: *u32, pHeight: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchain2-setmaximumframelatency
+    fn SetMaximumFrameLatency(MaxLatency: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchain2-getmaximumframelatency
+    fn GetMaximumFrameLatency(pMaxLatency: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchain2-getframelatencywaitableobject
+    fn GetFrameLatencyWaitableObject() Win32.Foundation.HANDLE;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchain2-setmatrixtransform
+    fn SetMatrixTransform(pMatrix: *DXGI_MATRIX_3X2_F) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchain2-getmatrixtransform
+    fn GetMatrixTransform(pMatrix: *DXGI_MATRIX_3X2_F) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nn-dxgi1_3-idxgioutput2
+[Iid("595e39d1-2724-4663-99b1-da969de28364")]
+trait IDXGIOutput2: IDXGIOutput1 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgioutput2-supportsoverlays
+    fn SupportsOverlays() Win32.Foundation.BOOL;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nn-dxgi1_3-idxgifactory3
+[Iid("25483823-cd46-4c7d-86ca-47aa95b837bd")]
+trait IDXGIFactory3: IDXGIFactory2 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgifactory3-getcreationflags
+    fn GetCreationFlags() DXGI_CREATE_FACTORY_FLAGS;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/ns-dxgi1_3-dxgi_decode_swap_chain_desc
+struct DXGI_DECODE_SWAP_CHAIN_DESC {
+    Flags: DXGI_SWAP_CHAIN_FLAG,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/ne-dxgi1_3-dxgi_multiplane_overlay_ycbcr_flags
+bitfield DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS: i32 {
+    [Bit(0)] DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAG_NOMINAL_RANGE: bool,
+    [Bit(1)] DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAG_BT709: bool,
+    [Bit(2)] DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAG_xvYCC: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nn-dxgi1_3-idxgidecodeswapchain
+[Iid("2633066b-4514-4c7a-8fd8-12ea98059d18")]
+trait IDXGIDecodeSwapChain: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-presentbuffer
+    fn PresentBuffer(BufferToPresent: u32, SyncInterval: u32, Flags: DXGI_PRESENT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-setsourcerect
+    fn SetSourceRect(pRect: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-settargetrect
+    fn SetTargetRect(pRect: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-setdestsize
+    fn SetDestSize(Width: u32, Height: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-getsourcerect
+    fn GetSourceRect(pRect: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-gettargetrect
+    fn GetTargetRect(pRect: *Win32.Foundation.RECT) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-getdestsize
+    fn GetDestSize(pWidth: *u32, pHeight: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-setcolorspace
+    fn SetColorSpace(ColorSpace: DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgidecodeswapchain-getcolorspace
+    fn GetColorSpace() DXGI_MULTIPLANE_OVERLAY_YCbCr_FLAGS;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nn-dxgi1_3-idxgifactorymedia
+[Iid("41e7d1f2-a591-4f7b-a2e5-fa9c843e1c12")]
+trait IDXGIFactoryMedia: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgifactorymedia-createswapchainforcompositionsurfacehandle
+    fn CreateSwapChainForCompositionSurfaceHandle(pDevice: *Win32.System.Com.IUnknown, hSurface: Win32.Foundation.HANDLE, pDesc: *DXGI_SWAP_CHAIN_DESC1, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain1) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgifactorymedia-createdecodeswapchainforcompositionsurfacehandle
+    fn CreateDecodeSwapChainForCompositionSurfaceHandle(pDevice: *Win32.System.Com.IUnknown, hSurface: Win32.Foundation.HANDLE, pDesc: *DXGI_DECODE_SWAP_CHAIN_DESC, pYuvDecodeBuffers: *IDXGIResource, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGIDecodeSwapChain) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/ne-dxgi1_3-dxgi_frame_presentation_mode
+enum DXGI_FRAME_PRESENTATION_MODE: i32 {
+    DXGI_FRAME_PRESENTATION_MODE_COMPOSED = 0,
+    DXGI_FRAME_PRESENTATION_MODE_OVERLAY = 1,
+    DXGI_FRAME_PRESENTATION_MODE_NONE = 2,
+    DXGI_FRAME_PRESENTATION_MODE_COMPOSITION_FAILURE = 3,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/ns-dxgi1_3-dxgi_frame_statistics_media
+struct DXGI_FRAME_STATISTICS_MEDIA {
+    PresentCount: u32,
+    PresentRefreshCount: u32,
+    SyncRefreshCount: u32,
+    SyncQPCTime: i64,
+    SyncGPUTime: i64,
+    CompositionMode: DXGI_FRAME_PRESENTATION_MODE,
+    ApprovedPresentDuration: u32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nn-dxgi1_3-idxgiswapchainmedia
+[Iid("dd95b90b-f05f-4f6a-bd65-25bfb264bd84")]
+trait IDXGISwapChainMedia: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchainmedia-getframestatisticsmedia
+    fn GetFrameStatisticsMedia(pStats: *DXGI_FRAME_STATISTICS_MEDIA) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchainmedia-setpresentduration
+    fn SetPresentDuration(Duration: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgiswapchainmedia-checkpresentdurationsupport
+    fn CheckPresentDurationSupport(DesiredPresentDuration: u32, pClosestSmallerPresentDuration: *u32, pClosestLargerPresentDuration: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/ne-dxgi1_3-dxgi_overlay_support_flag
+bitfield DXGI_OVERLAY_SUPPORT_FLAG: i32 {
+    [Bit(0)] DXGI_OVERLAY_SUPPORT_FLAG_DIRECT: bool,
+    [Bit(1)] DXGI_OVERLAY_SUPPORT_FLAG_SCALING: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nn-dxgi1_3-idxgioutput3
+[Iid("8a6bb301-7e7e-41f4-a8e0-5b32f7f99b18")]
+trait IDXGIOutput3: IDXGIOutput2 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_3/nf-dxgi1_3-idxgioutput3-checkoverlaysupport
+    fn CheckOverlaySupport(EnumFormat: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, pConcernedDevice: *Win32.System.Com.IUnknown, pFlags: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_4/ne-dxgi1_4-dxgi_swap_chain_color_space_support_flag
+bitfield DXGI_SWAP_CHAIN_COLOR_SPACE_SUPPORT_FLAG: i32 {
+    [Bit(0)] DXGI_SWAP_CHAIN_COLOR_SPACE_SUPPORT_FLAG_PRESENT: bool,
+    [Bit(1)] DXGI_SWAP_CHAIN_COLOR_SPACE_SUPPORT_FLAG_OVERLAY_PRESENT: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nn-dxgi1_4-idxgiswapchain3
+[Iid("94d99bdb-f1f8-4ab0-b236-7da0170edab1")]
+trait IDXGISwapChain3: IDXGISwapChain2 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-getcurrentbackbufferindex
+    fn GetCurrentBackBufferIndex() u32;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-checkcolorspacesupport
+    fn CheckColorSpaceSupport(ColorSpace: Win32.Graphics.Dxgi.Common.DXGI_COLOR_SPACE_TYPE, pColorSpaceSupport: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-setcolorspace1
+    fn SetColorSpace1(ColorSpace: Win32.Graphics.Dxgi.Common.DXGI_COLOR_SPACE_TYPE) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiswapchain3-resizebuffers1
+    fn ResizeBuffers1(BufferCount: u32, Width: u32, Height: u32, Format: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, SwapChainFlags: u32, pCreationNodeMask: *u32, ppPresentQueue: **Win32.System.Com.IUnknown) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_4/ne-dxgi1_4-dxgi_overlay_color_space_support_flag
+bitfield DXGI_OVERLAY_COLOR_SPACE_SUPPORT_FLAG: i32 {
+    [Bit(0)] DXGI_OVERLAY_COLOR_SPACE_SUPPORT_FLAG_PRESENT: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nn-dxgi1_4-idxgioutput4
+[Iid("dc7dca35-2196-414d-9f53-617884032a60")]
+trait IDXGIOutput4: IDXGIOutput3 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgioutput4-checkoverlaycolorspacesupport
+    fn CheckOverlayColorSpaceSupport(Format: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, ColorSpace: Win32.Graphics.Dxgi.Common.DXGI_COLOR_SPACE_TYPE, pConcernedDevice: *Win32.System.Com.IUnknown, pFlags: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nn-dxgi1_4-idxgifactory4
+[Iid("1bc6ea02-ef36-464f-bf0c-21ca39e5168a")]
+trait IDXGIFactory4: IDXGIFactory3 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgifactory4-enumadapterbyluid
+    fn EnumAdapterByLuid(AdapterLuid: Win32.Foundation.LUID, riid: *Guid, ppvAdapter: **void) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgifactory4-enumwarpadapter
+    fn EnumWarpAdapter(riid: *Guid, ppvAdapter: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_4/ne-dxgi1_4-dxgi_memory_segment_group
+enum DXGI_MEMORY_SEGMENT_GROUP: i32 {
+    DXGI_MEMORY_SEGMENT_GROUP_LOCAL = 0,
+    DXGI_MEMORY_SEGMENT_GROUP_NON_LOCAL = 1,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_4/ns-dxgi1_4-dxgi_query_video_memory_info
+struct DXGI_QUERY_VIDEO_MEMORY_INFO {
+    Budget: u64,
+    CurrentUsage: u64,
+    AvailableForReservation: u64,
+    CurrentReservation: u64,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nn-dxgi1_4-idxgiadapter3
+[Iid("645967a4-1392-4310-a798-8053ce3e93fd")]
+trait IDXGIAdapter3: IDXGIAdapter2 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-registerhardwarecontentprotectionteardownstatusevent
+    fn RegisterHardwareContentProtectionTeardownStatusEvent(hEvent: Win32.Foundation.HANDLE, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-unregisterhardwarecontentprotectionteardownstatus
+    fn UnregisterHardwareContentProtectionTeardownStatus(dwCookie: u32) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-queryvideomemoryinfo
+    fn QueryVideoMemoryInfo(NodeIndex: u32, MemorySegmentGroup: DXGI_MEMORY_SEGMENT_GROUP, pVideoMemoryInfo: *DXGI_QUERY_VIDEO_MEMORY_INFO) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-setvideomemoryreservation
+    fn SetVideoMemoryReservation(NodeIndex: u32, MemorySegmentGroup: DXGI_MEMORY_SEGMENT_GROUP, Reservation: u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-registervideomemorybudgetchangenotificationevent
+    fn RegisterVideoMemoryBudgetChangeNotificationEvent(hEvent: Win32.Foundation.HANDLE, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_4/nf-dxgi1_4-idxgiadapter3-unregistervideomemorybudgetchangenotification
+    fn UnregisterVideoMemoryBudgetChangeNotification(dwCookie: u32) void;
+}
+
+bitfield DXGI_OUTDUPL_FLAG: i32 {
+    [Bit(0)] DXGI_OUTDUPL_COMPOSITED_UI_CAPTURE_ONLY: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nn-dxgi1_5-idxgioutput5
+[Iid("80a07424-ab52-42eb-833c-0c42fd282d98")]
+trait IDXGIOutput5: IDXGIOutput4 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nf-dxgi1_5-idxgioutput5-duplicateoutput1
+    fn DuplicateOutput1(pDevice: *Win32.System.Com.IUnknown, Flags: u32, SupportedFormatsCount: u32, pSupportedFormats: *Win32.Graphics.Dxgi.Common.DXGI_FORMAT, ppOutputDuplication: **IDXGIOutputDuplication) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/ne-dxgi1_5-dxgi_hdr_metadata_type
+enum DXGI_HDR_METADATA_TYPE: i32 {
+    DXGI_HDR_METADATA_TYPE_NONE = 0,
+    DXGI_HDR_METADATA_TYPE_HDR10 = 1,
+    DXGI_HDR_METADATA_TYPE_HDR10PLUS = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/ns-dxgi1_5-dxgi_hdr_metadata_hdr10
+struct DXGI_HDR_METADATA_HDR10 {
+    RedPrimary: [2]u16,
+    GreenPrimary: [2]u16,
+    BluePrimary: [2]u16,
+    WhitePoint: [2]u16,
+    MaxMasteringLuminance: u32,
+    MinMasteringLuminance: u32,
+    MaxContentLightLevel: u16,
+    MaxFrameAverageLightLevel: u16,
+}
+
+struct DXGI_HDR_METADATA_HDR10PLUS {
+    Data: [72]u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nn-dxgi1_5-idxgiswapchain4
+[Iid("3d585d5a-bd4a-489e-b1f4-3dbcb6452ffb")]
+trait IDXGISwapChain4: IDXGISwapChain3 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nf-dxgi1_5-idxgiswapchain4-sethdrmetadata
+    fn SetHDRMetaData(Type: DXGI_HDR_METADATA_TYPE, Size: u32, pMetaData: ?*void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/ne-dxgi1_5-dxgi_offer_resource_flags
+bitfield DXGI_OFFER_RESOURCE_FLAGS: i32 {
+    [Bit(0)] DXGI_OFFER_RESOURCE_FLAG_ALLOW_DECOMMIT: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/ne-dxgi1_5-dxgi_reclaim_resource_results
+enum DXGI_RECLAIM_RESOURCE_RESULTS: i32 {
+    DXGI_RECLAIM_RESOURCE_RESULT_OK = 0,
+    DXGI_RECLAIM_RESOURCE_RESULT_DISCARDED = 1,
+    DXGI_RECLAIM_RESOURCE_RESULT_NOT_COMMITTED = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nn-dxgi1_5-idxgidevice4
+[Iid("95b4f95f-d8da-4ca4-9ee6-3b76d5968a10")]
+trait IDXGIDevice4: IDXGIDevice3 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nf-dxgi1_5-idxgidevice4-offerresources1
+    fn OfferResources1(NumResources: u32, ppResources: **IDXGIResource, Priority: DXGI_OFFER_RESOURCE_PRIORITY, Flags: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nf-dxgi1_5-idxgidevice4-reclaimresources1
+    fn ReclaimResources1(NumResources: u32, ppResources: **IDXGIResource, pResults: *DXGI_RECLAIM_RESOURCE_RESULTS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/ne-dxgi1_5-dxgi_feature
+enum DXGI_FEATURE: i32 {
+    DXGI_FEATURE_PRESENT_ALLOW_TEARING = 0,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nn-dxgi1_5-idxgifactory5
+[Iid("7632e1f5-ee65-4dca-87fd-84cd75f8838d")]
+trait IDXGIFactory5: IDXGIFactory4 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_5/nf-dxgi1_5-idxgifactory5-checkfeaturesupport
+    fn CheckFeatureSupport(Feature: DXGI_FEATURE, pFeatureSupportData: *void, FeatureSupportDataSize: u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/ne-dxgi1_6-dxgi_adapter_flag3
+bitfield DXGI_ADAPTER_FLAG3: i32 {
+    [Bit(0)] DXGI_ADAPTER_FLAG3_REMOTE: bool,
+    [Bit(1)] DXGI_ADAPTER_FLAG3_SOFTWARE: bool,
+    [Bit(2)] DXGI_ADAPTER_FLAG3_ACG_COMPATIBLE: bool,
+    [Bit(3)] DXGI_ADAPTER_FLAG3_SUPPORT_MONITORED_FENCES: bool,
+    [Bit(4)] DXGI_ADAPTER_FLAG3_SUPPORT_NON_MONITORED_FENCES: bool,
+    [Bit(5)] DXGI_ADAPTER_FLAG3_KEYED_MUTEX_CONFORMANCE: bool,
+    const DXGI_ADAPTER_FLAG3_NONE: DXGI_ADAPTER_FLAG3 = {  },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/ns-dxgi1_6-dxgi_adapter_desc3
+struct DXGI_ADAPTER_DESC3 {
+    Description: [128]utf16,
+    VendorId: u32,
+    DeviceId: u32,
+    SubSysId: u32,
+    Revision: u32,
+    DedicatedVideoMemory: usize,
+    DedicatedSystemMemory: usize,
+    SharedSystemMemory: usize,
+    AdapterLuid: Win32.Foundation.LUID,
+    Flags: DXGI_ADAPTER_FLAG3,
+    GraphicsPreemptionGranularity: DXGI_GRAPHICS_PREEMPTION_GRANULARITY,
+    ComputePreemptionGranularity: DXGI_COMPUTE_PREEMPTION_GRANULARITY,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nn-dxgi1_6-idxgiadapter4
+[Iid("3c8d99d1-4fbf-4181-a82c-af66bf7bd24e")]
+trait IDXGIAdapter4: IDXGIAdapter3 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-idxgiadapter4-getdesc3
+    fn GetDesc3(pDesc: *DXGI_ADAPTER_DESC3) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/ns-dxgi1_6-dxgi_output_desc1
+struct DXGI_OUTPUT_DESC1 {
+    DeviceName: [32]utf16,
+    DesktopCoordinates: Win32.Foundation.RECT,
+    AttachedToDesktop: Win32.Foundation.BOOL,
+    Rotation: Win32.Graphics.Dxgi.Common.DXGI_MODE_ROTATION,
+    Monitor: Win32.Graphics.Gdi.HMONITOR,
+    BitsPerColor: u32,
+    ColorSpace: Win32.Graphics.Dxgi.Common.DXGI_COLOR_SPACE_TYPE,
+    RedPrimary: [2]f32,
+    GreenPrimary: [2]f32,
+    BluePrimary: [2]f32,
+    WhitePoint: [2]f32,
+    MinLuminance: f32,
+    MaxLuminance: f32,
+    MaxFullFrameLuminance: f32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/ne-dxgi1_6-dxgi_hardware_composition_support_flags
+bitfield DXGI_HARDWARE_COMPOSITION_SUPPORT_FLAGS: i32 {
+    [Bit(0)] DXGI_HARDWARE_COMPOSITION_SUPPORT_FLAG_FULLSCREEN: bool,
+    [Bit(1)] DXGI_HARDWARE_COMPOSITION_SUPPORT_FLAG_WINDOWED: bool,
+    [Bit(2)] DXGI_HARDWARE_COMPOSITION_SUPPORT_FLAG_CURSOR_STRETCHED: bool,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nn-dxgi1_6-idxgioutput6
+[Iid("068346e8-aaec-4b84-add7-137f513f77a1")]
+trait IDXGIOutput6: IDXGIOutput5 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-idxgioutput6-getdesc1
+    fn GetDesc1(pDesc: *DXGI_OUTPUT_DESC1) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-idxgioutput6-checkhardwarecompositionsupport
+    fn CheckHardwareCompositionSupport(pFlags: *u32) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/ne-dxgi1_6-dxgi_gpu_preference
+enum DXGI_GPU_PREFERENCE: i32 {
+    DXGI_GPU_PREFERENCE_UNSPECIFIED = 0,
+    DXGI_GPU_PREFERENCE_MINIMUM_POWER = 1,
+    DXGI_GPU_PREFERENCE_HIGH_PERFORMANCE = 2,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nn-dxgi1_6-idxgifactory6
+[Iid("c1b6694f-ff09-44a9-b03c-77900a0a1d17")]
+trait IDXGIFactory6: IDXGIFactory5 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-idxgifactory6-enumadapterbygpupreference
+    fn EnumAdapterByGpuPreference(Adapter: u32, GpuPreference: DXGI_GPU_PREFERENCE, riid: *Guid, ppvAdapter: **void) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nn-dxgi1_6-idxgifactory7
+[Iid("a4966eed-76db-44da-84c1-ee9a7afb20a8")]
+trait IDXGIFactory7: IDXGIFactory6 {
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-idxgifactory7-registeradapterschangedevent
+    fn RegisterAdaptersChangedEvent(hEvent: Win32.Foundation.HANDLE, pdwCookie: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgi1_6/nf-dxgi1_6-idxgifactory7-unregisteradapterschangedevent
+    fn UnregisterAdaptersChangedEvent(dwCookie: u32) Win32.Foundation.HRESULT;
+}
+
+enum DXGI_SINGLE_ADAPTER_HYBRID_MODE: i32 {
+    DXGI_SINGLE_ADAPTER_HYBRID_MODE_UNSPECIFIED = 0,
+    DXGI_SINGLE_ADAPTER_HYBRID_MODE_MINIMUM_POWER = 1,
+    DXGI_SINGLE_ADAPTER_HYBRID_MODE_HIGH_PERFORMANCE = 2,
+}
+
+bitfield DXGI_ADAPTER_FLAG4: i32 {
+    [Bit(0)] DXGI_ADAPTER_FLAG4_REMOTE: bool,
+    [Bit(1)] DXGI_ADAPTER_FLAG4_SOFTWARE: bool,
+    [Bit(2)] DXGI_ADAPTER_FLAG4_ACG_COMPATIBLE: bool,
+    [Bit(3)] DXGI_ADAPTER_FLAG4_SUPPORT_MONITORED_FENCES: bool,
+    [Bit(4)] DXGI_ADAPTER_FLAG4_SUPPORT_NON_MONITORED_FENCES: bool,
+    [Bit(5)] DXGI_ADAPTER_FLAG4_KEYED_MUTEX_CONFORMANCE: bool,
+    [Bit(6)] DXGI_ADAPTER_FLAG4_SUPPORT_SINGLE_ADAPTER_HYBRID_MODE: bool,
+    const DXGI_ADAPTER_FLAG4_NONE: DXGI_ADAPTER_FLAG4 = {  },
+}
+
+struct DXGI_ADAPTER_DESC4 {
+    Description: [128]utf16,
+    VendorId: u32,
+    DeviceId: u32,
+    SubSysId: u32,
+    Revision: u32,
+    DedicatedVideoMemory: usize,
+    DedicatedSystemMemory: usize,
+    SharedSystemMemory: usize,
+    AdapterLuid: Win32.Foundation.LUID,
+    Flags: DXGI_ADAPTER_FLAG4,
+    GraphicsPreemptionGranularity: DXGI_GRAPHICS_PREEMPTION_GRANULARITY,
+    ComputePreemptionGranularity: DXGI_COMPUTE_PREEMPTION_GRANULARITY,
+}
+
+[Iid("9464643c-c95b-4674-8a7d-ee0548e8c022")]
+trait IDXGIAdapter5: IDXGIAdapter4 {
+    fn GetDesc4(pDesc: *DXGI_ADAPTER_DESC4) Win32.Foundation.HRESULT;
+    fn GetSingleAdapterHybridMode(pSingleAdapterHybridMode: *DXGI_SINGLE_ADAPTER_HYBRID_MODE) Win32.Foundation.HRESULT;
+    fn SetSingleAdapterHybridMode(SingleAdapterHybridMode: DXGI_SINGLE_ADAPTER_HYBRID_MODE) Win32.Foundation.HRESULT;
+}
+
+struct DXGI_SWAP_CHAIN_DESC2 {
+    Width: u32,
+    Height: u32,
+    Format: Win32.Graphics.Dxgi.Common.DXGI_FORMAT,
+    Stereo: Win32.Foundation.BOOL,
+    SampleDesc: Win32.Graphics.Dxgi.Common.DXGI_SAMPLE_DESC,
+    BufferUsage: DXGI_USAGE,
+    BufferCount: u32,
+    Scaling: DXGI_SCALING,
+    SwapEffect: DXGI_SWAP_EFFECT,
+    AlphaMode: Win32.Graphics.Dxgi.Common.DXGI_ALPHA_MODE,
+    Flags: u32,
+    ColorSpace: Win32.Graphics.Dxgi.Common.DXGI_COLOR_SPACE_TYPE,
+}
+
+[Iid("9086bf22-9338-43bb-87ce-7790b6438a7f")]
+trait IDXGISwapChain5: IDXGISwapChain4 {
+    fn GetDesc2(pDesc: *DXGI_SWAP_CHAIN_DESC2) Win32.Foundation.HRESULT;
+    fn GetColorSpace1() Win32.Graphics.Dxgi.Common.DXGI_COLOR_SPACE_TYPE;
+    fn ResizeBuffers2(BufferCount: u32, Width: u32, Height: u32, Format: Win32.Graphics.Dxgi.Common.DXGI_FORMAT, SwapChainFlags: u32, pCreationNodeMask: ?*u32, ppPresentQueue: ?**Win32.System.Com.IUnknown, ColorSpace: Win32.Graphics.Dxgi.Common.DXGI_COLOR_SPACE_TYPE) Win32.Foundation.HRESULT;
+}
+
+[Iid("693c45c1-39a7-4c1f-bdd3-d9a3229b8321")]
+trait IDXGIFactory8: IDXGIFactory7 {
+    fn CreateSwapChainForHwnd1(pDevice: *Win32.System.Com.IUnknown, hWnd: Win32.Foundation.HWND, pDesc: *DXGI_SWAP_CHAIN_DESC2, pFullscreenDesc: ?*DXGI_SWAP_CHAIN_FULLSCREEN_DESC, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain5) Win32.Foundation.HRESULT;
+    fn CreateSwapChainForCoreWindow1(pDevice: *Win32.System.Com.IUnknown, pWindow: *Win32.System.Com.IUnknown, pDesc: *DXGI_SWAP_CHAIN_DESC2, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain5) Win32.Foundation.HRESULT;
+    fn CreateSwapChainForComposition1(pDevice: *Win32.System.Com.IUnknown, pDesc: *DXGI_SWAP_CHAIN_DESC2, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain5) Win32.Foundation.HRESULT;
+}
+
+[Iid("98ec0b90-2b18-42a6-9fcf-43b46f654022")]
+trait IDXGIFactoryMedia2: IDXGIFactoryMedia {
+    fn CreateSwapChainForCompositionSurfaceHandle1(pDevice: *Win32.System.Com.IUnknown, hSurface: Win32.Foundation.HANDLE, pDesc: *DXGI_SWAP_CHAIN_DESC2, pRestrictToOutput: ?*IDXGIOutput, ppSwapChain: **IDXGISwapChain5) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/ne-dxgidebug-dxgi_debug_rlo_flags
+bitfield DXGI_DEBUG_RLO_FLAGS: i32 {
+    [Bit(0)] DXGI_DEBUG_RLO_SUMMARY: bool,
+    [Bit(1)] DXGI_DEBUG_RLO_DETAIL: bool,
+    [Bit(2)] DXGI_DEBUG_RLO_IGNORE_INTERNAL: bool,
+    const DXGI_DEBUG_RLO_ALL: DXGI_DEBUG_RLO_FLAGS = { DXGI_DEBUG_RLO_SUMMARY: true, DXGI_DEBUG_RLO_DETAIL: true, DXGI_DEBUG_RLO_IGNORE_INTERNAL: true },
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/ne-dxgidebug-dxgi_info_queue_message_category
+enum DXGI_INFO_QUEUE_MESSAGE_CATEGORY: i32 {
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_UNKNOWN = 0,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_MISCELLANEOUS = 1,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_INITIALIZATION = 2,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_CLEANUP = 3,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_COMPILATION = 4,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_STATE_CREATION = 5,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_STATE_SETTING = 6,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_STATE_GETTING = 7,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_RESOURCE_MANIPULATION = 8,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_EXECUTION = 9,
+    DXGI_INFO_QUEUE_MESSAGE_CATEGORY_SHADER = 10,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/ne-dxgidebug-dxgi_info_queue_message_severity
+enum DXGI_INFO_QUEUE_MESSAGE_SEVERITY: i32 {
+    DXGI_INFO_QUEUE_MESSAGE_SEVERITY_CORRUPTION = 0,
+    DXGI_INFO_QUEUE_MESSAGE_SEVERITY_ERROR = 1,
+    DXGI_INFO_QUEUE_MESSAGE_SEVERITY_WARNING = 2,
+    DXGI_INFO_QUEUE_MESSAGE_SEVERITY_INFO = 3,
+    DXGI_INFO_QUEUE_MESSAGE_SEVERITY_MESSAGE = 4,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/ns-dxgidebug-dxgi_info_queue_message
+struct DXGI_INFO_QUEUE_MESSAGE {
+    Producer: Guid,
+    Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY,
+    Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY,
+    ID: i32,
+    pDescription: ?*u8,
+    DescriptionByteLength: usize,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/ns-dxgidebug-dxgi_info_queue_filter_desc
+struct DXGI_INFO_QUEUE_FILTER_DESC {
+    NumCategories: u32,
+    pCategoryList: ?*DXGI_INFO_QUEUE_MESSAGE_CATEGORY,
+    NumSeverities: u32,
+    pSeverityList: ?*DXGI_INFO_QUEUE_MESSAGE_SEVERITY,
+    NumIDs: u32,
+    pIDList: ?*i32,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/ns-dxgidebug-dxgi_info_queue_filter
+struct DXGI_INFO_QUEUE_FILTER {
+    AllowList: DXGI_INFO_QUEUE_FILTER_DESC,
+    DenyList: DXGI_INFO_QUEUE_FILTER_DESC,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/nn-dxgidebug-idxgiinfoqueue
+[Iid("d67441c7-672a-476f-9e82-cd55b44949ce")]
+trait IDXGIInfoQueue: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-setmessagecountlimit
+    fn SetMessageCountLimit(Producer: Guid, MessageCountLimit: u64) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-clearstoredmessages
+    fn ClearStoredMessages(Producer: Guid) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getmessage
+    fn GetMessage(Producer: Guid, MessageIndex: u64, pMessage: ?*DXGI_INFO_QUEUE_MESSAGE, pMessageByteLength: *usize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getnumstoredmessagesallowedbyretrievalfilters
+    fn GetNumStoredMessagesAllowedByRetrievalFilters(Producer: Guid) u64;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getnumstoredmessages
+    fn GetNumStoredMessages(Producer: Guid) u64;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getnummessagesdiscardedbymessagecountlimit
+    fn GetNumMessagesDiscardedByMessageCountLimit(Producer: Guid) u64;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getmessagecountlimit
+    fn GetMessageCountLimit(Producer: Guid) u64;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getnummessagesallowedbystoragefilter
+    fn GetNumMessagesAllowedByStorageFilter(Producer: Guid) u64;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getnummessagesdeniedbystoragefilter
+    fn GetNumMessagesDeniedByStorageFilter(Producer: Guid) u64;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-addstoragefilterentries
+    fn AddStorageFilterEntries(Producer: Guid, pFilter: *DXGI_INFO_QUEUE_FILTER) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getstoragefilter
+    fn GetStorageFilter(Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER, pFilterByteLength: *usize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-clearstoragefilter
+    fn ClearStorageFilter(Producer: Guid) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-pushemptystoragefilter
+    fn PushEmptyStorageFilter(Producer: Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-pushdenyallstoragefilter
+    fn PushDenyAllStorageFilter(Producer: Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-pushcopyofstoragefilter
+    fn PushCopyOfStorageFilter(Producer: Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-pushstoragefilter
+    fn PushStorageFilter(Producer: Guid, pFilter: *DXGI_INFO_QUEUE_FILTER) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-popstoragefilter
+    fn PopStorageFilter(Producer: Guid) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getstoragefilterstacksize
+    fn GetStorageFilterStackSize(Producer: Guid) u32;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-addretrievalfilterentries
+    fn AddRetrievalFilterEntries(Producer: Guid, pFilter: *DXGI_INFO_QUEUE_FILTER) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getretrievalfilter
+    fn GetRetrievalFilter(Producer: Guid, pFilter: ?*DXGI_INFO_QUEUE_FILTER, pFilterByteLength: *usize) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-clearretrievalfilter
+    fn ClearRetrievalFilter(Producer: Guid) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-pushemptyretrievalfilter
+    fn PushEmptyRetrievalFilter(Producer: Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-pushdenyallretrievalfilter
+    fn PushDenyAllRetrievalFilter(Producer: Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-pushcopyofretrievalfilter
+    fn PushCopyOfRetrievalFilter(Producer: Guid) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-pushretrievalfilter
+    fn PushRetrievalFilter(Producer: Guid, pFilter: *DXGI_INFO_QUEUE_FILTER) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-popretrievalfilter
+    fn PopRetrievalFilter(Producer: Guid) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getretrievalfilterstacksize
+    fn GetRetrievalFilterStackSize(Producer: Guid) u32;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-addmessage
+    fn AddMessage(Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, ID: i32, pDescription: cstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-addapplicationmessage
+    fn AddApplicationMessage(Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, pDescription: cstring) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-setbreakoncategory
+    fn SetBreakOnCategory(Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY, bEnable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-setbreakonseverity
+    fn SetBreakOnSeverity(Producer: Guid, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY, bEnable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-setbreakonid
+    fn SetBreakOnID(Producer: Guid, ID: i32, bEnable: Win32.Foundation.BOOL) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getbreakoncategory
+    fn GetBreakOnCategory(Producer: Guid, Category: DXGI_INFO_QUEUE_MESSAGE_CATEGORY) Win32.Foundation.BOOL;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getbreakonseverity
+    fn GetBreakOnSeverity(Producer: Guid, Severity: DXGI_INFO_QUEUE_MESSAGE_SEVERITY) Win32.Foundation.BOOL;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getbreakonid
+    fn GetBreakOnID(Producer: Guid, ID: i32) Win32.Foundation.BOOL;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-setmutedebugoutput
+    fn SetMuteDebugOutput(Producer: Guid, bMute: Win32.Foundation.BOOL) void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgiinfoqueue-getmutedebugoutput
+    fn GetMuteDebugOutput(Producer: Guid) Win32.Foundation.BOOL;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/nn-dxgidebug-idxgidebug
+[Iid("119e7452-de9e-40fe-8806-88f90c12b441")]
+trait IDXGIDebug: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgidebug-reportliveobjects
+    fn ReportLiveObjects(apiid: Guid, flags: DXGI_DEBUG_RLO_FLAGS) Win32.Foundation.HRESULT;
+}
+
+/// https://learn.microsoft.com/windows/win32/api/dxgidebug/nn-dxgidebug-idxgidebug1
+[Iid("c5a05f0c-16f2-4adf-9f4d-a8c4d58ac550")]
+trait IDXGIDebug1: IDXGIDebug {
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgidebug1-enableleaktrackingforthread
+    fn EnableLeakTrackingForThread() void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgidebug1-disableleaktrackingforthread
+    fn DisableLeakTrackingForThread() void;
+    /// https://learn.microsoft.com/windows/win32/api/dxgidebug/nf-dxgidebug-idxgidebug1-isleaktrackingenabledforthread
+    fn IsLeakTrackingEnabledForThread() Win32.Foundation.BOOL;
+}
+
+enum DXGI_Message_Id: i32 {
+    DXGI_MSG_IDXGISwapChain_CreationOrResizeBuffers_InvalidOutputWindow = 0,
+    DXGI_MSG_IDXGISwapChain_CreationOrResizeBuffers_BufferWidthInferred = 1,
+    DXGI_MSG_IDXGISwapChain_CreationOrResizeBuffers_BufferHeightInferred = 2,
+    DXGI_MSG_IDXGISwapChain_CreationOrResizeBuffers_NoScanoutFlagChanged = 3,
+    DXGI_MSG_IDXGISwapChain_Creation_MaxBufferCountExceeded = 4,
+    DXGI_MSG_IDXGISwapChain_Creation_TooFewBuffers = 5,
+    DXGI_MSG_IDXGISwapChain_Creation_NoOutputWindow = 6,
+    DXGI_MSG_IDXGISwapChain_Destruction_OtherMethodsCalled = 7,
+    DXGI_MSG_IDXGISwapChain_GetDesc_pDescIsNULL = 8,
+    DXGI_MSG_IDXGISwapChain_GetBuffer_ppSurfaceIsNULL = 9,
+    DXGI_MSG_IDXGISwapChain_GetBuffer_NoAllocatedBuffers = 10,
+    DXGI_MSG_IDXGISwapChain_GetBuffer_iBufferMustBeZero = 11,
+    DXGI_MSG_IDXGISwapChain_GetBuffer_iBufferOOB = 12,
+    DXGI_MSG_IDXGISwapChain_GetContainingOutput_ppOutputIsNULL = 13,
+    DXGI_MSG_IDXGISwapChain_Present_SyncIntervalOOB = 14,
+    DXGI_MSG_IDXGISwapChain_Present_InvalidNonPreRotatedFlag = 15,
+    DXGI_MSG_IDXGISwapChain_Present_NoAllocatedBuffers = 16,
+    DXGI_MSG_IDXGISwapChain_Present_GetDXGIAdapterFailed = 17,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_BufferCountOOB = 18,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_UnreleasedReferences = 19,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_InvalidSwapChainFlag = 20,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_InvalidNonPreRotatedFlag = 21,
+    DXGI_MSG_IDXGISwapChain_ResizeTarget_RefreshRateDivideByZero = 22,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_InvalidTarget = 23,
+    DXGI_MSG_IDXGISwapChain_GetFrameStatistics_pStatsIsNULL = 24,
+    DXGI_MSG_IDXGISwapChain_GetLastPresentCount_pLastPresentCountIsNULL = 25,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_RemoteNotSupported = 26,
+    DXGI_MSG_IDXGIOutput_TakeOwnership_FailedToAcquireFullscreenMutex = 27,
+    DXGI_MSG_IDXGIFactory_CreateSoftwareAdapter_ppAdapterInterfaceIsNULL = 28,
+    DXGI_MSG_IDXGIFactory_EnumAdapters_ppAdapterInterfaceIsNULL = 29,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_ppSwapChainIsNULL = 30,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_pDescIsNULL = 31,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_UnknownSwapEffect = 32,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_InvalidFlags = 33,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_NonPreRotatedFlagAndWindowed = 34,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_NullDeviceInterface = 35,
+    DXGI_MSG_IDXGIFactory_GetWindowAssociation_phWndIsNULL = 36,
+    DXGI_MSG_IDXGIFactory_MakeWindowAssociation_InvalidFlags = 37,
+    DXGI_MSG_IDXGISurface_Map_InvalidSurface = 38,
+    DXGI_MSG_IDXGISurface_Map_FlagsSetToZero = 39,
+    DXGI_MSG_IDXGISurface_Map_DiscardAndReadFlagSet = 40,
+    DXGI_MSG_IDXGISurface_Map_DiscardButNotWriteFlagSet = 41,
+    DXGI_MSG_IDXGISurface_Map_NoCPUAccess = 42,
+    DXGI_MSG_IDXGISurface_Map_ReadFlagSetButCPUAccessIsDynamic = 43,
+    DXGI_MSG_IDXGISurface_Map_DiscardFlagSetButCPUAccessIsNotDynamic = 44,
+    DXGI_MSG_IDXGIOutput_GetDisplayModeList_pNumModesIsNULL = 45,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_ModeHasInvalidWidthOrHeight = 46,
+    DXGI_MSG_IDXGIOutput_GetCammaControlCapabilities_NoOwnerDevice = 47,
+    DXGI_MSG_IDXGIOutput_TakeOwnership_pDeviceIsNULL = 48,
+    DXGI_MSG_IDXGIOutput_GetDisplaySurfaceData_NoOwnerDevice = 49,
+    DXGI_MSG_IDXGIOutput_GetDisplaySurfaceData_pDestinationIsNULL = 50,
+    DXGI_MSG_IDXGIOutput_GetDisplaySurfaceData_MapOfDestinationFailed = 51,
+    DXGI_MSG_IDXGIOutput_GetFrameStatistics_NoOwnerDevice = 52,
+    DXGI_MSG_IDXGIOutput_GetFrameStatistics_pStatsIsNULL = 53,
+    DXGI_MSG_IDXGIOutput_SetGammaControl_NoOwnerDevice = 54,
+    DXGI_MSG_IDXGIOutput_GetGammaControl_NoOwnerDevice = 55,
+    DXGI_MSG_IDXGIOutput_GetGammaControl_NoGammaControls = 56,
+    DXGI_MSG_IDXGIOutput_SetDisplaySurface_IDXGIResourceNotSupportedBypPrimary = 57,
+    DXGI_MSG_IDXGIOutput_SetDisplaySurface_pPrimaryIsInvalid = 58,
+    DXGI_MSG_IDXGIOutput_SetDisplaySurface_NoOwnerDevice = 59,
+    DXGI_MSG_IDXGIOutput_TakeOwnership_RemoteDeviceNotSupported = 60,
+    DXGI_MSG_IDXGIOutput_GetDisplayModeList_RemoteDeviceNotSupported = 61,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_RemoteDeviceNotSupported = 62,
+    DXGI_MSG_IDXGIDevice_CreateSurface_InvalidParametersWithpSharedResource = 63,
+    DXGI_MSG_IDXGIObject_GetPrivateData_puiDataSizeIsNULL = 64,
+    DXGI_MSG_IDXGISwapChain_Creation_InvalidOutputWindow = 65,
+    DXGI_MSG_IDXGISwapChain_Release_SwapChainIsFullscreen = 66,
+    DXGI_MSG_IDXGIOutput_GetDisplaySurfaceData_InvalidTargetSurfaceFormat = 67,
+    DXGI_MSG_IDXGIFactory_CreateSoftwareAdapter_ModuleIsNULL = 68,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_IDXGIDeviceNotSupportedBypConcernedDevice = 69,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_pModeToMatchOrpClosestMatchIsNULL = 70,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_ModeHasRefreshRateDenominatorZero = 71,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_UnknownFormatIsInvalidForConfiguration = 72,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_InvalidDisplayModeScanlineOrdering = 73,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_InvalidDisplayModeScaling = 74,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_InvalidDisplayModeFormatAndDeviceCombination = 75,
+    DXGI_MSG_IDXGIFactory_Creation_CalledFromDllMain = 76,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_OutputNotOwnedBySwapChainDevice = 77,
+    DXGI_MSG_IDXGISwapChain_Creation_InvalidWindowStyle = 78,
+    DXGI_MSG_IDXGISwapChain_GetFrameStatistics_UnsupportedStatistics = 79,
+    DXGI_MSG_IDXGISwapChain_GetContainingOutput_SwapchainAdapterDoesNotControlOutput = 80,
+    DXGI_MSG_IDXGIOutput_SetOrGetGammaControl_pArrayIsNULL = 81,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_FullscreenInvalidForChildWindows = 82,
+    DXGI_MSG_IDXGIFactory_Release_CalledFromDllMain = 83,
+    DXGI_MSG_IDXGISwapChain_Present_UnreleasedHDC = 84,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_NonPreRotatedAndGDICompatibleFlags = 85,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_NonPreRotatedAndGDICompatibleFlags = 86,
+    DXGI_MSG_IDXGISurface1_GetDC_pHdcIsNULL = 87,
+    DXGI_MSG_IDXGISurface1_GetDC_SurfaceNotTexture2D = 88,
+    DXGI_MSG_IDXGISurface1_GetDC_GDICompatibleFlagNotSet = 89,
+    DXGI_MSG_IDXGISurface1_GetDC_UnreleasedHDC = 90,
+    DXGI_MSG_IDXGISurface_Map_NoCPUAccess2 = 91,
+    DXGI_MSG_IDXGISurface1_ReleaseDC_GetDCNotCalled = 92,
+    DXGI_MSG_IDXGISurface1_ReleaseDC_InvalidRectangleDimensions = 93,
+    DXGI_MSG_IDXGIOutput_TakeOwnership_RemoteOutputNotSupported = 94,
+    DXGI_MSG_IDXGIOutput_FindClosestMatchingMode_RemoteOutputNotSupported = 95,
+    DXGI_MSG_IDXGIOutput_GetDisplayModeList_RemoteOutputNotSupported = 96,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_pDeviceHasMismatchedDXGIFactory = 97,
+    DXGI_MSG_IDXGISwapChain_Present_NonOptimalFSConfiguration = 98,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_FlipSequentialNotSupportedOnD3D10 = 99,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_BufferCountOOBForFlipSequential = 100,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_InvalidFormatForFlipSequential = 101,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_MultiSamplingNotSupportedForFlipSequential = 102,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_BufferCountOOBForFlipSequential = 103,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_InvalidFormatForFlipSequential = 104,
+    DXGI_MSG_IDXGISwapChain_Present_PartialPresentationBeforeStandardPresentation = 105,
+    DXGI_MSG_IDXGISwapChain_Present_FullscreenPartialPresentIsInvalid = 106,
+    DXGI_MSG_IDXGISwapChain_Present_InvalidPresentTestOrDoNotSequenceFlag = 107,
+    DXGI_MSG_IDXGISwapChain_Present_ScrollInfoWithNoDirtyRectsSpecified = 108,
+    DXGI_MSG_IDXGISwapChain_Present_EmptyScrollRect = 109,
+    DXGI_MSG_IDXGISwapChain_Present_ScrollRectOutOfBackbufferBounds = 110,
+    DXGI_MSG_IDXGISwapChain_Present_ScrollRectOutOfBackbufferBoundsWithOffset = 111,
+    DXGI_MSG_IDXGISwapChain_Present_EmptyDirtyRect = 112,
+    DXGI_MSG_IDXGISwapChain_Present_DirtyRectOutOfBackbufferBounds = 113,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_UnsupportedBufferUsageFlags = 114,
+    DXGI_MSG_IDXGISwapChain_Present_DoNotSequenceFlagSetButPreviousBufferIsUndefined = 115,
+    DXGI_MSG_IDXGISwapChain_Present_UnsupportedFlags = 116,
+    DXGI_MSG_IDXGISwapChain_Present_FlipModelChainMustResizeOrCreateOnFSTransition = 117,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_pRestrictToOutputFromOtherIDXGIFactory = 118,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_RestrictOutputNotSupportedOnAdapter = 119,
+    DXGI_MSG_IDXGISwapChain_Present_RestrictToOutputFlagSetButInvalidpRestrictToOutput = 120,
+    DXGI_MSG_IDXGISwapChain_Present_RestrictToOutputFlagdWithFullscreen = 121,
+    DXGI_MSG_IDXGISwapChain_Present_RestrictOutputFlagWithStaleSwapChain = 122,
+    DXGI_MSG_IDXGISwapChain_Present_OtherFlagsCausingInvalidPresentTestFlag = 123,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_UnavailableInSession0 = 124,
+    DXGI_MSG_IDXGIFactory_MakeWindowAssociation_UnavailableInSession0 = 125,
+    DXGI_MSG_IDXGIFactory_GetWindowAssociation_UnavailableInSession0 = 126,
+    DXGI_MSG_IDXGIAdapter_EnumOutputs_UnavailableInSession0 = 127,
+    DXGI_MSG_IDXGISwapChain_CreationOrSetFullscreenState_StereoDisabled = 128,
+    DXGI_MSG_IDXGIFactory2_UnregisterStatus_CookieNotFound = 129,
+    DXGI_MSG_IDXGISwapChain_Present_ProtectedContentInWindowedModeWithoutFSOrOverlay = 130,
+    DXGI_MSG_IDXGISwapChain_Present_ProtectedContentInWindowedModeWithoutFlipSequential = 131,
+    DXGI_MSG_IDXGISwapChain_Present_ProtectedContentWithRDPDriver = 132,
+    DXGI_MSG_IDXGISwapChain_Present_ProtectedContentInWindowedModeWithDWMOffOrInvalidDisplayAffinity = 133,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainForComposition_WidthOrHeightIsZero = 134,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainForComposition_OnlyFlipSequentialSupported = 135,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainForComposition_UnsupportedOnAdapter = 136,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainForComposition_UnsupportedOnWindows7 = 137,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_FSTransitionWithCompositionSwapChain = 138,
+    DXGI_MSG_IDXGISwapChain_ResizeTarget_InvalidWithCompositionSwapChain = 139,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_WidthOrHeightIsZero = 140,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_ScalingNoneIsFlipModelOnly = 141,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_ScalingUnrecognized = 142,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_DisplayOnlyFullscreenUnsupported = 143,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_DisplayOnlyUnsupported = 144,
+    DXGI_MSG_IDXGISwapChain_Present_RestartIsFullscreenOnly = 145,
+    DXGI_MSG_IDXGISwapChain_Present_ProtectedWindowlessPresentationRequiresDisplayOnly = 146,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_DisplayOnlyUnsupported = 147,
+    DXGI_MSG_IDXGISwapChain1_SetBackgroundColor_OutOfRange = 148,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_DisplayOnlyFullscreenUnsupported = 149,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_DisplayOnlyUnsupported = 150,
+    DXGI_MSG_IDXGISwapchain_Present_ScrollUnsupported = 151,
+    DXGI_MSG_IDXGISwapChain1_SetRotation_UnsupportedOS = 152,
+    DXGI_MSG_IDXGISwapChain1_GetRotation_UnsupportedOS = 153,
+    DXGI_MSG_IDXGISwapchain_Present_FullscreenRotation = 154,
+    DXGI_MSG_IDXGISwapChain_Present_PartialPresentationWithMSAABuffers = 155,
+    DXGI_MSG_IDXGISwapChain1_SetRotation_FlipSequentialRequired = 156,
+    DXGI_MSG_IDXGISwapChain1_SetRotation_InvalidRotation = 157,
+    DXGI_MSG_IDXGISwapChain1_GetRotation_FlipSequentialRequired = 158,
+    DXGI_MSG_IDXGISwapChain_GetHwnd_WrongType = 159,
+    DXGI_MSG_IDXGISwapChain_GetCompositionSurface_WrongType = 160,
+    DXGI_MSG_IDXGISwapChain_GetCoreWindow_WrongType = 161,
+    DXGI_MSG_IDXGISwapChain_GetFullscreenDesc_NonHwnd = 162,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_CoreWindow = 163,
+    DXGI_MSG_IDXGIFactory2_CreateSwapChainForCoreWindow_UnsupportedOnWindows7 = 164,
+    DXGI_MSG_IDXGIFactory2_CreateSwapChainForCoreWindow_pWindowIsNULL = 165,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_FSUnsupportedForModernApps = 166,
+    DXGI_MSG_IDXGIFactory_MakeWindowAssociation_ModernApp = 167,
+    DXGI_MSG_IDXGISwapChain_ResizeTarget_ModernApp = 168,
+    DXGI_MSG_IDXGISwapChain_ResizeTarget_pNewTargetParametersIsNULL = 169,
+    DXGI_MSG_IDXGIOutput_SetDisplaySurface_ModernApp = 170,
+    DXGI_MSG_IDXGIOutput_TakeOwnership_ModernApp = 171,
+    DXGI_MSG_IDXGIFactory2_CreateSwapChainForCoreWindow_pWindowIsInvalid = 172,
+    DXGI_MSG_IDXGIFactory2_CreateSwapChainForCompositionSurface_InvalidHandle = 173,
+    DXGI_MSG_IDXGISurface1_GetDC_ModernApp = 174,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_ScalingNoneRequiresWindows8OrNewer = 175,
+    DXGI_MSG_IDXGISwapChain_Present_TemporaryMonoAndPreferRight = 176,
+    DXGI_MSG_IDXGISwapChain_Present_TemporaryMonoOrPreferRightWithDoNotSequence = 177,
+    DXGI_MSG_IDXGISwapChain_Present_TemporaryMonoOrPreferRightWithoutStereo = 178,
+    DXGI_MSG_IDXGISwapChain_Present_TemporaryMonoUnsupported = 179,
+    DXGI_MSG_IDXGIOutput_GetDisplaySurfaceData_ArraySizeMismatch = 180,
+    DXGI_MSG_IDXGISwapChain_Present_PartialPresentationWithSwapEffectDiscard = 181,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_AlphaUnrecognized = 182,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_AlphaIsWindowlessOnly = 183,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_AlphaIsFlipModelOnly = 184,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_RestrictToOutputAdapterMismatch = 185,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_DisplayOnlyOnLegacy = 186,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_DisplayOnlyOnLegacy = 187,
+    DXGI_MSG_IDXGIResource1_CreateSubresourceSurface_InvalidIndex = 188,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainForComposition_InvalidScaling = 189,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainForCoreWindow_InvalidSwapEffect = 190,
+    DXGI_MSG_IDXGIResource1_CreateSharedHandle_UnsupportedOS = 191,
+    DXGI_MSG_IDXGIFactory2_RegisterOcclusionStatusWindow_UnsupportedOS = 192,
+    DXGI_MSG_IDXGIFactory2_RegisterOcclusionStatusEvent_UnsupportedOS = 193,
+    DXGI_MSG_IDXGIOutput1_DuplicateOutput_UnsupportedOS = 194,
+    DXGI_MSG_IDXGIDisplayControl_IsStereoEnabled_UnsupportedOS = 195,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainForComposition_InvalidAlphaMode = 196,
+    DXGI_MSG_IDXGIFactory_GetSharedResourceAdapterLuid_InvalidResource = 197,
+    DXGI_MSG_IDXGIFactory_GetSharedResourceAdapterLuid_InvalidLUID = 198,
+    DXGI_MSG_IDXGIFactory_GetSharedResourceAdapterLuid_UnsupportedOS = 199,
+    DXGI_MSG_IDXGIOutput1_GetDisplaySurfaceData1_2DOnly = 200,
+    DXGI_MSG_IDXGIOutput1_GetDisplaySurfaceData1_StagingOnly = 201,
+    DXGI_MSG_IDXGIOutput1_GetDisplaySurfaceData1_NeedCPUAccessWrite = 202,
+    DXGI_MSG_IDXGIOutput1_GetDisplaySurfaceData1_NoShared = 203,
+    DXGI_MSG_IDXGIOutput1_GetDisplaySurfaceData1_OnlyMipLevels1 = 204,
+    DXGI_MSG_IDXGIOutput1_GetDisplaySurfaceData1_MappedOrOfferedResource = 205,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_FSUnsupportedForModernApps = 206,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_FailedToGoFSButNonPreRotated = 207,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainOrRegisterOcclusionStatus_BlitModelUsedWhileRegisteredForOcclusionStatusEvents = 208,
+    DXGI_MSG_IDXGISwapChain_Present_BlitModelUsedWhileRegisteredForOcclusionStatusEvents = 209,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_WaitableSwapChainsAreFlipModelOnly = 210,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_WaitableSwapChainsAreNotFullscreen = 211,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_Waitable = 212,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_CannotAddOrRemoveWaitableFlag = 213,
+    DXGI_MSG_IDXGISwapChain_GetFrameLatencyWaitableObject_OnlyWaitable = 214,
+    DXGI_MSG_IDXGISwapChain_GetMaximumFrameLatency_OnlyWaitable = 215,
+    DXGI_MSG_IDXGISwapChain_GetMaximumFrameLatency_pMaxLatencyIsNULL = 216,
+    DXGI_MSG_IDXGISwapChain_SetMaximumFrameLatency_OnlyWaitable = 217,
+    DXGI_MSG_IDXGISwapChain_SetMaximumFrameLatency_MaxLatencyIsOutOfBounds = 218,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_ForegroundIsCoreWindowOnly = 219,
+    DXGI_MSG_IDXGIFactory2_CreateSwapChainForCoreWindow_ForegroundUnsupportedOnAdapter = 220,
+    DXGI_MSG_IDXGIFactory2_CreateSwapChainForCoreWindow_InvalidScaling = 221,
+    DXGI_MSG_IDXGIFactory2_CreateSwapChainForCoreWindow_InvalidAlphaMode = 222,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_CannotAddOrRemoveForegroundFlag = 223,
+    DXGI_MSG_IDXGISwapChain_SetMatrixTransform_MatrixPointerCannotBeNull = 224,
+    DXGI_MSG_IDXGISwapChain_SetMatrixTransform_RequiresCompositionSwapChain = 225,
+    DXGI_MSG_IDXGISwapChain_SetMatrixTransform_MatrixMustBeFinite = 226,
+    DXGI_MSG_IDXGISwapChain_SetMatrixTransform_MatrixMustBeTranslateAndOrScale = 227,
+    DXGI_MSG_IDXGISwapChain_GetMatrixTransform_MatrixPointerCannotBeNull = 228,
+    DXGI_MSG_IDXGISwapChain_GetMatrixTransform_RequiresCompositionSwapChain = 229,
+    DXGI_MSG_DXGIGetDebugInterface1_NULL_ppDebug = 230,
+    DXGI_MSG_DXGIGetDebugInterface1_InvalidFlags = 231,
+    DXGI_MSG_IDXGISwapChain_Present_Decode = 232,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_Decode = 233,
+    DXGI_MSG_IDXGISwapChain_SetSourceSize_FlipModel = 234,
+    DXGI_MSG_IDXGISwapChain_SetSourceSize_Decode = 235,
+    DXGI_MSG_IDXGISwapChain_SetSourceSize_WidthHeight = 236,
+    DXGI_MSG_IDXGISwapChain_GetSourceSize_NullPointers = 237,
+    DXGI_MSG_IDXGISwapChain_GetSourceSize_Decode = 238,
+    DXGI_MSG_IDXGIDecodeSwapChain_SetColorSpace_InvalidFlags = 239,
+    DXGI_MSG_IDXGIDecodeSwapChain_SetSourceRect_InvalidRect = 240,
+    DXGI_MSG_IDXGIDecodeSwapChain_SetTargetRect_InvalidRect = 241,
+    DXGI_MSG_IDXGIDecodeSwapChain_SetDestSize_InvalidSize = 242,
+    DXGI_MSG_IDXGIDecodeSwapChain_GetSourceRect_InvalidPointer = 243,
+    DXGI_MSG_IDXGIDecodeSwapChain_GetTargetRect_InvalidPointer = 244,
+    DXGI_MSG_IDXGIDecodeSwapChain_GetDestSize_InvalidPointer = 245,
+    DXGI_MSG_IDXGISwapChain_PresentBuffer_YUV = 246,
+    DXGI_MSG_IDXGISwapChain_SetSourceSize_YUV = 247,
+    DXGI_MSG_IDXGISwapChain_GetSourceSize_YUV = 248,
+    DXGI_MSG_IDXGISwapChain_SetMatrixTransform_YUV = 249,
+    DXGI_MSG_IDXGISwapChain_GetMatrixTransform_YUV = 250,
+    DXGI_MSG_IDXGISwapChain_Present_PartialPresentation_YUV = 251,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_CannotAddOrRemoveFlag_YUV = 252,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_Alignment_YUV = 253,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_ShaderInputUnsupported_YUV = 254,
+    DXGI_MSG_IDXGIOutput3_CheckOverlaySupport_NullPointers = 255,
+    DXGI_MSG_IDXGIOutput3_CheckOverlaySupport_IDXGIDeviceNotSupportedBypConcernedDevice = 256,
+    DXGI_MSG_IDXGIAdapter_EnumOutputs2_InvalidEnumOutputs2Flag = 257,
+    DXGI_MSG_IDXGISwapChain_CreationOrSetFullscreenState_FSUnsupportedForFlipDiscard = 258,
+    DXGI_MSG_IDXGIOutput4_CheckOverlayColorSpaceSupport_NullPointers = 259,
+    DXGI_MSG_IDXGIOutput4_CheckOverlayColorSpaceSupport_IDXGIDeviceNotSupportedBypConcernedDevice = 260,
+    DXGI_MSG_IDXGISwapChain3_CheckColorSpaceSupport_NullPointers = 261,
+    DXGI_MSG_IDXGISwapChain3_SetColorSpace1_InvalidColorSpace = 262,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_InvalidHwProtect = 263,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_HwProtectUnsupported = 264,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_InvalidHwProtect = 265,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_HwProtectUnsupported = 266,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers1_D3D12Only = 267,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers1_FlipModel = 268,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers1_NodeMaskAndQueueRequired = 269,
+    DXGI_MSG_IDXGISwapChain_CreateSwapChain_InvalidHwProtectGdiFlag = 270,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_InvalidHwProtectGdiFlag = 271,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_10BitFormatNotSupported = 272,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_FlipSwapEffectRequired = 273,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_InvalidDevice = 274,
+    DXGI_MSG_IDXGIOutput_TakeOwnership_Unsupported = 275,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_InvalidQueue = 276,
+    DXGI_MSG_IDXGISwapChain3_ResizeBuffers1_InvalidQueue = 277,
+    DXGI_MSG_IDXGIFactory_CreateSwapChainForHwnd_InvalidScaling = 278,
+    DXGI_MSG_IDXGISwapChain3_SetHDRMetaData_InvalidSize = 279,
+    DXGI_MSG_IDXGISwapChain3_SetHDRMetaData_InvalidPointer = 280,
+    DXGI_MSG_IDXGISwapChain3_SetHDRMetaData_InvalidType = 281,
+    DXGI_MSG_IDXGISwapChain_Present_FullscreenAllowTearingIsInvalid = 282,
+    DXGI_MSG_IDXGISwapChain_Present_AllowTearingRequiresPresentIntervalZero = 283,
+    DXGI_MSG_IDXGISwapChain_Present_AllowTearingRequiresCreationFlag = 284,
+    DXGI_MSG_IDXGISwapChain_ResizeBuffers_CannotAddOrRemoveAllowTearingFlag = 285,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_AllowTearingFlagIsFlipModelOnly = 286,
+    DXGI_MSG_IDXGIFactory_CheckFeatureSupport_InvalidFeature = 287,
+    DXGI_MSG_IDXGIFactory_CheckFeatureSupport_InvalidSize = 288,
+    DXGI_MSG_IDXGIOutput6_CheckHardwareCompositionSupport_NullPointer = 289,
+    DXGI_MSG_IDXGISwapChain_SetFullscreenState_PerMonitorDpiShimApplied = 290,
+    DXGI_MSG_IDXGIOutput_DuplicateOutput_PerMonitorDpiShimApplied = 291,
+    DXGI_MSG_IDXGIOutput_DuplicateOutput1_PerMonitorDpiRequired = 292,
+    DXGI_MSG_IDXGIFactory7_UnregisterAdaptersChangedEvent_CookieNotFound = 293,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_LegacyBltModelSwapEffect = 294,
+    DXGI_MSG_IDXGISwapChain4_SetHDRMetaData_MetadataUnchanged = 295,
+    DXGI_MSG_IDXGISwapChain_Present_11On12_Released_Resource = 296,
+    DXGI_MSG_IDXGIFactory_CreateSwapChain_MultipleSwapchainRefToSurface_DeferredDtr = 297,
+    DXGI_MSG_IDXGIFactory_MakeWindowAssociation_NoOpBehavior = 298,
+    DXGI_MSG_IDXGIFactory8_CreateSwapChain_InvalidColorSpaceFlag = 299,
+    DXGI_MSG_IDXGIFactory8_CreateSwapChain_InvalidColorSpace = 300,
+    DXGI_MSG_IDXGISwapChain5_ResizeBuffers2_InvalidColorSpace = 301,
+    DXGI_MSG_IDXGISwapChain5_SetColorSpace1_Unsupported = 302,
+    DXGI_MSG_IDXGIAdapter5_GetSingleAdapterHybridMode_Unsupported = 303,
+    DXGI_MSG_IDXGIAdapter5_SetSingleAdapterHybridMode_Unsupported = 304,
+    DXGI_MSG_Phone_IDXGIFactory_CreateSwapChain_NotForegroundWindow = 1000,
+    DXGI_MSG_Phone_IDXGIFactory_CreateSwapChain_DISCARD_BufferCount = 1001,
+    DXGI_MSG_Phone_IDXGISwapChain_SetFullscreenState_NotAvailable = 1002,
+    DXGI_MSG_Phone_IDXGISwapChain_ResizeBuffers_NotAvailable = 1003,
+    DXGI_MSG_Phone_IDXGISwapChain_ResizeTarget_NotAvailable = 1004,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidLayerIndex = 1005,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_MultipleLayerIndex = 1006,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidLayerFlag = 1007,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidRotation = 1008,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidBlend = 1009,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidResource = 1010,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidMultiPlaneOverlayResource = 1011,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidIndexForPrimary = 1012,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidIndexForOverlay = 1013,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidSubResourceIndex = 1014,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidSourceRect = 1015,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidDestinationRect = 1016,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_MultipleResource = 1017,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_NotSharedResource = 1018,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidFlag = 1019,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_InvalidInterval = 1020,
+    DXGI_MSG_Phone_IDXGIFactory_CreateSwapChain_MSAA_NotSupported = 1021,
+    DXGI_MSG_Phone_IDXGIFactory_CreateSwapChain_ScalingAspectRatioStretch_Supported_ModernApp = 1022,
+    DXGI_MSG_Phone_IDXGISwapChain_GetFrameStatistics_NotAvailable_ModernApp = 1023,
+    DXGI_MSG_Phone_IDXGISwapChain_Present_ReplaceInterval0With1 = 1024,
+    DXGI_MSG_Phone_IDXGIFactory_CreateSwapChain_FailedRegisterWithCompositor = 1025,
+    DXGI_MSG_Phone_IDXGIFactory_CreateSwapChain_NotForegroundWindow_AtRendering = 1026,
+    DXGI_MSG_Phone_IDXGIFactory_CreateSwapChain_FLIP_SEQUENTIAL_BufferCount = 1027,
+    DXGI_MSG_Phone_IDXGIFactory_CreateSwapChain_FLIP_Modern_CoreWindow_Only = 1028,
+    DXGI_MSG_Phone_IDXGISwapChain_Present1_RequiresOverlays = 1029,
+    DXGI_MSG_Phone_IDXGISwapChain_SetBackgroundColor_FlipSequentialRequired = 1030,
+    DXGI_MSG_Phone_IDXGISwapChain_GetBackgroundColor_FlipSequentialRequired = 1031,
+}
+
+[Iid("9f251514-9d4d-4902-9d60-18988ab7d4b5")]
+trait IDXGraphicsAnalysis: Win32.System.Com.IUnknown {
+    fn BeginCapture() void;
+    fn EndCapture() void;
+}
