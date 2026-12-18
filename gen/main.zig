@@ -58,6 +58,7 @@ const roots = [_][]const u8{
     "Windows.Win32.Media.Audio",
     "Windows.Win32.Security",
     "Windows.Win32.Security.Authorization",
+    "Windows.Win32.Security.Credentials",
     "Windows.Win32.Storage.EnhancedStorage",
     "Windows.Win32.Storage.FileSystem",
     "Windows.Win32.System.ApplicationInstallationAndServicing",
