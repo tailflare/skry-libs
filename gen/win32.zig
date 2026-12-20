@@ -248,12 +248,12 @@ const Gen = struct {
     fn plainName(g: *const Gen, row: u32) Error![]const u8 {
         const td = g.m.typeDef(row);
         const outer = g.enclosing.get(row) orelse return td.name;
-        var own = td.name;
-        if (std.mem.startsWith(u8, own, "_")) own = own[1..];
-        for ([_][]const u8{ "_e__Union", "_e__Struct" }) |s| if (std.mem.endsWith(u8, own, s)) {
-            own = own[0 .. own.len - s.len];
+        var short = td.name;
+        if (std.mem.startsWith(u8, short, "_")) short = short[1..];
+        for ([_][]const u8{ "_e__Union", "_e__Struct" }) |s| if (std.mem.endsWith(u8, short, s)) {
+            short = short[0 .. short.len - s.len];
         };
-        return std.fmt.allocPrint(g.a, "{s}_{s}", .{ try g.plainName(outer), own });
+        return std.fmt.allocPrint(g.a, "{s}_{s}", .{ try g.plainName(outer), short });
     }
 
     // Architectures
@@ -812,10 +812,10 @@ const Gen = struct {
     fn apis(g: *Gen, w: *std.Io.Writer, row: u32, ns: []const u8) Error!void {
         const td = g.m.typeDef(row);
         // If architectures differ, the x64 one keeps the name
-        var kept: std.hash_map.String(u32) = .empty;
+        var first_of: std.hash_map.String(u32) = .empty;
         var me = td.methods.start;
         while (me < td.methods.end) : (me += 1) {
-            const got = try kept.getOrPut(g.a, g.m.str(g.m.get(.method_def, me, 3)));
+            const got = try first_of.getOrPut(g.a, g.m.str(g.m.get(.method_def, me, 3)));
             if (!got.found_existing or (g.methodArch(got.value_ptr.*) & 2 == 0 and g.methodArch(me) & 2 != 0)) got.value_ptr.* = me;
         }
         var f = td.fields.start;
@@ -848,13 +848,13 @@ const Gen = struct {
                 else => "System",
             };
             try docOf(w, "", try g.attributes(.{ .table = .method_def, .index = me }));
-            const own = if (kept.get(mn).? == me) mn else try std.fmt.allocPrint(g.a, "{s}_{s}", .{ mn, try archList(g.a, arch, "_") });
+            const short = if (first_of.get(mn).? == me) mn else try std.fmt.allocPrint(g.a, "{s}_{s}", .{ mn, try archList(g.a, arch, "_") });
             const symbol = if (import.len == 0) mn else import;
-            const sym = if (std.mem.eql(u8, symbol, own)) "" else try std.fmt.allocPrint(g.a, "!{s}", .{symbol});
+            const sym = if (std.mem.eql(u8, symbol, short)) "" else try std.fmt.allocPrint(g.a, "!{s}", .{symbol});
             const only = if (arch == all_arches) "" else try std.fmt.allocPrint(g.a, ", Only({s})", .{try archList(g.a, arch, " | ")});
-            try w.print("[Export(\"{s}{s}\"), {s}{s}] fn {s}", .{ lib, sym, conv, only, own });
+            try w.print("[Export(\"{s}{s}\"), {s}{s}] fn {s}", .{ lib, sym, conv, only, short });
             for (&g.s.absent, 0..) |*list, i| if (arch & (@as(u8, 1) << @intCast(i)) == 0) {
-                try list.append(g.a, try std.fmt.allocPrint(g.a, "{s}.{s}", .{ try g.skryNamespace(ns), own }));
+                try list.append(g.a, try std.fmt.allocPrint(g.a, "{s}.{s}", .{ try g.skryNamespace(ns), short }));
             };
             g.s.arch = arch;
             defer g.s.arch = all_arches;
