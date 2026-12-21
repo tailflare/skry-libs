@@ -93,3 +93,7 @@ To add a Win32 namespace, put it in `roots` in `gen/main.zig`. What it uses from
 
 This repo is MIT, see [LICENSE](LICENSE). The files its libraries are made from have their own licenses, in
 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+## AI Policy
+
+Read the [AI policy](https://wraith.io/ai-policy) before you contribute.
