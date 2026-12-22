@@ -564,7 +564,7 @@ fn constant(a: Allocator, value: []const u8, ty: []const u8) Error![]const u8 {
 }
 
 /// Makes the library from vk.xml, and video.xml for the video codecs' types.
-pub fn generate(a: Allocator, vk_xml: []const u8, video_xml: []const u8, version: []const u8, from: []const u8) Error!win32.Output {
+pub fn generate(a: Allocator, vk_xml: []const u8, video_xml: []const u8, from: []const u8) Error!win32.Output {
     const root = try xml.parse(a, vk_xml);
     const video = try xml.parse(a, video_xml);
     var g: Gen = .{ .a = a, .out = .init(a) };
@@ -573,7 +573,7 @@ pub fn generate(a: Allocator, vk_xml: []const u8, video_xml: []const u8, version
     try g.select(root);
     try g.write(&.{ root, video }, from);
     const files = try a.alloc(win32.File, 2);
-    files[0] = .{ .path = "vulkan/skry.json", .text = try std.fmt.allocPrint(a, "{{\n  \"name\": \"Vulkan\",\n  \"version\": \"{s}\"\n}}\n", .{version}) };
+    files[0] = .{ .path = "vulkan/skry.json", .text = "{\n  \"name\": \"Vulkan\"\n}\n" };
     files[1] = .{ .path = "vulkan/vulkan.skry", .text = g.out.written() };
     return .{ .files = files, .notes = &.{} };
 }

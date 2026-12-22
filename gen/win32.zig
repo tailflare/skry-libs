@@ -64,7 +64,7 @@ fn isOptional(ns: []const u8, method: []const u8, param: []const u8) bool {
 }
 
 /// Writes `roots` as `.skry` files under `win32/`. `files` are winmds, with `Windows.Win32.winmd` first.
-pub fn generate(a: Allocator, files: []const *const Md, roots: []const []const u8, version: []const u8, source: []const u8) Error!Output {
+pub fn generate(a: Allocator, files: []const *const Md, roots: []const []const u8, source: []const u8) Error!Output {
     var shared: Shared = .{};
     const gens = try a.alloc(Gen, files.len);
     for (gens, files, 0..) |*g, m, n| {
@@ -90,7 +90,7 @@ pub fn generate(a: Allocator, files: []const *const Md, roots: []const []const u
             try g.decl(g.wanted.keys()[i.*]);
         };
     }
-    return writeFiles(a, gens, &shared, version, source);
+    return writeFiles(a, gens, &shared, source);
 }
 
 /// Which namespace has each function. Null if none do.
@@ -919,7 +919,7 @@ const Gen = struct {
 };
 
 /// Writes `Win32` as one library with a file per namespace, as they all need each other.
-fn writeFiles(a: Allocator, gens: []const Gen, s: *const Shared, version: []const u8, source: []const u8) Error!Output {
+fn writeFiles(a: Allocator, gens: []const Gen, s: *const Shared, source: []const u8) Error!Output {
     var out: std.ArrayList(File) = .empty;
     for (gens) |*g| for (g.texts.keys(), g.texts.values()) |ns, *decls| {
         const sorted = try a.dupe(u32, decls.keys());
@@ -941,7 +941,7 @@ fn writeFiles(a: Allocator, gens: []const Gen, s: *const Shared, version: []cons
         try absent.appendSlice(a, "};\n");
     }
     try out.append(a, .{ .path = "test/absent.zig", .text = absent.items });
-    try out.append(a, .{ .path = "win32/skry.json", .text = try std.fmt.allocPrint(a, "{{\n  \"name\": \"Win32\",\n  \"version\": \"{s}\"\n}}\n", .{version}) });
+    try out.append(a, .{ .path = "win32/skry.json", .text = "{\n  \"name\": \"Win32\"\n}\n" });
     return .{ .files = out.items, .notes = s.notes.items, .failures = s.failures.items };
 }
 

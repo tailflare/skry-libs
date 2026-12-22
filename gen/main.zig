@@ -128,14 +128,14 @@ pub fn main(init: std.process.Init) !void {
         for (names.items, try win32.where(a, &winmds, names.items)) |n, ns| std.debug.print("{s} {s}\n", .{ ns orelse "-", n });
         return;
     };
-    try write(a, io, repo, "win32", try win32.generate(a, &winmds, &roots, "71.0.45", "win32metadata " ++ metadata_version));
+    try write(a, io, repo, "win32", try win32.generate(a, &winmds, &roots, "win32metadata " ++ metadata_version));
 
     const vk_xml = try cached(a, io, init.gpa, cache, "vk-" ++ vulkan_version ++ ".xml", vk_xml_url, vk_xml_sha256);
     const video_xml = try cached(a, io, init.gpa, cache, "video-" ++ vulkan_version ++ ".xml", video_xml_url, video_xml_sha256);
-    try write(a, io, repo, "vulkan", try vulkan.generate(a, vk_xml, video_xml, vulkan_version, "vk.xml " ++ vulkan_version));
+    try write(a, io, repo, "vulkan", try vulkan.generate(a, vk_xml, video_xml, "vk.xml " ++ vulkan_version));
 
     const gl_xml = try cached(a, io, init.gpa, cache, "gl-" ++ gl_commit ++ ".xml", gl_xml_url, gl_xml_sha256);
-    try write(a, io, repo, "gl", try gl.generate(a, gl_xml, "4.6.0", "gl.xml " ++ gl_commit[0..7]));
+    try write(a, io, repo, "gl", try gl.generate(a, gl_xml, "gl.xml " ++ gl_commit[0..7]));
 
     const wv2_dir = try std.fs.path.join(a, &.{ cache, "webview2-" ++ webview2_version });
     const idl_path = try std.fs.path.join(a, &.{ wv2_dir, "WebView2.idl" });
@@ -146,7 +146,7 @@ pub fn main(init: std.process.Init) !void {
         },
         else => return err,
     };
-    try write(a, io, repo, "webview2", try webview2.generate(a, idl, webview2_version[0..std.mem.lastIndexOfScalar(u8, webview2_version, '.').?], "WebView2.idl " ++ webview2_version));
+    try write(a, io, repo, "webview2", try webview2.generate(a, idl, "WebView2.idl " ++ webview2_version));
 
     const slang_dir = try std.fs.path.join(a, &.{ cache, "slang-" ++ slang_version });
     for (slang_headers) |h| _ = try cached(a, io, init.gpa, slang_dir, h[0], try std.mem.concat(a, u8, &.{ slang_url, h[0] }), h[1]);
@@ -158,7 +158,7 @@ pub fn main(init: std.process.Init) !void {
         std.debug.print("{s}\n", .{clang.stderr});
         return error.ClangFailed;
     }
-    try write(a, io, repo, "slang", try slang.generate(a, clang.stdout, slang_version ++ ".0", "slang.h " ++ slang_version));
+    try write(a, io, repo, "slang", try slang.generate(a, clang.stdout, "slang.h " ++ slang_version));
 }
 
 /// Writes a library's files, deleting the old generated ones. Files written by hand stay.

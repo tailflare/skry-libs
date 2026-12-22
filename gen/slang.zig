@@ -538,7 +538,7 @@ fn literals(a: Allocator, n: Value, out: *std.ArrayList(u64)) Error!void {
 }
 
 /// Makes the library from Clang's JSON tree of `probe`, for 64-bit.
-pub fn generate(a: Allocator, tree: []const u8, version: []const u8, from: []const u8) !win32.Output {
+pub fn generate(a: Allocator, tree: []const u8, from: []const u8) !win32.Output {
     const root = try std.json.parseFromSliceLeaky(Value, a, tree, .{});
     var g: Gen = .{ .a = a, .out = .init(a) };
     // Values go first, as a struct's default can use a size from later on
@@ -552,7 +552,7 @@ pub fn generate(a: Allocator, tree: []const u8, version: []const u8, from: []con
     }
     try g.write(root);
     const files = try a.alloc(win32.File, 2);
-    files[0] = .{ .path = "slang/skry.json", .text = try std.fmt.allocPrint(a, "{{\n  \"name\": \"Slang\",\n  \"version\": \"{s}\"\n}}\n", .{version}) };
+    files[0] = .{ .path = "slang/skry.json", .text = "{\n  \"name\": \"Slang\"\n}\n" };
     files[1] = .{ .path = "slang/slang.skry", .text = g.out.written() };
     return .{ .files = files, .notes = g.notes.items };
 }

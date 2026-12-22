@@ -338,21 +338,20 @@ const Gen = struct {
     }
 };
 
-pub fn generate(a: Allocator, idl_text: []const u8, version: []const u8, from: []const u8) Error!win32.Output {
+pub fn generate(a: Allocator, idl_text: []const u8, from: []const u8) Error!win32.Output {
     const idl = try parse(a, idl_text);
     var g: Gen = .{ .a = a, .idl = &idl, .out = .init(a) };
     try g.write(from);
     const files = try a.alloc(win32.File, 2);
-    files[0] = .{ .path = "webview2/skry.json", .text = try std.fmt.allocPrint(a,
-        \\{{
+    files[0] = .{ .path = "webview2/skry.json", .text =
+        \\{
         \\  "name": "WebView2",
-        \\  "version": "{s}",
-        \\  "libraries": {{
-        \\    "Win32": {{ "path": "../win32" }}
-        \\  }}
-        \\}}
+        \\  "libraries": {
+        \\    "Win32": { "path": "../win32" }
+        \\  }
+        \\}
         \\
-    , .{version}) };
+    };
     files[1] = .{ .path = "webview2/webview2.skry", .text = g.out.written() };
     return .{ .files = files, .notes = &.{} };
 }

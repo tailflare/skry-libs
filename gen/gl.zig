@@ -196,14 +196,14 @@ const Gen = struct {
     }
 };
 
-pub fn generate(a: Allocator, gl_xml: []const u8, version: []const u8, from: []const u8) Error!win32.Output {
+pub fn generate(a: Allocator, gl_xml: []const u8, from: []const u8) Error!win32.Output {
     const root = try xml.parse(a, gl_xml);
     var g: Gen = .{ .a = a, .out = .init(a) };
     try g.index(root);
     try g.select(root);
     try g.write(from);
     const files = try a.alloc(win32.File, 2);
-    files[0] = .{ .path = "gl/skry.json", .text = try std.fmt.allocPrint(a, "{{\n  \"name\": \"OpenGL\",\n  \"version\": \"{s}\"\n}}\n", .{version}) };
+    files[0] = .{ .path = "gl/skry.json", .text = "{\n  \"name\": \"OpenGL\"\n}\n" };
     files[1] = .{ .path = "gl/gl.skry", .text = g.out.written() };
     return .{ .files = files, .notes = &.{} };
 }

@@ -2,15 +2,15 @@
     .name = .skry_libs,
     .version = "0.0.0",
     .fingerprint = 0xe70e03f5a7d7be5d,
-    .minimum_zig_version = "0.18.0-dev.1926+f34eb1057",
+    .minimum_zig_version = "0.18.0-dev.1936+475c4cee8",
     .dependencies = .{
         .skry = .{
-            .url = "git+https://github.com/tailflare/skry#1830cb50c3761a14311fe2d1a59b3a8b7fe9850c",
-            .hash = "skry-0.0.0-wA-IBYTBFQBSj5xl_l1Us_0hN89IMS_-P8cQkvtq51A_",
+            .url = "git+https://github.com/tailflare/skry#97dafffaa6530089123d255be9f0be5e74d1c40a",
+            .hash = "skry-0.0.0-wA-IBagJGACzxY2W2Vg0C-q1uETUYgqhQSL7-dyIl8Ow",
         },
         .slang = .{
-            .url = "https://github.com/shader-slang/slang/releases/download/v2026.24/slang-2026.24-windows-x86_64.zip",
-            .hash = "N-V-__8AAD9Lngo5aF66Hao5k6KbHUHycdbs6jWz1v6ElA4P",
+            .url = "https://github.com/shader-slang/slang/releases/download/v2026.24.2/slang-2026.24.2-windows-x86_64.zip",
+            .hash = "N-V-__8AAM8ApgrbdoZ5_H0tI9axMt5X0_0i--TbOtvwwDGs",
             .lazy = true,
         },
         .dxc = .{
