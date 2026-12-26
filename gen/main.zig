@@ -43,6 +43,7 @@ const roots = [_][]const u8{
     "Windows.Win32.Foundation",
     "Windows.Win32.Globalization",
     "Windows.Win32.Graphics.Direct3D",
+    "Windows.Win32.Graphics.Direct3D.Dxc",
     "Windows.Win32.Graphics.Direct3D.Fxc",
     "Windows.Win32.Graphics.Direct3D10",
     "Windows.Win32.Graphics.Direct3D11",

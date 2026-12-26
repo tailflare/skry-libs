@@ -1,0 +1,338 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Graphics.Direct3D.Dxc;
+
+const CLSID_DxcUtils: Guid = { data1: 0x6245d6af, data2: 0x66e0, data3: 0x48fd, data4: { 0x80, 0xb4, 0x4d, 0x27, 0x17, 0x96, 0x74, 0x8c } };
+const DXC_HASHFLAG_INCLUDES_SOURCE: u32 = 1;
+const DXC_ARG_DEBUG: string = "-Zi";
+const DXC_ARG_SKIP_VALIDATION: string = "-Vd";
+const DXC_ARG_SKIP_OPTIMIZATIONS: string = "-Od";
+const DXC_ARG_PACK_MATRIX_ROW_MAJOR: string = "-Zpr";
+const DXC_ARG_PACK_MATRIX_COLUMN_MAJOR: string = "-Zpc";
+const DXC_ARG_AVOID_FLOW_CONTROL: string = "-Gfa";
+const DXC_ARG_PREFER_FLOW_CONTROL: string = "-Gfp";
+const DXC_ARG_ENABLE_STRICTNESS: string = "-Ges";
+const DXC_ARG_ENABLE_BACKWARDS_COMPATIBILITY: string = "-Gec";
+const DXC_ARG_IEEE_STRICTNESS: string = "-Gis";
+const DXC_ARG_OPTIMIZATION_LEVEL0: string = "-O0";
+const DXC_ARG_OPTIMIZATION_LEVEL1: string = "-O1";
+const DXC_ARG_OPTIMIZATION_LEVEL2: string = "-O2";
+const DXC_ARG_OPTIMIZATION_LEVEL3: string = "-O3";
+const DXC_ARG_WARNINGS_ARE_ERRORS: string = "-WX";
+const DXC_ARG_RESOURCES_MAY_ALIAS: string = "-res_may_alias";
+const DXC_ARG_ALL_RESOURCES_BOUND: string = "-all_resources_bound";
+const DXC_ARG_DEBUG_NAME_FOR_SOURCE: string = "-Zss";
+const DXC_ARG_DEBUG_NAME_FOR_BINARY: string = "-Zsb";
+const DXC_EXTRA_OUTPUT_NAME_STDOUT: string = "*stdout*";
+const DXC_EXTRA_OUTPUT_NAME_STDERR: string = "*stderr*";
+const DxcValidatorFlags_Default: u32 = 0;
+const DxcValidatorFlags_InPlaceEdit: u32 = 1;
+const DxcValidatorFlags_RootSignatureOnly: u32 = 2;
+const DxcValidatorFlags_ModuleOnly: u32 = 4;
+const DxcValidatorFlags_ValidMask: u32 = 7;
+const DxcVersionInfoFlags_None: u32 = 0;
+const DxcVersionInfoFlags_Debug: u32 = 1;
+const DxcVersionInfoFlags_Internal: u32 = 2;
+const CLSID_DxcCompiler: Guid = { data1: 0x73e22d93, data2: 0xe6ce, data3: 0x47f3, data4: { 0xb5, 0xbf, 0xf0, 0x66, 0x4f, 0x39, 0xc1, 0xb0 } };
+const CLSID_DxcLinker: Guid = { data1: 0xef6a8087, data2: 0xb0ea, data3: 0x4d56, data4: { 0x9e, 0x45, 0xd0, 0x7e, 0x1a, 0x8b, 0x78, 0x06 } };
+const CLSID_DxcDiaDataSource: Guid = { data1: 0xcd1f6b73, data2: 0x2ab0, data3: 0x484d, data4: { 0x8e, 0xdc, 0xeb, 0xe7, 0xa4, 0x3c, 0xa0, 0x9f } };
+const CLSID_DxcCompilerArgs: Guid = { data1: 0x3e56ae82, data2: 0x224d, data3: 0x470f, data4: { 0xa1, 0xa1, 0xfe, 0x30, 0x16, 0xee, 0x9f, 0x9d } };
+const CLSID_DxcLibrary: Guid = { data1: 0x6245d6af, data2: 0x66e0, data3: 0x48fd, data4: { 0x80, 0xb4, 0x4d, 0x27, 0x17, 0x96, 0x74, 0x8c } };
+const CLSID_DxcValidator: Guid = { data1: 0x8ca3e215, data2: 0xf728, data3: 0x4cf3, data4: { 0x8c, 0xdd, 0x88, 0xaf, 0x91, 0x75, 0x87, 0xa1 } };
+const CLSID_DxcAssembler: Guid = { data1: 0xd728db68, data2: 0xf903, data3: 0x4f80, data4: { 0x94, 0xcd, 0xdc, 0xcf, 0x76, 0xec, 0x71, 0x51 } };
+const CLSID_DxcContainerReflection: Guid = { data1: 0xb9f54489, data2: 0x55b8, data3: 0x400c, data4: { 0xba, 0x3a, 0x16, 0x75, 0xe4, 0x72, 0x8b, 0x91 } };
+const CLSID_DxcOptimizer: Guid = { data1: 0xae2cd79f, data2: 0xcc22, data3: 0x453f, data4: { 0x9b, 0x6b, 0xb1, 0x24, 0xe7, 0xa5, 0x20, 0x4c } };
+const CLSID_DxcContainerBuilder: Guid = { data1: 0x94134294, data2: 0x411f, data3: 0x4574, data4: { 0xb4, 0xd0, 0x87, 0x41, 0xe2, 0x52, 0x40, 0xd2 } };
+const CLSID_DxcPdbUtils: Guid = { data1: 0x54621dfb, data2: 0xf2ce, data3: 0x457e, data4: { 0xae, 0x8c, 0xec, 0x35, 0x5f, 0xae, 0xec, 0x7c } };
+[Export("dxcompiler.dll"), System] fn DxcCreateInstance(rclsid: *Guid, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+[Export("dxcompiler.dll"), System] fn DxcCreateInstance2(pMalloc: *Win32.System.Com.IMalloc, rclsid: *Guid, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+
+enum DXC_CP: u32 {
+    DXC_CP_ACP = 0,
+    DXC_CP_UTF16 = 1200,
+    DXC_CP_UTF8 = 65001,
+    DXC_CP_UTF32 = 12000,
+    DXC_CP_WIDE = 1200,
+}
+
+[System]
+type DxcCreateInstanceProc = *fn(rclsid: *Guid, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+
+[System]
+type DxcCreateInstance2Proc = *fn(pMalloc: *Win32.System.Com.IMalloc, rclsid: *Guid, riid: *Guid, ppv: **void) Win32.Foundation.HRESULT;
+
+struct DxcShaderHash {
+    Flags: u32,
+    HashDigest: [16]u8,
+}
+
+[Iid("8ba5fb08-5195-40e2-ac58-0d989c3a0102")]
+trait IDxcBlob: Win32.System.Com.IUnknown {
+    fn GetBufferPointer() ?*void;
+    fn GetBufferSize() usize;
+}
+
+[Iid("7241d424-2646-4191-97c0-98e96e42fc68")]
+trait IDxcBlobEncoding: IDxcBlob {
+    fn GetEncoding(pKnown: *Win32.Foundation.BOOL, pCodePage: *DXC_CP) Win32.Foundation.HRESULT;
+}
+
+[Iid("a3f84eab-0faa-497e-a39c-ee6ed60b2d84")]
+trait IDxcBlobUtf16: IDxcBlobEncoding {
+    fn GetStringPointer() ?*utf16;
+    fn GetStringLength() usize;
+}
+
+[Iid("3da636c9-ba71-4024-a301-30cbf125305b")]
+trait IDxcBlobUtf8: IDxcBlobEncoding {
+    fn GetStringPointer() ?*utf8;
+    fn GetStringLength() usize;
+}
+
+[Iid("7f61fc7d-950d-467f-b3e3-3c02fb49187c")]
+trait IDxcIncludeHandler: Win32.System.Com.IUnknown {
+    fn LoadSource(pFilename: osstring, ppIncludeSource: **IDxcBlob) Win32.Foundation.HRESULT;
+}
+
+struct DxcBuffer {
+    Ptr: ?*void,
+    Size: usize,
+    Encoding: u32,
+}
+
+struct DxcDefine {
+    Name: ?osstring,
+    Value: ?osstring,
+}
+
+[Iid("73effe2a-70dc-45f8-9690-eff64c02429d")]
+trait IDxcCompilerArgs: Win32.System.Com.IUnknown {
+    fn GetArguments() ?**utf16;
+    fn GetCount() u32;
+    fn AddArguments(pArguments: ?**utf16, argCount: u32) Win32.Foundation.HRESULT;
+    fn AddArgumentsUTF8(pArguments: ?**utf8, argCount: u32) Win32.Foundation.HRESULT;
+    fn AddDefines(pDefines: *DxcDefine, defineCount: u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("e5204dc7-d18c-4c3c-bdfb-851673980fe7")]
+trait IDxcLibrary: Win32.System.Com.IUnknown {
+    fn SetMalloc(pMalloc: ?*Win32.System.Com.IMalloc) Win32.Foundation.HRESULT;
+    fn CreateBlobFromBlob(pBlob: *IDxcBlob, offset: u32, length: u32, ppResult: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn CreateBlobFromFile(pFileName: osstring, codePage: ?*DXC_CP, pBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn CreateBlobWithEncodingFromPinned(pText: *void, size: u32, codePage: DXC_CP, pBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn CreateBlobWithEncodingOnHeapCopy(pText: *void, size: u32, codePage: DXC_CP, pBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn CreateBlobWithEncodingOnMalloc(pText: *void, pIMalloc: *Win32.System.Com.IMalloc, size: u32, codePage: DXC_CP, pBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn CreateIncludeHandler(ppResult: **IDxcIncludeHandler) Win32.Foundation.HRESULT;
+    fn CreateStreamFromBlobReadOnly(pBlob: *IDxcBlob, ppStream: **Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    fn GetBlobAsUtf8(pBlob: *IDxcBlob, pBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn GetBlobAsWide(pBlob: *IDxcBlob, pBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+}
+
+[Iid("cedb484a-d4e9-445a-b991-ca21ca157dc2")]
+trait IDxcOperationResult: Win32.System.Com.IUnknown {
+    fn GetStatus(pStatus: *Win32.Foundation.HRESULT) Win32.Foundation.HRESULT;
+    fn GetResult(ppResult: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn GetErrorBuffer(ppErrors: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+}
+
+[Iid("8c210bf3-011f-4422-8d70-6f9acb8db617")]
+trait IDxcCompiler: Win32.System.Com.IUnknown {
+    fn Compile(pSource: *IDxcBlob, pSourceName: ?osstring, pEntryPoint: ?osstring, pTargetProfile: osstring, pArguments: ?**utf16, argCount: u32, pDefines: *DxcDefine, defineCount: u32, pIncludeHandler: ?*IDxcIncludeHandler, ppResult: **IDxcOperationResult) Win32.Foundation.HRESULT;
+    fn Preprocess(pSource: *IDxcBlob, pSourceName: ?osstring, pArguments: ?**utf16, argCount: u32, pDefines: *DxcDefine, defineCount: u32, pIncludeHandler: ?*IDxcIncludeHandler, ppResult: **IDxcOperationResult) Win32.Foundation.HRESULT;
+    fn Disassemble(pSource: *IDxcBlob, ppDisassembly: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+}
+
+[Iid("a005a9d9-b8bb-4594-b5c9-0e633bec4d37")]
+trait IDxcCompiler2: IDxcCompiler {
+    fn CompileWithDebug(pSource: *IDxcBlob, pSourceName: ?osstring, pEntryPoint: ?osstring, pTargetProfile: osstring, pArguments: ?**utf16, argCount: u32, pDefines: *DxcDefine, defineCount: u32, pIncludeHandler: ?*IDxcIncludeHandler, ppResult: **IDxcOperationResult, ppDebugBlobName: ?**utf16, ppDebugBlob: ?**IDxcBlob) Win32.Foundation.HRESULT;
+}
+
+[Iid("f1b5be2a-62dd-4327-a1c2-42ac1e1e78e6")]
+trait IDxcLinker: Win32.System.Com.IUnknown {
+    fn RegisterLibrary(pLibName: ?osstring, pLib: *IDxcBlob) Win32.Foundation.HRESULT;
+    fn Link(pEntryName: ?osstring, pTargetProfile: osstring, pLibNames: **utf16, libCount: u32, pArguments: ?**utf16, argCount: u32, ppResult: **IDxcOperationResult) Win32.Foundation.HRESULT;
+}
+
+[Iid("4605c4cb-2019-492a-ada4-65f20bb7d67f")]
+trait IDxcUtils: Win32.System.Com.IUnknown {
+    fn CreateBlobFromBlob(pBlob: *IDxcBlob, offset: u32, length: u32, ppResult: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn CreateBlobFromPinned(pData: *void, size: u32, codePage: DXC_CP, ppBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn MoveToBlob(pData: *void, pIMalloc: *Win32.System.Com.IMalloc, size: u32, codePage: DXC_CP, ppBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn CreateBlob(pData: *void, size: u32, codePage: DXC_CP, ppBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn LoadFile(pFileName: osstring, pCodePage: ?*DXC_CP, ppBlobEncoding: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn CreateReadOnlyStreamFromBlob(pBlob: *IDxcBlob, ppStream: **Win32.System.Com.IStream) Win32.Foundation.HRESULT;
+    fn CreateDefaultIncludeHandler(ppResult: **IDxcIncludeHandler) Win32.Foundation.HRESULT;
+    fn GetBlobAsUtf8(pBlob: *IDxcBlob, ppBlobEncoding: **IDxcBlobUtf8) Win32.Foundation.HRESULT;
+    fn GetBlobAsWide(pBlob: *IDxcBlob, ppBlobEncoding: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetDxilContainerPart(pShader: *DxcBuffer, DxcPart: u32, ppPartData: **void, pPartSizeInBytes: *u32) Win32.Foundation.HRESULT;
+    fn CreateReflection(pData: *DxcBuffer, iid: *Guid, ppvReflection: **void) Win32.Foundation.HRESULT;
+    fn BuildArguments(pSourceName: ?osstring, pEntryPoint: ?osstring, pTargetProfile: osstring, pArguments: ?**utf16, argCount: u32, pDefines: *DxcDefine, defineCount: u32, ppArgs: **IDxcCompilerArgs) Win32.Foundation.HRESULT;
+    fn GetPDBContents(pPDBBlob: *IDxcBlob, ppHash: **IDxcBlob, ppContainer: **IDxcBlob) Win32.Foundation.HRESULT;
+}
+
+enum DXC_OUT_KIND: i32 {
+    DXC_OUT_NONE = 0,
+    DXC_OUT_OBJECT = 1,
+    DXC_OUT_ERRORS = 2,
+    DXC_OUT_PDB = 3,
+    DXC_OUT_SHADER_HASH = 4,
+    DXC_OUT_DISASSEMBLY = 5,
+    DXC_OUT_HLSL = 6,
+    DXC_OUT_TEXT = 7,
+    DXC_OUT_REFLECTION = 8,
+    DXC_OUT_ROOT_SIGNATURE = 9,
+    DXC_OUT_EXTRA_OUTPUTS = 10,
+    DXC_OUT_REMARKS = 11,
+    DXC_OUT_TIME_REPORT = 12,
+    DXC_OUT_TIME_TRACE = 13,
+    DXC_OUT_LAST = 13,
+    DXC_OUT_NUM_ENUMS = 14,
+}
+
+[Iid("58346cda-dde7-4497-9461-6f87af5e0659")]
+trait IDxcResult: IDxcOperationResult {
+    fn HasOutput(dxcOutKind: DXC_OUT_KIND) Win32.Foundation.BOOL;
+    fn GetOutput(dxcOutKind: DXC_OUT_KIND, iid: *Guid, ppvObject: ?**void, ppOutputName: ?**IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetNumOutputs() u32;
+    fn GetOutputByIndex(Index: u32) DXC_OUT_KIND;
+    fn PrimaryOutput() DXC_OUT_KIND;
+}
+
+[Iid("319b37a2-a5c2-494a-a5de-4801b2faf989")]
+trait IDxcExtraOutputs: Win32.System.Com.IUnknown {
+    fn GetOutputCount() u32;
+    fn GetOutput(uIndex: u32, iid: *Guid, ppvObject: ?**void, ppOutputType: ?**IDxcBlobUtf16, ppOutputName: ?**IDxcBlobUtf16) Win32.Foundation.HRESULT;
+}
+
+[Iid("228b4687-5a6a-4730-900c-9702b2203f54")]
+trait IDxcCompiler3: Win32.System.Com.IUnknown {
+    fn Compile(pSource: *DxcBuffer, pArguments: ?**utf16, argCount: u32, pIncludeHandler: ?*IDxcIncludeHandler, riid: *Guid, ppResult: **void) Win32.Foundation.HRESULT;
+    fn Disassemble(pObject: *DxcBuffer, riid: *Guid, ppResult: **void) Win32.Foundation.HRESULT;
+}
+
+[Iid("a6e82bd2-1fd7-4826-9811-2857e797f49a")]
+trait IDxcValidator: Win32.System.Com.IUnknown {
+    fn Validate(pShader: *IDxcBlob, Flags: u32, ppResult: **IDxcOperationResult) Win32.Foundation.HRESULT;
+}
+
+[Iid("458e1fd1-b1b2-4750-a6e1-9c10f03bed92")]
+trait IDxcValidator2: IDxcValidator {
+    fn ValidateWithDebug(pShader: *IDxcBlob, Flags: u32, pOptDebugBitcode: ?*DxcBuffer, ppResult: **IDxcOperationResult) Win32.Foundation.HRESULT;
+}
+
+[Iid("334b1f50-2292-4b35-99a1-25588d8c17fe")]
+trait IDxcContainerBuilder: Win32.System.Com.IUnknown {
+    fn Load(pDxilContainerHeader: *IDxcBlob) Win32.Foundation.HRESULT;
+    fn AddPart(fourCC: u32, pSource: *IDxcBlob) Win32.Foundation.HRESULT;
+    fn RemovePart(fourCC: u32) Win32.Foundation.HRESULT;
+    fn SerializeContainer(ppResult: **IDxcOperationResult) Win32.Foundation.HRESULT;
+}
+
+[Iid("091f7a26-1c1f-4948-904b-e6e3a8a771d5")]
+trait IDxcAssembler: Win32.System.Com.IUnknown {
+    fn AssembleToContainer(pShader: *IDxcBlob, ppResult: **IDxcOperationResult) Win32.Foundation.HRESULT;
+}
+
+[Iid("d2c21b26-8350-4bdc-976a-331ce6f4c54c")]
+trait IDxcContainerReflection: Win32.System.Com.IUnknown {
+    fn Load(pContainer: *IDxcBlob) Win32.Foundation.HRESULT;
+    fn GetPartCount(pResult: *u32) Win32.Foundation.HRESULT;
+    fn GetPartKind(idx: u32, pResult: *u32) Win32.Foundation.HRESULT;
+    fn GetPartContent(idx: u32, ppResult: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn FindFirstPartKind(kind: u32, pResult: *u32) Win32.Foundation.HRESULT;
+    fn GetPartReflection(idx: u32, iid: *Guid, ppvObject: **void) Win32.Foundation.HRESULT;
+}
+
+[Iid("ae2cd79f-cc22-453f-9b6b-b124e7a5204c")]
+trait IDxcOptimizerPass: Win32.System.Com.IUnknown {
+    fn GetOptionName(ppResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetDescription(ppResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetOptionArgCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetOptionArgName(argIndex: u32, ppResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetOptionArgDescription(argIndex: u32, ppResult: **utf16) Win32.Foundation.HRESULT;
+}
+
+[Iid("25740e2e-9cba-401b-9119-4fb42f39f270")]
+trait IDxcOptimizer: Win32.System.Com.IUnknown {
+    fn GetAvailablePassCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetAvailablePass(index: u32, ppResult: **IDxcOptimizerPass) Win32.Foundation.HRESULT;
+    fn RunOptimizer(pBlob: *IDxcBlob, ppOptions: **utf16, optionCount: u32, pOutputModule: **IDxcBlob, ppOutputText: ?**IDxcBlobEncoding) Win32.Foundation.HRESULT;
+}
+
+[Iid("b04f5b50-2059-4f12-a8ff-a1e0cde1cc7e")]
+trait IDxcVersionInfo: Win32.System.Com.IUnknown {
+    fn GetVersion(pMajor: *u32, pMinor: *u32) Win32.Foundation.HRESULT;
+    fn GetFlags(pFlags: *u32) Win32.Foundation.HRESULT;
+}
+
+[Iid("fb6904c4-42f0-4b62-9c46-983af7da7c83")]
+trait IDxcVersionInfo2: IDxcVersionInfo {
+    fn GetCommitInfo(pCommitCount: *u32, pCommitHash: **i8) Win32.Foundation.HRESULT;
+}
+
+[Iid("5e13e843-9d25-473c-9ad2-03b2d0b44b1e")]
+trait IDxcVersionInfo3: Win32.System.Com.IUnknown {
+    fn GetCustomVersionString(pVersionString: **i8) Win32.Foundation.HRESULT;
+}
+
+struct DxcArgPair {
+    pName: ?osstring,
+    pValue: ?osstring,
+}
+
+[Iid("e6c9647e-9d6a-4c3b-b94c-524b5a6c343d")]
+trait IDxcPdbUtils: Win32.System.Com.IUnknown {
+    fn Load(pPdbOrDxil: *IDxcBlob) Win32.Foundation.HRESULT;
+    fn GetSourceCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetSource(uIndex: u32, ppResult: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn GetSourceName(uIndex: u32, pResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetFlagCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetFlag(uIndex: u32, pResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetArgCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetArg(uIndex: u32, pResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetArgPairCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetArgPair(uIndex: u32, pName: **utf16, pValue: **utf16) Win32.Foundation.HRESULT;
+    fn GetDefineCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetDefine(uIndex: u32, pResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetTargetProfile(pResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetEntryPoint(pResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetMainFileName(pResult: **utf16) Win32.Foundation.HRESULT;
+    fn GetHash(ppResult: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn GetName(pResult: **utf16) Win32.Foundation.HRESULT;
+    fn IsFullPDB() Win32.Foundation.BOOL;
+    fn GetFullPDB(ppFullPDB: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn GetVersionInfo(ppVersionInfo: **IDxcVersionInfo) Win32.Foundation.HRESULT;
+    fn SetCompiler(pCompiler: *IDxcCompiler3) Win32.Foundation.HRESULT;
+    fn CompileForFullPDB(ppResult: **IDxcResult) Win32.Foundation.HRESULT;
+    fn OverrideArgs(pArgPairs: *DxcArgPair, uNumArgPairs: u32) Win32.Foundation.HRESULT;
+    fn OverrideRootSignature(pRootSignature: osstring) Win32.Foundation.HRESULT;
+}
+
+[Iid("4315d938-f369-4f93-95a2-252017cc3807")]
+trait IDxcPdbUtils2: Win32.System.Com.IUnknown {
+    fn Load(pPdbOrDxil: *IDxcBlob) Win32.Foundation.HRESULT;
+    fn GetSourceCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetSource(uIndex: u32, ppResult: **IDxcBlobEncoding) Win32.Foundation.HRESULT;
+    fn GetSourceName(uIndex: u32, ppResult: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetLibraryPDBCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetLibraryPDB(uIndex: u32, ppOutPdbUtils: **IDxcPdbUtils2, ppLibraryName: ?**IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetFlagCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetFlag(uIndex: u32, ppResult: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetArgCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetArg(uIndex: u32, ppResult: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetArgPairCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetArgPair(uIndex: u32, ppName: **IDxcBlobUtf16, ppValue: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetDefineCount(pCount: *u32) Win32.Foundation.HRESULT;
+    fn GetDefine(uIndex: u32, ppResult: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetTargetProfile(ppResult: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetEntryPoint(ppResult: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetMainFileName(ppResult: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetHash(ppResult: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn GetName(ppResult: **IDxcBlobUtf16) Win32.Foundation.HRESULT;
+    fn GetVersionInfo(ppVersionInfo: **IDxcVersionInfo) Win32.Foundation.HRESULT;
+    fn GetCustomToolchainID(pID: *u32) Win32.Foundation.HRESULT;
+    fn GetCustomToolchainData(ppBlob: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn GetWholeDxil(ppResult: **IDxcBlob) Win32.Foundation.HRESULT;
+    fn IsFullPDB() Win32.Foundation.BOOL;
+    fn IsPDBRef() Win32.Foundation.BOOL;
+}
