@@ -54,7 +54,7 @@ To add a Win32 namespace, put it in `roots` in `gen/main.zig`. What it uses from
 - A callback is an alias like `[System] type PFN_X = *fn(...) R;`, used as `?PFN_X`.
 - If a struct differs by architecture, like `CONTEXT`, its fields have `[Only(x64)]` and so on. Functions and
   callbacks that differ keep their name on x64 and add the architecture elsewhere, like `ImageNtHeader_x86`.
-- win32metadata doesn't say which Direct3D 9 parameters can be null, so `gen/win32.zig` has a list.
+- win32metadata doesn't say which Direct3D 9 parameters can be null, and misses some of WinHTTP's, so `gen/win32.zig` has a list of each.
 - Interfaces without their own IID, and text constants with escapes, aren't written yet. `zig build gen` lists them.
 
 ## Vulkan

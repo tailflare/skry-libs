@@ -37,6 +37,13 @@ struct SOCKADDR {
     sa_data: [14]Win32.Foundation.CHAR,
 }
 
+struct SOCKADDR_STORAGE {
+    ss_family: ADDRESS_FAMILY,
+    __ss_pad1: [6]Win32.Foundation.CHAR,
+    __ss_align: i64,
+    __ss_pad2: [112]Win32.Foundation.CHAR,
+}
+
 struct SCOPE_ID {
     Anonymous: SCOPE_ID_Anonymous,
 }

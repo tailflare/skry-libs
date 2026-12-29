@@ -55,9 +55,27 @@ const d3d9_optional = std.StaticStringMap([]const []const u8).initComptime(.{
     .{ "AddDirtyBox", &.{"pDirtyBox"} },
 });
 
+/// WinHTTP parameters its docs say can be null, or have to be when it's asynchronous.
+const winhttp_optional = std.StaticStringMap([]const []const u8).initComptime(.{
+    .{ "", &.{"lpvStatusInformation"} },
+    .{ "WinHttpOpenRequest", &.{ "pwszVerb", "pwszObjectName", "pwszVersion", "pwszReferrer", "ppwszAcceptTypes" } },
+    .{ "WinHttpReceiveResponse", &.{"lpReserved"} },
+    .{ "WinHttpReadData", &.{"lpdwNumberOfBytesRead"} },
+    .{ "WinHttpWriteData", &.{"lpdwNumberOfBytesWritten"} },
+    .{ "WinHttpQueryDataAvailable", &.{"lpdwNumberOfBytesAvailable"} },
+    .{ "WinHttpQueryHeaders", &.{ "pwszName", "lpdwIndex" } },
+    .{ "WinHttpSetCredentials", &.{ "pwszUserName", "pwszPassword", "pAuthParams" } },
+    .{ "WinHttpWebSocketReceive", &.{ "pdwBytesRead", "peBufferType" } },
+});
+
 fn isOptional(ns: []const u8, method: []const u8, param: []const u8) bool {
-    if (!std.mem.eql(u8, ns, "Windows.Win32.Graphics.Direct3D9")) return false;
-    for ([_][]const u8{ "", method }) |m| for (d3d9_optional.get(m) orelse &.{}) |name| {
+    const list = if (std.mem.eql(u8, ns, "Windows.Win32.Graphics.Direct3D9"))
+        &d3d9_optional
+    else if (std.mem.eql(u8, ns, "Windows.Win32.Networking.WinHttp"))
+        &winhttp_optional
+    else
+        return false;
+    for ([_][]const u8{ "", method }) |m| for (list.get(m) orelse &.{}) |name| {
         if (std.mem.eql(u8, name, param)) return true;
     };
     return false;
