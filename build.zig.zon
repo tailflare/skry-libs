@@ -5,7 +5,7 @@
     .minimum_zig_version = "0.18.0-dev.2034+ae71867f6",
     .dependencies = .{
         .skry = .{
-            .url = "git+https://github.com/tailflare/skry#1955c2d634102bf7d56632b36993b2b30db12ba5",
+            .url = "git+https://github.com/tailflare/skry#14589153666d815427045551834c7d0f14309e6f",
             .hash = "skry-0.0.0-wA-IBYCVGgCIK6W3xmhZrb-SVFvcsH6z44Z27KlU3XjK",
         },
         .slang = .{
