@@ -2,11 +2,11 @@
     .name = .skry_libs,
     .version = "0.0.0",
     .fingerprint = 0xe70e03f5a7d7be5d,
-    .minimum_zig_version = "0.18.0-dev.2034+ae71867f6",
+    .minimum_zig_version = "0.18.0-dev.2036+f914f9f60",
     .dependencies = .{
         .skry = .{
-            .url = "git+https://github.com/tailflare/skry#9009553decf03e6a0deff567ec28f769a7b0e059",
-            .hash = "skry-0.0.0-wA-IBYCVGgCIK6W3xmhZrb-SVFvcsH6z44Z27KlU3XjK",
+            .url = "git+https://github.com/tailflare/skry#be20c1b494d1e0da532e1a6a02f3c59454b3edca",
+            .hash = "skry-0.0.0-wA-IBYCVGgBR1T85oU2kgXiMHxT-q-kYYK4LzI-8EUwt",
         },
         .slang = .{
             .url = "https://github.com/shader-slang/slang/releases/download/v2026.24.2/slang-2026.24.2-windows-x86_64.zip",
