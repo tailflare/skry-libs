@@ -5,8 +5,8 @@
     .minimum_zig_version = "0.18.0-dev.2036+f914f9f60",
     .dependencies = .{
         .skry = .{
-            .url = "git+https://github.com/tailflare/skry#be20c1b494d1e0da532e1a6a02f3c59454b3edca",
-            .hash = "skry-0.0.0-wA-IBYCVGgBR1T85oU2kgXiMHxT-q-kYYK4LzI-8EUwt",
+            .url = "git+https://github.com/tailflare/skry#c0e1193e8796519f4f8732b5a1faf258e38227c0",
+            .hash = "skry-0.0.0-wA-IBZzPGgBGKYRdMkkTAyC9wcuqTYvCEo7VZbJpbg0g",
         },
         .slang = .{
             .url = "https://github.com/shader-slang/slang/releases/download/v2026.24.2/slang-2026.24.2-windows-x86_64.zip",
