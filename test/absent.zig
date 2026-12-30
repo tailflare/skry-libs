@@ -59,6 +59,8 @@ pub const windows_x86 = [_][]const u8{
     "Win32.System.Ioctl.MARK_HANDLE_INFO32",
     "Win32.System.Ioctl.DUPLICATE_EXTENTS_DATA32",
     "Win32.System.Ioctl.DUPLICATE_EXTENTS_DATA_EX32",
+    "Win32.Media.MediaFoundation.DXVA_VideoSample32",
+    "Win32.Media.MediaFoundation.DXVA_DeinterlaceBltEx32",
     "Win32.System.WindowsProgramming.TCP_REQUEST_QUERY_INFORMATION_EX32_XP",
     "Win32.System.Kernel.SLIST_HEADER_Anonymous_arm64",
     "Win32.System.Kernel.SLIST_HEADER_HeaderArm64_arm64",

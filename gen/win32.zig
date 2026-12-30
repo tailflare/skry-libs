@@ -85,8 +85,8 @@ fn isOptional(ns: []const u8, method: []const u8, param: []const u8) bool {
 pub fn generate(a: Allocator, files: []const *const Md, roots: []const []const u8, source: []const u8) Error!Output {
     var shared: Shared = .{};
     const gens = try a.alloc(Gen, files.len);
-    for (gens, files, 0..) |*g, m, n| {
-        g.* = .{ .a = a, .m = m, .attrs = try .init(m, a), .s = &shared, .base = if (n == 0) null else &gens[0] };
+    for (gens, files) |*g, m| {
+        g.* = .{ .a = a, .m = m, .attrs = try .init(m, a), .s = &shared, .all = gens };
         try g.index();
         for (1..m.rows(.type_def) + 1) |i| {
             const row: u32 = @intCast(i);
@@ -160,8 +160,8 @@ const Gen = struct {
     attrs: Md.Attributes,
     s: *Shared,
 
-    /// Where to look for types this file doesn't have.
-    base: ?*Gen,
+    /// Where to look for types this file doesn't have, the first first.
+    all: []Gen,
 
     /// `Namespace.Name` to its TypeDef. The first one if architectures differ.
     by_name: std.hash_map.String(u32) = .empty,
@@ -345,7 +345,7 @@ const Gen = struct {
                 };
                 const full = try std.fmt.allocPrint(g.a, "{s}.{s}", .{ n.namespace, n.name });
                 if (g.pick(full)) |d| return .{ .def = .{ .g = g, .row = d } };
-                if (g.base) |b| if (b.pick(full)) |d| return .{ .def = .{ .g = b, .row = d } };
+                for (g.all) |*other| if (other.pick(full)) |d| return .{ .def = .{ .g = other, .row = d } };
                 return .{ .unknown = full };
             },
             else => return .{ .unknown = "a TypeSpec" },

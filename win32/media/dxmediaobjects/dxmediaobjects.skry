@@ -1,0 +1,27 @@
+//! Generated from win32metadata 71.0.45-preview. Don't edit.
+
+[Only(windows)] namespace Win32.Media.DxMediaObjects;
+
+/// https://learn.microsoft.com/windows/win32/api/mediaobj/ns-mediaobj-dmo_media_type
+struct DMO_MEDIA_TYPE {
+    majortype: Guid,
+    subtype: Guid,
+    bFixedSizeSamples: Win32.Foundation.BOOL,
+    bTemporalCompression: Win32.Foundation.BOOL,
+    lSampleSize: u32,
+    formattype: Guid,
+    pUnk: ?*Win32.System.Com.IUnknown,
+    cbFormat: u32,
+    pbFormat: ?*u8,
+}
+
+/// https://learn.microsoft.com/windows/win32/api/mediaobj/nn-mediaobj-imediabuffer
+[Iid("59eff8b9-938c-4a26-82f2-95cb84cdc837")]
+trait IMediaBuffer: Win32.System.Com.IUnknown {
+    /// https://learn.microsoft.com/windows/win32/api/mediaobj/nf-mediaobj-imediabuffer-setlength
+    fn SetLength(cbLength: u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mediaobj/nf-mediaobj-imediabuffer-getmaxlength
+    fn GetMaxLength(pcbMaxLength: *u32) Win32.Foundation.HRESULT;
+    /// https://learn.microsoft.com/windows/win32/api/mediaobj/nf-mediaobj-imediabuffer-getbufferandlength
+    fn GetBufferAndLength(ppBuffer: ?**u8, pcbLength: ?*u32) Win32.Foundation.HRESULT;
+}
