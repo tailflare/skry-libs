@@ -356,11 +356,17 @@ pub fn generate(a: Allocator, idl_text: []const u8, from: []const u8) Error!win3
     return .{ .files = files, .notes = &.{} };
 }
 
-test "tokenize keeps a uuid whole" {
-    var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
-    defer arena.deinit();
-    const t = try tokenize(arena.allocator(), "[uuid(b99369f3-9b11-47b5-bc6f-8e7895fcea17)] a-b // c\n");
-    try std.testing.expectEqualStrings("b99369f3-9b11-47b5-bc6f-8e7895fcea17", t[3]);
-    try std.testing.expectEqualStrings("a", t[6]);
-    try std.testing.expectEqualStrings("-", t[7]);
+const tests = struct {
+    test "tokenize keeps a uuid whole" {
+        var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
+        defer arena.deinit();
+        const t = try tokenize(arena.allocator(), "[uuid(b99369f3-9b11-47b5-bc6f-8e7895fcea17)] a-b // c\n");
+        try std.testing.expectEqualStrings("b99369f3-9b11-47b5-bc6f-8e7895fcea17", t[3]);
+        try std.testing.expectEqualStrings("a", t[6]);
+        try std.testing.expectEqualStrings("-", t[7]);
+    }
+};
+
+test {
+    _ = tests;
 }

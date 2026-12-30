@@ -557,19 +557,25 @@ pub fn generate(a: Allocator, tree: []const u8, from: []const u8) !win32.Output 
     return .{ .files = files, .notes = g.notes.items };
 }
 
-test "types" {
-    var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
-    defer arena.deinit();
-    var g: Gen = .{ .a = arena.allocator(), .out = .init(arena.allocator()) };
-    for ([_][2][]const u8{
-        .{ "const char *", "?cstring" },
-        .{ "const char *&", "*?cstring" },
-        .{ "const char *const *", "?*const ?cstring" },
-        .{ "IComponentType *const *", "?*const ?*IComponentType" },
-        .{ "const slang::SessionDesc &", "*const SessionDesc" },
-        .{ "slang::IBlob **", "?*?*ISlangBlob" },
-        .{ "uint32_t[16]", "[16]u32" },
-        .{ "void (*)(const char *, void *)", "*fn(a0: ?cstring, a1: ?*void) void" },
-    }) |t| try std.testing.expectEqualStrings(t[1], try g.ty(t[0], false));
-    try std.testing.expectEqualStrings("?[*]const TargetDesc", try g.ty("const TargetDesc *", true));
+const tests = struct {
+    test "types" {
+        var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
+        defer arena.deinit();
+        var g: Gen = .{ .a = arena.allocator(), .out = .init(arena.allocator()) };
+        for ([_][2][]const u8{
+            .{ "const char *", "?cstring" },
+            .{ "const char *&", "*?cstring" },
+            .{ "const char *const *", "?*const ?cstring" },
+            .{ "IComponentType *const *", "?*const ?*IComponentType" },
+            .{ "const slang::SessionDesc &", "*const SessionDesc" },
+            .{ "slang::IBlob **", "?*?*ISlangBlob" },
+            .{ "uint32_t[16]", "[16]u32" },
+            .{ "void (*)(const char *, void *)", "*fn(a0: ?cstring, a1: ?*void) void" },
+        }) |t| try std.testing.expectEqualStrings(t[1], try g.ty(t[0], false));
+        try std.testing.expectEqualStrings("?[*]const TargetDesc", try g.ty("const TargetDesc *", true));
+    }
+};
+
+test {
+    _ = tests;
 }

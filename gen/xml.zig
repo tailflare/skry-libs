@@ -163,15 +163,21 @@ fn unescape(a: Allocator, s: []const u8) Error![]const u8 {
     return out.items;
 }
 
-test "elements, attributes, mixed text and entities" {
-    var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
-    defer arena.deinit();
-    const a = arena.allocator();
-    const root = try parse(a, "<?xml version=\"1.0\"?>\n<!-- c --><r k='1 &amp; 2'><m>const <type>void</type>* <name>p</name></m><e/></r>");
-    try std.testing.expectEqualStrings("r", root.tag);
-    try std.testing.expectEqualStrings("1 & 2", root.attr("k").?);
-    const m = root.child("m").?;
-    try std.testing.expectEqualStrings("const void* p", try m.text(a));
-    try std.testing.expectEqualStrings("p", try m.child("name").?.text(a));
-    try std.testing.expectEqual(1, (try root.all(a, "e")).len);
+const tests = struct {
+    test "elements, attributes, mixed text and entities" {
+        var arena: std.heap.ArenaAllocator = .init(std.testing.allocator);
+        defer arena.deinit();
+        const a = arena.allocator();
+        const root = try parse(a, "<?xml version=\"1.0\"?>\n<!-- c --><r k='1 &amp; 2'><m>const <type>void</type>* <name>p</name></m><e/></r>");
+        try std.testing.expectEqualStrings("r", root.tag);
+        try std.testing.expectEqualStrings("1 & 2", root.attr("k").?);
+        const m = root.child("m").?;
+        try std.testing.expectEqualStrings("const void* p", try m.text(a));
+        try std.testing.expectEqualStrings("p", try m.child("name").?.text(a));
+        try std.testing.expectEqual(1, (try root.all(a, "e")).len);
+    }
+};
+
+test {
+    _ = tests;
 }
