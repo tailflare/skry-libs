@@ -88,7 +88,7 @@ fn tokenize(a: Allocator, src: []const u8) Error![]const []const u8 {
             var j = i + 1;
             while (j < src.len and src[j] != '"') : (j += 1) if (src[j] == '\\') {
                 j += 1;
-            };
+            }
             try out.append(a, src[i .. j + 1]);
             i = j + 1;
         } else if (std.ascii.isAlphanumeric(c) or c == '_') {
@@ -134,7 +134,7 @@ fn parse(a: Allocator, src: []const u8) Error!Idl {
             try t.skipTo("[", "]");
             for (t.items[start..t.at], start..) |x, i| if (std.mem.eql(u8, x, "uuid")) {
                 iid = t.items[i + 2];
-            };
+            }
         } else if (t.eat("import")) {
             _ = try t.next();
             try t.expect(";");

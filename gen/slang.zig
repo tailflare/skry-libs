@@ -222,7 +222,7 @@ const Gen = struct {
             if (!std.mem.eql(u8, str(c, "kind"), "EnumConstantDecl")) continue;
             for (inner(c)) |v| if (try g.eval(v)) |x| {
                 next = x;
-            };
+            }
             try g.values.put(g.a, str(c, "id"), next);
             try list.append(g.a, .{ .name = str(c, "name"), .value = next });
             next += 1;
@@ -386,7 +386,7 @@ const Gen = struct {
         for (bits) |b| if (b.value != 0) {
             if (b.value < 0 or @popCount(b.value) != 1) return error.BadHeader;
             try g.w().print("    [Bit({d})] {s}: bool,\n", .{ @ctz(b.value), b.name });
-        };
+        }
         for (bits) |b| if (b.value == 0) try g.w().print("    const {s}: {s} = 0,\n", .{ b.name, name });
         try g.w().writeAll("}\n");
     }
@@ -480,7 +480,7 @@ const Gen = struct {
         }
         if (g.flags.get(field_type)) |names| for (names) |v| {
             if (v.value != 0 and v.value == value) return g.w().print(" = {{ {s}: true }}", .{v.name});
-        };
+        }
         try g.w().print(" = {d}", .{value});
     }
 

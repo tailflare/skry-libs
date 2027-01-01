@@ -89,7 +89,7 @@ const Gen = struct {
     fn index(g: *Gen, root: *const Node) Error!void {
         for (try root.all(g.a, "enums")) |block| for (try block.all(g.a, "enum")) |e| {
             if (forGl(e)) try g.enums.put(g.a, e.attr("name").?, e);
-        };
+        }
         const commands = root.child("commands") orelse return error.BadRegistry;
         for (try commands.all(g.a, "command")) |c| {
             const name = try (c.child("proto") orelse return error.BadRegistry).child("name").?.text(g.a);
@@ -109,7 +109,7 @@ const Gen = struct {
             while (it.next()) |api| if (std.mem.eql(u8, api, "gl")) {
                 try g.require(e, false);
                 break;
-            };
+            }
         }
     }
 
@@ -155,7 +155,7 @@ const Gen = struct {
             stars -= 1;
         } else if (stars == 0) for (callbacks) |cb| if (std.mem.eql(u8, name, cb)) {
             inner = try std.fmt.allocPrint(g.a, "?{s}", .{name});
-        };
+        }
         for (0..stars) |_| inner = try std.fmt.allocPrint(g.a, "?*{s}", .{inner});
         return inner;
     }

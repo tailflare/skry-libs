@@ -140,7 +140,7 @@ const Gen = struct {
                 // video.xml's sizes, like STD_VIDEO_H264_CPB_CNT_LIST_SIZE, have types like API constants
                 for (try sec.all(g.a, "extension")) |e| for (try e.all(g.a, "require")) |r| for (try r.all(g.a, "enum")) |k| {
                     if (k.attr("type") != null and k.attr("extends") == null) try g.constants.put(g.a, k.attr("name").?, k);
-                };
+                }
             } else if (std.mem.eql(u8, sec.tag, "commands")) {
                 for (try sec.all(g.a, "command")) |cmd| {
                     if (!forVulkan(cmd)) continue;
@@ -332,7 +332,7 @@ const Gen = struct {
             const name = try declName(g.a, t) orelse continue;
             if (!g.wanted.contains(name) or g.types.get(name) != t) continue;
             try g.typeDecl(name, t);
-        };
+        }
         try g.tables();
     }
 
@@ -420,7 +420,7 @@ const Gen = struct {
             for (out.items) |o| {
                 if (std.mem.eql(u8, o.name, v.name)) break;
             } else try out.append(g.a, v);
-        };
+        }
         return out.items;
     }
 

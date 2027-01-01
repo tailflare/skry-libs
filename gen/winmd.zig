@@ -229,7 +229,7 @@ fn readTables(m: *Metadata, t: []const u8) Error!void {
     for (0..64) |i| if (valid & (@as(u64, 1) << @intCast(i)) != 0) {
         m.layouts[i].rows = try int(u32, t, at);
         at += 4;
-    };
+    }
     const str_w: u8 = if (heaps & 1 != 0) 4 else 2;
     const guid_w: u8 = if (heaps & 2 != 0) 4 else 2;
     const blob_w: u8 = if (heaps & 4 != 0) 4 else 2;
@@ -262,7 +262,7 @@ fn codedWidth(m: *const Metadata, c: Coded) u8 {
     var most: u32 = 0;
     for (c.tables()) |x| if (x) |tb| {
         most = @max(most, m.layouts[@backingInt(tb)].rows);
-    };
+    }
     return if (most < (@as(u32, 1) << (16 - c.bits()))) 2 else 4;
 }
 

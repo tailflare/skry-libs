@@ -130,7 +130,7 @@ pub fn main(init: std.process.Init) !void {
         while (args.next()) |n| try names.append(a, n);
         for (names.items, try win32.where(a, &winmds, names.items)) |n, ns| std.debug.print("{s} {s}\n", .{ ns orelse "-", n });
         return;
-    };
+    }
     try write(a, io, repo, "win32", try win32.generate(a, &winmds, &roots, "win32metadata " ++ metadata_version));
 
     const vk_xml = try cached(a, io, init.gpa, cache, "vk-" ++ vulkan_version ++ ".xml", vk_xml_url, vk_xml_sha256);

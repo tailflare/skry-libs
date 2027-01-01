@@ -77,7 +77,7 @@ fn isOptional(ns: []const u8, method: []const u8, param: []const u8) bool {
         return false;
     for ([_][]const u8{ "", method }) |m| for (list.get(m) orelse &.{}) |name| {
         if (std.mem.eql(u8, name, param)) return true;
-    };
+    }
     return false;
 }
 
@@ -94,7 +94,7 @@ pub fn generate(a: Allocator, files: []const *const Md, roots: []const []const u
             const td = m.typeDef(row);
             for (roots) |r| if (std.mem.eql(u8, td.namespace, r)) {
                 try g.want(row);
-            };
+            }
         }
     }
     // Keep going until no file has anything left, as one can use another's
@@ -106,7 +106,7 @@ pub fn generate(a: Allocator, files: []const *const Md, roots: []const []const u
         for (gens, done) |*g, *i| while (i.* < g.wanted.count()) : (i.* += 1) {
             more = true;
             try g.decl(g.wanted.keys()[i.*]);
-        };
+        }
     }
     return writeFiles(a, gens, &shared, source);
 }
@@ -120,7 +120,7 @@ pub fn where(a: Allocator, files: []const *const Md, names: []const []const u8) 
         const apis = std.mem.eql(u8, td.name, "Apis");
         for (names, out) |n, *o| if (o.* == null and std.mem.eql(u8, n, td.name)) {
             o.* = td.namespace;
-        };
+        }
         var me = td.methods.start;
         if (apis) while (me < td.methods.end) : (me += 1) note(names, out, m.str(m.get(.method_def, me, 3)), td.namespace);
         // Constants, and an enum's members as `Enum.Member`
@@ -129,14 +129,14 @@ pub fn where(a: Allocator, files: []const *const Md, names: []const []const u8) 
             const fname = m.str(m.get(.field, f, 1));
             note(names, out, fname, if (apis) td.namespace else try std.fmt.allocPrint(a, "{s}.{s}", .{ td.namespace, td.name }));
         }
-    };
+    }
     return out;
 }
 
 fn note(names: []const []const u8, out: []?[]const u8, name: []const u8, at: []const u8) void {
     for (names, out) |n, *o| if (o.* == null and std.mem.eql(u8, n, name)) {
         o.* = at;
-    };
+    }
 }
 
 const Kind = enum { enumeration, flags, structure, @"union", com, virtual, plain_interface, delegate, typedef, apis, class, other };
@@ -270,7 +270,7 @@ const Gen = struct {
         if (std.mem.startsWith(u8, short, "_")) short = short[1..];
         for ([_][]const u8{ "_e__Union", "_e__Struct" }) |s| if (std.mem.endsWith(u8, short, s)) {
             short = short[0 .. short.len - s.len];
-        };
+        }
         return std.fmt.allocPrint(g.a, "{s}_{s}", .{ try g.plainName(outer), short });
     }
 
@@ -340,9 +340,9 @@ const Gen = struct {
                     };
                     if (outer.g.nested.get(outer.row)) |list| for (list.items) |inner| {
                         if (std.mem.eql(u8, outer.g.m.typeDef(inner).name, n.name)) return .{ .def = .{ .g = outer.g, .row = inner } };
-                    };
+                    }
                     return .{ .unknown = n.name };
-                };
+                }
                 const full = try std.fmt.allocPrint(g.a, "{s}.{s}", .{ n.namespace, n.name });
                 if (g.pick(full)) |d| return .{ .def = .{ .g = g, .row = d } };
                 for (g.all) |*other| if (other.pick(full)) |d| return .{ .def = .{ .g = other, .row = d } };
@@ -391,7 +391,7 @@ const Gen = struct {
     fn baseOf(g: *Gen, row: u32) ?Md.Row {
         for (1..g.m.rows(.interface_impl) + 1) |i| if (g.m.get(.interface_impl, @intCast(i), 0) == row) {
             return Md.decode(.type_def_or_ref, g.m.get(.interface_impl, @intCast(i), 1));
-        };
+        }
         return null;
     }
 
@@ -458,7 +458,7 @@ const Gen = struct {
         for (g.variantsOf(given) orelse &.{}) |r| if (g.archOf(r) & g.s.arch != 0) {
             d = r;
             break;
-        };
+        }
         const full = try std.fmt.allocPrint(g.a, "{s}.{s}", .{ g.namespaceOf(d), g.m.typeDef(d).name });
         return switch (try g.kindOf(d)) {
             // An interface is used through a pointer
@@ -529,7 +529,7 @@ const Gen = struct {
         if (kind != .apis and arch != all_arches) try w.print("[Only({s})]\n", .{try archList(g.a, arch, " | ")});
         if (kind != .apis) for (&g.s.absent, 0..) |*list, i| if (arch & (@as(u8, 1) << @intCast(i)) == 0) {
             try list.append(g.a, try std.fmt.allocPrint(g.a, "{s}.{s}", .{ try g.skryNamespace(ns), name }));
-        };
+        }
         switch (kind) {
             .enumeration, .flags => try g.enumDecl(w, row, name, kind == .flags),
             .structure, .@"union" => try g.structDecl(w, row, name, ns, kind == .@"union"),
@@ -572,7 +572,7 @@ const Gen = struct {
         var f = td.fields.start;
         while (f < td.fields.end) : (f += 1) if (std.mem.eql(u8, g.m.str(g.m.get(.field, f, 1)), "value__")) {
             backing = prim((try g.m.fieldType(g.a, g.m.get(.field, f, 2))).prim);
-        };
+        }
         try w.print("{s} {s}: {s} {{\n", .{ if (flags) "bitfield" else "enum", name, backing });
         if (flags) return g.flagsBody(w, row, name, std.fmt.parseInt(u7, backing[1..], 10) catch 64);
         f = td.fields.start;
@@ -647,7 +647,7 @@ const Gen = struct {
                     at += 1;
                 }
             }
-        };
+        }
         try w.print("{s} {s} {{\n", .{ if (is_union) "union" else "struct", name });
         for (fields.items) |f| {
             var attrs: std.ArrayList(u8) = .empty;
@@ -688,13 +688,13 @@ const Gen = struct {
             var text = try g.ty(t, .{ .ns = ns, .nullable = true, .constant = attr(fas, "ConstAttribute") != null });
             if (attr(fas, "AssociatedEnumAttribute")) |ae| if (try g.associated(ae, t, ns)) |e| {
                 text = e;
-            };
+            }
             const at = if (explicit) try std.fmt.allocPrint(g.a, "Offset({d})", .{g.field_offsets.get(f) orelse 0}) else "";
             var bits: std.ArrayList(u8) = .empty;
             for (fas) |x| if (std.mem.eql(u8, x.name, "NativeBitfieldAttribute") and x.args.len == 3) {
                 const bn = x.args[0].string orelse continue;
                 try bits.print(g.a, "{s}[Bit({d})] {s}: {s}: {d}", .{ if (bits.items.len > 0) ", " else "", x.args[1].int, bn, text, x.args[2].int });
-            };
+            }
             const body = if (bits.items.len > 0)
                 try std.fmt.allocPrint(g.a, "{s}: bitfield: {s} {{ {s} }}", .{ fname, text, bits.items })
             else
@@ -727,7 +727,7 @@ const Gen = struct {
                 else => 0,
             };
             if (bsize != size) return null;
-        };
+        }
         return try g.refName(row, ns);
     }
 
@@ -873,7 +873,7 @@ const Gen = struct {
             try w.print("[Export(\"{s}{s}\"), {s}{s}] fn {s}", .{ lib, sym, conv, only, short });
             for (&g.s.absent, 0..) |*list, i| if (arch & (@as(u8, 1) << @intCast(i)) == 0) {
                 try list.append(g.a, try std.fmt.allocPrint(g.a, "{s}.{s}", .{ try g.skryNamespace(ns), short }));
-            };
+            }
             g.s.arch = arch;
             defer g.s.arch = all_arches;
             try g.signature(w, me, ns);
@@ -907,7 +907,7 @@ const Gen = struct {
             const d = (try g.resolve(t.named)).def;
             const k = try d.g.kindOf(d.row);
             if (k == .enumeration or k == .flags) return g.note("enum-typed constants like {s} aren't written", .{name});
-        };
+        }
         try w.print("const {s}: {s} = {f};\n", .{ name, text, Number{ .v = v, .f32 = std.mem.eql(u8, text, "f32") } });
     }
 
@@ -950,7 +950,7 @@ fn writeFiles(a: Allocator, gens: []const Gen, s: *const Shared, source: []const
             try text.print(a, "\n{s}", .{d});
         }
         try out.append(a, .{ .path = try std.fmt.allocPrint(a, "{s}/{s}.skry", .{ try dirOf(a, ns), try lower(a, lastPart(ns)) }), .text = text.items });
-    };
+    }
     var absent: std.ArrayList(u8) = .empty;
     try absent.appendSlice(a, "//! Generated by `zig build gen`. Declarations each platform doesn't have.\n");
     for (s.absent, [_][]const u8{ "windows_x86", "windows_x64" }) |list, platform| {
@@ -972,7 +972,7 @@ fn archList(a: Allocator, arch: u8, sep: []const u8) Error![]const u8 {
     var out: std.ArrayList(u8) = .empty;
     for (arch_names, 0..) |n, i| if (arch & (@as(u8, 1) << @intCast(i)) != 0) {
         try out.print(a, "{s}{s}", .{ if (out.items.len > 0) sep else "", n });
-    };
+    }
     return out.items;
 }
 

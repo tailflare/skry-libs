@@ -93,7 +93,7 @@ pub fn build(b: *std.Build) void {
             // A library's output imports the ones it uses
             for (libraries, imports) |lib, imp| for (lib[1]) |used| for (imports) |other| {
                 if (std.mem.eql(u8, other.name, used)) imp.module.addImport(used, other.module);
-            };
+            }
             if (linked == 0) tests.dependOn(&b.addObject(.{ .name = "compiles_zig", .root_module = b.createModule(.{
                 .root_source_file = b.path("test/compiles.zig"),
                 .target = target,
@@ -126,7 +126,7 @@ pub fn build(b: *std.Build) void {
                 options.addOptionPathDirectory("dxc", dlls.dxc);
                 compiles.root_module.addOptions("options", options);
                 tests.dependOn(&b.addRunArtifact(compiles).step);
-            };
+            }
         }
     }
 }
@@ -165,7 +165,7 @@ fn rust(b: *std.Build, tests: *std.Build.Step, t: std.Build.ResolvedTarget, skry
         // `libraries` already has the ones it uses first
         for (lib[1]) |used| for (libraries[0..i], checked[0..i]) |other, meta| {
             if (std.mem.eql(u8, other[0], used)) deps.append(b.allocator, .{ used, meta }) catch @panic("OOM");
-        };
+        }
         checked[i] = rustCheck(b, tests, triple, lib[0], root, deps.items);
     }
 }
